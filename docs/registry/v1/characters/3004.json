@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3004",
+    "slug": "Lilya",
+    "nameEn": "Lilya",
+    "nameZh": "红弩箭",
+    "birthday": "11/14",
+    "thumb": "assets/thumbs/char-3004.webp",
+    "skins": [
+      {
+        "skinId": "300401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一种比风更快的速度，她是其中愉快的笑声。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300401/300401_hongnujian.model3.json",
+            "upstreamDir": "live2d/roles/300401_hongnujian",
+            "entryFile": "300401_hongnujian.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300401_hongnujian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300401/room/300401_hongnujian_room.skel",
+                "localAtlas": "models/spine-chibi/300401/room/300401_hongnujian.atlas",
+                "skelFile": "300401_hongnujian_room.skel",
+                "atlasFile": "300401_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300401/fight/300401_hongnujian_fight.skel",
+                "localAtlas": "models/spine-chibi/300401/fight/300401_hongnujian.atlas",
+                "skelFile": "300401_hongnujian_fight.skel",
+                "atlasFile": "300401_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lilya-Default-300401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lilya-Default-300401.zip",
+            "bytes": 7665888,
+            "sha256": "1d8d851dd05945e2584d6241fa0d90350a30ef0b213388455a0089214eb10e5b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lilya-Default-300401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lilya-Default-300401.zip",
+            "bytes": 1333046,
+            "sha256": "02268bf5a32ab50d161d0322022fd3acbedc217b67dc911dbdd77b874320da79"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lilya-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lilya-Default.zip",
+            "bytes": 1117129,
+            "sha256": "ed1f11e68b97adee9a9c50c0009803616183896bb520bb1409e1300cde69eab3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lilya-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lilya-Default.zip",
+            "bytes": 988452,
+            "sha256": "88afc02ccd2801a0a285faa3cd6cc63181bb97ae8248f63da3ae51bb059c8fcf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300402",
+        "skinSlug": "The-Barents-Witch",
+        "skinNameEn": "The Barents Witch",
+        "skinNameZh": "巴伦支海女巫",
+        "skinDescription": "或许她是闯了点祸，但那一定无伤大雅。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300402/300402_hongnujian.model3.json",
+            "upstreamDir": "live2d/roles/300402_hongnujian",
+            "entryFile": "300402_hongnujian.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300402_hongnujian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300402/room/300402_hongnujian_room.skel",
+                "localAtlas": "models/spine-chibi/300402/room/300402_hongnujian.atlas",
+                "skelFile": "300402_hongnujian_room.skel",
+                "atlasFile": "300402_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300402/fight/300402_hongnujian_fight.skel",
+                "localAtlas": "models/spine-chibi/300402/fight/300402_hongnujian.atlas",
+                "skelFile": "300402_hongnujian_fight.skel",
+                "atlasFile": "300402_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lilya-The-Barents-Witch-300402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lilya-The-Barents-Witch-300402.zip",
+            "bytes": 4118173,
+            "sha256": "3800e0c78bba533309b02dd32479f779fca2c1fdfe0d74fc84ef98e61387809c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lilya-The-Barents-Witch-300402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lilya-The-Barents-Witch-300402.zip",
+            "bytes": 1298408,
+            "sha256": "4d5ebe3c152c46f6225602a374c11e9712461c0c132dc8fc71f2c51153202d4e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lilya-The-Barents-Witch.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lilya-The-Barents-Witch.zip",
+            "bytes": 1051033,
+            "sha256": "a52ae879aee9b53b98fec3c2464f449030f169b9449916e9912b8d1a38b1923c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lilya-The-Barents-Witch.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lilya-The-Barents-Witch.zip",
+            "bytes": 943388,
+            "sha256": "aba9955f208accd82cb6da2e3c406557d3b8ae4e564a3d2a8dda413bf8c7ed47"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300403",
+        "skinSlug": "The-Art-of-Destreza",
+        "skinNameEn": "The Art of Destreza",
+        "skinNameZh": "几何技艺",
+        "skinDescription": "剑术——点、线、面的组合模型。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300403/v1a4_300403_hongnujian.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_300403_hongnujian",
+            "entryFile": "v1a4_300403_hongnujian.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_300403_hongnujian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300403/room/300403_hongnujian_room.skel",
+                "localAtlas": "models/spine-chibi/300403/room/300403_hongnujian.atlas",
+                "skelFile": "300403_hongnujian_room.skel",
+                "atlasFile": "300403_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300403/fight/300403_hongnujian_fight.skel",
+                "localAtlas": "models/spine-chibi/300403/fight/300403_hongnujian.atlas",
+                "skelFile": "300403_hongnujian_fight.skel",
+                "atlasFile": "300403_hongnujian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lilya-The-Art-of-Destreza-300403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lilya-The-Art-of-Destreza-300403.zip",
+            "bytes": 5139064,
+            "sha256": "9a314b7e22525408cd282c7657e4bd6c69be9e3527d20d7c6b8f67fbc5200929"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lilya-The-Art-of-Destreza-300403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lilya-The-Art-of-Destreza-300403.zip",
+            "bytes": 1668871,
+            "sha256": "5d48174c0a0dca9beac5a80cf41c1b39e8f95affaefae41014756ea04f7c1827"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lilya-The-Art-of-Destreza.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lilya-The-Art-of-Destreza.zip",
+            "bytes": 1136795,
+            "sha256": "2eeb44bdeebd5f41561d2966b4eda1e5279dae269993d0640fc4cfb81b848abd"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lilya-The-Art-of-Destreza.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lilya-The-Art-of-Destreza.zip",
+            "bytes": 807008,
+            "sha256": "02db1084de5a15cf0ea655844cc423b69b54eb1d5ed9a6155d7668c0df302b27"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300404",
+        "skinSlug": "Justice-Cannot-Be-Delayed",
+        "skinNameEn": "Justice Cannot Be Delayed",
+        "skinNameZh": "永不迟到的公正",
+        "skinDescription": "一切无恙，比赛继续。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300404.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300404/v2a3_300404_hongnujian.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_300404_hongnujian",
+            "entryFile": "v2a3_300404_hongnujian.model3.json",
+            "texturesKept": 16,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_300404_hnj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300404/room/300404_hnj_room.skel",
+                "localAtlas": "models/spine-chibi/300404/room/300404_hnj.atlas",
+                "skelFile": "300404_hnj_room.skel",
+                "atlasFile": "300404_hnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300404/fight/300404_hnj_fight.skel",
+                "localAtlas": "models/spine-chibi/300404/fight/300404_hnj.atlas",
+                "skelFile": "300404_hnj_fight.skel",
+                "atlasFile": "300404_hnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lilya-Justice-Cannot-Be-Delayed-300404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lilya-Justice-Cannot-Be-Delayed-300404.zip",
+            "bytes": 6054606,
+            "sha256": "d9cf24931a03886d639d3ea82f24f5c186afd8acb18d324fd169f603546141c5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lilya-Justice-Cannot-Be-Delayed-300404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lilya-Justice-Cannot-Be-Delayed-300404.zip",
+            "bytes": 1223294,
+            "sha256": "2e674aabb424ac9faa063b976b9cd1c1b2d5c940094ac55284c02cb7717742fc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lilya-Justice-Cannot-Be-Delayed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lilya-Justice-Cannot-Be-Delayed.zip",
+            "bytes": 970060,
+            "sha256": "56dc331f6a73a816834fd5a2a1dbb1549db04780a5be62d767cdc5bf6bfa7f2a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lilya-Justice-Cannot-Be-Delayed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lilya-Justice-Cannot-Be-Delayed.zip",
+            "bytes": 1056070,
+            "sha256": "c5aa821190361d5da07bff2fe754d4bc6c6daf006e6dd77a5f7f75a2304864e9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

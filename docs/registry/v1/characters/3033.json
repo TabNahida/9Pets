@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3033",
+    "slug": "TTT",
+    "nameEn": "TTT",
+    "nameZh": "TTT",
+    "birthday": "3/12",
+    "thumb": "assets/thumbs/char-3033.webp",
+    "skins": [
+      {
+        "skinId": "303301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她从不把自己当作幽灵，尽管人们认知如此。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303301.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303301/standing/303301_ttt_p.skel",
+            "localAtlas": "models/spine-standing/303301/standing/303301_ttt_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303301_ttt_p",
+            "skelFile": "303301_ttt_p.skel",
+            "atlasFile": "303301_ttt_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303301_ttt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303301/room/303301_ttt_room.skel",
+                "localAtlas": "models/spine-chibi/303301/room/303301_ttt.atlas",
+                "skelFile": "303301_ttt_room.skel",
+                "atlasFile": "303301_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303301/fight/303301_ttt_fight.skel",
+                "localAtlas": "models/spine-chibi/303301/fight/303301_ttt.atlas",
+                "skelFile": "303301_ttt_fight.skel",
+                "atlasFile": "303301_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-TTT-Default-303301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-TTT-Default-303301.zip",
+            "bytes": 1577368,
+            "sha256": "37b5e1ab542e2c3657f5564f377c9adb587097be6edf236b2572d8ff3eb10dc2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-TTT-Default-303301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-TTT-Default-303301.zip",
+            "bytes": 844227,
+            "sha256": "62b2015b6dcdabd60b96d905396d62ded7ff4ffb2a7575945208d7f40ac15d3c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-TTT-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-TTT-Default.zip",
+            "bytes": 1114914,
+            "sha256": "0509f65c9272ae07c2440b2ea2fce269a2367854f7426a47e338ccd649a5c9a7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-TTT-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-TTT-Default.zip",
+            "bytes": 568788,
+            "sha256": "3b650673c2299d0851d7f003a9cc56e50f8832c17e81d1494d7c6b655db6b095"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303302",
+        "skinSlug": "The-Girl-in-the-Frame",
+        "skinNameEn": "The Girl in the Frame",
+        "skinNameZh": "新时代镜中人",
+        "skinDescription": "她会守口如瓶的——总之，快把秘密告诉她。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303302.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303302/standing/303302_ttt_p.skel",
+            "localAtlas": "models/spine-standing/303302/standing/303302_ttt_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303302_ttt_p",
+            "skelFile": "303302_ttt_p.skel",
+            "atlasFile": "303302_ttt_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303302_ttt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303302/room/303302_ttt_room.skel",
+                "localAtlas": "models/spine-chibi/303302/room/303302_ttt.atlas",
+                "skelFile": "303302_ttt_room.skel",
+                "atlasFile": "303302_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303302/fight/303302_ttt_fight.skel",
+                "localAtlas": "models/spine-chibi/303302/fight/303302_ttt.atlas",
+                "skelFile": "303302_ttt_fight.skel",
+                "atlasFile": "303302_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-TTT-The-Girl-in-the-Frame-303302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-TTT-The-Girl-in-the-Frame-303302.zip",
+            "bytes": 1841641,
+            "sha256": "f6c00a1466ebea49eae92a1a23d74a38a7b564cc9d6595c63bf1f87840710f70"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-TTT-The-Girl-in-the-Frame-303302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-TTT-The-Girl-in-the-Frame-303302.zip",
+            "bytes": 859756,
+            "sha256": "14d2c4db575c419fb468a82823c99a5accd69c0073ee884467738680c2739c35"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-TTT-The-Girl-in-the-Frame.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-TTT-The-Girl-in-the-Frame.zip",
+            "bytes": 578494,
+            "sha256": "0bd9d3d91d5922af906e3e1349f1f00759e4bb9ee46f3c2e1dcbe5bccc54dd8b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303303",
+        "skinSlug": "Saturday-Special",
+        "skinNameEn": "Saturday Special",
+        "skinNameZh": "周六特别秀",
+        "skinDescription": "别担心，她不会偷窥车里的动静。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303303.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303303/standing/303303_ttt_p.skel",
+            "localAtlas": "models/spine-standing/303303/standing/303303_ttt_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a1_303303_ttt_p",
+            "skelFile": "303303_ttt_p.skel",
+            "atlasFile": "303303_ttt_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_303303_ttt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303303/room/303303_ttt_room.skel",
+                "localAtlas": "models/spine-chibi/303303/room/303303_ttt.atlas",
+                "skelFile": "303303_ttt_room.skel",
+                "atlasFile": "303303_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303303/fight/303303_ttt_fight.skel",
+                "localAtlas": "models/spine-chibi/303303/fight/303303_ttt.atlas",
+                "skelFile": "303303_ttt_fight.skel",
+                "atlasFile": "303303_ttt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-TTT-Saturday-Special-303303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-TTT-Saturday-Special-303303.zip",
+            "bytes": 1725674,
+            "sha256": "626c5b6bf93981317ff065e07683c3eaa0f4d30a957456dcb35ac345615f948c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-TTT-Saturday-Special-303303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-TTT-Saturday-Special-303303.zip",
+            "bytes": 957903,
+            "sha256": "3e61742971b5b9cb0d399f72e042efe93f22294d134372e0daefd30ab5b57498"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-TTT-Saturday-Special.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-TTT-Saturday-Special.zip",
+            "bytes": 720304,
+            "sha256": "b247510ba7931ad363f736c0571e4613ca1b927a6e923f2a770b68207e842732"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

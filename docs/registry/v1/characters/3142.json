@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3142",
+    "slug": "Ramona",
+    "nameEn": "Ramona",
+    "nameZh": "拉莫纳",
+    "birthday": "4/13",
+    "thumb": "assets/thumbs/char-3142.webp",
+    "skins": [
+      {
+        "skinId": "314201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她懂得保持工作新鲜感的诀窍。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314201/v3a5_314201_lmn.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_314201_lmn",
+            "entryFile": "v3a5_314201_lmn.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 9,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_314201_lmn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314201/room/314201_lmn_room.skel",
+                "localAtlas": "models/spine-chibi/314201/room/314201_lmn.atlas",
+                "skelFile": "314201_lmn_room.skel",
+                "atlasFile": "314201_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314201/fight/314201_lmn_fight.skel",
+                "localAtlas": "models/spine-chibi/314201/fight/314201_lmn.atlas",
+                "skelFile": "314201_lmn_fight.skel",
+                "atlasFile": "314201_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ramona-Default-314201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ramona-Default-314201.zip",
+            "bytes": 6391825,
+            "sha256": "d47bd358348f16b66b19320fa869b5b588f233afa0de6b99c2d886666d6db69e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ramona-Default-314201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ramona-Default-314201.zip",
+            "bytes": 3024504,
+            "sha256": "23805b0ee97a98b1d7efa93338f9200f412f2abf58bbdedcd51215d5dbad16cb"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ramona-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ramona-Default.zip",
+            "bytes": 1653760,
+            "sha256": "9648cecfcddc86ee3e4dba128d30255892b147cc6a4cc48267771b8a1bbc8a2c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ramona-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ramona-Default.zip",
+            "bytes": 1518653,
+            "sha256": "7857efeb855f6d689ef51bb5724d9c7108198a2a8638ccd221645d9ec2be2cea"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314202",
+        "skinSlug": "Between-Spirits-and-Blossoms",
+        "skinNameEn": "Between Spirits and Blossoms",
+        "skinNameZh": "灵与花之间",
+        "skinDescription": "不可听的，不可视的，都在走向她。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314202/v3a5_314202_lmn.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_314202_lmn",
+            "entryFile": "v3a5_314202_lmn.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 10,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_314202_lmn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314202/room/314202_lmn_room.skel",
+                "localAtlas": "models/spine-chibi/314202/room/314202_lmn.atlas",
+                "skelFile": "314202_lmn_room.skel",
+                "atlasFile": "314202_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314202/fight/314202_lmn_fight.skel",
+                "localAtlas": "models/spine-chibi/314202/fight/314202_lmn.atlas",
+                "skelFile": "314202_lmn_fight.skel",
+                "atlasFile": "314202_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ramona-Between-Spirits-and-Blossoms-314202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ramona-Between-Spirits-and-Blossoms-314202.zip",
+            "bytes": 7555571,
+            "sha256": "43d6e6de92de343b2e0ee434b197ca44549c7ae98bbf40578167e376ab8d23c3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ramona-Between-Spirits-and-Blossoms-314202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ramona-Between-Spirits-and-Blossoms-314202.zip",
+            "bytes": 3101880,
+            "sha256": "5a220cf0adf3e7e9eee71369cadd82ac77ed53b1974691f8e7ea5c32441a9b65"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ramona-Between-Spirits-and-Blossoms.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ramona-Between-Spirits-and-Blossoms.zip",
+            "bytes": 1540317,
+            "sha256": "13d95f21c489c4e94c21513fc8792638f5c76232b5d62efc5f96895df2b42f68"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ramona-Between-Spirits-and-Blossoms.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ramona-Between-Spirits-and-Blossoms.zip",
+            "bytes": 1642988,
+            "sha256": "abbf6f493a9d56f115444355386a52d78eb7f8a61d6f867bf2311bdab24c4c3d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

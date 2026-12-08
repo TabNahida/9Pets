@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3081",
+    "slug": "Isolde",
+    "nameEn": "Isolde",
+    "nameZh": "伊索尔德",
+    "birthday": "11/23",
+    "thumb": "assets/thumbs/char-3081.webp",
+    "skins": [
+      {
+        "skinId": "308101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "国王的女儿，画家的爱人；璀璨的明星，家族的希望。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308101/v1a7_308101_yisuoerde.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_308101_yisuoerde",
+            "entryFile": "v1a7_308101_yisuoerde.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 8,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_308101_ysed",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308101/room/308101_ysed_room.skel",
+                "localAtlas": "models/spine-chibi/308101/room/308101_ysed.atlas",
+                "skelFile": "308101_ysed_room.skel",
+                "atlasFile": "308101_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308101/fight/308101_ysed_fight.skel",
+                "localAtlas": "models/spine-chibi/308101/fight/308101_ysed.atlas",
+                "skelFile": "308101_ysed_fight.skel",
+                "atlasFile": "308101_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Isolde-Default-308101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Isolde-Default-308101.zip",
+            "bytes": 5481060,
+            "sha256": "202d7ecccfbb323c96502b8af1651638e12c5dffcd08c7f0c3898377d05406c5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Isolde-Default-308101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Isolde-Default-308101.zip",
+            "bytes": 1287876,
+            "sha256": "1b7768a33b48737e1e830058e51b87f17bbf517a6109e0e2bd20b53bcca655e6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Isolde-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Isolde-Default.zip",
+            "bytes": 1413879,
+            "sha256": "f2c241eb0ec5df58578e77e7e629e9a44703a8ce1ba4dfe2160ac6eb602bb094"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Isolde-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Isolde-Default.zip",
+            "bytes": 1577653,
+            "sha256": "ff7f8823dd7161e41df0bbb281940c2f3333f455cc5f0ec6c2a8e3ca494fb76b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308102",
+        "skinSlug": "Polyphony",
+        "skinNameEn": "Polyphony",
+        "skinNameZh": "多重唱",
+        "skinDescription": "我是……我是？我是。我是！我是！！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308102/v1a7_308102_yisuoerde.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_308102_yisuoerde",
+            "entryFile": "v1a7_308102_yisuoerde.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 9,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_308102_ysed",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308102/room/308102_ysed_room.skel",
+                "localAtlas": "models/spine-chibi/308102/room/308102_ysed.atlas",
+                "skelFile": "308102_ysed_room.skel",
+                "atlasFile": "308102_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308102/fight/308102_ysed_fight.skel",
+                "localAtlas": "models/spine-chibi/308102/fight/308102_ysed.atlas",
+                "skelFile": "308102_ysed_fight.skel",
+                "atlasFile": "308102_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Isolde-Polyphony-308102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Isolde-Polyphony-308102.zip",
+            "bytes": 5176662,
+            "sha256": "baf8baab8c5b0193959705a3232cd8ce9cacbd385c8930e8865b44d22596a8af"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Isolde-Polyphony-308102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Isolde-Polyphony-308102.zip",
+            "bytes": 1218026,
+            "sha256": "7a987eb74f7b1d9df6ed9d81e88d7657a78d2363c492955442d2dc25f40a6ef8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Isolde-Polyphony.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Isolde-Polyphony.zip",
+            "bytes": 1143047,
+            "sha256": "17cd747eb42fc7b9a24f1648b75690edd48a56f783c1deac3e86bc91f4f636d1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Isolde-Polyphony.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Isolde-Polyphony.zip",
+            "bytes": 1358214,
+            "sha256": "192333f59bc0a6c1fbf653d2d39b65d71cdbac65d53b36aa150e05735fa6c0dd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308103",
+        "skinSlug": "And-All-That-Jazz",
+        "skinNameEn": "And All That Jazz",
+        "skinNameZh": "爵士春秋",
+        "skinDescription": "风会停在这里，因为这里有免费的蓝帽花。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308103/v2a1_308103_yisuoerde.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_308103_yisuoerde",
+            "entryFile": "v2a1_308103_yisuoerde.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 11
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_308103_ysed",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308103/room/308103_ysed_room.skel",
+                "localAtlas": "models/spine-chibi/308103/room/308103_ysed.atlas",
+                "skelFile": "308103_ysed_room.skel",
+                "atlasFile": "308103_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308103/fight/308103_ysed_fight.skel",
+                "localAtlas": "models/spine-chibi/308103/fight/308103_ysed.atlas",
+                "skelFile": "308103_ysed_fight.skel",
+                "atlasFile": "308103_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Isolde-And-All-That-Jazz-308103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Isolde-And-All-That-Jazz-308103.zip",
+            "bytes": 5820263,
+            "sha256": "3832ba8b11d483e858c5937fd246f0877d5f0128992415da09fbb84e65c497fc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Isolde-And-All-That-Jazz-308103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Isolde-And-All-That-Jazz-308103.zip",
+            "bytes": 1563055,
+            "sha256": "4d7772a354012d67c7221909b4f6842879fdf8f6e2fd057c16b27c69b7e17c85"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Isolde-And-All-That-Jazz.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Isolde-And-All-That-Jazz.zip",
+            "bytes": 948955,
+            "sha256": "93bae3f1e64744d3d954659bb3962781a9d93afc440f5f6bfc2f2136c5cb2e46"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Isolde-And-All-That-Jazz.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Isolde-And-All-That-Jazz.zip",
+            "bytes": 960637,
+            "sha256": "c9b8873e20ca0c0e1975f017c791d64a4918774b3644b0b55ff6f186a97fc5b6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308104",
+        "skinSlug": "The-Last-Fluttering-Beat",
+        "skinNameEn": "The Last Fluttering Beat",
+        "skinNameZh": "若向死振翅",
+        "skinDescription": "不要颤抖，不要挣扎，不要损毁你唯一有价值的鳞翅。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308104.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308104/v3a2_308104_ysed.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_308104_ysed",
+            "entryFile": "v3a2_308104_ysed.model3.json",
+            "texturesKept": 19,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 10,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_308104_ysed",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308104/room/308104_ysed_room.skel",
+                "localAtlas": "models/spine-chibi/308104/room/308104_ysed.atlas",
+                "skelFile": "308104_ysed_room.skel",
+                "atlasFile": "308104_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308104/fight/308104_ysed_fight.skel",
+                "localAtlas": "models/spine-chibi/308104/fight/308104_ysed.atlas",
+                "skelFile": "308104_ysed_fight.skel",
+                "atlasFile": "308104_ysed.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Isolde-The-Last-Fluttering-Beat-308104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Isolde-The-Last-Fluttering-Beat-308104.zip",
+            "bytes": 8017690,
+            "sha256": "9626e09136574da2c4a0c18911675a8a498044517e8bc617cb25a4ad2cdc7758"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Isolde-The-Last-Fluttering-Beat-308104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Isolde-The-Last-Fluttering-Beat-308104.zip",
+            "bytes": 1989387,
+            "sha256": "0117b42a466bcf20d3e909a59f155530e31cfa6fcb5606a64d259304690e97d9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Isolde-The-Last-Fluttering-Beat.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Isolde-The-Last-Fluttering-Beat.zip",
+            "bytes": 1243614,
+            "sha256": "63bdf837289feca240ad6c3ae8563216ef1b4d730bc929b709d69d7ac0ea8d67"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Isolde-The-Last-Fluttering-Beat.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Isolde-The-Last-Fluttering-Beat.zip",
+            "bytes": 1549235,
+            "sha256": "480a860cb512a96815379f5b2b8bed8c787a150d1ddf214c6353696a16461acc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3084",
+    "slug": "Getian",
+    "nameEn": "Getian",
+    "nameZh": "葛天",
+    "birthday": "7/22",
+    "thumb": "assets/thumbs/char-3084.webp",
+    "skins": [
+      {
+        "skinId": "308401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "苍白的友人们所讲述的故事。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308401/v1a6_308401_gt.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308401_gt",
+            "entryFile": "v1a6_308401_gt.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308401_gt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308401/room/308401_gt_room.skel",
+                "localAtlas": "models/spine-chibi/308401/room/308401_gt.atlas",
+                "skelFile": "308401_gt_room.skel",
+                "atlasFile": "308401_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308401/fight/308401_gt_fight.skel",
+                "localAtlas": "models/spine-chibi/308401/fight/308401_gt.atlas",
+                "skelFile": "308401_gt_fight.skel",
+                "atlasFile": "308401_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Getian-Default-308401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Getian-Default-308401.zip",
+            "bytes": 7691216,
+            "sha256": "8a8690f19fcbca7398ab94c1fb5d51ce41fcd113c8e87571ff53b9a2702349e8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Getian-Default-308401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Getian-Default-308401.zip",
+            "bytes": 2409717,
+            "sha256": "29a3e71911f6d0531b52cff96c077eaa1454223246c4dc87f3b412874c04e97e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Getian-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Getian-Default.zip",
+            "bytes": 1339919,
+            "sha256": "7d77a0dc348958acc7790a44b3810b63b4986ee8a2a9636b701c4217517266cb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Getian-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Getian-Default.zip",
+            "bytes": 790680,
+            "sha256": "ea19cc2b05af2555795598a4eb6b848fd573d5ce88018b05edac1b12e90b334b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308402",
+        "skinSlug": "The-Breeze-of-Ease",
+        "skinNameEn": "The Breeze of Ease",
+        "skinNameZh": "清风吹我襟",
+        "skinDescription": "在时间之外，人世之中。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308402/v1a6_308402_gt.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308402_gt",
+            "entryFile": "v1a6_308402_gt.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308402_gt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308402/room/308402_gt_room.skel",
+                "localAtlas": "models/spine-chibi/308402/room/308402_gt.atlas",
+                "skelFile": "308402_gt_room.skel",
+                "atlasFile": "308402_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308402/fight/308402_gt_fight.skel",
+                "localAtlas": "models/spine-chibi/308402/fight/308402_gt.atlas",
+                "skelFile": "308402_gt_fight.skel",
+                "atlasFile": "308402_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Getian-The-Breeze-of-Ease-308402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Getian-The-Breeze-of-Ease-308402.zip",
+            "bytes": 8335085,
+            "sha256": "197f7052d65cc284d9afb2ac9626a0b3bfb42c745b4e342af7abe05ec4aa883a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Getian-The-Breeze-of-Ease-308402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Getian-The-Breeze-of-Ease-308402.zip",
+            "bytes": 2765402,
+            "sha256": "f84317a4b520f8ae13ca18f7e8a93bfd6d3a29c71f98d05c74655b14879476f1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Getian-The-Breeze-of-Ease.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Getian-The-Breeze-of-Ease.zip",
+            "bytes": 1461753,
+            "sha256": "112077fcd6936ac9ff0566558d937e65a633f8039454dfbbe19568605b39d50b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Getian-The-Breeze-of-Ease.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Getian-The-Breeze-of-Ease.zip",
+            "bytes": 1028001,
+            "sha256": "8a260a3f785edbcf0547038961c836afe6fa8be54429a99f8787fe8488e9f866"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308404",
+        "skinSlug": "Herald-of-Horus",
+        "skinNameEn": "Herald of Horus",
+        "skinNameZh": "入埃及记",
+        "skinDescription": "他双眼为日与月，即阴与阳，我们有绝妙的拍摄人选。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308404.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308404/v2a3_308404_gt.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_308404_gt",
+            "entryFile": "v2a3_308404_gt.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_308404_gt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308404/room/308404_gt_room.skel",
+                "localAtlas": "models/spine-chibi/308404/room/308404_gt.atlas",
+                "skelFile": "308404_gt_room.skel",
+                "atlasFile": "308404_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308404/fight/308404_gt_fight.skel",
+                "localAtlas": "models/spine-chibi/308404/fight/308404_gt.atlas",
+                "skelFile": "308404_gt_fight.skel",
+                "atlasFile": "308404_gt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Getian-Herald-of-Horus-308404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Getian-Herald-of-Horus-308404.zip",
+            "bytes": 7264364,
+            "sha256": "5db17b1de7768dccd688496a68d186106150e32402bc71dc3324d7fd8dce7f57"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Getian-Herald-of-Horus-308404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Getian-Herald-of-Horus-308404.zip",
+            "bytes": 3038282,
+            "sha256": "8a36bee0766ccd227f85a43f795f7ab6701b10333b46f15d18191f3ae8c8bf62"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Getian-Herald-of-Horus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Getian-Herald-of-Horus.zip",
+            "bytes": 1431466,
+            "sha256": "815ea1f58e2aac05ac4440f86037734231d2c96a4bd0db54a37100acad35e5c1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Getian-Herald-of-Horus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Getian-Herald-of-Horus.zip",
+            "bytes": 826238,
+            "sha256": "045f91e4fc0b611b6309526da791ddb8e6fa772ef4e5ba812ffa9e3c49caa102"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>神秘学家档案工作台 - 9Pets</title>
+    <meta name="description" content="Interactive WebGL Live2D and Spine preview workbench with multi-software downloads.">
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/official/logo.png" alt="Reverse: 1999">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-wordmark">9PETS</span>
+          <span class="brand-tag">▸ ARCHIVE 1999</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" data-i18n="navCatalog">神秘学家档案</a>
+          <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
+          <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
+          <button id="langToggle" class="lang-btn" type="button">EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <a class="breadcrumb" href="index.html">
+        <span>←</span>
+        <span data-i18n="backToCatalog">返回神秘学家档案库</span>
+      </a>
+
+      <div class="workbench">
+        <section class="stage-panel" aria-label="Interactive WebGL preview">
+          <div class="stage-topbar">
+            <div id="modeTabs" class="mode-tabs"></div>
+            <div class="stage-tools">
+              <button class="btn active" type="button" data-bg="checker" data-i18n="bgChecker">透明</button>
+              <button class="btn" type="button" data-bg="dark" data-i18n="bgDark">暗房</button>
+              <button class="btn" type="button" data-bg="light" data-i18n="bgLight">羊皮纸</button>
+              <button class="btn" type="button" data-bg="green" data-i18n="bgGreen">绿幕</button>
+              <button id="resetViewBtn" class="btn" type="button" data-i18n="resetView">重置视角</button>
+              <button id="snapBtn" class="btn" type="button" data-i18n="snapshot">透明截图</button>
+              <button id="copyObsBtn" class="btn" type="button" data-i18n="copyObs">OBS 链接</button>
+            </div>
+          </div>
+
+          <div id="stageViewport" class="canvas-viewport bg-checker">
+            <div id="stageOverlay" class="stage-overlay" data-i18n="loadingModel">正在唤醒 WebGL 模型舞台...</div>
+            <div class="stage-hint" data-i18n="stageHint">滚轮缩放 · 拖拽移动 · 点击下方动作播放</div>
+          </div>
+
+          <div class="motion-drawer">
+            <div class="motion-drawer-head">
+              <span data-i18n="motionsLabel">动作序列 (Motions / Animations)</span>
+            </div>
+            <div id="motionChips" class="motion-chips"></div>
+
+            <div id="exprWrap" style="display:none; margin-top:6px;">
+              <div class="motion-drawer-head" style="margin-bottom:8px;">
+                <span data-i18n="expressionsLabel">表情预设 (Expressions)</span>
+              </div>
+              <div id="exprChips" class="motion-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel">
+            <div class="char-header">
+              <img id="charAvatar" class="char-avatar" src="" alt="">
+              <div>
+                <h1 id="charTitle">Loading...</h1>
+                <div id="charMeta" class="char-meta-line"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="skinsTitle">衣着档案</h2>
+            <div id="skinList" class="skin-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="downloadsTitle">多软件模型包（GitHub Releases）</h2>
+            <div id="downloadList" class="download-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="techTitle">技术参数与质检报告</h2>
+            <div id="techGrid" class="tech-grid"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="footerNote">非商业同人模型提取与兼容归档，角色与美术版权归深蓝互动（Bluepoch）所有。</span>
+        · <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/character.js"></script>
+  </body>
+</html>

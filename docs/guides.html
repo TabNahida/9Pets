@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>软件导入指南 & API - 9Pets</title>
+    <meta name="description" content="How to use 9Pets standardized Live2D and Spine packages across third-party apps and integrate via Registry v1 JSON API.">
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/official/logo.png" alt="Reverse: 1999">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-wordmark">9PETS</span>
+          <span class="brand-tag">▸ ARCHIVE 1999</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" data-i18n="navCatalog">神秘学家档案</a>
+          <a class="active" href="guides.html" data-i18n="navGuides">软件导入指南</a>
+          <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
+          <button id="langToggle" class="lang-btn" type="button">EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" style="grid-template-columns: 1fr;">
+        <div>
+          <p class="hero-telemetry">
+            <span>ST. PAVLOV ARCHIVE</span>
+            <span class="telemetry-tri">▸</span>
+            <span>HANDBOOK &amp; API</span>
+          </p>
+          <h1 data-i18n="guideTitle">多软件导入与开发者 API 指南</h1>
+          <p class="hero-desc" data-i18n="guideDesc">
+            所有模型包均已保留贴图槽位清洗、补齐表情与动作分组，并标明立绘与局内小人分类，解压即可使用。
+          </p>
+        </div>
+      </section>
+
+      <section class="guide-grid">
+        <article class="guide-card">
+          <h3>Live2DViewerEX / 桌宠软件</h3>
+          <ol>
+            <li>在神秘学家页面下载 <strong>Live2D 立绘标准包</strong>（<code>9Pets-Live2D-*.zip</code>）并解压。</li>
+            <li>在软件中选择「导入本地模型」，选中文件夹内的 <code>*.model3.json</code>。</li>
+            <li>已预置 <code>Idle / TapBody / Special / Mood</code> 动作分组与 <code>Head / Body</code> 点击区，直接支持待机与点击互动。</li>
+          </ol>
+        </article>
+
+        <article class="guide-card">
+          <h3>Wallpaper Engine / OBS 直播挂件</h3>
+          <ol>
+            <li>OBS 最简方式：在角色详情页点击「<strong>OBS 链接</strong>」，在 OBS 添加「浏览器源」，粘贴即可获得透明背景 60fps 实时模型。</li>
+            <li>离线方式：下载 Live2D 立绘包或 Spine 模型包，在本地播放器或 Wallpaper Engine 网页壁纸中直接加载入口文件。</li>
+          </ol>
+        </article>
+
+        <article class="guide-card">
+          <h3>Spine Viewer / Unity / Godot / 桌宠开发</h3>
+          <ol>
+            <li><strong>Spine 立绘标准包</strong>（<code>9Pets-Spine-Standing-*.zip</code>）：早期非 Live2D 角色的全比例动态立绘（非 Q 版）。</li>
+            <li><strong>局内小人 Spine 包</strong>（<code>9Pets-Spine-SD-*.zip</code>）：内含 <code>room/</code>（荒原箱中动作，推荐做桌宠）与 <code>fight/</code>（战斗技能动作）。</li>
+            <li>包内 <code>9pets-meta.json</code> 均写明了 Spine 版本（如 <code>4.2.36</code>）与 <code>isPortrait / isInGameSD</code> 分类标记。</li>
+          </ol>
+        </article>
+
+        <article class="guide-card">
+          <h3>Codex Pet 桌宠</h3>
+          <ol>
+            <li>在角色页下载 <strong>Codex Pet 桌宠包</strong>（支持立绘版与局内小人版）。</li>
+            <li>直接将 ZIP 拖入或解压至 Codex 桌宠插件目录即可使用。</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="panel" style="margin-top: 24px;">
+        <h2>开放静态索引 API（供第三方软件自动集成）</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+          任何桌宠、壁纸管理器或二次开发工具都可以直接通过 HTTP 读取静态 JSON，按需检索并拉取 GitHub Releases 直链：
+        </p>
+        <pre class="code-block">// 1. 拉取全神秘学家轻量目录（~55 KB）
+GET https://9pets.tab.homes/registry/v1/index.json
+
+// 2. 拉取单角色全衣着、模型分类、QA 等级与 Release 下载直链（含 SHA256）
+GET https://9pets.tab.homes/registry/v1/characters/3066.json
+
+// 3. 本地同步、构建与预览命令
+python -m pipeline sync --include-singlebg   # 同步上游最新游戏版本模型
+python -m pipeline build                     # 清洗模型 + 质检 + 生成 Release ZIP + 更新 Registry
+python -m pipeline serve                     # 启动本地实时预览服务器 (http://127.0.0.1:8787)
+python -m pipeline release                   # 批量上传至 GitHub Releases</pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerNote">非商业同人模型提取与兼容归档，角色与美术版权归深蓝互动（Bluepoch）所有。</p>
+    </footer>
+
+    <script type="module">
+      import { applyStaticI18n, bindLangToggle } from "./js/i18n.js";
+      applyStaticI18n();
+      bindLangToggle();
+    </script>
+  </body>
+</html>

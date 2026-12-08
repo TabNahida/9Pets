@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3014",
+    "slug": "Bunny-Bunny",
+    "nameEn": "Bunny Bunny",
+    "nameZh": "芭妮芭妮",
+    "birthday": "11/6",
+    "thumb": "assets/thumbs/char-3014.webp",
+    "skins": [
+      {
+        "skinId": "301401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她一直都很努力，且一直心怀期待。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301401.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301401/standing/301401_banibani_p.skel",
+            "localAtlas": "models/spine-standing/301401/standing/301401_banibani_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301401_banibani_p",
+            "skelFile": "301401_banibani_p.skel",
+            "atlasFile": "301401_banibani_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301401_banibani",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301401/room/301401_banibani_room.skel",
+                "localAtlas": "models/spine-chibi/301401/room/301401_banibani.atlas",
+                "skelFile": "301401_banibani_room.skel",
+                "atlasFile": "301401_banibani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301401/fight/301401_banibani_fight.skel",
+                "localAtlas": "models/spine-chibi/301401/fight/301401_banibani.atlas",
+                "skelFile": "301401_banibani_fight.skel",
+                "atlasFile": "301401_banibani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bunny-Bunny-Default-301401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bunny-Bunny-Default-301401.zip",
+            "bytes": 2396000,
+            "sha256": "975546cf7620ea240ec4889d846f05e74cb30979ec7c7fa7cf05dce6713371ce"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bunny-Bunny-Default-301401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bunny-Bunny-Default-301401.zip",
+            "bytes": 564595,
+            "sha256": "c45bc0ca0191ccc4b38195db7920023d2576af61aee7dfb132e51c5cd01ba24e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bunny-Bunny-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bunny-Bunny-Default.zip",
+            "bytes": 1102924,
+            "sha256": "44caa20d2d4a31f4ce39792ffb00b51e7bb9c30898d08119a49e6783b313b9db"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bunny-Bunny-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bunny-Bunny-Default.zip",
+            "bytes": 810008,
+            "sha256": "bf2f6570ac82b872d1e0301bd82abc71edf75765e6a47fa1569525dfe656de48"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301402",
+        "skinSlug": "Bunny-Girl-of-the-Year",
+        "skinNameEn": "Bunny Girl of the Year",
+        "skinNameZh": "最优兔女郎",
+        "skinDescription": "她做到了，她应得的，这漂亮的荣誉献给你，漂亮的姑娘。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301402.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301402/standing/301402_banibani_p.skel",
+            "localAtlas": "models/spine-standing/301402/standing/301402_banibani_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301402_banibani_p",
+            "skelFile": "301402_banibani_p.skel",
+            "atlasFile": "301402_banibani_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301402_banibani",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301402/room/301402_banibani_room.skel",
+                "localAtlas": "models/spine-chibi/301402/room/301402_banibani.atlas",
+                "skelFile": "301402_banibani_room.skel",
+                "atlasFile": "301402_banibani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301402/fight/301402_banibani_fight.skel",
+                "localAtlas": "models/spine-chibi/301402/fight/301402_banibani.atlas",
+                "skelFile": "301402_banibani_fight.skel",
+                "atlasFile": "301402_banibani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bunny-Bunny-Bunny-Girl-of-the-Year-301402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bunny-Bunny-Bunny-Girl-of-the-Year-301402.zip",
+            "bytes": 2722647,
+            "sha256": "df7c80c2f043ae89940c058a02920c2f9645d4bb76a3847b3444032162587ef9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bunny-Bunny-Bunny-Girl-of-the-Year-301402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bunny-Bunny-Bunny-Girl-of-the-Year-301402.zip",
+            "bytes": 815280,
+            "sha256": "82023715548de8b6abdc1b0670f1af1bf56efd6d93bcf210c9ee73127f99b356"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bunny-Bunny-Bunny-Girl-of-the-Year.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bunny-Bunny-Bunny-Girl-of-the-Year.zip",
+            "bytes": 1044291,
+            "sha256": "dc3a1a82155e5fb479ba1483910d0d4fe85d12ccd66b8fd191dc1fca26d0b6c0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301403",
+        "skinSlug": "Service-Fit-for-Royalty",
+        "skinNameEn": "Service Fit for Royalty",
+        "skinNameZh": "侍者的一天",
+        "skinDescription": "窗外阳光正好，该开始今天的工作了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301403.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301403/standing/301403_banibani_p.skel",
+            "localAtlas": "models/spine-standing/301403/standing/301403_banibani_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a3_301403_banibani_p",
+            "skelFile": "301403_banibani_p.skel",
+            "atlasFile": "301403_banibani_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_301403_bnbn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301403/room/301403_bnbn_room.skel",
+                "localAtlas": "models/spine-chibi/301403/room/301403_bnbn.atlas",
+                "skelFile": "301403_bnbn_room.skel",
+                "atlasFile": "301403_bnbn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301403/fight/301403_bnbn_fight.skel",
+                "localAtlas": "models/spine-chibi/301403/fight/301403_bnbn.atlas",
+                "skelFile": "301403_bnbn_fight.skel",
+                "atlasFile": "301403_bnbn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bunny-Bunny-Service-Fit-for-Royalty-301403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bunny-Bunny-Service-Fit-for-Royalty-301403.zip",
+            "bytes": 1864247,
+            "sha256": "94a3a0633e8049b314e2bd681c4baf2806e6b31a912e7ea5c733893c584f21cc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bunny-Bunny-Service-Fit-for-Royalty-301403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bunny-Bunny-Service-Fit-for-Royalty-301403.zip",
+            "bytes": 835805,
+            "sha256": "1e202072b6d4e5f01ce6ba8cf7fd6be7865b88778eb926948eee8656276799b4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bunny-Bunny-Service-Fit-for-Royalty.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bunny-Bunny-Service-Fit-for-Royalty.zip",
+            "bytes": 1129907,
+            "sha256": "de6109192c24f945882873467e2060201d3152bf6042fb60f6520805c71b939e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

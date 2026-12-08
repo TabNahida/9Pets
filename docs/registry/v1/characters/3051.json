@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3051",
+    "slug": "Eternity",
+    "nameEn": "Eternity",
+    "nameZh": "温妮弗雷德",
+    "birthday": "12/25",
+    "thumb": "assets/thumbs/char-3051.webp",
+    "skins": [
+      {
+        "skinId": "305101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她是人人都想探听之秘们唯一的女主人。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305101/305101_wennifuleide.model3.json",
+            "upstreamDir": "live2d/roles/305101_wennifuleide",
+            "entryFile": "305101_wennifuleide.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305101_wennifuleide",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305101/room/305101_wennifuleide_room.skel",
+                "localAtlas": "models/spine-chibi/305101/room/305101_wennifuleide.atlas",
+                "skelFile": "305101_wennifuleide_room.skel",
+                "atlasFile": "305101_wennifuleide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305101/fight/305101_wennifuleide_fight.skel",
+                "localAtlas": "models/spine-chibi/305101/fight/305101_wennifuleide.atlas",
+                "skelFile": "305101_wennifuleide_fight.skel",
+                "atlasFile": "305101_wennifuleide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Eternity-Default-305101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Eternity-Default-305101.zip",
+            "bytes": 8307997,
+            "sha256": "322e9649eb520f8a389a1b4dbb73847f3dfc2eaabbc9d56f61413b1087600eb1"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eternity-Default-305101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eternity-Default-305101.zip",
+            "bytes": 802374,
+            "sha256": "aff10d7e001f7d5161afc692843b5b2e84b180ff500dcfc9a0a784513194d852"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eternity-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eternity-Default.zip",
+            "bytes": 903322,
+            "sha256": "bb6cfca347ba7c6cd0bfa04bfe77147c89ee19700e7b5f319d46346c52d180ab"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eternity-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eternity-Default.zip",
+            "bytes": 1072453,
+            "sha256": "6edc8a823b1869a03778c2cf84d093dbf85e12b31cbfde138cfd367c3196f79d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305102",
+        "skinSlug": "Lady-of-the-Evernight",
+        "skinNameEn": "Lady of the Evernight",
+        "skinNameZh": "永夜的淑女",
+        "skinDescription": "热牛奶总是梦境的守护神。它熨贴未知的恐惧，也驱散往日的阴影。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305102/305102_wennifuleide.model3.json",
+            "upstreamDir": "live2d/roles/305102_wennifuleide",
+            "entryFile": "305102_wennifuleide.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305102_wennifuleide",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305102/room/305102_wennifuleide_room.skel",
+                "localAtlas": "models/spine-chibi/305102/room/305102_wennifuleide.atlas",
+                "skelFile": "305102_wennifuleide_room.skel",
+                "atlasFile": "305102_wennifuleide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305102/fight/305102_wennifuleide_fight.skel",
+                "localAtlas": "models/spine-chibi/305102/fight/305102_wennifuleide.atlas",
+                "skelFile": "305102_wennifuleide_fight.skel",
+                "atlasFile": "305102_wennifuleide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Eternity-Lady-of-the-Evernight-305102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Eternity-Lady-of-the-Evernight-305102.zip",
+            "bytes": 7937733,
+            "sha256": "70972818fd58a5c5dcf184549f9e4291d9c27d3cd48befd41fee36e5bdf092e7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eternity-Lady-of-the-Evernight-305102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eternity-Lady-of-the-Evernight-305102.zip",
+            "bytes": 901886,
+            "sha256": "6e4bef6477e7298c8f16c64fa060d112cc7b8ff576b36a1b14c0f627adcd1dd3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eternity-Lady-of-the-Evernight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eternity-Lady-of-the-Evernight.zip",
+            "bytes": 1086240,
+            "sha256": "6f2533d05c058dbab8f1e1c55baa5c4c87a237851717586ab35bb42db0c06491"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eternity-Lady-of-the-Evernight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eternity-Lady-of-the-Evernight.zip",
+            "bytes": 1189148,
+            "sha256": "d321b77a1d90e2ffebdfac279e2701ea0593c820377a31a253f07f50cf1c40c5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305103",
+        "skinSlug": "A-Visit-to-the-Arctic",
+        "skinNameEn": "A Visit to the Arctic",
+        "skinNameZh": "极地远望",
+        "skinDescription": "能忍受寒冷的人收获最多。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305103/v1a8_305103_wnfld.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_305103_wnfld",
+            "entryFile": "v1a8_305103_wnfld.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_305103_wnfld",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305103/room/305103_wnfld_room.skel",
+                "localAtlas": "models/spine-chibi/305103/room/305103_wnfld.atlas",
+                "skelFile": "305103_wnfld_room.skel",
+                "atlasFile": "305103_wnfld.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305103/fight/305103_wnfld_fight.skel",
+                "localAtlas": "models/spine-chibi/305103/fight/305103_wnfld.atlas",
+                "skelFile": "305103_wnfld_fight.skel",
+                "atlasFile": "305103_wnfld.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Eternity-A-Visit-to-the-Arctic-305103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Eternity-A-Visit-to-the-Arctic-305103.zip",
+            "bytes": 7909587,
+            "sha256": "2b4bdceeafb1e4a4ea6bdbab008649971835bac024015ece0c4b48824610b3a3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eternity-A-Visit-to-the-Arctic-305103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eternity-A-Visit-to-the-Arctic-305103.zip",
+            "bytes": 898232,
+            "sha256": "d5b4457279a504b811a870fc98b295770056dd64bbcc8d6ab686e0a1b8349d7c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eternity-A-Visit-to-the-Arctic.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eternity-A-Visit-to-the-Arctic.zip",
+            "bytes": 926929,
+            "sha256": "d30de7b1d818cc8d1748be7b7bd0ac2493de0750858e6f0515492bdb9df491f3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eternity-A-Visit-to-the-Arctic.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eternity-A-Visit-to-the-Arctic.zip",
+            "bytes": 972068,
+            "sha256": "474dea066509894d5e1eb4004bcc1f437ff8b43fa4420fba9fab08db06552c2a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305104",
+        "skinSlug": "The-Golden-Nurturer",
+        "skinNameEn": "The Golden Nurturer",
+        "skinNameZh": "以黄金哺育",
+        "skinDescription": "一千粒灿烂的黄金，落入温暖宽厚的怀抱。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305104.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305104/s01_305104_wnfld.model3.json",
+            "upstreamDir": "live2d/roles/s01_305104_wnfld",
+            "entryFile": "s01_305104_wnfld.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_305104_wnfld",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305104/room/305104_wnfld_room.skel",
+                "localAtlas": "models/spine-chibi/305104/room/305104_wnfld.atlas",
+                "skelFile": "305104_wnfld_room.skel",
+                "atlasFile": "305104_wnfld.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305104/fight/305104_wnfld_fight.skel",
+                "localAtlas": "models/spine-chibi/305104/fight/305104_wnfld.atlas",
+                "skelFile": "305104_wnfld_fight.skel",
+                "atlasFile": "305104_wnfld.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Eternity-The-Golden-Nurturer-305104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Eternity-The-Golden-Nurturer-305104.zip",
+            "bytes": 7815928,
+            "sha256": "28fa31006646bd317a2ccc588c156e75e3d63f398492882c71a5b4969295afc2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eternity-The-Golden-Nurturer-305104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eternity-The-Golden-Nurturer-305104.zip",
+            "bytes": 1097912,
+            "sha256": "697329269d11cd0c0c0c869fc506447796f1e5622139c29081532ffd42e0199a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eternity-The-Golden-Nurturer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eternity-The-Golden-Nurturer.zip",
+            "bytes": 1411765,
+            "sha256": "0f842dcbf9e3491c3389138441e35439d55cae646c495a5b7da39372f1812b22"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eternity-The-Golden-Nurturer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eternity-The-Golden-Nurturer.zip",
+            "bytes": 1400835,
+            "sha256": "9a33cab388fc162eed59dd4e36e55f6b957d235497efa7300d54e2eb61ec3c81"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

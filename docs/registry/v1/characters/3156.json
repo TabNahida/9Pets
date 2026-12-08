@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3156",
+    "slug": "Hedone",
+    "nameEn": "Hedone",
+    "nameZh": "赫多涅",
+    "birthday": "8/8",
+    "thumb": "assets/thumbs/char-3156.webp",
+    "skins": [
+      {
+        "skinId": "315601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她是一切欢愉与财富的主人。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315601/v3a9_315601_hdn.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_315601_hdn",
+            "entryFile": "v3a9_315601_hdn.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 19,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_315601_hdn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315601/room/315601_hdn_room.skel",
+                "localAtlas": "models/spine-chibi/315601/room/315601_hdn.atlas",
+                "skelFile": "315601_hdn_room.skel",
+                "atlasFile": "315601_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315601/fight/315601_hdn_fight.skel",
+                "localAtlas": "models/spine-chibi/315601/fight/315601_hdn.atlas",
+                "skelFile": "315601_hdn_fight.skel",
+                "atlasFile": "315601_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hedone-Default-315601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hedone-Default-315601.zip",
+            "bytes": 8354952,
+            "sha256": "e41a2e959d463669b165fc3fe78f0f84023c07bfd3a3560b9472466b7e86d24d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hedone-Default-315601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-Default-315601.zip",
+            "bytes": 2390046,
+            "sha256": "e30d2c9f451d3487c279af7ccfb11ffc387850b7551572c965de36bd2dbfcf01"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315602",
+        "skinSlug": "A-Cheers-to-the-Past",
+        "skinNameEn": "A Cheers to the Past",
+        "skinNameZh": "与过往碰杯",
+        "skinDescription": "岩浆冷却之后，一场漫长的告别。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315602/v3a9_315602_hdn.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_315602_hdn",
+            "entryFile": "v3a9_315602_hdn.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 30,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 46,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_315602_hdn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315602/room/315602_hdn_room.skel",
+                "localAtlas": "models/spine-chibi/315602/room/315602_hdn.atlas",
+                "skelFile": "315602_hdn_room.skel",
+                "atlasFile": "315602_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315602/fight/315602_hdn_fight.skel",
+                "localAtlas": "models/spine-chibi/315602/fight/315602_hdn.atlas",
+                "skelFile": "315602_hdn_fight.skel",
+                "atlasFile": "315602_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hedone-A-Cheers-to-the-Past-315602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hedone-A-Cheers-to-the-Past-315602.zip",
+            "bytes": 9153646,
+            "sha256": "05b332fde5c07b0f10762ae4c35820567b89334cde11aba8e2dda7d5b39aa54c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hedone-A-Cheers-to-the-Past-315602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-A-Cheers-to-the-Past-315602.zip",
+            "bytes": 2565789,
+            "sha256": "8617e44f277fd85afa2e3cf9231d9845a95c832cd5d75188e3559c11370e238d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

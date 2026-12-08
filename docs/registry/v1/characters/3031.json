@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3031",
+    "slug": "Cristallo",
+    "nameEn": "Cristallo",
+    "nameZh": "铅玻璃",
+    "birthday": "12/30",
+    "thumb": "assets/thumbs/char-3031.webp",
+    "skins": [
+      {
+        "skinId": "303101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她有很多计划，在康复后，在原野上，在大海边。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303101.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303101/standing/303101_qianboli_p.skel",
+            "localAtlas": "models/spine-standing/303101/standing/303101_qianboli_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303101_qianboli_p",
+            "skelFile": "303101_qianboli_p.skel",
+            "atlasFile": "303101_qianboli_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303101_qianboli",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303101/room/303101_qianboli_room.skel",
+                "localAtlas": "models/spine-chibi/303101/room/303101_qianboli.atlas",
+                "skelFile": "303101_qianboli_room.skel",
+                "atlasFile": "303101_qianboli.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303101/fight/303101_qianboli_fight.skel",
+                "localAtlas": "models/spine-chibi/303101/fight/303101_qianboli.atlas",
+                "skelFile": "303101_qianboli_fight.skel",
+                "atlasFile": "303101_qianboli.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Cristallo-Default-303101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Cristallo-Default-303101.zip",
+            "bytes": 2679249,
+            "sha256": "bb1031c15e7c7e5792dc6a90a655895191c4a24cdd0d5a52e12d9403e560d812"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cristallo-Default-303101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cristallo-Default-303101.zip",
+            "bytes": 594981,
+            "sha256": "444ad7e4c5d9c550f746c13f02a317a46676f17b4edb8f8b1f6c176ace65294e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cristallo-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cristallo-Default.zip",
+            "bytes": 1236166,
+            "sha256": "8ddae61349ef10de65c79882604b3cfa6530258a1e5cbd1aa5cda753b4d692b5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cristallo-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cristallo-Default.zip",
+            "bytes": 1091503,
+            "sha256": "574999a13b3ae67167e478b4b86d797d4329bfc76944e26ca8740b65c35c5da0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303102",
+        "skinSlug": "Bouquet-for-the-Bold",
+        "skinNameEn": "Bouquet for the Bold",
+        "skinNameZh": "赠与勇敢者的花束",
+        "skinDescription": "她相信——疼痛加深是某种好转的迹象。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303102.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303102/standing/303102_qianboli_p.skel",
+            "localAtlas": "models/spine-standing/303102/standing/303102_qianboli_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303102_qianboli_p",
+            "skelFile": "303102_qianboli_p.skel",
+            "atlasFile": "303102_qianboli_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303102_qianboli",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303102/room/303102_qianboli_room.skel",
+                "localAtlas": "models/spine-chibi/303102/room/303102_qianboli.atlas",
+                "skelFile": "303102_qianboli_room.skel",
+                "atlasFile": "303102_qianboli.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303102/fight/303102_qianboli_fight.skel",
+                "localAtlas": "models/spine-chibi/303102/fight/303102_qianboli.atlas",
+                "skelFile": "303102_qianboli_fight.skel",
+                "atlasFile": "303102_qianboli.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Cristallo-Bouquet-for-the-Bold-303102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Cristallo-Bouquet-for-the-Bold-303102.zip",
+            "bytes": 2457409,
+            "sha256": "2c82cc414d2416948f6e373d40e31ca09bbd92ac1e4ab244abfdb744e4858e6d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cristallo-Bouquet-for-the-Bold-303102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cristallo-Bouquet-for-the-Bold-303102.zip",
+            "bytes": 712277,
+            "sha256": "1a154431b1a6d405fb5b8645fefb7b7f32a97042fbbd35a7bd194f79f8431d79"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cristallo-Bouquet-for-the-Bold.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cristallo-Bouquet-for-the-Bold.zip",
+            "bytes": 1351743,
+            "sha256": "550b604dd03729ad6fbf10fd8b3f62eda8dd1d240dc48f60be7f75ace16f073d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303103",
+        "skinSlug": "A-Dream-in-Stained-Glass",
+        "skinNameEn": "A Dream in Stained Glass",
+        "skinNameZh": "玻璃窗前的梦",
+        "skinDescription": "她于月圆时醒来，故事带来了下一次生命。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303103.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303103/standing/303103_qbl_p.skel",
+            "localAtlas": "models/spine-standing/303103/standing/303103_qbl_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a1_303103_qbl_p",
+            "skelFile": "303103_qbl_p.skel",
+            "atlasFile": "303103_qbl_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_303103_qbl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303103/room/303103_qbl_room.skel",
+                "localAtlas": "models/spine-chibi/303103/room/303103_qbl.atlas",
+                "skelFile": "303103_qbl_room.skel",
+                "atlasFile": "303103_qbl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303103/fight/303103_qbl_fight.skel",
+                "localAtlas": "models/spine-chibi/303103/fight/303103_qbl.atlas",
+                "skelFile": "303103_qbl_fight.skel",
+                "atlasFile": "303103_qbl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Cristallo-A-Dream-in-Stained-Glass-303103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Cristallo-A-Dream-in-Stained-Glass-303103.zip",
+            "bytes": 2655484,
+            "sha256": "cb45113a4892f25349fb140ded4e26726376061488a3f301891591e6f9958b68"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cristallo-A-Dream-in-Stained-Glass-303103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cristallo-A-Dream-in-Stained-Glass-303103.zip",
+            "bytes": 784239,
+            "sha256": "3b72e436279d8ea05c8d695dd43f98a4e167b21655f4a3d9b3044ddbf9c451fa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cristallo-A-Dream-in-Stained-Glass.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cristallo-A-Dream-in-Stained-Glass.zip",
+            "bytes": 1290821,
+            "sha256": "ccbed7ded7767c0d1832587f8299185f08a04212702b06f6b33800d1333c94a0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

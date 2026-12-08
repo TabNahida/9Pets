@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3107",
+    "slug": "Ulrich",
+    "nameEn": "Ulrich",
+    "nameZh": "乌尔里希",
+    "birthday": "5/30",
+    "thumb": "assets/thumbs/char-3107.webp",
+    "skins": [
+      {
+        "skinId": "310701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "克制、专业，典型的拉普拉斯着装风格。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310701/v2a4_310701_welx.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_310701_welx",
+            "entryFile": "v2a4_310701_welx.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 1,
+              "TapBody": 6,
+              "Special": 1
+            },
+            "motionsTotal": 8,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_310701_welx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310701/room/310701_welx_room.skel",
+                "localAtlas": "models/spine-chibi/310701/room/310701_welx.atlas",
+                "skelFile": "310701_welx_room.skel",
+                "atlasFile": "310701_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310701/fight/310701_welx_fight.skel",
+                "localAtlas": "models/spine-chibi/310701/fight/310701_welx.atlas",
+                "skelFile": "310701_welx_fight.skel",
+                "atlasFile": "310701_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ulrich-Default-310701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ulrich-Default-310701.zip",
+            "bytes": 4276758,
+            "sha256": "8ac2a7eacbc05ac274aa6542a9751d8eeb0fe75d94ce9c0d7870a35f16e9e59b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ulrich-Default-310701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ulrich-Default-310701.zip",
+            "bytes": 1721675,
+            "sha256": "a77a6e06210934f176a1448ab50d95d7791ffafe8fb85f63e8305e1530eda8fe"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ulrich-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ulrich-Default.zip",
+            "bytes": 957354,
+            "sha256": "f4a61e24a3bef15be8647976f963f95405cff7026ef92cdf0aee37579eb8b787"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ulrich-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ulrich-Default.zip",
+            "bytes": 1210605,
+            "sha256": "068e6db79e5131bdc5e79167da66d5ce8c29c3d52f6735fd525a10d0bda7e6d9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=8",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310702",
+        "skinSlug": "Universe-in-the-Tank",
+        "skinNameEn": "Universe in the Tank",
+        "skinNameZh": "缸中宇宙",
+        "skinDescription": "疯狂、不顾一切，典型的拉普拉斯行事风格。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310702/v2a8_310702_welx.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_310702_welx",
+            "entryFile": "v2a8_310702_welx.model3.json",
+            "texturesKept": 21,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 2,
+              "Talk": 2
+            },
+            "motionsTotal": 12,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_310702_welx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310702/room/310702_welx_room.skel",
+                "localAtlas": "models/spine-chibi/310702/room/310702_welx.atlas",
+                "skelFile": "310702_welx_room.skel",
+                "atlasFile": "310702_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310702/fight/310702_welx_fight.skel",
+                "localAtlas": "models/spine-chibi/310702/fight/310702_welx.atlas",
+                "skelFile": "310702_welx_fight.skel",
+                "atlasFile": "310702_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ulrich-Universe-in-the-Tank-310702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ulrich-Universe-in-the-Tank-310702.zip",
+            "bytes": 6314122,
+            "sha256": "0e58d76f61849a5ba486f79848511caa8cfa679ea3f643fd0cba6c65d56a032f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ulrich-Universe-in-the-Tank-310702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ulrich-Universe-in-the-Tank-310702.zip",
+            "bytes": 1788570,
+            "sha256": "8de5bde8e6e81b297461eba42d9ef3be7bf0904b560b1198590da713aee33e6b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ulrich-Universe-in-the-Tank.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ulrich-Universe-in-the-Tank.zip",
+            "bytes": 1003342,
+            "sha256": "f2fac32705e0e9ad9bc77e2045fa363ee5968e8c6d662d0e2c9f2d169fdb4509"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ulrich-Universe-in-the-Tank.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ulrich-Universe-in-the-Tank.zip",
+            "bytes": 1204231,
+            "sha256": "7221d87d9003b1d178498342ae034d917de411ec7c87f77030a686dc0492b448"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=12",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310703",
+        "skinSlug": "A-Glimpse-of-the-Cosmos",
+        "skinNameEn": "A Glimpse of the Cosmos",
+        "skinNameZh": "叩响天宇一角",
+        "skinDescription": "智者宣称：圆即完满。 世界嘲笑：椭圆也是。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310703/v2a8_310703_welx.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_310703_welx",
+            "entryFile": "v2a8_310703_welx.model3.json",
+            "texturesKept": 35,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 4,
+              "Mood": 6,
+              "Talk": 9
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_310703_welx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310703/room/310703_welx_room.skel",
+                "localAtlas": "models/spine-chibi/310703/room/310703_welx.atlas",
+                "skelFile": "310703_welx_room.skel",
+                "atlasFile": "310703_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310703/fight/310703_welx_fight.skel",
+                "localAtlas": "models/spine-chibi/310703/fight/310703_welx.atlas",
+                "skelFile": "310703_welx_fight.skel",
+                "atlasFile": "310703_welx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ulrich-A-Glimpse-of-the-Cosmos-310703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ulrich-A-Glimpse-of-the-Cosmos-310703.zip",
+            "bytes": 10209156,
+            "sha256": "63bbe01558f9c774b5a37e9c32ef990631c656286bee8398c091a4a25d877ebc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ulrich-A-Glimpse-of-the-Cosmos-310703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ulrich-A-Glimpse-of-the-Cosmos-310703.zip",
+            "bytes": 2472626,
+            "sha256": "fe476b1df65816dbaddca016cacdbcd84e55a19fe51248d87663aa9db4e3ac7b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ulrich-A-Glimpse-of-the-Cosmos.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ulrich-A-Glimpse-of-the-Cosmos.zip",
+            "bytes": 1236061,
+            "sha256": "4d8d27129d03b71bad6830135d40552846559dfe0d86a0f598c3d050627caf2c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ulrich-A-Glimpse-of-the-Cosmos.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ulrich-A-Glimpse-of-the-Cosmos.zip",
+            "bytes": 1484258,
+            "sha256": "700fcd568f9b066a1e3325899f5de7e2f993ff417ba956538f8e892888ef9acd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

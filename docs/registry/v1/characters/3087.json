@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3087",
+    "slug": "char-3087",
+    "nameEn": "Вила",
+    "nameZh": "维拉",
+    "birthday": "4/6",
+    "thumb": "assets/thumbs/char-3087.webp",
+    "skins": [
+      {
+        "skinId": "308701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一簇明媚的、坚实的水花。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308701/v1a8_308701_weila.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_308701_weila",
+            "entryFile": "v1a8_308701_weila.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_308701_weila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308701/room/308701_weila_room.skel",
+                "localAtlas": "models/spine-chibi/308701/room/308701_weila.atlas",
+                "skelFile": "308701_weila_room.skel",
+                "atlasFile": "308701_weila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308701/fight/308701_weila_fight.skel",
+                "localAtlas": "models/spine-chibi/308701/fight/308701_weila.atlas",
+                "skelFile": "308701_weila_fight.skel",
+                "atlasFile": "308701_weila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3087-Default-308701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3087-Default-308701.zip",
+            "bytes": 5465773,
+            "sha256": "b703ca9344532994f05e80dd1a6f6f141a6ea79df8ca6e56525e22917b44f80b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3087-Default-308701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Default-308701.zip",
+            "bytes": 2312689,
+            "sha256": "d429bb677925e132c8a4c5e469a78f14b864435d2f9537081648a2f1c84b72fa"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308702",
+        "skinSlug": "Towards-the-Ideal-Life",
+        "skinNameEn": "Towards the Ideal Life",
+        "skinNameZh": "向理想，向生活",
+        "skinDescription": "那儿万众一心，不问来处。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308702/v1a8_308702_weila.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_308702_weila",
+            "entryFile": "v1a8_308702_weila.model3.json",
+            "texturesKept": 25,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_308702_weila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308702/room/308702_weila_room.skel",
+                "localAtlas": "models/spine-chibi/308702/room/308702_weila.atlas",
+                "skelFile": "308702_weila_room.skel",
+                "atlasFile": "308702_weila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308702/fight/308702_weila_fight.skel",
+                "localAtlas": "models/spine-chibi/308702/fight/308702_weila.atlas",
+                "skelFile": "308702_weila_fight.skel",
+                "atlasFile": "308702_weila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3087-Towards-the-Ideal-Life-308702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3087-Towards-the-Ideal-Life-308702.zip",
+            "bytes": 9187089,
+            "sha256": "e22179b9915b98f5e748221e4810078339a12ea3f26413e53c255a8a17fabd33"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3087-Towards-the-Ideal-Life-308702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Towards-the-Ideal-Life-308702.zip",
+            "bytes": 2502627,
+            "sha256": "2612ad02be510c8660ee6b1b7170ff0d3f913ebb27cd8febaec8c4b0de0eddf1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308703",
+        "skinSlug": "By-the-Painted-City",
+        "skinNameEn": "By the Painted City",
+        "skinNameZh": "远眺色彩",
+        "skinDescription": "与那熟悉的纯白迥异的七彩世界。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308703/v2a2_308703_wl.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_308703_wl",
+            "entryFile": "v2a2_308703_wl.model3.json",
+            "texturesKept": 16,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_308703_wl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308703/room/308703_wl_room.skel",
+                "localAtlas": "models/spine-chibi/308703/room/308703_wl.atlas",
+                "skelFile": "308703_wl_room.skel",
+                "atlasFile": "308703_wl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308703/fight/308703_wl_fight.skel",
+                "localAtlas": "models/spine-chibi/308703/fight/308703_wl.atlas",
+                "skelFile": "308703_wl_fight.skel",
+                "atlasFile": "308703_wl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3087-By-the-Painted-City-308703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3087-By-the-Painted-City-308703.zip",
+            "bytes": 8469897,
+            "sha256": "4f9dd1d1a9d1f16db2ee3fc7e20f85d33fc61b9e692c64b7a8cf729d16c42d23"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3087-By-the-Painted-City-308703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-By-the-Painted-City-308703.zip",
+            "bytes": 1684579,
+            "sha256": "ed6673fd57dcc71c348ab7e5eb6fc2899a2841e8b151284ecbf9945c27e36216"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308704",
+        "skinSlug": "Daughter-of-the-Wine-Dark-Sea",
+        "skinNameEn": "Daughter of the Wine-Dark Sea",
+        "skinNameZh": "酒色之海的女儿",
+        "skinDescription": "浪花们聚集起来，齐唱一支被时间所遗忘的歌。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308704/s01_308704_wl.model3.json",
+            "upstreamDir": "live2d/roles/s01_308704_wl",
+            "entryFile": "s01_308704_wl.model3.json",
+            "texturesKept": 36,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_308704_wl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308704/room/308704_wl_room.skel",
+                "localAtlas": "models/spine-chibi/308704/room/308704_wl.atlas",
+                "skelFile": "308704_wl_room.skel",
+                "atlasFile": "308704_wl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308704/fight/308704_wl_fight.skel",
+                "localAtlas": "models/spine-chibi/308704/fight/308704_wl.atlas",
+                "skelFile": "308704_wl_fight.skel",
+                "atlasFile": "308704_wl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3087-Daughter-of-the-Wine-Dark-Sea-308704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3087-Daughter-of-the-Wine-Dark-Sea-308704.zip",
+            "bytes": 8038696,
+            "sha256": "736b1ee35976a07c6edc13aadb88a70dda9829aded4bc479133314daf1c5c907"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3087-Daughter-of-the-Wine-Dark-Sea-308704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Daughter-of-the-Wine-Dark-Sea-308704.zip",
+            "bytes": 1464180,
+            "sha256": "b2f1626bf83f69077cecaf575ffee5846648cd82170a2a93bc538f7b16560f2f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

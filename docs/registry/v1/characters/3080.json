@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3080",
+    "slug": "Kakania",
+    "nameEn": "Kakania",
+    "nameZh": "卡卡尼亚",
+    "birthday": "12/7",
+    "thumb": "assets/thumbs/char-3080.webp",
+    "skins": [
+      {
+        "skinId": "308001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "在忙碌的街头，最鲜亮的那一抹绿。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308001/v1a9_308001_kakaniya.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_308001_kakaniya",
+            "entryFile": "v1a9_308001_kakaniya.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308001_kkny",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308001/room/308001_kkny_room.skel",
+                "localAtlas": "models/spine-chibi/308001/room/308001_kkny.atlas",
+                "skelFile": "308001_kkny_room.skel",
+                "atlasFile": "308001_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308001/fight/308001_kkny_fight.skel",
+                "localAtlas": "models/spine-chibi/308001/fight/308001_kkny.atlas",
+                "skelFile": "308001_kkny_fight.skel",
+                "atlasFile": "308001_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kakania-Default-308001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kakania-Default-308001.zip",
+            "bytes": 5468401,
+            "sha256": "2369e9f24d22ddbdda8b37ba5cbfe17d5ea4098e55bee814cea6a049cc9f89d8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kakania-Default-308001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-Default-308001.zip",
+            "bytes": 781637,
+            "sha256": "f84b7df53d3a1614e9c28578fac4ae94fe87d1f87a2f767685c60fbb137056c1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kakania-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kakania-Default.zip",
+            "bytes": 776595,
+            "sha256": "a6149574cc907d6ac6126321b14a44708778d34cd98f477ba224a157ddbf13c9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kakania-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kakania-Default.zip",
+            "bytes": 1188946,
+            "sha256": "08a33c66afd62b9ba228449728adb897a0d2bd6fc3894d967cc0f34ba55338f8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308002",
+        "skinSlug": "Reflections-within-Reflections",
+        "skinNameEn": "Reflections within Reflections",
+        "skinNameZh": "映像之映像",
+        "skinDescription": "她向镜中望去，镜面同样回望着她。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308002/v1a9_308002_kakaniya.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_308002_kakaniya",
+            "entryFile": "v1a9_308002_kakaniya.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308002_kkny",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308002/room/308002_kkny_room.skel",
+                "localAtlas": "models/spine-chibi/308002/room/308002_kkny.atlas",
+                "skelFile": "308002_kkny_room.skel",
+                "atlasFile": "308002_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308002/fight/308002_kkny_fight.skel",
+                "localAtlas": "models/spine-chibi/308002/fight/308002_kkny.atlas",
+                "skelFile": "308002_kkny_fight.skel",
+                "atlasFile": "308002_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kakania-Reflections-within-Reflections-308002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kakania-Reflections-within-Reflections-308002.zip",
+            "bytes": 7056024,
+            "sha256": "6192862aca5c48916c6e8d33b7b79331a71e59e5649548fb4a3b58e02b19e214"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kakania-Reflections-within-Reflections-308002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-Reflections-within-Reflections-308002.zip",
+            "bytes": 738741,
+            "sha256": "756ae2bf64dcda5290567c1aa049b212dee7709ddcc4dae350a3cd273c4d606e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kakania-Reflections-within-Reflections.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kakania-Reflections-within-Reflections.zip",
+            "bytes": 877716,
+            "sha256": "04ff1e3fc0a52cba707d88d0360700bc9e29689167fdf705b617f24f85eeebff"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kakania-Reflections-within-Reflections.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kakania-Reflections-within-Reflections.zip",
+            "bytes": 1134397,
+            "sha256": "7670c7e6bae0d4191a38ecf35bacb68b6679d51e093c0821767857b29a15bf72"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308003",
+        "skinSlug": "Seminars-on-Serenity",
+        "skinNameEn": "Seminars on Serenity",
+        "skinNameZh": "心曲沙龙",
+        "skinDescription": "心底的曲调终日不宁，到底为谁和鸣？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308003/v2a4_308003_kakaniya.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_308003_kakaniya",
+            "entryFile": "v2a4_308003_kakaniya.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_308003_kkny",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308003/room/308003_kkny_room.skel",
+                "localAtlas": "models/spine-chibi/308003/room/308003_kkny.atlas",
+                "skelFile": "308003_kkny_room.skel",
+                "atlasFile": "308003_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308003/fight/308003_kkny_fight.skel",
+                "localAtlas": "models/spine-chibi/308003/fight/308003_kkny.atlas",
+                "skelFile": "308003_kkny_fight.skel",
+                "atlasFile": "308003_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kakania-Seminars-on-Serenity-308003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kakania-Seminars-on-Serenity-308003.zip",
+            "bytes": 6301668,
+            "sha256": "778cca87bd87ec340195fc66f41e477aaf83e10318661627591f36d4f1cafe93"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kakania-Seminars-on-Serenity-308003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-Seminars-on-Serenity-308003.zip",
+            "bytes": 1184329,
+            "sha256": "ba87252266729793d1287a997a4e1a2304e2ba5c0cf109321889641b929290b0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kakania-Seminars-on-Serenity.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kakania-Seminars-on-Serenity.zip",
+            "bytes": 1082210,
+            "sha256": "04c5999bdf340fa367e9d8006aed0aedfb14c06c7df1287caa697edcc76b98a4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kakania-Seminars-on-Serenity.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kakania-Seminars-on-Serenity.zip",
+            "bytes": 1346698,
+            "sha256": "cb45df5acbbf265b669731f12e142d6bac61bf7c48e72e5582f1ed018c7008d3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308004",
+        "skinSlug": "Guardian-of-the-Broken",
+        "skinNameEn": "Guardian of the Broken",
+        "skinNameZh": "时代病陪护",
+        "skinDescription": "她不顾一切地伸出援手，尽管啊，尽管。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308004.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308004/v3a2_308004_kkny.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_308004_kkny",
+            "entryFile": "v3a2_308004_kkny.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_308004_kkny",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308004/room/308004_kkny_room.skel",
+                "localAtlas": "models/spine-chibi/308004/room/308004_kkny.atlas",
+                "skelFile": "308004_kkny_room.skel",
+                "atlasFile": "308004_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308004/fight/308004_kkny_fight.skel",
+                "localAtlas": "models/spine-chibi/308004/fight/308004_kkny.atlas",
+                "skelFile": "308004_kkny_fight.skel",
+                "atlasFile": "308004_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kakania-Guardian-of-the-Broken-308004.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kakania-Guardian-of-the-Broken-308004.zip",
+            "bytes": 5420972,
+            "sha256": "c0dc5a526ecceaee707b38ab21e23a6b2bc3b5194a719683f7d91cba10a8e7e2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kakania-Guardian-of-the-Broken-308004.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-Guardian-of-the-Broken-308004.zip",
+            "bytes": 979875,
+            "sha256": "e0a7669e7c663d78bec2e1187231b4a717984e279b5ab0e0bb16d0a0909f9bfd"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kakania-Guardian-of-the-Broken.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kakania-Guardian-of-the-Broken.zip",
+            "bytes": 966351,
+            "sha256": "82ae1720af0ae5b44c858254fd61ea47be5b2f4b96105da3cd484a8c739efa19"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kakania-Guardian-of-the-Broken.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kakania-Guardian-of-the-Broken.zip",
+            "bytes": 1357738,
+            "sha256": "dcca520562b4d1a5295b96d3345797c21b84a7eeafdddf475935454dad948d96"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308005",
+        "skinSlug": "The-Gourmet-Counselor",
+        "skinNameEn": "The Gourmet Counselor",
+        "skinNameZh": "镜中上校",
+        "skinDescription": "她尤其擅长招待那些会对着菜单说出“随便”的客人。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308005.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308005/v3a9_308005_kkny.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_308005_kkny",
+            "entryFile": "v3a9_308005_kkny.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 8,
+              "Talk": 9
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_308005_kkny",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308005/room/308005_kkny_room.skel",
+                "localAtlas": "models/spine-chibi/308005/room/308005_kkny.atlas",
+                "skelFile": "308005_kkny_room.skel",
+                "atlasFile": "308005_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308005/fight/308005_kkny_fight.skel",
+                "localAtlas": "models/spine-chibi/308005/fight/308005_kkny.atlas",
+                "skelFile": "308005_kkny_fight.skel",
+                "atlasFile": "308005_kkny.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kakania-The-Gourmet-Counselor-308005.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kakania-The-Gourmet-Counselor-308005.zip",
+            "bytes": 6196297,
+            "sha256": "fd099498b9ba564788ac9096d9bd95ffd054426599a18871d15ac13235663bd5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kakania-The-Gourmet-Counselor-308005.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-The-Gourmet-Counselor-308005.zip",
+            "bytes": 979770,
+            "sha256": "8952c5be6ef6cdde5650e5d372eac1df68c02e3d507c5c5b917097a4eb2fed7f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

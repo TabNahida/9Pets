@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3015",
+    "slug": "Pavia",
+    "nameEn": "Pavia",
+    "nameZh": "狼群",
+    "birthday": "7/24",
+    "thumb": "assets/thumbs/char-3015.webp",
+    "skins": [
+      {
+        "skinId": "301501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他总是一个人，在地下室时是，走在街道上时也是。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301501/standing/301501_langqun_p.skel",
+            "localAtlas": "models/spine-standing/301501/standing/301501_langqun_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301501_langqun_p",
+            "skelFile": "301501_langqun_p.skel",
+            "atlasFile": "301501_langqun_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301501_langqun",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301501/room/301501_langqun_room.skel",
+                "localAtlas": "models/spine-chibi/301501/room/301501_langqun.atlas",
+                "skelFile": "301501_langqun_room.skel",
+                "atlasFile": "301501_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301501/fight/301501_langqun_fight.skel",
+                "localAtlas": "models/spine-chibi/301501/fight/301501_langqun.atlas",
+                "skelFile": "301501_langqun_fight.skel",
+                "atlasFile": "301501_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Pavia-Default-301501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Pavia-Default-301501.zip",
+            "bytes": 1824813,
+            "sha256": "43bf9842e6a734769506e68095b89ac2fec6bc458f0e1c9a44a251dd5c043e6d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pavia-Default-301501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pavia-Default-301501.zip",
+            "bytes": 803184,
+            "sha256": "8e1dd24925cfcb1b4e8a90d6aa6a9aaa0d880b65b5dd28e5f14182a6fdbf6a8a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pavia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pavia-Default.zip",
+            "bytes": 929129,
+            "sha256": "5e5d02e86e502c9cec57d508152072b0ad493fb1edc12024c91fc8d602a5616f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pavia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pavia-Default.zip",
+            "bytes": 827503,
+            "sha256": "a0fcc47c04f7196bd8526f681b39517a29adb060a11ec96f70dab2110911a242"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301502",
+        "skinSlug": "My-Dear-Good-friends",
+        "skinNameEn": "My Dear Good friends",
+        "skinNameZh": "我亲爱的好朋友们",
+        "skinDescription": "但现在没关系了，他再也不可能是“一个人” 了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301502.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301502/standing/301502_langqun_p.skel",
+            "localAtlas": "models/spine-standing/301502/standing/301502_langqun_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301502_langqun_p",
+            "skelFile": "301502_langqun_p.skel",
+            "atlasFile": "301502_langqun_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301502_langqun",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301502/room/301502_langqun_room.skel",
+                "localAtlas": "models/spine-chibi/301502/room/301502_langqun.atlas",
+                "skelFile": "301502_langqun_room.skel",
+                "atlasFile": "301502_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301502/fight/301502_langqun_fight.skel",
+                "localAtlas": "models/spine-chibi/301502/fight/301502_langqun.atlas",
+                "skelFile": "301502_langqun_fight.skel",
+                "atlasFile": "301502_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Pavia-My-Dear-Good-friends-301502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Pavia-My-Dear-Good-friends-301502.zip",
+            "bytes": 1925245,
+            "sha256": "f41497c68aca9f2e251f7b3a40e0772d9f25a6fc32d5e8f480a14a6341dedd8a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pavia-My-Dear-Good-friends-301502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pavia-My-Dear-Good-friends-301502.zip",
+            "bytes": 812668,
+            "sha256": "9e81f9ad7a76303bbe1c2ea13250c80b53e68e7860c12fb77bd9343b09f924db"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pavia-My-Dear-Good-friends.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pavia-My-Dear-Good-friends.zip",
+            "bytes": 840103,
+            "sha256": "d4f42e0ebb32840a042ff5c7b4eb24030425a8223bb849cb2e713a5e763df79b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301503",
+        "skinSlug": "The-Wolf-s-Leap",
+        "skinNameEn": "The Wolf's Leap",
+        "skinNameZh": "狼之跃",
+        "skinDescription": "这只是一次合乎规则的、卓越的——当然无害的飞跃树梢。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301503.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301503/standing/301503_langqun_p.skel",
+            "localAtlas": "models/spine-standing/301503/standing/301503_langqun_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a5_301503_langqun_p",
+            "skelFile": "301503_langqun_p.skel",
+            "atlasFile": "301503_langqun_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_301503_langqun",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301503/room/301503_langqun_room.skel",
+                "localAtlas": "models/spine-chibi/301503/room/301503_langqun.atlas",
+                "skelFile": "301503_langqun_room.skel",
+                "atlasFile": "301503_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301503/fight/301503_langqun_fight.skel",
+                "localAtlas": "models/spine-chibi/301503/fight/301503_langqun.atlas",
+                "skelFile": "301503_langqun_fight.skel",
+                "atlasFile": "301503_langqun.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Pavia-The-Wolf-s-Leap-301503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Pavia-The-Wolf-s-Leap-301503.zip",
+            "bytes": 2083452,
+            "sha256": "8e239fc629d61fc3bf673de0d90b77981c6d1d4d8af094b9559fd04f0d36bc38"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pavia-The-Wolf-s-Leap-301503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pavia-The-Wolf-s-Leap-301503.zip",
+            "bytes": 1361788,
+            "sha256": "68e287af1b2b3a53d12dd5eabe200c6b4a9a9a42588ea2dd41c4b36c7c102e4a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pavia-The-Wolf-s-Leap.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pavia-The-Wolf-s-Leap.zip",
+            "bytes": 841076,
+            "sha256": "f04afae97ab287514e953031df10faa43112c2013b9e80c31deca072e4c36ebe"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

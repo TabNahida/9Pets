@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3126",
+    "slug": "Sentinel",
+    "nameEn": "Sentinel",
+    "nameZh": "玛丽安娜",
+    "birthday": "12/22",
+    "thumb": "assets/thumbs/char-3126.webp",
+    "skins": [
+      {
+        "skinId": "312601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "凡人谓我如恶魔。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312601/v3a0_312601_mlan.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_312601_mlan",
+            "entryFile": "v3a0_312601_mlan.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_312601_mlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312601/room/312601_mlan_room.skel",
+                "localAtlas": "models/spine-chibi/312601/room/312601_mlan.atlas",
+                "skelFile": "312601_mlan_room.skel",
+                "atlasFile": "312601_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312601/fight/312601_mlan_fight.skel",
+                "localAtlas": "models/spine-chibi/312601/fight/312601_mlan.atlas",
+                "skelFile": "312601_mlan_fight.skel",
+                "atlasFile": "312601_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sentinel-Default-312601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sentinel-Default-312601.zip",
+            "bytes": 4908149,
+            "sha256": "89a2090873c942da75a0cb9442ed34823a083ff39869186f0cb82b12a69729e7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sentinel-Default-312601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sentinel-Default-312601.zip",
+            "bytes": 1865132,
+            "sha256": "354c8cb323b2a1241676c18f5644335c66bbed326139be90582688b32e5e8638"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sentinel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sentinel-Default.zip",
+            "bytes": 967913,
+            "sha256": "c32f381bddfbd3b42558b49dfc66f3f64ecd7af87cb96ffa97561c9fbd74c193"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sentinel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sentinel-Default.zip",
+            "bytes": 925222,
+            "sha256": "a33301e2e06b6667d9162d7cf6706854f244ec00fef82572a3d57438e6fcce00"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312602",
+        "skinSlug": "The-Shackles-of-Sin",
+        "skinNameEn": "The Shackles of Sin",
+        "skinNameZh": "孽的锁链",
+        "skinDescription": "但地狱锻造在他们的枪炮之间。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312602/v3a0_312602_mlan.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_312602_mlan",
+            "entryFile": "v3a0_312602_mlan.model3.json",
+            "texturesKept": 22,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_312602_mlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312602/room/312602_mlan_room.skel",
+                "localAtlas": "models/spine-chibi/312602/room/312602_mlan.atlas",
+                "skelFile": "312602_mlan_room.skel",
+                "atlasFile": "312602_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312602/fight/312602_mlan_fight.skel",
+                "localAtlas": "models/spine-chibi/312602/fight/312602_mlan.atlas",
+                "skelFile": "312602_mlan_fight.skel",
+                "atlasFile": "312602_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sentinel-The-Shackles-of-Sin-312602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sentinel-The-Shackles-of-Sin-312602.zip",
+            "bytes": 6451861,
+            "sha256": "315670e76ff385dc99520e1933fca348fec0679ad6d89e9946719a8aa3490df3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sentinel-The-Shackles-of-Sin-312602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sentinel-The-Shackles-of-Sin-312602.zip",
+            "bytes": 1930635,
+            "sha256": "3d30468c70e1b896fce8735cfbd1c17c1fe26b09a6aa1cccfb5f248d88f2f2ff"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sentinel-The-Shackles-of-Sin.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sentinel-The-Shackles-of-Sin.zip",
+            "bytes": 962431,
+            "sha256": "64413d339b77abb564ab0c3faa2edfda345d1a473ae91068e01d2ee4914506fe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sentinel-The-Shackles-of-Sin.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sentinel-The-Shackles-of-Sin.zip",
+            "bytes": 933763,
+            "sha256": "3fd2d66ba71240b541ba14434d50ed5c7e76d22b2d256452d59d23fb5afa1b25"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312603",
+        "skinSlug": "By-Reflections-Witnessed",
+        "skinNameEn": "By Reflections Witnessed",
+        "skinNameZh": "镜廊宣言",
+        "skinDescription": "镜廊的钟声响起，宣告昨日与今日不再相似。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312603.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312603/v3a3_312603_mlan.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_312603_mlan",
+            "entryFile": "v3a3_312603_mlan.model3.json",
+            "texturesKept": 19,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_312603_mlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312603/room/312603_mlan_room.skel",
+                "localAtlas": "models/spine-chibi/312603/room/312603_mlan.atlas",
+                "skelFile": "312603_mlan_room.skel",
+                "atlasFile": "312603_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312603/fight/312603_mlan_fight.skel",
+                "localAtlas": "models/spine-chibi/312603/fight/312603_mlan.atlas",
+                "skelFile": "312603_mlan_fight.skel",
+                "atlasFile": "312603_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sentinel-By-Reflections-Witnessed-312603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sentinel-By-Reflections-Witnessed-312603.zip",
+            "bytes": 6622398,
+            "sha256": "ff2e50ad6158921e4ff35e499c10cf603336ad7c1e2c5c82eb453ea0011b2a2a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sentinel-By-Reflections-Witnessed-312603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sentinel-By-Reflections-Witnessed-312603.zip",
+            "bytes": 1461558,
+            "sha256": "dc960fbab58fc2fe4011c9892ab43802366f85024b6f4ccbdff620dc71ebae3f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sentinel-By-Reflections-Witnessed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sentinel-By-Reflections-Witnessed.zip",
+            "bytes": 1156313,
+            "sha256": "9a7b285e2e0fd70543d4d57fe645fd28719723fa7f14d729db2aae3931a41cc4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sentinel-By-Reflections-Witnessed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sentinel-By-Reflections-Witnessed.zip",
+            "bytes": 1027363,
+            "sha256": "61117d78ef4b69a15f25cbea96183c59306eb7d7ae3e113c85ef438eda957214"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312606",
+        "skinSlug": "Weighing-Sin-and-Justice",
+        "skinNameEn": "Weighing Sin and Justice",
+        "skinNameZh": "称量罪与理",
+        "skinDescription": "焚毁罪孽而冶炼公理。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312606.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312606/s02_312606_mlan.model3.json",
+            "upstreamDir": "live2d/roles/s02_312606_mlan",
+            "entryFile": "s02_312606_mlan.model3.json",
+            "texturesKept": 16,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 12,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_312606_mlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312606/room/312606_mlan_room.skel",
+                "localAtlas": "models/spine-chibi/312606/room/312606_mlan.atlas",
+                "skelFile": "312606_mlan_room.skel",
+                "atlasFile": "312606_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312606/fight/312606_mlan_fight.skel",
+                "localAtlas": "models/spine-chibi/312606/fight/312606_mlan.atlas",
+                "skelFile": "312606_mlan_fight.skel",
+                "atlasFile": "312606_mlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sentinel-Weighing-Sin-and-Justice-312606.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sentinel-Weighing-Sin-and-Justice-312606.zip",
+            "bytes": 9437166,
+            "sha256": "bc575525770d336b5fc9991b9d2fd1b53b8737e05402e810b72c2b20ba1d9913"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sentinel-Weighing-Sin-and-Justice-312606.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sentinel-Weighing-Sin-and-Justice-312606.zip",
+            "bytes": 1262817,
+            "sha256": "02dab547467c3c4ae8f5a942ef986e33bf916855cf0935bbb9eec38a367593f5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

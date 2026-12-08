@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3122",
+    "slug": "Alexios",
+    "nameEn": "Alexios",
+    "nameZh": "阿利克西欧斯",
+    "birthday": "8/7",
+    "thumb": "assets/thumbs/char-3122.webp",
+    "skins": [
+      {
+        "skinId": "312201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "残酷的心，如黄金般灿烂。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312201/s01_312201_alexios.model3.json",
+            "upstreamDir": "live2d/roles/s01_312201_alexios",
+            "entryFile": "s01_312201_alexios.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 3
+            },
+            "motionsTotal": 15,
+            "expressionsTotal": 4
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312201_alkxos",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312201/room/312201_alkxos_room.skel",
+                "localAtlas": "models/spine-chibi/312201/room/312201_alkxos.atlas",
+                "skelFile": "312201_alkxos_room.skel",
+                "atlasFile": "312201_alkxos.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312201/fight/312201_alkxos_fight.skel",
+                "localAtlas": "models/spine-chibi/312201/fight/312201_alkxos.atlas",
+                "skelFile": "312201_alkxos_fight.skel",
+                "atlasFile": "312201_alkxos.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Alexios-Default-312201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Alexios-Default-312201.zip",
+            "bytes": 5182146,
+            "sha256": "1a7c47f67c7a658026906b7085037f33c37ddd2e9d8e25078bac4529d9b070ee"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Alexios-Default-312201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Alexios-Default-312201.zip",
+            "bytes": 1271903,
+            "sha256": "707b815b05821a65b29f0878453a37279391ef44bcc98228770c162f8039dbce"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Alexios-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Alexios-Default.zip",
+            "bytes": 1179162,
+            "sha256": "edb19f55a49e0d7c218cbc581db581a9cc9e7c5189103c4bb44c53ab0de5d1c5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Alexios-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Alexios-Default.zip",
+            "bytes": 647477,
+            "sha256": "11fec608d389e62d79a6a536cccede220742094159b98b2417afb28fd65fd198"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=15",
+            "live2d:expressions_registered=4"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312202",
+        "skinSlug": "Second-Conquest",
+        "skinNameEn": "Second Conquest",
+        "skinNameZh": "第二次征服",
+        "skinDescription": "某些人的日子注定下沉，他的日子注定上升。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312202/s01_312202_alexios.model3.json",
+            "upstreamDir": "live2d/roles/s01_312202_alexios",
+            "entryFile": "s01_312202_alexios.model3.json",
+            "texturesKept": 35,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 4,
+              "Talk": 3
+            },
+            "motionsTotal": 16,
+            "expressionsTotal": 4
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312202_alkxos",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312202/room/312202_alkxos_room.skel",
+                "localAtlas": "models/spine-chibi/312202/room/312202_alkxos.atlas",
+                "skelFile": "312202_alkxos_room.skel",
+                "atlasFile": "312202_alkxos.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312202/fight/312202_alkxos_fight.skel",
+                "localAtlas": "models/spine-chibi/312202/fight/312202_alkxos.atlas",
+                "skelFile": "312202_alkxos_fight.skel",
+                "atlasFile": "312202_alkxos.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Alexios-Second-Conquest-312202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Alexios-Second-Conquest-312202.zip",
+            "bytes": 9295146,
+            "sha256": "e775f9063702c474e0506d34142e0446129f902650ff33bfee0b60fe687a2f2e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Alexios-Second-Conquest-312202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Alexios-Second-Conquest-312202.zip",
+            "bytes": 1337078,
+            "sha256": "f89bd50c5159a23ceb8c8be17de463f6b2e063d0a1951d91e142cd4817a70da7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Alexios-Second-Conquest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Alexios-Second-Conquest.zip",
+            "bytes": 1175038,
+            "sha256": "4bb186e2538e3df5a6ba9d12868fef2731c4c17d6e17f7021b8c4589c53bc2b7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Alexios-Second-Conquest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Alexios-Second-Conquest.zip",
+            "bytes": 577685,
+            "sha256": "90bb1625abb0dcb2bc3e7e2d7438117a46afe77a241576fc86cda1b7de0b4daa"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=16",
+            "live2d:expressions_registered=4"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

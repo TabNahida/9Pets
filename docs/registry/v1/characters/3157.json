@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3157",
+    "slug": "Narcissus",
+    "nameEn": "Narcissus",
+    "nameZh": "纳西索斯",
+    "birthday": "3/21",
+    "thumb": "assets/thumbs/char-3157.webp",
+    "skins": [
+      {
+        "skinId": "315701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "火山岛运动会的第一位宁芙冠军！……算是吧？",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315701/v3a9_315701_nxss.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_315701_nxss",
+            "entryFile": "v3a9_315701_nxss.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 8,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_315701_nxss",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315701/room/315701_nxss_room.skel",
+                "localAtlas": "models/spine-chibi/315701/room/315701_nxss.atlas",
+                "skelFile": "315701_nxss_room.skel",
+                "atlasFile": "315701_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315701/fight/315701_nxss_fight.skel",
+                "localAtlas": "models/spine-chibi/315701/fight/315701_nxss.atlas",
+                "skelFile": "315701_nxss_fight.skel",
+                "atlasFile": "315701_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Narcissus-Default-315701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Narcissus-Default-315701.zip",
+            "bytes": 7544686,
+            "sha256": "a25eff86c295093ae52d19064c8b46272f6ff6b035f7392f521a640ff881d1ba"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Narcissus-Default-315701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Default-315701.zip",
+            "bytes": 3054214,
+            "sha256": "c3e654862fe32dc0522154e89c432d0b943e0436d9531074fe70d37298a374bc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315702",
+        "skinSlug": "Ripples-Yet-to-Bloom",
+        "skinNameEn": "Ripples Yet to Bloom",
+        "skinNameZh": "涟漪的裙裾",
+        "skinDescription": "临行前夜，河岸覆满露水。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315702/v3a9_315702_nxss.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_315702_nxss",
+            "entryFile": "v3a9_315702_nxss.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 9,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_315702_nxss",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315702/room/315702_nxss_room.skel",
+                "localAtlas": "models/spine-chibi/315702/room/315702_nxss.atlas",
+                "skelFile": "315702_nxss_room.skel",
+                "atlasFile": "315702_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315702/fight/315702_nxss_fight.skel",
+                "localAtlas": "models/spine-chibi/315702/fight/315702_nxss.atlas",
+                "skelFile": "315702_nxss_fight.skel",
+                "atlasFile": "315702_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Narcissus-Ripples-Yet-to-Bloom-315702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Narcissus-Ripples-Yet-to-Bloom-315702.zip",
+            "bytes": 8859396,
+            "sha256": "1dc2ca1630fa76ac39c6707d2258797c3768ade779481d1e2bbb86f45c070bc0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Narcissus-Ripples-Yet-to-Bloom-315702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Ripples-Yet-to-Bloom-315702.zip",
+            "bytes": 3012609,
+            "sha256": "e46d5b10ceb2b636bab94956c4733de9fd7dc60e4b3637780c0a2af93adb4876"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

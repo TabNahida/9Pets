@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3042",
+    "slug": "Rabies",
+    "nameEn": "Rabies",
+    "nameZh": "爱宠",
+    "birthday": "12/14",
+    "thumb": "assets/thumbs/char-3042.webp",
+    "skins": [
+      {
+        "skinId": "304201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他汪汪叫，他啾啾叫，他已遗忘许多事。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304201.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304201/standing/304201_aichong_p.skel",
+            "localAtlas": "models/spine-standing/304201/standing/304201_aichong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304201_aichong_p",
+            "skelFile": "304201_aichong_p.skel",
+            "atlasFile": "304201_aichong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304201_aichong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304201/room/304201_aichong_room.skel",
+                "localAtlas": "models/spine-chibi/304201/room/304201_aichong.atlas",
+                "skelFile": "304201_aichong_room.skel",
+                "atlasFile": "304201_aichong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304201/fight/304201_aichong_fight.skel",
+                "localAtlas": "models/spine-chibi/304201/fight/304201_aichong.atlas",
+                "skelFile": "304201_aichong_fight.skel",
+                "atlasFile": "304201_aichong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Rabies-Default-304201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Rabies-Default-304201.zip",
+            "bytes": 2702044,
+            "sha256": "cf6564c8918df2dee52050739adb7e79246502fd17e6c289c3a78fe61c26118c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rabies-Default-304201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rabies-Default-304201.zip",
+            "bytes": 757932,
+            "sha256": "4ee2be15fc154a8833b1f92d7023a5dfd2b8d71e95fe3fcc147cdf1a11862732"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rabies-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rabies-Default.zip",
+            "bytes": 1551169,
+            "sha256": "3bb4ac555990a20aaf27ff9e4602dd9d64920a32e55a9b49972f8eca94332814"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rabies-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rabies-Default.zip",
+            "bytes": 942276,
+            "sha256": "566abe7dcfbd0700b25599db02ba1a32893e25a3e68be05aa998a65ab2d1fc5f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304202",
+        "skinSlug": "Catcher-in-the-Rye",
+        "skinNameEn": "Catcher in the Rye",
+        "skinNameZh": "麦田守望者",
+        "skinDescription": "他喵喵叫，他咕噜叫，他喜欢脖子上的怪东西。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304202.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304202/standing/304202_aichong_p.skel",
+            "localAtlas": "models/spine-standing/304202/standing/304202_aichong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304202_aichong_p",
+            "skelFile": "304202_aichong_p.skel",
+            "atlasFile": "304202_aichong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304202_aichong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304202/room/304202_aichong_room.skel",
+                "localAtlas": "models/spine-chibi/304202/room/304202_aichong.atlas",
+                "skelFile": "304202_aichong_room.skel",
+                "atlasFile": "304202_aichong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304202/fight/304202_aichong_fight.skel",
+                "localAtlas": "models/spine-chibi/304202/fight/304202_aichong.atlas",
+                "skelFile": "304202_aichong_fight.skel",
+                "atlasFile": "304202_aichong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Rabies-Catcher-in-the-Rye-304202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Rabies-Catcher-in-the-Rye-304202.zip",
+            "bytes": 2707632,
+            "sha256": "baaf17b2e9ee197548de3a936f00b55c4a7c7274c5d18062579223fe22535051"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rabies-Catcher-in-the-Rye-304202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rabies-Catcher-in-the-Rye-304202.zip",
+            "bytes": 678444,
+            "sha256": "063797d05b22c890c9950ca89625fd1abea4c5934c726e5c5f5d0613db58adcc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rabies-Catcher-in-the-Rye.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rabies-Catcher-in-the-Rye.zip",
+            "bytes": 1049397,
+            "sha256": "d37e62a5f7e6e09e225941f59493b86f6894efccccb16f3eea0abdae5a9344a7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304203",
+        "skinSlug": "Space-Traveler",
+        "skinNameEn": "Space Traveler",
+        "skinNameZh": "深空环游记",
+        "skinDescription": "是谁？谁带来了气球秋千？是你吗？是我吗？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304203.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304203/standing/304203_ac_p.skel",
+            "localAtlas": "models/spine-standing/304203/standing/304203_ac_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a7_304203_ac_p",
+            "skelFile": "304203_ac_p.skel",
+            "atlasFile": "304203_ac_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_304203_ac",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304203/room/304203_ac_room.skel",
+                "localAtlas": "models/spine-chibi/304203/room/304203_ac.atlas",
+                "skelFile": "304203_ac_room.skel",
+                "atlasFile": "304203_ac.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304203/fight/304203_ac_fight.skel",
+                "localAtlas": "models/spine-chibi/304203/fight/304203_ac.atlas",
+                "skelFile": "304203_ac_fight.skel",
+                "atlasFile": "304203_ac.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Rabies-Space-Traveler-304203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Rabies-Space-Traveler-304203.zip",
+            "bytes": 2917307,
+            "sha256": "2782164ae38aa35ecd2c82bcb0e59c33319b730b91dddc0c6f1db8451f4084a7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rabies-Space-Traveler-304203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rabies-Space-Traveler-304203.zip",
+            "bytes": 933802,
+            "sha256": "0780069aa4e527bf8a6052a3ae7b088f3fc6647e97c3e50729f42576ddd9ea7c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rabies-Space-Traveler.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rabies-Space-Traveler.zip",
+            "bytes": 1178687,
+            "sha256": "4bf7a27a8f9b0dce8361140b974b35085ebdaea3661f8257b20e38a754a89235"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

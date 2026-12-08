@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3120",
+    "slug": "Nautika",
+    "nameEn": "Nautika",
+    "nameZh": "诺谛卡",
+    "birthday": "2/16",
+    "thumb": "assets/thumbs/char-3120.webp",
+    "skins": [
+      {
+        "skinId": "312001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "去探险，因为雪原就在那儿。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312001/v2a8_312001_ndk.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_312001_ndk",
+            "entryFile": "v2a8_312001_ndk.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 11,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_312001_ndk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312001/room/312001_ndk_room.skel",
+                "localAtlas": "models/spine-chibi/312001/room/312001_ndk.atlas",
+                "skelFile": "312001_ndk_room.skel",
+                "atlasFile": "312001_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312001/fight/312001_ndk_fight.skel",
+                "localAtlas": "models/spine-chibi/312001/fight/312001_ndk.atlas",
+                "skelFile": "312001_ndk_fight.skel",
+                "atlasFile": "312001_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Nautika-Default-312001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Nautika-Default-312001.zip",
+            "bytes": 7639943,
+            "sha256": "58a75b67f74673645f758b424abe34f7c17ed7c0e8a1f33c3184a61868728ce2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nautika-Default-312001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nautika-Default-312001.zip",
+            "bytes": 877835,
+            "sha256": "a12b46706408278eb6e60e1c42e581e8a18ba4865f2ea6dd6b21b8e820e5adf0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nautika-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nautika-Default.zip",
+            "bytes": 980298,
+            "sha256": "c4e9b0926a339ae5d96836423e827cd61cbb598f7466ca7abce860ce4423ca85"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nautika-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nautika-Default.zip",
+            "bytes": 1368679,
+            "sha256": "5d0141fab5d0bf5b7d5b47f0824498363d6f641ef3fd205c3876755c29f68345"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312002",
+        "skinSlug": "Behind-the-Unknown",
+        "skinNameEn": "Behind the \"Unknown\"",
+        "skinNameZh": "“未知”的背面",
+        "skinDescription": "去追寻，因为“未知”就在那儿。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312002/v2a8_312002_ndk.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_312002_ndk",
+            "entryFile": "v2a8_312002_ndk.model3.json",
+            "texturesKept": 64,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 14,
+              "Mood": 4,
+              "Talk": 12
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_312002_ndk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312002/room/312002_ndk_room.skel",
+                "localAtlas": "models/spine-chibi/312002/room/312002_ndk.atlas",
+                "skelFile": "312002_ndk_room.skel",
+                "atlasFile": "312002_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312002/fight/312002_ndk_fight.skel",
+                "localAtlas": "models/spine-chibi/312002/fight/312002_ndk.atlas",
+                "skelFile": "312002_ndk_fight.skel",
+                "atlasFile": "312002_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Nautika-Behind-the-Unknown-312002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Nautika-Behind-the-Unknown-312002.zip",
+            "bytes": 9220593,
+            "sha256": "bb97f142e3cdd3dad9612b5c4b57a1f859ae72c43d1dc884289054cd8a93821c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nautika-Behind-the-Unknown-312002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nautika-Behind-the-Unknown-312002.zip",
+            "bytes": 2014883,
+            "sha256": "2950fa011ea060ae69fda57ec2f2139cf2a46c7dd053595c4c47f040c5252872"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nautika-Behind-the-Unknown.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nautika-Behind-the-Unknown.zip",
+            "bytes": 981692,
+            "sha256": "6a0383c496f9dcc34254314c78f06c014485c95ac8be8fa45b083d249dcf5891"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nautika-Behind-the-Unknown.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nautika-Behind-the-Unknown.zip",
+            "bytes": 625777,
+            "sha256": "a162940c5aa647acc374963d0b3773f05faa4cb435915e180aa2327fae08bc4b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312003",
+        "skinSlug": "From-Darkness-Light",
+        "skinNameEn": "From Darkness, Light",
+        "skinNameZh": "名以光辉",
+        "skinDescription": "或许历经遗忘的苦旅，生命仍为我们留有馈赠。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312003/v3a7_312003_ndk.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_312003_ndk",
+            "entryFile": "v3a7_312003_ndk.model3.json",
+            "texturesKept": 38,
+            "bloomReplaced": 3,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 14,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_312003_ndk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312003/room/312003_ndk_room.skel",
+                "localAtlas": "models/spine-chibi/312003/room/312003_ndk.atlas",
+                "skelFile": "312003_ndk_room.skel",
+                "atlasFile": "312003_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312003/fight/312003_ndk_fight.skel",
+                "localAtlas": "models/spine-chibi/312003/fight/312003_ndk.atlas",
+                "skelFile": "312003_ndk_fight.skel",
+                "atlasFile": "312003_ndk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Nautika-From-Darkness-Light-312003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Nautika-From-Darkness-Light-312003.zip",
+            "bytes": 16785395,
+            "sha256": "6e84d58e1f95e9ad27a999a582475d5263094faa885d702f59fc2393a8248d71"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nautika-From-Darkness-Light-312003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nautika-From-Darkness-Light-312003.zip",
+            "bytes": 2946812,
+            "sha256": "6931969b4da297dfa6c6024f192aa76ef76bcd23343bc3a531517116e970f31a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nautika-From-Darkness-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nautika-From-Darkness-Light.zip",
+            "bytes": 619063,
+            "sha256": "013c939139e686ca28cb8aaba0668554c476df885aa07bb6e20be04849193b18"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nautika-From-Darkness-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nautika-From-Darkness-Light.zip",
+            "bytes": 861933,
+            "sha256": "1305b612ae2534efde4ad654b876ffc9e9350653a9db28e09c30a45b6e47ce50"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=3",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

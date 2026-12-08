@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3057",
+    "slug": "Mesmer-Jr",
+    "nameEn": "Mesmer Jr.",
+    "nameZh": "小梅斯梅尔",
+    "birthday": "9/20",
+    "thumb": "assets/thumbs/char-3057.webp",
+    "skins": [
+      {
+        "skinId": "305701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "作为神秘学家，最好离她远点儿。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305701.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305701/standing/305701_xiaomeisimeier_p.skel",
+            "localAtlas": "models/spine-standing/305701/standing/305701_xiaomeisimeier_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305701_xiaomeisimeier_p",
+            "skelFile": "305701_xiaomeisimeier_p.skel",
+            "atlasFile": "305701_xiaomeisimeier_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305701_xiaomeisimeier",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305701/room/305701_xiaomeisimeier_room.skel",
+                "localAtlas": "models/spine-chibi/305701/room/305701_xiaomeisimeier.atlas",
+                "skelFile": "305701_xiaomeisimeier_room.skel",
+                "atlasFile": "305701_xiaomeisimeier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305701/fight/305701_xiaomeisimeier_fight.skel",
+                "localAtlas": "models/spine-chibi/305701/fight/305701_xiaomeisimeier.atlas",
+                "skelFile": "305701_xiaomeisimeier_fight.skel",
+                "atlasFile": "305701_xiaomeisimeier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mesmer-Jr-Default-305701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mesmer-Jr-Default-305701.zip",
+            "bytes": 1882939,
+            "sha256": "b808b61382630538ef16bfb9af43d12cd299caef873a18058970db6fc816fa21"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mesmer-Jr-Default-305701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mesmer-Jr-Default-305701.zip",
+            "bytes": 458228,
+            "sha256": "9d326f10c7e8be1fb430982b52bb1822cff90fcfe1d942508405566553701168"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mesmer-Jr-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mesmer-Jr-Default.zip",
+            "bytes": 918077,
+            "sha256": "ef03877c3b99faae34155fe6f0a6229f6feb1e00140b0885087cc8b884cdf93e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mesmer-Jr-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mesmer-Jr-Default.zip",
+            "bytes": 1072398,
+            "sha256": "3cffdb55d58d4f12a6f5141d5838ff081d599f69ba30d584134c5554456008a5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305702",
+        "skinSlug": "The-Instrumentalist-Rationalist",
+        "skinNameEn": "The Instrumentalist & Rationalist",
+        "skinNameZh": "工具理性主义者",
+        "skinDescription": "结束了今天的第七次手部清洁后，她更加害怕尘埃了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305702.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305702/standing/305702_xiaomeisimeier_p.skel",
+            "localAtlas": "models/spine-standing/305702/standing/305702_xiaomeisimeier_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305702_xiaomeisimeier_p",
+            "skelFile": "305702_xiaomeisimeier_p.skel",
+            "atlasFile": "305702_xiaomeisimeier_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305702_xiaomeisimeier",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305702/room/305702_xiaomeisimeier_room.skel",
+                "localAtlas": "models/spine-chibi/305702/room/305702_xiaomeisimeier.atlas",
+                "skelFile": "305702_xiaomeisimeier_room.skel",
+                "atlasFile": "305702_xiaomeisimeier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305702/fight/305702_xiaomeisimeier_fight.skel",
+                "localAtlas": "models/spine-chibi/305702/fight/305702_xiaomeisimeier.atlas",
+                "skelFile": "305702_xiaomeisimeier_fight.skel",
+                "atlasFile": "305702_xiaomeisimeier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mesmer-Jr-The-Instrumentalist-Rationalist-305702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mesmer-Jr-The-Instrumentalist-Rationalist-305702.zip",
+            "bytes": 2378150,
+            "sha256": "65fadf5b53280f58a3ced3d335762fb4e263681de8a80945ffd7fb84843e7ffa"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mesmer-Jr-The-Instrumentalist-Rationalist-305702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mesmer-Jr-The-Instrumentalist-Rationalist-305702.zip",
+            "bytes": 487387,
+            "sha256": "f86693f1bde1ec07b1ac6c8dd9084b63a7a92fb052164803553daa346343e5b2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305703",
+        "skinSlug": "A-Day-to-Rest",
+        "skinNameEn": "A Day to Rest",
+        "skinNameZh": "休假日",
+        "skinDescription": "不曾谋面的新鲜世界。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305703.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305703/standing/305703_xmsme_p.skel",
+            "localAtlas": "models/spine-standing/305703/standing/305703_xmsme_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a9_305703_xmsme_p",
+            "skelFile": "305703_xmsme_p.skel",
+            "atlasFile": "305703_xmsme_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_305703_xmsmr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305703/room/305703_xmsmr_room.skel",
+                "localAtlas": "models/spine-chibi/305703/room/305703_xmsmr.atlas",
+                "skelFile": "305703_xmsmr_room.skel",
+                "atlasFile": "305703_xmsmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305703/fight/305703_xmsmr_fight.skel",
+                "localAtlas": "models/spine-chibi/305703/fight/305703_xmsmr.atlas",
+                "skelFile": "305703_xmsmr_fight.skel",
+                "atlasFile": "305703_xmsmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mesmer-Jr-A-Day-to-Rest-305703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mesmer-Jr-A-Day-to-Rest-305703.zip",
+            "bytes": 1273580,
+            "sha256": "31bbd47046bbaa322b44846cdf2522021822a4f3976289d508e2212d571994bc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mesmer-Jr-A-Day-to-Rest-305703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mesmer-Jr-A-Day-to-Rest-305703.zip",
+            "bytes": 522070,
+            "sha256": "4b5e698462753580d3de40f0d0c044b1ff7b19883d299a5f9bc8be7eb7b05845"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mesmer-Jr-A-Day-to-Rest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mesmer-Jr-A-Day-to-Rest.zip",
+            "bytes": 1086871,
+            "sha256": "8f132c8e7714d6c0489ff731488e9ea6a0f9ae2adcba10d530d0ece83720b458"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

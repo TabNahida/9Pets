@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3111",
+    "slug": "Noire",
+    "nameEn": "Noire",
+    "nameZh": "菲林士多",
+    "birthday": "2/14",
+    "thumb": "assets/thumbs/char-3111.webp",
+    "skins": [
+      {
+        "skinId": "311101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "世界即片场。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311101/v2a5_311101_feilinshiduo.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311101_feilinshiduo",
+            "entryFile": "v2a5_311101_feilinshiduo.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Talk": 11
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311101_flsd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311101/room/311101_flsd_room.skel",
+                "localAtlas": "models/spine-chibi/311101/room/311101_flsd.atlas",
+                "skelFile": "311101_flsd_room.skel",
+                "atlasFile": "311101_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311101/fight/311101_flsd_fight.skel",
+                "localAtlas": "models/spine-chibi/311101/fight/311101_flsd.atlas",
+                "skelFile": "311101_flsd_fight.skel",
+                "atlasFile": "311101_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Noire-Default-311101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Noire-Default-311101.zip",
+            "bytes": 6288163,
+            "sha256": "7d3bf27610d71d62afc70f284f7784d6ccb9a8378f46dee28a689c6e23e380dc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Noire-Default-311101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Noire-Default-311101.zip",
+            "bytes": 1297128,
+            "sha256": "c82870925c8523e0a3ea72a7fcd4c3ef1fc32ec435d3b33cd8654a39c751834d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Noire-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Noire-Default.zip",
+            "bytes": 855412,
+            "sha256": "589c00f7f2258d1bb2a8f8f190a1bf58f8857a7ab46aa7748b394cbf6ff8b73a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Noire-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Noire-Default.zip",
+            "bytes": 1277404,
+            "sha256": "37339ca00158b35d0b77d2885b817239f6d1ef796e492df039cac0c2a1baf48e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311102",
+        "skinSlug": "On-the-Red-Carpet",
+        "skinNameEn": "On the Red Carpet",
+        "skinNameZh": "红毯嘉宾",
+        "skinDescription": "红毯与金杯，她只瞥一眼。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311102/v2a5_311102_feilinshiduo.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311102_feilinshiduo",
+            "entryFile": "v2a5_311102_feilinshiduo.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Talk": 11
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311102_flsd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311102/room/311102_flsd_room.skel",
+                "localAtlas": "models/spine-chibi/311102/room/311102_flsd.atlas",
+                "skelFile": "311102_flsd_room.skel",
+                "atlasFile": "311102_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311102/fight/311102_flsd_fight.skel",
+                "localAtlas": "models/spine-chibi/311102/fight/311102_flsd.atlas",
+                "skelFile": "311102_flsd_fight.skel",
+                "atlasFile": "311102_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Noire-On-the-Red-Carpet-311102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Noire-On-the-Red-Carpet-311102.zip",
+            "bytes": 6600156,
+            "sha256": "fbc9f68e570b0439d5b04554315b9f202a113b1a0efc47ac5f1902c1bf9d75f7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Noire-On-the-Red-Carpet-311102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Noire-On-the-Red-Carpet-311102.zip",
+            "bytes": 1105505,
+            "sha256": "db79486b06a9cfd49ca61eb2e232d4220904aa5e3c89571af2b9837c7afe43ad"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Noire-On-the-Red-Carpet.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Noire-On-the-Red-Carpet.zip",
+            "bytes": 779394,
+            "sha256": "3018802892175ca605e4bfab1272839ff828088e566c9b2ecef04a2328e5ec5b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Noire-On-the-Red-Carpet.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Noire-On-the-Red-Carpet.zip",
+            "bytes": 1093536,
+            "sha256": "50efbc4a9185ffdd702d6092bcfaf422001bb9ad3d4cded5ab5ccecc6e3dd070"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311103",
+        "skinSlug": "The-Trapped-Trapmaster",
+        "skinNameEn": "The Trapped Trapmaster",
+        "skinNameZh": "算尘寰",
+        "skinDescription": "容易看破假机关，却难通晓真世情。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311103/v3a4_311103_flsd.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_311103_flsd",
+            "entryFile": "v3a4_311103_flsd.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 13,
+              "Talk": 15
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_311103_flsd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311103/room/311103_flsd_room.skel",
+                "localAtlas": "models/spine-chibi/311103/room/311103_flsd.atlas",
+                "skelFile": "311103_flsd_room.skel",
+                "atlasFile": "311103_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311103/fight/311103_flsd_fight.skel",
+                "localAtlas": "models/spine-chibi/311103/fight/311103_flsd.atlas",
+                "skelFile": "311103_flsd_fight.skel",
+                "atlasFile": "311103_flsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Noire-The-Trapped-Trapmaster-311103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Noire-The-Trapped-Trapmaster-311103.zip",
+            "bytes": 8658589,
+            "sha256": "d143c2671c874b05913861c63fcf8be362fa067e5e88c47df2190270202cc26e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Noire-The-Trapped-Trapmaster-311103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Noire-The-Trapped-Trapmaster-311103.zip",
+            "bytes": 1428402,
+            "sha256": "f066d1cfd6fa5de7b4e39110e0fbff638035fe2d3517897b9813cd750df21180"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Noire-The-Trapped-Trapmaster.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Noire-The-Trapped-Trapmaster.zip",
+            "bytes": 855949,
+            "sha256": "e89520cace712f5f3f21348623b6a68ce745bfed05bc41bfdfc2310b9cb964fe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Noire-The-Trapped-Trapmaster.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Noire-The-Trapped-Trapmaster.zip",
+            "bytes": 1401849,
+            "sha256": "30d8b8c2b29c1de092e208b85db2a5e842a33685339a9982b1d74795a90a9334"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

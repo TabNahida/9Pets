@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3005",
+    "slug": "Nick-Bottom",
+    "nameEn": "Nick Bottom",
+    "nameZh": "尼克·波顿",
+    "birthday": "4/30",
+    "thumb": "assets/thumbs/char-3005.webp",
+    "skins": [
+      {
+        "skinId": "300501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "人生如戏。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300501/standing/300501_nike_p.skel",
+            "localAtlas": "models/spine-standing/300501/standing/300501_nike_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300501_nike_p",
+            "skelFile": "300501_nike_p.skel",
+            "atlasFile": "300501_nike_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300501_nike",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300501/room/300501_nike_room.skel",
+                "localAtlas": "models/spine-chibi/300501/room/300501_nike.atlas",
+                "skelFile": "300501_nike_room.skel",
+                "atlasFile": "300501_nike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300501/fight/300501_nike_fight.skel",
+                "localAtlas": "models/spine-chibi/300501/fight/300501_nike.atlas",
+                "skelFile": "300501_nike_fight.skel",
+                "atlasFile": "300501_nike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Nick-Bottom-Default-300501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Nick-Bottom-Default-300501.zip",
+            "bytes": 1644098,
+            "sha256": "d324e4b21b25daafa0ed7fda5c59639fb1fea9baa4e509fb95377374527be59c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nick-Bottom-Default-300501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nick-Bottom-Default-300501.zip",
+            "bytes": 433193,
+            "sha256": "1cf952b19b22cae443867ce91846dfe5c037300c35950ffafdcfe819e5f0bb9d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nick-Bottom-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nick-Bottom-Default.zip",
+            "bytes": 814864,
+            "sha256": "a20a72b0462a7c134092c0127ffb192ef2274d9e0033de276a044cf9b5147d75"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nick-Bottom-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nick-Bottom-Default.zip",
+            "bytes": 756535,
+            "sha256": "6185f67beb0ff1ab81b289ca9d47112af4e4277ba97f09b9b552aab9ae1af212"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300502",
+        "skinSlug": "A-Midsummer-Night-s-Dream",
+        "skinNameEn": "A Midsummer Night's Dream",
+        "skinNameZh": "仲夏夜之梦",
+        "skinDescription": "命运也许只是一根不慎挂歪的胡萝卜，好在它的味道并不算差。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300502.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300502/standing/300502_nike_p.skel",
+            "localAtlas": "models/spine-standing/300502/standing/300502_nike_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300502_nike_p",
+            "skelFile": "300502_nike_p.skel",
+            "atlasFile": "300502_nike_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300502_nike",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300502/room/300502_nike_room.skel",
+                "localAtlas": "models/spine-chibi/300502/room/300502_nike.atlas",
+                "skelFile": "300502_nike_room.skel",
+                "atlasFile": "300502_nike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300502/fight/300502_nike_fight.skel",
+                "localAtlas": "models/spine-chibi/300502/fight/300502_nike.atlas",
+                "skelFile": "300502_nike_fight.skel",
+                "atlasFile": "300502_nike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Nick-Bottom-A-Midsummer-Night-s-Dream-300502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Nick-Bottom-A-Midsummer-Night-s-Dream-300502.zip",
+            "bytes": 2018568,
+            "sha256": "1b9fcc126bc7b58ad8336a8057b1685b3ee83356644be36bdd657ad1cf09aedf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nick-Bottom-A-Midsummer-Night-s-Dream-300502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nick-Bottom-A-Midsummer-Night-s-Dream-300502.zip",
+            "bytes": 478287,
+            "sha256": "7bc9fc4139b03d8a8407724a59f8d48ef1aece612ac382d6f6c63213f5525807"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nick-Bottom-A-Midsummer-Night-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nick-Bottom-A-Midsummer-Night-s-Dream.zip",
+            "bytes": 817669,
+            "sha256": "c504720aa8c255584b2b751c778297f93e0eca6e2589a15681c941a1df838855"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300503",
+        "skinSlug": "Bottom-s-Dream",
+        "skinNameEn": "\"Bottom's Dream\"",
+        "skinNameZh": "“波顿的梦”",
+        "skinDescription": "为着夏夜一梦，他将心裁剪成玫瑰。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300503.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300503/standing/300503_nkbd_p.skel",
+            "localAtlas": "models/spine-standing/300503/standing/300503_nkbd_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a5_300503_nkbd_p",
+            "skelFile": "300503_nkbd_p.skel",
+            "atlasFile": "300503_nkbd_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_300503_nkbd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300503/room/300503_nkbd_room.skel",
+                "localAtlas": "models/spine-chibi/300503/room/300503_nkbd.atlas",
+                "skelFile": "300503_nkbd_room.skel",
+                "atlasFile": "300503_nkbd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300503/fight/300503_nkbd_fight.skel",
+                "localAtlas": "models/spine-chibi/300503/fight/300503_nkbd.atlas",
+                "skelFile": "300503_nkbd_fight.skel",
+                "atlasFile": "300503_nkbd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Nick-Bottom-Bottom-s-Dream-300503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Nick-Bottom-Bottom-s-Dream-300503.zip",
+            "bytes": 814915,
+            "sha256": "adc46cc341633af426d641a969a8bc80732b1738b206d7f998cd2f7155ea60d5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Nick-Bottom-Bottom-s-Dream-300503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nick-Bottom-Bottom-s-Dream-300503.zip",
+            "bytes": 497832,
+            "sha256": "f8ab9b9054efd4dfb6b31be5be58c24e93eaed96bdabc69684b2897ea206cd9d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Nick-Bottom-Bottom-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Nick-Bottom-Bottom-s-Dream.zip",
+            "bytes": 884565,
+            "sha256": "32349c6afc241e6eb13ba5ceffe8e6e684c09ea332dc855f5ff67784c24bbbd5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

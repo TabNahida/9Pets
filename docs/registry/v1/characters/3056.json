@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3056",
+    "slug": "Changeling",
+    "nameEn": "Changeling",
+    "nameZh": "洁西卡",
+    "birthday": "4/11",
+    "thumb": "assets/thumbs/char-3056.webp",
+    "skins": [
+      {
+        "skinId": "305601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "如此纯洁，如此乖巧，如此惹人怜爱。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305601/305601_jiexika.model3.json",
+            "upstreamDir": "live2d/roles/305601_jiexika",
+            "entryFile": "305601_jiexika.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305601_jiexika",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305601/room/305601_jiexika_room.skel",
+                "localAtlas": "models/spine-chibi/305601/room/305601_jiexika.atlas",
+                "skelFile": "305601_jiexika_room.skel",
+                "atlasFile": "305601_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305601/fight/305601_jiexika_fight.skel",
+                "localAtlas": "models/spine-chibi/305601/fight/305601_jiexika.atlas",
+                "skelFile": "305601_jiexika_fight.skel",
+                "atlasFile": "305601_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Changeling-Default-305601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Changeling-Default-305601.zip",
+            "bytes": 4608426,
+            "sha256": "e4683bc24d92eff9bf2b725c6483ded40b0efb7746e875526a1c929761ecb55d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Changeling-Default-305601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Default-305601.zip",
+            "bytes": 983854,
+            "sha256": "705a6374f1227d3091d3f46d41e3110aab94b03e9c340bd7d8d3648b3558364d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305602",
+        "skinSlug": "Hide-and-Seek",
+        "skinNameEn": "Hide and Seek",
+        "skinNameZh": "捉迷藏",
+        "skinDescription": "如此迅速，如此轻巧，如此难以逃脱。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305602/305602_jiexika.model3.json",
+            "upstreamDir": "live2d/roles/305602_jiexika",
+            "entryFile": "305602_jiexika.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 1,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305602_jiexika",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305602/room/305602_jiexika_room.skel",
+                "localAtlas": "models/spine-chibi/305602/room/305602_jiexika.atlas",
+                "skelFile": "305602_jiexika_room.skel",
+                "atlasFile": "305602_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305602/fight/305602_jiexika_fight.skel",
+                "localAtlas": "models/spine-chibi/305602/fight/305602_jiexika.atlas",
+                "skelFile": "305602_jiexika_fight.skel",
+                "atlasFile": "305602_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Changeling-Hide-and-Seek-305602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Changeling-Hide-and-Seek-305602.zip",
+            "bytes": 5349913,
+            "sha256": "121bb77d06c0ad75159415981900be77d1ad3699d5be950075e3923ff071143c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Changeling-Hide-and-Seek-305602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Hide-and-Seek-305602.zip",
+            "bytes": 747907,
+            "sha256": "cd9d31cc402e5c89369a0cbb1795d89dd8dd2240864899555347865e858629a5"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_533_fy.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305603",
+        "skinSlug": "Voyage-from-your-Bed",
+        "skinNameEn": "Voyage from your Bed",
+        "skinNameZh": "午后曳航",
+        "skinDescription": "她不知道去往何处，她内心已充满期待。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305603.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305603/v1a9_305603_jiexika.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_305603_jiexika",
+            "entryFile": "v1a9_305603_jiexika.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_305603_jiexika",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305603/room/305603_jiexika_room.skel",
+                "localAtlas": "models/spine-chibi/305603/room/305603_jiexika.atlas",
+                "skelFile": "305603_jiexika_room.skel",
+                "atlasFile": "305603_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305603/fight/305603_jiexika_fight.skel",
+                "localAtlas": "models/spine-chibi/305603/fight/305603_jiexika.atlas",
+                "skelFile": "305603_jiexika_fight.skel",
+                "atlasFile": "305603_jiexika.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Changeling-Voyage-from-your-Bed-305603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Changeling-Voyage-from-your-Bed-305603.zip",
+            "bytes": 5993541,
+            "sha256": "bf9374905484a3b0b34786eb1733fc0cff0d481f225edad217dcf616936026a3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Changeling-Voyage-from-your-Bed-305603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Voyage-from-your-Bed-305603.zip",
+            "bytes": 1367207,
+            "sha256": "2ea5506e49d7d947ee88f667cb4fb0629e8617f72d4ba776b06cf087dfdc213a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305604",
+        "skinSlug": "The-Sound-of-Paradise",
+        "skinNameEn": "The Sound of Paradise",
+        "skinNameZh": "乐园之声",
+        "skinDescription": "让我们来见证这对新人。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305604.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305604/v2a8_305604_jxk.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_305604_jxk",
+            "entryFile": "v2a8_305604_jxk.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_305604_jxk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305604/room/305604_jxk_room.skel",
+                "localAtlas": "models/spine-chibi/305604/room/305604_jxk.atlas",
+                "skelFile": "305604_jxk_room.skel",
+                "atlasFile": "305604_jxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305604/fight/305604_jxk_fight.skel",
+                "localAtlas": "models/spine-chibi/305604/fight/305604_jxk.atlas",
+                "skelFile": "305604_jxk_fight.skel",
+                "atlasFile": "305604_jxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Changeling-The-Sound-of-Paradise-305604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Changeling-The-Sound-of-Paradise-305604.zip",
+            "bytes": 7342047,
+            "sha256": "288e2aa07b5947b7f72dfdc58efc1e521fe0ebfaaa8d98c7f2d184a69e9bf9b3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Changeling-The-Sound-of-Paradise-305604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-The-Sound-of-Paradise-305604.zip",
+            "bytes": 1414275,
+            "sha256": "d5757427f6d560274284fcb55ac4bb93a7e0d4241b05ea643c10632e2d05633b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

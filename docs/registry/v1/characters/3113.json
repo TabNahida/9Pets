@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3113",
+    "slug": "Aleph",
+    "nameEn": "Aleph",
+    "nameZh": "阿莱夫",
+    "birthday": "2/28",
+    "thumb": "assets/thumbs/char-3113.webp",
+    "skins": [
+      {
+        "skinId": "311301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "渴望何物？向何处追寻？被何物阻拦？",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311301/v2a6_311301_alf.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_311301_alf",
+            "entryFile": "v2a6_311301_alf.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 15,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_311301_alf",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311301/room/311301_alf_room.skel",
+                "localAtlas": "models/spine-chibi/311301/room/311301_alf.atlas",
+                "skelFile": "311301_alf_room.skel",
+                "atlasFile": "311301_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311301/fight/311301_alf_fight.skel",
+                "localAtlas": "models/spine-chibi/311301/fight/311301_alf.atlas",
+                "skelFile": "311301_alf_fight.skel",
+                "atlasFile": "311301_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aleph-Default-311301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aleph-Default-311301.zip",
+            "bytes": 6659900,
+            "sha256": "054ce1ff5259d4a4c39b0b1eb5853ef05ea67471ecd84ced64af1f55419eef5b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aleph-Default-311301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aleph-Default-311301.zip",
+            "bytes": 1166341,
+            "sha256": "d22c830a0ed266f22e9d562bbd353f84894ee00b5c39ae4a639f7a6c8183d005"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aleph-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aleph-Default.zip",
+            "bytes": 998840,
+            "sha256": "c53f4871c7c5fc6345e8a5e11fdcf8a7e1219ecb79e656332bb30df8e9b90fba"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aleph-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aleph-Default.zip",
+            "bytes": 988248,
+            "sha256": "eee635180cc6ecc57a7b47e63e4994f148445e527faa61afb0a3f45625df90fc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311302",
+        "skinSlug": "Infinitude",
+        "skinNameEn": "Infinitude",
+        "skinNameZh": "无限议题",
+        "skinDescription": "世界——自我的牢监。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311302/v2a6_311302_alf.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_311302_alf",
+            "entryFile": "v2a6_311302_alf.model3.json",
+            "texturesKept": 19,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 16,
+              "Talk": 1
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_311302_alf",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311302/room/311302_alf_room.skel",
+                "localAtlas": "models/spine-chibi/311302/room/311302_alf.atlas",
+                "skelFile": "311302_alf_room.skel",
+                "atlasFile": "311302_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311302/fight/311302_alf_fight.skel",
+                "localAtlas": "models/spine-chibi/311302/fight/311302_alf.atlas",
+                "skelFile": "311302_alf_fight.skel",
+                "atlasFile": "311302_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aleph-Infinitude-311302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aleph-Infinitude-311302.zip",
+            "bytes": 9727176,
+            "sha256": "74035929b087ae09b76ee89a6e5fa2fc0dd1aebeb2c248c71d1e1b3a17c517bf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aleph-Infinitude-311302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aleph-Infinitude-311302.zip",
+            "bytes": 1155658,
+            "sha256": "0f9c276c0118d570ecf498f6828c33e94076706d92516c733b40e92ed5b4aea2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aleph-Infinitude.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aleph-Infinitude.zip",
+            "bytes": 678358,
+            "sha256": "baddd807d2725b6f09ee75a3dcf38be39e85ca09068628428fefdd42bea360bf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aleph-Infinitude.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aleph-Infinitude.zip",
+            "bytes": 994307,
+            "sha256": "38e808c05bb6341438f1a10faf91d035d6649c5b62ad4db81ed7cb92a3b72e24"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311303",
+        "skinSlug": "A-Feast-of-Imagery",
+        "skinNameEn": "A Feast of Imagery",
+        "skinNameZh": "意象的欢宴",
+        "skinDescription": "已死的、濒死的、神经质的、癫狂的……他的创作。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311303/v3a1_311303_alf.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_311303_alf",
+            "entryFile": "v3a1_311303_alf.model3.json",
+            "texturesKept": 22,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 17,
+              "Talk": 1
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_311303_alf",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311303/room/311303_alf_room.skel",
+                "localAtlas": "models/spine-chibi/311303/room/311303_alf.atlas",
+                "skelFile": "311303_alf_room.skel",
+                "atlasFile": "311303_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311303/fight/311303_alf_fight.skel",
+                "localAtlas": "models/spine-chibi/311303/fight/311303_alf.atlas",
+                "skelFile": "311303_alf_fight.skel",
+                "atlasFile": "311303_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aleph-A-Feast-of-Imagery-311303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aleph-A-Feast-of-Imagery-311303.zip",
+            "bytes": 7860339,
+            "sha256": "373a0f47dae8e15221ad99a21836b21413dc58545958d3524ec4aca3dcf34de6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aleph-A-Feast-of-Imagery-311303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aleph-A-Feast-of-Imagery-311303.zip",
+            "bytes": 1933704,
+            "sha256": "0bf531357b48b334830dad94feb78cbdbdf23997840c96aed4e8fae9ad671d94"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aleph-A-Feast-of-Imagery.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aleph-A-Feast-of-Imagery.zip",
+            "bytes": 910969,
+            "sha256": "cd07ba8ac6d7905d1d5a12cdb3e71d45d17e07d87a0c9439d6c81e1b6d234947"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aleph-A-Feast-of-Imagery.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aleph-A-Feast-of-Imagery.zip",
+            "bytes": 1371506,
+            "sha256": "cc2d60ee82af591dd36827d0eca0dfb948d982a21c07bc03e709822ab3177690"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311304",
+        "skinSlug": "In-His-Palace",
+        "skinNameEn": "In His Palace",
+        "skinNameZh": "迷走殿堂",
+        "skinDescription": "他乐于置身迷雾中，因此处为逻辑与理论的居所。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311304.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311304/v4a1_311304_alf.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_311304_alf",
+            "entryFile": "v4a1_311304_alf.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 15,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_311304_alf",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311304/room/311304_alf_room.skel",
+                "localAtlas": "models/spine-chibi/311304/room/311304_alf.atlas",
+                "skelFile": "311304_alf_room.skel",
+                "atlasFile": "311304_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311304/fight/311304_alf_fight.skel",
+                "localAtlas": "models/spine-chibi/311304/fight/311304_alf.atlas",
+                "skelFile": "311304_alf_fight.skel",
+                "atlasFile": "311304_alf.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aleph-In-His-Palace-311304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aleph-In-His-Palace-311304.zip",
+            "bytes": 9379391,
+            "sha256": "fc0637c17873c8480cb9b081951793ad21485aa9504075a1ac337b3b27af2dea"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aleph-In-His-Palace-311304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aleph-In-His-Palace-311304.zip",
+            "bytes": 1919509,
+            "sha256": "2c06a4fa36034da82c68feec91979877e51a51b50b3e7690979e58783cb5dda2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

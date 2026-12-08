@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3007",
+    "slug": "A-Knight",
+    "nameEn": "A Knight",
+    "nameZh": "未锈铠",
+    "birthday": "2/29",
+    "thumb": "assets/thumbs/char-3007.webp",
+    "skins": [
+      {
+        "skinId": "300701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一介无名骑士。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300701.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300701/standing/300701_weixiukai_p.skel",
+            "localAtlas": "models/spine-standing/300701/standing/300701_weixiukai_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300701_weixiukai_p",
+            "skelFile": "300701_weixiukai_p.skel",
+            "atlasFile": "300701_weixiukai_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300701_weixiukai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300701/room/300701_weixiukai_room.skel",
+                "localAtlas": "models/spine-chibi/300701/room/300701_weixiukai.atlas",
+                "skelFile": "300701_weixiukai_room.skel",
+                "atlasFile": "300701_weixiukai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300701/fight/300701_weixiukai_fight.skel",
+                "localAtlas": "models/spine-chibi/300701/fight/300701_weixiukai.atlas",
+                "skelFile": "300701_weixiukai_fight.skel",
+                "atlasFile": "300701_weixiukai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-A-Knight-Default-300701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-A-Knight-Default-300701.zip",
+            "bytes": 2100482,
+            "sha256": "33ac72e20c7c2c99a800abd6f1fecff4cf316799dcbe5435d526982cfdce46b6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-A-Knight-Default-300701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-A-Knight-Default-300701.zip",
+            "bytes": 408755,
+            "sha256": "c919f3871f53329aa2cb62f8a627b8c7cdbcfa1b289ad06b9a9b53dd57855856"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-A-Knight-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-A-Knight-Default.zip",
+            "bytes": 748981,
+            "sha256": "8b0d9c76e3dd4c195827bfbfba4a71f9496adf9309063b8d64f08777add054d1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-A-Knight-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-A-Knight-Default.zip",
+            "bytes": 309197,
+            "sha256": "949d4657db6695d92894ad7fc04d3aa0b7fa0d2a0af85b727740416e183dc22a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300702",
+        "skinSlug": "Order-of-St-Gabriel",
+        "skinNameEn": "Order of St. Gabriel",
+        "skinNameZh": "加百列圣勋",
+        "skinDescription": "时过境迁，恒常不变的唯有高洁信念。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300702.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300702/standing/300702_weixiukai_p.skel",
+            "localAtlas": "models/spine-standing/300702/standing/300702_weixiukai_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300702_weixiukai_p",
+            "skelFile": "300702_weixiukai_p.skel",
+            "atlasFile": "300702_weixiukai_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300702_weixiukai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300702/room/300702_weixiukai_room.skel",
+                "localAtlas": "models/spine-chibi/300702/room/300702_weixiukai.atlas",
+                "skelFile": "300702_weixiukai_room.skel",
+                "atlasFile": "300702_weixiukai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300702/fight/300702_weixiukai_fight.skel",
+                "localAtlas": "models/spine-chibi/300702/fight/300702_weixiukai.atlas",
+                "skelFile": "300702_weixiukai_fight.skel",
+                "atlasFile": "300702_weixiukai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-A-Knight-Order-of-St-Gabriel-300702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-A-Knight-Order-of-St-Gabriel-300702.zip",
+            "bytes": 2122531,
+            "sha256": "414eff44462d04b50978eb8437a85d2323a10168086e71131c286f623edfa6cf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-A-Knight-Order-of-St-Gabriel-300702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-A-Knight-Order-of-St-Gabriel-300702.zip",
+            "bytes": 457144,
+            "sha256": "9e6896dcd0e6f7f0a4097d8b10e0c5dae90b9458566113e527d1cfd47fe856a3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-A-Knight-Order-of-St-Gabriel.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-A-Knight-Order-of-St-Gabriel.zip",
+            "bytes": 736573,
+            "sha256": "5f3cbc47bb47f66919fcb26647f2bee90abe999ff2911c105a209279c5432753"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300703",
+        "skinSlug": "Galloping-Across-the-Times",
+        "skinNameEn": "Galloping Across the Times",
+        "skinNameZh": "策马行山河",
+        "skinDescription": "剑尖之上，黄沙之下，一场如常英勇的梦。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300703.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300703/standing/300703_wxk_p.skel",
+            "localAtlas": "models/spine-standing/300703/standing/300703_wxk_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a6_300703_wxk_p",
+            "skelFile": "300703_wxk_p.skel",
+            "atlasFile": "300703_wxk_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_300703_wxk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300703/room/300703_wxk_room.skel",
+                "localAtlas": "models/spine-chibi/300703/room/300703_wxk.atlas",
+                "skelFile": "300703_wxk_room.skel",
+                "atlasFile": "300703_wxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300703/fight/300703_wxk_fight.skel",
+                "localAtlas": "models/spine-chibi/300703/fight/300703_wxk.atlas",
+                "skelFile": "300703_wxk_fight.skel",
+                "atlasFile": "300703_wxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-A-Knight-Galloping-Across-the-Times-300703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-A-Knight-Galloping-Across-the-Times-300703.zip",
+            "bytes": 3737561,
+            "sha256": "b2edf42abf68b083ca7f79726aaf262d3f0b54bcfce787d81d13df25485919c8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-A-Knight-Galloping-Across-the-Times-300703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-A-Knight-Galloping-Across-the-Times-300703.zip",
+            "bytes": 1818301,
+            "sha256": "2d63c725298c53b8a61f5580be28fb03ba41b8721f83a2f86ed0c8d4e1047dd6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-A-Knight-Galloping-Across-the-Times.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-A-Knight-Galloping-Across-the-Times.zip",
+            "bytes": 482480,
+            "sha256": "3055dca63607d6572d2710d67dbb169b66b02158887254f39cdbec574c524370"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300731",
+        "skinSlug": "The-Evergreen-Soul",
+        "skinNameEn": "The Evergreen Soul",
+        "skinNameZh": "魂灵长青",
+        "skinDescription": "当墓碑覆上绿色，生命再一次战胜了命运。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300731.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300731/v3a1_300731_wxk.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_300731_wxk",
+            "entryFile": "v3a1_300731_wxk.model3.json",
+            "texturesKept": 32,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 9,
+              "Talk": 1
+            },
+            "motionsTotal": 16,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_300731_wxk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300731/room/300731_wxk_room.skel",
+                "localAtlas": "models/spine-chibi/300731/room/300731_wxk.atlas",
+                "skelFile": "300731_wxk_room.skel",
+                "atlasFile": "300731_wxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300731/fight/300731_wxk_fight.skel",
+                "localAtlas": "models/spine-chibi/300731/fight/300731_wxk.atlas",
+                "skelFile": "300731_wxk_fight.skel",
+                "atlasFile": "300731_wxk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-A-Knight-The-Evergreen-Soul-300731.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-A-Knight-The-Evergreen-Soul-300731.zip",
+            "bytes": 7592588,
+            "sha256": "9c274139f684afcbe3a92df6997d99979784c0e69217f8a2b9950e4aaf6497e9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-A-Knight-The-Evergreen-Soul-300731.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-A-Knight-The-Evergreen-Soul-300731.zip",
+            "bytes": 939782,
+            "sha256": "f777b974edbf7d1dd42b8d2fc2ecc005fac6a79ea8bb95073d86c177cc04399b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-A-Knight-The-Evergreen-Soul.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-A-Knight-The-Evergreen-Soul.zip",
+            "bytes": 1517233,
+            "sha256": "76618bfe2366d200600b78d8376ad8822976aabd85f80cd7bad6525740c437f4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-A-Knight-The-Evergreen-Soul.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-A-Knight-The-Evergreen-Soul.zip",
+            "bytes": 789290,
+            "sha256": "d00018907ce802da145696ce8f8653dbff3385a811e9f9c5289f96dd1650b3e1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=16",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3104",
+    "slug": "Willow",
+    "nameEn": "Willow",
+    "nameZh": "笃笃骨",
+    "birthday": "11/1",
+    "thumb": "assets/thumbs/char-3104.webp",
+    "skins": [
+      {
+        "skinId": "310401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "不祥的女巫，陨落的天才。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310401/v2a3_310401_ddg.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310401_ddg",
+            "entryFile": "v2a3_310401_ddg.model3.json",
+            "texturesKept": 24,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310401_ddg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310401/room/310401_ddg_room.skel",
+                "localAtlas": "models/spine-chibi/310401/room/310401_ddg.atlas",
+                "skelFile": "310401_ddg_room.skel",
+                "atlasFile": "310401_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310401/fight/310401_ddg_fight.skel",
+                "localAtlas": "models/spine-chibi/310401/fight/310401_ddg.atlas",
+                "skelFile": "310401_ddg_fight.skel",
+                "atlasFile": "310401_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Willow-Default-310401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Willow-Default-310401.zip",
+            "bytes": 6796457,
+            "sha256": "7d41ab3c32c7a20a0ccf91fb313ce7492c421b83341403a606e7a707fc4e7f12"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Willow-Default-310401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Willow-Default-310401.zip",
+            "bytes": 1895648,
+            "sha256": "5d8b40f7b0167cd901df1391c2ecf2508e01c14a85d32ef3256827efae52d86c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Willow-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Willow-Default.zip",
+            "bytes": 807162,
+            "sha256": "45a683417e1bce25a883cab2f338f3142075e7537c24d3a9a334aeb3fc45f09c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Willow-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Willow-Default.zip",
+            "bytes": 1117585,
+            "sha256": "8987b74ee1acdc0618df3cf6fe3c6cf87b6456867797c5a0d93d1a9b8fe899cb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310402",
+        "skinSlug": "Lone-Dancer",
+        "skinNameEn": "Lone Dancer",
+        "skinNameZh": "旷然独舞",
+        "skinDescription": "起舞，起舞，随着神灵的节奏。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310402/v2a3_310402_ddg.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310402_ddg",
+            "entryFile": "v2a3_310402_ddg.model3.json",
+            "texturesKept": 29,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310402_ddg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310402/room/310402_ddg_room.skel",
+                "localAtlas": "models/spine-chibi/310402/room/310402_ddg.atlas",
+                "skelFile": "310402_ddg_room.skel",
+                "atlasFile": "310402_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310402/fight/310402_ddg_fight.skel",
+                "localAtlas": "models/spine-chibi/310402/fight/310402_ddg.atlas",
+                "skelFile": "310402_ddg_fight.skel",
+                "atlasFile": "310402_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Willow-Lone-Dancer-310402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Willow-Lone-Dancer-310402.zip",
+            "bytes": 6720592,
+            "sha256": "70fff19d43f5ef01131cc56a164c3c9f8e0e33ced0e1f92e758552b7317997dc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Willow-Lone-Dancer-310402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Willow-Lone-Dancer-310402.zip",
+            "bytes": 1398722,
+            "sha256": "582a20f4366b47af3d25a441f1aff86ad8fb0c9f7a6a4ef7bcf8269bfc679cca"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Willow-Lone-Dancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Willow-Lone-Dancer.zip",
+            "bytes": 663809,
+            "sha256": "f0c09801b79fea4610871a9208a65e70b87eaff1230d9fbdbdd8d781349b208c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Willow-Lone-Dancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Willow-Lone-Dancer.zip",
+            "bytes": 957491,
+            "sha256": "4a98749d965a33c21f7945a7c633e5fcbedb87c371b5ceb5adf448e73cecc039"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310403",
+        "skinSlug": "The-Last-Portent",
+        "skinNameEn": "The Last Portent",
+        "skinNameZh": "第二枚预兆",
+        "skinDescription": "她和火一道跳过足够多的回旋舞，和命运也是。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310403/v2a6_310403_ddg.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_310403_ddg",
+            "entryFile": "v2a6_310403_ddg.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_310403_ddg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310403/room/310403_ddg_room.skel",
+                "localAtlas": "models/spine-chibi/310403/room/310403_ddg.atlas",
+                "skelFile": "310403_ddg_room.skel",
+                "atlasFile": "310403_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310403/fight/310403_ddg_fight.skel",
+                "localAtlas": "models/spine-chibi/310403/fight/310403_ddg.atlas",
+                "skelFile": "310403_ddg_fight.skel",
+                "atlasFile": "310403_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Willow-The-Last-Portent-310403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Willow-The-Last-Portent-310403.zip",
+            "bytes": 7488658,
+            "sha256": "262a88767d3261c6c0b0761a9fa73227ada5383f791eefba992ce61ba787c48b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Willow-The-Last-Portent-310403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Willow-The-Last-Portent-310403.zip",
+            "bytes": 1879465,
+            "sha256": "22b3e376f3e2f37902a86f474680dcfb38dc0fc99126a71f4ac3f47700901961"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Willow-The-Last-Portent.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Willow-The-Last-Portent.zip",
+            "bytes": 1125120,
+            "sha256": "efeb1e5fc095349a375c3f1af6100f3f85c7c4d7e0a2fe0046a12824abed2a30"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Willow-The-Last-Portent.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Willow-The-Last-Portent.zip",
+            "bytes": 1528221,
+            "sha256": "673e273408402839260ac3546e8620e465fcdab158d5251d7e8b206bf5612190"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310404",
+        "skinSlug": "Reborn-and-Restored",
+        "skinNameEn": "Reborn and Restored",
+        "skinNameZh": "裁春衫",
+        "skinDescription": "钗影摇金柳，只待春燕斜。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310404.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310404/v3a4_310404_ddg.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_310404_ddg",
+            "entryFile": "v3a4_310404_ddg.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_310404_ddg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310404/room/310404_ddg_room.skel",
+                "localAtlas": "models/spine-chibi/310404/room/310404_ddg.atlas",
+                "skelFile": "310404_ddg_room.skel",
+                "atlasFile": "310404_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310404/fight/310404_ddg_fight.skel",
+                "localAtlas": "models/spine-chibi/310404/fight/310404_ddg.atlas",
+                "skelFile": "310404_ddg_fight.skel",
+                "atlasFile": "310404_ddg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Willow-Reborn-and-Restored-310404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Willow-Reborn-and-Restored-310404.zip",
+            "bytes": 7715729,
+            "sha256": "cb5770473e39cf91bd3204b7010e241d0f2d4b236cccebb285c2f552da4b66f8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Willow-Reborn-and-Restored-310404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Willow-Reborn-and-Restored-310404.zip",
+            "bytes": 2395099,
+            "sha256": "c8c82ad90c622d4487503f48812f8b872b32892f9287e09fd158d81754b8aca0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Willow-Reborn-and-Restored.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Willow-Reborn-and-Restored.zip",
+            "bytes": 1239874,
+            "sha256": "6d95417fb8e0f511f8ea987a4af865e18a5ebe025d35a82afd8f795c205898dd"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Willow-Reborn-and-Restored.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Willow-Reborn-and-Restored.zip",
+            "bytes": 1301070,
+            "sha256": "34f88b73b613f848c2e665d33046bbf4cc5a42d6c6bb6e15925a90944bcc2706"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

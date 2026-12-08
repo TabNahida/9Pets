@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3050",
+    "slug": "Darley-Clatter",
+    "nameEn": "Darley Clatter",
+    "nameZh": "哒哒达利",
+    "birthday": "1/19",
+    "thumb": "assets/thumbs/char-3050.webp",
+    "skins": [
+      {
+        "skinId": "305001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "它是那样一等一的娇贵，连蹄子边儿都留有亚麻籽油的芬香。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305001.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305001/standing/305001_dadadali_p.skel",
+            "localAtlas": "models/spine-standing/305001/standing/305001_dadadali_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305001_dadadali_p",
+            "skelFile": "305001_dadadali_p.skel",
+            "atlasFile": "305001_dadadali_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305001_dadadali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305001/room/305001_dadadali_room.skel",
+                "localAtlas": "models/spine-chibi/305001/room/305001_dadadali.atlas",
+                "skelFile": "305001_dadadali_room.skel",
+                "atlasFile": "305001_dadadali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305001/fight/305001_dadadali_fight.skel",
+                "localAtlas": "models/spine-chibi/305001/fight/305001_dadadali.atlas",
+                "skelFile": "305001_dadadali_fight.skel",
+                "atlasFile": "305001_dadadali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Darley-Clatter-Default-305001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Darley-Clatter-Default-305001.zip",
+            "bytes": 1330407,
+            "sha256": "327f036755e575612ad1cd7c128fb71e4c8a07d954a41316cc40081ebf4da9d4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Darley-Clatter-Default-305001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Darley-Clatter-Default-305001.zip",
+            "bytes": 180213,
+            "sha256": "9e963f44e7e8997330909ba5277b46493c7b98cd9fee796f7a133ee265bbbe08"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Darley-Clatter-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Darley-Clatter-Default.zip",
+            "bytes": 1999988,
+            "sha256": "46d7b493d7cac282e162f26052ddb0cc3c6e079383bac9ed53b4bf6713a27e8e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Darley-Clatter-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Darley-Clatter-Default.zip",
+            "bytes": 1393693,
+            "sha256": "bb402cee0403cc675bcda0a72d0600dcbd2ba5e477af8e4b39b2d736201c55ec"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305002",
+        "skinSlug": "Elegant-Dance-Steps",
+        "skinNameEn": "Elegant Dance Steps",
+        "skinNameZh": "盛装舞步",
+        "skinDescription": "速度与优雅当然可以得兼。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305002.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305002/standing/305002_dadadali_p.skel",
+            "localAtlas": "models/spine-standing/305002/standing/305002_dadadali_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a5_305002_dadadali_p",
+            "skelFile": "305002_dadadali_p.skel",
+            "atlasFile": "305002_dadadali_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_305003_dadadali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305002/room/305003_dadadali_room.skel",
+                "localAtlas": "models/spine-chibi/305002/room/305003_dadadali.atlas",
+                "skelFile": "305003_dadadali_room.skel",
+                "atlasFile": "305003_dadadali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305002/fight/305003_dadadali_fight.skel",
+                "localAtlas": "models/spine-chibi/305002/fight/305003_dadadali.atlas",
+                "skelFile": "305003_dadadali_fight.skel",
+                "atlasFile": "305003_dadadali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Darley-Clatter-Elegant-Dance-Steps-305002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Darley-Clatter-Elegant-Dance-Steps-305002.zip",
+            "bytes": 1435713,
+            "sha256": "15508272e221b42e70284be2c25c0688533bad39028f31cbf25ac5dea1346c5c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Darley-Clatter-Elegant-Dance-Steps-305002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Darley-Clatter-Elegant-Dance-Steps-305002.zip",
+            "bytes": 260893,
+            "sha256": "1fec7a212e0212fbfddbbf91349125acf4569ac5a5fb04cd4363e3cadf2adea8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Darley-Clatter-Elegant-Dance-Steps.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Darley-Clatter-Elegant-Dance-Steps.zip",
+            "bytes": 1565886,
+            "sha256": "77956148fea619a20711970eeb11336e91b703cb5cb27257598390c091e8c673"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

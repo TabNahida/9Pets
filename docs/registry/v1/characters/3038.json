@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3038",
+    "slug": "Satsuki",
+    "nameEn": "Satsuki",
+    "nameZh": "五色月",
+    "birthday": "5/1",
+    "thumb": "assets/thumbs/char-3038.webp",
+    "skins": [
+      {
+        "skinId": "303801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "是有一段不为人知的往事，但与此刻无关。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303801/303801_wuseyue.model3.json",
+            "upstreamDir": "live2d/roles/303801_wuseyue",
+            "entryFile": "303801_wuseyue.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303801_wuseyue",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303801/room/303801_wuseyue_room.skel",
+                "localAtlas": "models/spine-chibi/303801/room/303801_wuseyue.atlas",
+                "skelFile": "303801_wuseyue_room.skel",
+                "atlasFile": "303801_wuseyue.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303801/fight/303801_wuseyue_fight.skel",
+                "localAtlas": "models/spine-chibi/303801/fight/303801_wuseyue.atlas",
+                "skelFile": "303801_wuseyue_fight.skel",
+                "atlasFile": "303801_wuseyue.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Satsuki-Default-303801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Satsuki-Default-303801.zip",
+            "bytes": 4450094,
+            "sha256": "835ff9c7a4298adee1a07f30c7fd42bbfcbdd4f38a24ca22a825c34614b7e67f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Satsuki-Default-303801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Satsuki-Default-303801.zip",
+            "bytes": 980588,
+            "sha256": "ede6e4dd25b1b2b842fdaa6f473b03afac64f3d09ea4cb37a02d2ae49f35b046"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Satsuki-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Satsuki-Default.zip",
+            "bytes": 687673,
+            "sha256": "461f3060ca5bfa178dda87d32c559e82d3500f9dba0b2b76cf5d31e778765140"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Satsuki-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Satsuki-Default.zip",
+            "bytes": 1079285,
+            "sha256": "ede814b47181e61bddb5a08d6049a89c63e1317b01336a392a2d6636d7d7631b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303802",
+        "skinSlug": "Reed-Bloom",
+        "skinNameEn": "Reed Bloom",
+        "skinNameZh": "苇中花",
+        "skinDescription": "此刻，她已找到了长居于此的理由。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303802/303802_wuseyue.model3.json",
+            "upstreamDir": "live2d/roles/303802_wuseyue",
+            "entryFile": "303802_wuseyue.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303802_wuseyue",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303802/room/303802_wuseyue_room.skel",
+                "localAtlas": "models/spine-chibi/303802/room/303802_wuseyue.atlas",
+                "skelFile": "303802_wuseyue_room.skel",
+                "atlasFile": "303802_wuseyue.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303802/fight/303802_wuseyue_fight.skel",
+                "localAtlas": "models/spine-chibi/303802/fight/303802_wuseyue.atlas",
+                "skelFile": "303802_wuseyue_fight.skel",
+                "atlasFile": "303802_wuseyue.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Satsuki-Reed-Bloom-303802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Satsuki-Reed-Bloom-303802.zip",
+            "bytes": 4893852,
+            "sha256": "057a2ca295b20f1b8e3a3063f6c607df0b6373795c0c21d63b1331f877c78e17"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Satsuki-Reed-Bloom-303802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Satsuki-Reed-Bloom-303802.zip",
+            "bytes": 875348,
+            "sha256": "1674578917bdfa3d046e4d34bff9e827972aff34552305e38140e9408149de7b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Satsuki-Reed-Bloom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Satsuki-Reed-Bloom.zip",
+            "bytes": 742633,
+            "sha256": "12a8b2f7d5792ac3054de799c5c6c8fb1bbe992139fb76e0b1c27031aca2c4ea"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Satsuki-Reed-Bloom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Satsuki-Reed-Bloom.zip",
+            "bytes": 1166220,
+            "sha256": "c557d518060048617d3ec97387f1d1686886ceed3e5a66524fca5dbe946b9738"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303803",
+        "skinSlug": "Silver-Rose",
+        "skinNameEn": "Silver Rose",
+        "skinNameZh": "银玫瑰",
+        "skinDescription": "她接受了，她在等候。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303803/v1a7_303803_wuseyue.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_303803_wuseyue",
+            "entryFile": "v1a7_303803_wuseyue.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_303803_wsy",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303803/room/303803_wsy_room.skel",
+                "localAtlas": "models/spine-chibi/303803/room/303803_wsy.atlas",
+                "skelFile": "303803_wsy_room.skel",
+                "atlasFile": "303803_wsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303803/fight/303803_wsy_fight.skel",
+                "localAtlas": "models/spine-chibi/303803/fight/303803_wsy.atlas",
+                "skelFile": "303803_wsy_fight.skel",
+                "atlasFile": "303803_wsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Satsuki-Silver-Rose-303803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Satsuki-Silver-Rose-303803.zip",
+            "bytes": 6796744,
+            "sha256": "cc7696e30e65f5037403d441b601651e37ad62b6f9343695b72da1035c0841a1"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Satsuki-Silver-Rose-303803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Satsuki-Silver-Rose-303803.zip",
+            "bytes": 1085319,
+            "sha256": "e26dafc77b881d1c9053eacc1497987216fc275c57e003d7177eafbc65b83327"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Satsuki-Silver-Rose.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Satsuki-Silver-Rose.zip",
+            "bytes": 866747,
+            "sha256": "9275640347ca8927027b87e089cde43cb8d1198b63fd989364d6c33f41c722a7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Satsuki-Silver-Rose.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Satsuki-Silver-Rose.zip",
+            "bytes": 1285793,
+            "sha256": "2dad50eeb9c8e53a18505c2ea1f75e0b1a0d8e1ac4d38f951be1360de04b424a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3125",
+    "slug": "Rubuska",
+    "nameEn": "Rubuska",
+    "nameZh": "野树莓",
+    "birthday": "5/29",
+    "thumb": "assets/thumbs/char-3125.webp",
+    "skins": [
+      {
+        "skinId": "312501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她！就是伟大的野树莓一世！",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312501/v3a1_312501_ysm.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_312501_ysm",
+            "entryFile": "v3a1_312501_ysm.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 11,
+              "Mood": 4,
+              "Talk": 13
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_312501_ysm",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312501/room/312501_ysm_room.skel",
+                "localAtlas": "models/spine-chibi/312501/room/312501_ysm.atlas",
+                "skelFile": "312501_ysm_room.skel",
+                "atlasFile": "312501_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312501/fight/312501_ysm_fight.skel",
+                "localAtlas": "models/spine-chibi/312501/fight/312501_ysm.atlas",
+                "skelFile": "312501_ysm_fight.skel",
+                "atlasFile": "312501_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rubuska-Default-312501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rubuska-Default-312501.zip",
+            "bytes": 6110159,
+            "sha256": "7f9652cfbb22e3b429381cc8e5f154f044ed561e2504a37dbb65c638db6becbb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rubuska-Default-312501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rubuska-Default-312501.zip",
+            "bytes": 1325167,
+            "sha256": "f569ded840803294b2db189fb5644a3e2ed7291bb132ea03db16d9c8d6b19e86"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rubuska-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rubuska-Default.zip",
+            "bytes": 1122667,
+            "sha256": "aa620f3d0a67de4a74713098e2fb1a9052f68a00c0e6bae1b9ef34853ab1b01e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rubuska-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rubuska-Default.zip",
+            "bytes": 1447199,
+            "sha256": "de209fc5cd6c7a03998471998bc3cbda7f6c29bbcccc310f741bff218f4ff312"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312502",
+        "skinSlug": "The-Piper-s-Dream",
+        "skinNameEn": "The Piper's Dream",
+        "skinNameZh": "魔笛手之梦",
+        "skinDescription": "她回味着那个温暖的梦，在日出之前。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312502/v3a1_312502_ysm.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_312502_ysm",
+            "entryFile": "v3a1_312502_ysm.model3.json",
+            "texturesKept": 20,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 12,
+              "Mood": 4,
+              "Talk": 13
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_312502_ysm",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312502/room/312502_ysm_room.skel",
+                "localAtlas": "models/spine-chibi/312502/room/312502_ysm.atlas",
+                "skelFile": "312502_ysm_room.skel",
+                "atlasFile": "312502_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312502/fight/312502_ysm_fight.skel",
+                "localAtlas": "models/spine-chibi/312502/fight/312502_ysm.atlas",
+                "skelFile": "312502_ysm_fight.skel",
+                "atlasFile": "312502_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rubuska-The-Piper-s-Dream-312502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rubuska-The-Piper-s-Dream-312502.zip",
+            "bytes": 8184471,
+            "sha256": "324cd10af4a4ddede751cb93e626bb439490c2b42d35034c9f33338cd0621132"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rubuska-The-Piper-s-Dream-312502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rubuska-The-Piper-s-Dream-312502.zip",
+            "bytes": 1308344,
+            "sha256": "3f996b550b2e65e23f2d92feb7cb8f7839ae4149019039ae5a923e69d05c790e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rubuska-The-Piper-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rubuska-The-Piper-s-Dream.zip",
+            "bytes": 959354,
+            "sha256": "f84433b69de153d4dfd87bdb2527d2e0f5751f850512a8c77d9d0dba3165b2d4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rubuska-The-Piper-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rubuska-The-Piper-s-Dream.zip",
+            "bytes": 1419999,
+            "sha256": "09495077297c4514ce6f010b8b26779032691a6507e6bc3665e7dd6b39a7e778"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312503",
+        "skinSlug": "Song-of-the-Shadow-Dancer",
+        "skinNameEn": "Song of the Shadow Dancer",
+        "skinNameZh": "踏影歌",
+        "skinDescription": "笛声寻古寨，月影踏歌来。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312503/v3a4_312503_ysm.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_312503_ysm",
+            "entryFile": "v3a4_312503_ysm.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 11,
+              "Mood": 2,
+              "Talk": 16
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_312503_ysm",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312503/room/312503_ysm_room.skel",
+                "localAtlas": "models/spine-chibi/312503/room/312503_ysm.atlas",
+                "skelFile": "312503_ysm_room.skel",
+                "atlasFile": "312503_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312503/fight/312503_ysm_fight.skel",
+                "localAtlas": "models/spine-chibi/312503/fight/312503_ysm.atlas",
+                "skelFile": "312503_ysm_fight.skel",
+                "atlasFile": "312503_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rubuska-Song-of-the-Shadow-Dancer-312503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rubuska-Song-of-the-Shadow-Dancer-312503.zip",
+            "bytes": 7424461,
+            "sha256": "e7332b642de9de2b1cbf78d588115edcba77f4492ae7207e3ddbd007c58059cf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rubuska-Song-of-the-Shadow-Dancer-312503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rubuska-Song-of-the-Shadow-Dancer-312503.zip",
+            "bytes": 1833617,
+            "sha256": "121a1a131feb5b4ed58a81be5a16dc349a281a5e02cb503a8fc135256007178d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rubuska-Song-of-the-Shadow-Dancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rubuska-Song-of-the-Shadow-Dancer.zip",
+            "bytes": 996945,
+            "sha256": "a99ea075f8c61d4e0f6aca1fa8729c88d8834922faf9a6dd616a774b32a1712a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rubuska-Song-of-the-Shadow-Dancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rubuska-Song-of-the-Shadow-Dancer.zip",
+            "bytes": 1223664,
+            "sha256": "e376884c3364401740880b98348b9db94cc37108a25ae3f30e39ec12504b8923"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

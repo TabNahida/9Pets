@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3116",
+    "slug": "Hissabeth",
+    "nameEn": "Hissabeth",
+    "nameZh": "冷周六",
+    "birthday": "12/23",
+    "thumb": "assets/thumbs/char-3116.webp",
+    "skins": [
+      {
+        "skinId": "311601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "景象在变换，理论在更迭。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311601/v2a7_311601_lzl.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311601_lzl",
+            "entryFile": "v2a7_311601_lzl.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311601_lzl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311601/room/311601_lzl_room.skel",
+                "localAtlas": "models/spine-chibi/311601/room/311601_lzl.atlas",
+                "skelFile": "311601_lzl_room.skel",
+                "atlasFile": "311601_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311601/fight/311601_lzl_fight.skel",
+                "localAtlas": "models/spine-chibi/311601/fight/311601_lzl.atlas",
+                "skelFile": "311601_lzl_fight.skel",
+                "atlasFile": "311601_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hissabeth-Default-311601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hissabeth-Default-311601.zip",
+            "bytes": 3866648,
+            "sha256": "b77b64144f4ccc2720fdc09925de7139f3478cf1f782b012275d240d03fce94a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hissabeth-Default-311601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hissabeth-Default-311601.zip",
+            "bytes": 1065208,
+            "sha256": "9c3a33b7c1d477346676b628ec82177d7f95f5c2898eca18e8cc59a347dc4e4e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hissabeth-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hissabeth-Default.zip",
+            "bytes": 828566,
+            "sha256": "621d0a14da5a41a25d60b96af51dd0d9c0f1fb72ab42544f69309cd74a74bdf2"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hissabeth-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hissabeth-Default.zip",
+            "bytes": 1131902,
+            "sha256": "20749d6f95db1a9e57e2c77b0ae4f78faf676ad84aa2ae78cc0c2fa737e19f7f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311602",
+        "skinSlug": "Digital-Jungle",
+        "skinNameEn": "Digital Jungle",
+        "skinNameZh": "电子丛林发展史",
+        "skinDescription": "尝尝看，趁今日尚且新鲜。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311602/v2a7_311602_lzl.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311602_lzl",
+            "entryFile": "v2a7_311602_lzl.model3.json",
+            "texturesKept": 22,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311602_lzl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311602/room/311602_lzl_room.skel",
+                "localAtlas": "models/spine-chibi/311602/room/311602_lzl.atlas",
+                "skelFile": "311602_lzl_room.skel",
+                "atlasFile": "311602_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311602/fight/311602_lzl_fight.skel",
+                "localAtlas": "models/spine-chibi/311602/fight/311602_lzl.atlas",
+                "skelFile": "311602_lzl_fight.skel",
+                "atlasFile": "311602_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hissabeth-Digital-Jungle-311602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hissabeth-Digital-Jungle-311602.zip",
+            "bytes": 7331807,
+            "sha256": "810b6294f8c26908892dc74d3e0c4a8807c73f1951fb026e47970b2c04004e45"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hissabeth-Digital-Jungle-311602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hissabeth-Digital-Jungle-311602.zip",
+            "bytes": 1156650,
+            "sha256": "0361e7439bee7b5a044952249f0b0d9060f2489fa3ac080143c06b170a2a87ee"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hissabeth-Digital-Jungle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hissabeth-Digital-Jungle.zip",
+            "bytes": 1027949,
+            "sha256": "a39f08916ded32918995664485d364087ce4fd5fabf3de98f2745ea0c17b695d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hissabeth-Digital-Jungle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hissabeth-Digital-Jungle.zip",
+            "bytes": 1338101,
+            "sha256": "31f5bbca3041484f6271ec10ab0e699dcb9a8207dba10d8d41dc229b27292668"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311603",
+        "skinSlug": "Serpentine-Primavera",
+        "skinNameEn": "Serpentine Primavera",
+        "skinNameZh": "群蛇的春祭",
+        "skinDescription": "即便连那春日本身，也在此处化为磐石。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311603.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311603/s01_311603_lzl.model3.json",
+            "upstreamDir": "live2d/roles/s01_311603_lzl",
+            "entryFile": "s01_311603_lzl.model3.json",
+            "texturesKept": 24,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 6,
+              "Talk": 10
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_311603_lzl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311603/room/311603_lzl_room.skel",
+                "localAtlas": "models/spine-chibi/311603/room/311603_lzl.atlas",
+                "skelFile": "311603_lzl_room.skel",
+                "atlasFile": "311603_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311603/fight/311603_lzl_fight.skel",
+                "localAtlas": "models/spine-chibi/311603/fight/311603_lzl.atlas",
+                "skelFile": "311603_lzl_fight.skel",
+                "atlasFile": "311603_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hissabeth-Serpentine-Primavera-311603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hissabeth-Serpentine-Primavera-311603.zip",
+            "bytes": 9553922,
+            "sha256": "49811ca22e6027f95e617749ec729fd35138a451fcd3cb1f6bcd843512209a98"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hissabeth-Serpentine-Primavera-311603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hissabeth-Serpentine-Primavera-311603.zip",
+            "bytes": 1317797,
+            "sha256": "10448ceb119fc288b022cc95027edbdf3f8518da02434cb9c9a9864210aa5999"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hissabeth-Serpentine-Primavera.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hissabeth-Serpentine-Primavera.zip",
+            "bytes": 1668782,
+            "sha256": "6b43a5d9c83fe2519219ff2c4aebb1afef823f0e78ca20b6f7342336d7d87a56"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hissabeth-Serpentine-Primavera.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hissabeth-Serpentine-Primavera.zip",
+            "bytes": 1630208,
+            "sha256": "52a7050603a4000270c6394011642ad9a97980a66e664f0d5f08eb22a613571f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311604",
+        "skinSlug": "Verses-to-Heaven",
+        "skinNameEn": "Verses to Heaven",
+        "skinNameZh": "巫阳抚彗歌",
+        "skinDescription": "孔盖兮翠旍，登九天兮抚彗星。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311604.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311604/v3a8_311604_lzl.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_311604_lzl",
+            "entryFile": "v3a8_311604_lzl.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 5,
+              "Special": 12,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_311604_lzl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311604/room/311604_lzl_room.skel",
+                "localAtlas": "models/spine-chibi/311604/room/311604_lzl.atlas",
+                "skelFile": "311604_lzl_room.skel",
+                "atlasFile": "311604_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311604/fight/311604_lzl_fight.skel",
+                "localAtlas": "models/spine-chibi/311604/fight/311604_lzl.atlas",
+                "skelFile": "311604_lzl_fight.skel",
+                "atlasFile": "311604_lzl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hissabeth-Verses-to-Heaven-311604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hissabeth-Verses-to-Heaven-311604.zip",
+            "bytes": 11000292,
+            "sha256": "00365fee05691d6989771fe2b99f9ea461f26587748883234af4fc2f83407ea0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hissabeth-Verses-to-Heaven-311604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hissabeth-Verses-to-Heaven-311604.zip",
+            "bytes": 1675202,
+            "sha256": "c580811e3eeb0a4f1106fd2544467b5709a998ecb4e2d49e9099f0a333e2909c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hissabeth-Verses-to-Heaven.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hissabeth-Verses-to-Heaven.zip",
+            "bytes": 2246543,
+            "sha256": "fd94d41c6741ce8ac9b97fa0a39baf3e188159898a1ae1e595f69952d74441b4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hissabeth-Verses-to-Heaven.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hissabeth-Verses-to-Heaven.zip",
+            "bytes": 1634611,
+            "sha256": "d3d73d9d2bc512f317abff1bb58435047acd22b111fc80368c80d9ed262392df"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

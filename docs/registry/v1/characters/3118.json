@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3118",
+    "slug": "Name-Day",
+    "nameEn": "Name Day",
+    "nameZh": "命名日",
+    "birthday": "1/6",
+    "thumb": "assets/thumbs/char-3118.webp",
+    "skins": [
+      {
+        "skinId": "311801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "并非任何人的同时代人。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311801/v2a7_311801_mmr.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311801_mmr",
+            "entryFile": "v2a7_311801_mmr.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 2,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 18,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311801_mmr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311801/room/311801_mmr_room.skel",
+                "localAtlas": "models/spine-chibi/311801/room/311801_mmr.atlas",
+                "skelFile": "311801_mmr_room.skel",
+                "atlasFile": "311801_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311801/fight/311801_mmr_fight.skel",
+                "localAtlas": "models/spine-chibi/311801/fight/311801_mmr.atlas",
+                "skelFile": "311801_mmr_fight.skel",
+                "atlasFile": "311801_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Name-Day-Default-311801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Name-Day-Default-311801.zip",
+            "bytes": 4306668,
+            "sha256": "e1e58aaf84c1fdbe3cd75793982c8cc09ba7a2de3fe2749dda1fcaf289128344"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Name-Day-Default-311801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Name-Day-Default-311801.zip",
+            "bytes": 822524,
+            "sha256": "5bd363dcc308a9460b3cb4bd310ce6d826393de735cf6d32ecf5b0891878724b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Name-Day-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Name-Day-Default.zip",
+            "bytes": 935173,
+            "sha256": "dd9f8247ba3d295de0a95f63594784cbe089c15ca2484e8ae47a4184a3465a59"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Name-Day-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Name-Day-Default.zip",
+            "bytes": 1148974,
+            "sha256": "1aae6848a7fa78eece3f2c83a9f2023cd89d8095216fbcf99660501aaa74dc13"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=18",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311802",
+        "skinSlug": "Before-the-Light-Fades",
+        "skinNameEn": "Before the Light Fades",
+        "skinNameZh": "趁光线消融前",
+        "skinDescription": "沿刀锋流淌，偶尔燃烧，适时熄灭。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311802/v2a7_311802_mmr.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311802_mmr",
+            "entryFile": "v2a7_311802_mmr.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311802_mmr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311802/room/311802_mmr_room.skel",
+                "localAtlas": "models/spine-chibi/311802/room/311802_mmr.atlas",
+                "skelFile": "311802_mmr_room.skel",
+                "atlasFile": "311802_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311802/fight/311802_mmr_fight.skel",
+                "localAtlas": "models/spine-chibi/311802/fight/311802_mmr.atlas",
+                "skelFile": "311802_mmr_fight.skel",
+                "atlasFile": "311802_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Name-Day-Before-the-Light-Fades-311802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Name-Day-Before-the-Light-Fades-311802.zip",
+            "bytes": 5249643,
+            "sha256": "0745d8f0fe91b5877b4ad6b47b98c4dc47c3315a10d448a854056578052f7621"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Name-Day-Before-the-Light-Fades-311802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Name-Day-Before-the-Light-Fades-311802.zip",
+            "bytes": 928984,
+            "sha256": "aaaedb9c5c1340bcc507d0eef865b70ba5788c6311c46ad0819a3e6419bfdad1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Name-Day-Before-the-Light-Fades.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Name-Day-Before-the-Light-Fades.zip",
+            "bytes": 1005491,
+            "sha256": "f053c2b3a9eedca8f21da179afe95d60494da97b89204d63268d4bf596eb204b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Name-Day-Before-the-Light-Fades.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Name-Day-Before-the-Light-Fades.zip",
+            "bytes": 1164944,
+            "sha256": "e8fb17e034afd073786197f636f84d1054f936383b81edb6a20326aa8b716db3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311803",
+        "skinSlug": "The-Deathless-Quiet",
+        "skinNameEn": "The Deathless Quiet",
+        "skinNameZh": "永恒的沉默",
+        "skinDescription": "在广袤的寂静中，凡人得赐爱与相认的权力。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311803/v3a7_311803_mmr.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_311803_mmr",
+            "entryFile": "v3a7_311803_mmr.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_311803_mmr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311803/room/311803_mmr_room.skel",
+                "localAtlas": "models/spine-chibi/311803/room/311803_mmr.atlas",
+                "skelFile": "311803_mmr_room.skel",
+                "atlasFile": "311803_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311803/fight/311803_mmr_fight.skel",
+                "localAtlas": "models/spine-chibi/311803/fight/311803_mmr.atlas",
+                "skelFile": "311803_mmr_fight.skel",
+                "atlasFile": "311803_mmr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Name-Day-The-Deathless-Quiet-311803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Name-Day-The-Deathless-Quiet-311803.zip",
+            "bytes": 5816001,
+            "sha256": "96abbc48939f7a77fc9b504d3048ad8b855600491134a630acfa04881dc0ddcf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Name-Day-The-Deathless-Quiet-311803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Name-Day-The-Deathless-Quiet-311803.zip",
+            "bytes": 782570,
+            "sha256": "4b4c6a44b8834ebde1d8bc7d745956487ddc75940821e18f4a7be80c71a5e122"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Name-Day-The-Deathless-Quiet.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Name-Day-The-Deathless-Quiet.zip",
+            "bytes": 878419,
+            "sha256": "d0ee8490cf6be5399394ec701e794cb2bb1ebdfe176c779554630fdfc913f9c4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Name-Day-The-Deathless-Quiet.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Name-Day-The-Deathless-Quiet.zip",
+            "bytes": 1000668,
+            "sha256": "41a4bc43a2e95852c5e0135af1c0db1e69ccd093974ee1081b5d3df161f13f6e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

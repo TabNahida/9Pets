@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3016",
+    "slug": "Baby-Blue",
+    "nameEn": "Baby Blue",
+    "nameZh": "婴儿蓝",
+    "birthday": "3/14",
+    "thumb": "assets/thumbs/char-3016.webp",
+    "skins": [
+      {
+        "skinId": "301601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她还没准备好醒过来……至少现在没有。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301601/standing/301601_yingerlan_p.skel",
+            "localAtlas": "models/spine-standing/301601/standing/301601_yingerlan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301601_yingerlan_p",
+            "skelFile": "301601_yingerlan_p.skel",
+            "atlasFile": "301601_yingerlan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301601_yingerlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301601/room/301601_yingerlan_room.skel",
+                "localAtlas": "models/spine-chibi/301601/room/301601_yingerlan.atlas",
+                "skelFile": "301601_yingerlan_room.skel",
+                "atlasFile": "301601_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301601/fight/301601_yingerlan_fight.skel",
+                "localAtlas": "models/spine-chibi/301601/fight/301601_yingerlan.atlas",
+                "skelFile": "301601_yingerlan_fight.skel",
+                "atlasFile": "301601_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Baby-Blue-Default-301601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Baby-Blue-Default-301601.zip",
+            "bytes": 2558525,
+            "sha256": "d47108deb9af4160203baaba72cd8893180801197cb4a545acfdd7b0a27d47f2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Baby-Blue-Default-301601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Baby-Blue-Default-301601.zip",
+            "bytes": 1263948,
+            "sha256": "b46a20db9118bc2123ba37cb86a22fc9c103cd2acf0806196ce5712ab92e149b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Baby-Blue-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Baby-Blue-Default.zip",
+            "bytes": 1230700,
+            "sha256": "14274f14a8d2025157c8fa47439d55bbb39f1b8e5602c90277614d9b8dc82cb5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301602",
+        "skinSlug": "The-New-Red-Queen",
+        "skinNameEn": "The New \"Red Queen\"",
+        "skinNameZh": "新“红皇后”",
+        "skinDescription": "她既不是红色的，更不是皇后，但没关系，一点关系都没有。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301602/standing/301602_yingerlan_p.skel",
+            "localAtlas": "models/spine-standing/301602/standing/301602_yingerlan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301602_yingerlan_p",
+            "skelFile": "301602_yingerlan_p.skel",
+            "atlasFile": "301602_yingerlan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301602_yingerlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301602/room/301602_yingerlan_room.skel",
+                "localAtlas": "models/spine-chibi/301602/room/301602_yingerlan.atlas",
+                "skelFile": "301602_yingerlan_room.skel",
+                "atlasFile": "301602_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301602/fight/301602_yingerlan_fight.skel",
+                "localAtlas": "models/spine-chibi/301602/fight/301602_yingerlan.atlas",
+                "skelFile": "301602_yingerlan_fight.skel",
+                "atlasFile": "301602_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Baby-Blue-The-New-Red-Queen-301602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Baby-Blue-The-New-Red-Queen-301602.zip",
+            "bytes": 2390669,
+            "sha256": "429fd042bc42b8f1f4f488024645d9bfee05a12259098605451b5c4a15dcdbef"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Baby-Blue-The-New-Red-Queen-301602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Baby-Blue-The-New-Red-Queen-301602.zip",
+            "bytes": 1436885,
+            "sha256": "37c8d7dea2b522ea7c8c23099cb27e1d44d4bf8865348701dcb339490fda4d95"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Baby-Blue-The-New-Red-Queen.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Baby-Blue-The-New-Red-Queen.zip",
+            "bytes": 1692295,
+            "sha256": "89ad1e994cb26616d6e02184a1dcb815cb5441a0f3f1f42aca80214f4c6f6ef9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301603",
+        "skinSlug": "On-the-Sparrow-Hills",
+        "skinNameEn": "On the Sparrow Hills",
+        "skinNameZh": "于麻雀山上",
+        "skinDescription": "瞧，我们太阳底下最整洁、最美丽的花园。别的孩子的仙境。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301603.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301603/standing/301603_yingerlan_p.skel",
+            "localAtlas": "models/spine-standing/301603/standing/301603_yingerlan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a8_301603_yingerlan_p",
+            "skelFile": "301603_yingerlan_p.skel",
+            "atlasFile": "301603_yingerlan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_301603_yingerlan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301603/room/301603_yingerlan_room.skel",
+                "localAtlas": "models/spine-chibi/301603/room/301603_yingerlan.atlas",
+                "skelFile": "301603_yingerlan_room.skel",
+                "atlasFile": "301603_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301603/fight/301603_yingerlan_fight.skel",
+                "localAtlas": "models/spine-chibi/301603/fight/301603_yingerlan.atlas",
+                "skelFile": "301603_yingerlan_fight.skel",
+                "atlasFile": "301603_yingerlan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Baby-Blue-On-the-Sparrow-Hills-301603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Baby-Blue-On-the-Sparrow-Hills-301603.zip",
+            "bytes": 1945291,
+            "sha256": "c7c96fd56b3049e14a0c4d46ce1a053802baa313dbeeb84c47782d9fa3bb6f3d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Baby-Blue-On-the-Sparrow-Hills-301603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Baby-Blue-On-the-Sparrow-Hills-301603.zip",
+            "bytes": 1440500,
+            "sha256": "55a53d3ad11902609913c8e07421c7e6b32f832622b066b51e2b263d656e6664"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Baby-Blue-On-the-Sparrow-Hills.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Baby-Blue-On-the-Sparrow-Hills.zip",
+            "bytes": 1602279,
+            "sha256": "eac8bf720f89938c803464c8c2bbe7557f9bcb263785aeb4cd3cb09ccbfc5e20"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

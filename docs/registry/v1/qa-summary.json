@@ -1,0 +1,17 @@
+{
+  "totalSkins": 436,
+  "grades": {
+    "A": 423,
+    "B": 13,
+    "C": 0,
+    "FAIL": 0
+  },
+  "standingTypes": {
+    "live2d": 319,
+    "spine": 114,
+    "none": 3
+  },
+  "chibiCount": 436,
+  "warningSkins": 10,
+  "errorSkins": 0
+}

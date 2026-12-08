@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3141",
+    "slug": "Paper-Heron",
+    "nameEn": "Paper Heron",
+    "nameZh": "鹭鸶剪",
+    "birthday": "8/15",
+    "thumb": "assets/thumbs/char-3141.webp",
+    "skins": [
+      {
+        "skinId": "314101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "光阴荏苒之后，她还认得自己。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314101/v3a4_314101_lsj.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_314101_lsj",
+            "entryFile": "v3a4_314101_lsj.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 16,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_314101_lsj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314101/room/314101_lsj_room.skel",
+                "localAtlas": "models/spine-chibi/314101/room/314101_lsj.atlas",
+                "skelFile": "314101_lsj_room.skel",
+                "atlasFile": "314101_lsj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314101/fight/314101_lsj_fight.skel",
+                "localAtlas": "models/spine-chibi/314101/fight/314101_lsj.atlas",
+                "skelFile": "314101_lsj_fight.skel",
+                "atlasFile": "314101_lsj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Paper-Heron-Default-314101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Paper-Heron-Default-314101.zip",
+            "bytes": 7852621,
+            "sha256": "8d46fdd41bead38b1e437df827e13b20ba6f6e363140e2edb5be6efb707099ff"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Paper-Heron-Default-314101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Paper-Heron-Default-314101.zip",
+            "bytes": 2447879,
+            "sha256": "723c372ad35b545f9caf8d0b99fe96c6dc530e768e3040936867aceda2e6a94b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Paper-Heron-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Paper-Heron-Default.zip",
+            "bytes": 938418,
+            "sha256": "652bfad57e203bc2fbea79a145b8680539c6fdff160ff5446012bcf63a206458"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Paper-Heron-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Paper-Heron-Default.zip",
+            "bytes": 1343182,
+            "sha256": "04607d0c553d079f9dd91fe7ccb13fe84279ae846b05f674465ed4476f961cfa"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314102",
+        "skinSlug": "Downstream-of-Letting-Go",
+        "skinNameEn": "Downstream of Letting Go",
+        "skinNameZh": "新花故吾",
+        "skinDescription": "万家灯火，鱼龙漫天，而她亦有小舟一叶。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314102/v3a4_314102_lsj.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_314102_lsj",
+            "entryFile": "v3a4_314102_lsj.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 20,
+              "Mood": 12,
+              "Talk": 1
+            },
+            "motionsTotal": 40,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_314102_lsj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314102/room/314102_lsj_room.skel",
+                "localAtlas": "models/spine-chibi/314102/room/314102_lsj.atlas",
+                "skelFile": "314102_lsj_room.skel",
+                "atlasFile": "314102_lsj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314102/fight/314102_lsj_fight.skel",
+                "localAtlas": "models/spine-chibi/314102/fight/314102_lsj.atlas",
+                "skelFile": "314102_lsj_fight.skel",
+                "atlasFile": "314102_lsj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Paper-Heron-Downstream-of-Letting-Go-314102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Paper-Heron-Downstream-of-Letting-Go-314102.zip",
+            "bytes": 8385197,
+            "sha256": "50e369812a437d5e29ad8e0d8570df35b15a16290226d802dbdd71662d5cbe73"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Paper-Heron-Downstream-of-Letting-Go-314102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Paper-Heron-Downstream-of-Letting-Go-314102.zip",
+            "bytes": 2662144,
+            "sha256": "6ae3ddc5e937aee431546f7e90d343e318b215c54a179da9356bd2ab93b21065"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Paper-Heron-Downstream-of-Letting-Go.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Paper-Heron-Downstream-of-Letting-Go.zip",
+            "bytes": 1064818,
+            "sha256": "20790990e3d312d75d31345a7cac162be45183d7ed7ba59956bace84f0f508f9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Paper-Heron-Downstream-of-Letting-Go.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Paper-Heron-Downstream-of-Letting-Go.zip",
+            "bytes": 1310233,
+            "sha256": "c21d06f46633a132509bd7b51170c3be8bd9fb8638e1f0516a8a5bef32806fdc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=40",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3114",
+    "slug": "Recoleta",
+    "nameEn": "Recoleta",
+    "nameZh": "虚构集",
+    "birthday": "7/15",
+    "thumb": "assets/thumbs/char-3114.webp",
+    "skins": [
+      {
+        "skinId": "311401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "游荡在过去的故事。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311401/v2a6_311401_xgj.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_311401_xgj",
+            "entryFile": "v2a6_311401_xgj.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 7,
+              "Talk": 5
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_311401_xgj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311401/room/311401_xgj_room.skel",
+                "localAtlas": "models/spine-chibi/311401/room/311401_xgj.atlas",
+                "skelFile": "311401_xgj_room.skel",
+                "atlasFile": "311401_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311401/fight/311401_xgj_fight.skel",
+                "localAtlas": "models/spine-chibi/311401/fight/311401_xgj.atlas",
+                "skelFile": "311401_xgj_fight.skel",
+                "atlasFile": "311401_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Recoleta-Default-311401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Recoleta-Default-311401.zip",
+            "bytes": 6306068,
+            "sha256": "ca0b9f13dcb58cb97d52da01eb789a36e7233699549cb4ee9000add00c65fe1e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Recoleta-Default-311401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Recoleta-Default-311401.zip",
+            "bytes": 1337755,
+            "sha256": "8bc13097105e112fd5349bd90e9998f8bcecca2610257cd1e5d9ef4877488fed"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Recoleta-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Recoleta-Default.zip",
+            "bytes": 937177,
+            "sha256": "7f31140de779545a6fbde6829a67f782033ba7ce10b4ae5171cb9536596cdc74"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Recoleta-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Recoleta-Default.zip",
+            "bytes": 1080430,
+            "sha256": "419c58f5c24de0d725fff943d9dec38c02e80551ec6e265f58a0ff708f1aa269"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311402",
+        "skinSlug": "Foreword",
+        "skinNameEn": "Foreword",
+        "skinNameZh": "卷首语",
+        "skinDescription": "题写在卷首的结局。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311402/v2a6_311402_xgj.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_311402_xgj",
+            "entryFile": "v2a6_311402_xgj.model3.json",
+            "texturesKept": 27,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 13,
+              "Mood": 7,
+              "Talk": 5
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_311402_xgj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311402/room/311402_xgj_room.skel",
+                "localAtlas": "models/spine-chibi/311402/room/311402_xgj.atlas",
+                "skelFile": "311402_xgj_room.skel",
+                "atlasFile": "311402_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311402/fight/311402_xgj_fight.skel",
+                "localAtlas": "models/spine-chibi/311402/fight/311402_xgj.atlas",
+                "skelFile": "311402_xgj_fight.skel",
+                "atlasFile": "311402_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Recoleta-Foreword-311402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Recoleta-Foreword-311402.zip",
+            "bytes": 7880165,
+            "sha256": "7b7d8a6a8e510f97716df51ac1c440ab78ac86ec3161d1042f8b7c615a318d47"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Recoleta-Foreword-311402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Recoleta-Foreword-311402.zip",
+            "bytes": 1397310,
+            "sha256": "b4df1c0ff0a57ce8bbdd98f8f92b75e607fa4a1ab4de7f705ee1f523315ad853"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Recoleta-Foreword.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Recoleta-Foreword.zip",
+            "bytes": 1203497,
+            "sha256": "a13feb20f4330de3773a8f518a1622936247f98167dfb2ddd6dacbdded2d0522"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Recoleta-Foreword.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Recoleta-Foreword.zip",
+            "bytes": 1289312,
+            "sha256": "ebfab079b2de827af5b7908d7f6f2f40d9610966268458254a5b90bf2d44850d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311403",
+        "skinSlug": "The-Knight-of-La-Mancha",
+        "skinNameEn": "The Knight of La Mancha",
+        "skinNameZh": "拉曼却幻想",
+        "skinDescription": "在理想的起点、创作的起点，和通向胜利的起点！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311403/v2a8_311403_xgj.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_311403_xgj",
+            "entryFile": "v2a8_311403_xgj.model3.json",
+            "texturesKept": 31,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 8,
+              "Mood": 8,
+              "Talk": 9
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_311403_xgj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311403/room/311403_xgj_room.skel",
+                "localAtlas": "models/spine-chibi/311403/room/311403_xgj.atlas",
+                "skelFile": "311403_xgj_room.skel",
+                "atlasFile": "311403_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311403/fight/311403_xgj_fight.skel",
+                "localAtlas": "models/spine-chibi/311403/fight/311403_xgj.atlas",
+                "skelFile": "311403_xgj_fight.skel",
+                "atlasFile": "311403_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Recoleta-The-Knight-of-La-Mancha-311403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Recoleta-The-Knight-of-La-Mancha-311403.zip",
+            "bytes": 10482622,
+            "sha256": "26f02f244a572d67cdfd7f5775e137c4c3daf731c902acd83f61a4ee77ec9301"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Recoleta-The-Knight-of-La-Mancha-311403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Recoleta-The-Knight-of-La-Mancha-311403.zip",
+            "bytes": 1516866,
+            "sha256": "5c5e14a14aa9095f2e3de69f810bd399a3622aadad7246949aa77220ca0805f8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Recoleta-The-Knight-of-La-Mancha.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Recoleta-The-Knight-of-La-Mancha.zip",
+            "bytes": 1163067,
+            "sha256": "3caf7ec49b8ac550177454d061ba8f2fe7812ce1e0d6e6cdd46c150185f2852f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Recoleta-The-Knight-of-La-Mancha.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Recoleta-The-Knight-of-La-Mancha.zip",
+            "bytes": 1050371,
+            "sha256": "b9f2dc1c9ccbe02e6400cf05d4965529d36357f74d316f07e4abe7f490a73dbd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311404",
+        "skinSlug": "The-Weight-of-Words",
+        "skinNameEn": "The Weight of Words",
+        "skinNameZh": "文字，自始至终",
+        "skinDescription": "作品并非完成于作者搁笔的一刻，而是完成于翻开书页的瞬间。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311404.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311404/v3a6_311404_xgj.model3.json",
+            "upstreamDir": "live2d/roles/v3a6_311404_xgj",
+            "entryFile": "v3a6_311404_xgj.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 7,
+              "Talk": 10
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a6_311404_xgj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311404/room/311404_xgj_room.skel",
+                "localAtlas": "models/spine-chibi/311404/room/311404_xgj.atlas",
+                "skelFile": "311404_xgj_room.skel",
+                "atlasFile": "311404_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311404/fight/311404_xgj_fight.skel",
+                "localAtlas": "models/spine-chibi/311404/fight/311404_xgj.atlas",
+                "skelFile": "311404_xgj_fight.skel",
+                "atlasFile": "311404_xgj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Recoleta-The-Weight-of-Words-311404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Recoleta-The-Weight-of-Words-311404.zip",
+            "bytes": 8177961,
+            "sha256": "f9fb6dfea9ddf0c6531b07950200ae8f76a13cd8ad9815916df5976db5d3e1b7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Recoleta-The-Weight-of-Words-311404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Recoleta-The-Weight-of-Words-311404.zip",
+            "bytes": 1694762,
+            "sha256": "7d287f0b6220fa75290107e0945e1ea7320121ec7c34b5fb8a211fdae5d59332"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Recoleta-The-Weight-of-Words.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Recoleta-The-Weight-of-Words.zip",
+            "bytes": 1296553,
+            "sha256": "90442a9b76ca849d190bcbca32b9e3e23fc444e3808523e1a3a9a0b4f4b415fe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Recoleta-The-Weight-of-Words.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Recoleta-The-Weight-of-Words.zip",
+            "bytes": 1356585,
+            "sha256": "909008d620e679542903a6731a1d36833463d4548102368574b61687781030b5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

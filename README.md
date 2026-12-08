@@ -1,112 +1,55 @@
 # 9Pets
 
-Fan-made Codex pet packages for Reverse: 1999 characters.
+Standardized **Reverse: 1999** Live2D Cubism & Spine character model extraction, sanitization, and multi-software distribution hub.
 
-The generated GitHub Pages site lives in `docs/`. Each downloadable package uses the
-`9Pets-Character-Name-Skin-Name.zip` naming rule, with original/default skins
-using `Default`, and contains a Codex-compatible `pet.json` plus
-`spritesheet.webp`.
+- **Pure HTML + Vanilla ES Modules JS + CSS** website in `docs/` (zero TypeScript, zero Vite, zero frontend build step)
+- **Live 60fps WebGL Preview Workbench** for Live2D Cubism 3/4, Standing Spine (`rolesstory/rolesprefab/*_p`), and Chibi Spine (`room` & `fight`)
+- **Multi-software model packages** published on **GitHub Releases** (`assets-live2d-v2`, `assets-spine-v2`, `assets-codex-v2`)
+- **Open static Registry v1 JSON API** (`docs/registry/v1/index.json` + `docs/registry/v1/characters/<charId>.json`) for third-party desktop pets and tools
 
-The catalog page uses lightweight static previews for scroll performance. Full
-spritesheet animation is loaded only on per-character detail pages such as
-`docs/pet.html?id=9pets-avgust-default`.
+## Coverage (v2)
 
-## Build
+- **142** characters / **436** skins (synced with latest `myssal/Reverse-1999-CN-Asset`)
+- **319** sanitized Live2D Cubism 3 models (index-safe bloom & missing-texture replacement, repaired `motion3.json` metadata, registered `Expressions`, semantic `Idle / TapBody / Special / Mood / Talk` motion groups, `HitAreas`)
+- **110** Standing Spine models (recovering early non-Live2D characters such as A Knight, Bkornblume, Baby Blue, Balloon Party, APPLe, etc.)
+- **435** Chibi Spine models cleanly split into `room/` (recommended for desktop pets) and `fight/` with explicit Spine runtime version tags
+- **615** Codex Pet packages staged for Releases
 
-```powershell
-python tools/build_pets_site.py
-```
-
-If a local Reverse-1999-CN-Asset checkout contains Live2D Cubism model folders,
-the builder captures real motion frames and composes them into Codex pet atlases.
-By default, reusable game assets live inside this repository:
-
-- `assets/source-cache/Reverse-1999-CN-Asset/`
-- `.deps/live2d-render/`
-- `assets/rendered-frames/`
-
-Set these paths only when your cache differs from the defaults:
+## Commands
 
 ```powershell
-$env:REVERSE_1999_ASSET_DIR = ".\assets\source-cache\Reverse-1999-CN-Asset"
-$env:LIVE2D_RENDER_DEPS = ".\.deps\live2d-render"
-$env:LIVE2D_CUBISM_CORE = ".\.deps\live2d-render\live2dcubismcore.min.js"
-python tools\build_pets_site.py
+# 1. Sync latest upstream Reverse-1999-CN-Asset mappings & missing models
+python -m pipeline sync --include-singlebg
+
+# 2. Prepare local browser WebGL runtimes under docs/vendor/ (one-time)
+python -m pipeline vendor
+
+# 3. Sanitize models, grade QA, build Release ZIPs & generate docs/registry/v1/
+python -m pipeline build
+
+# 4. Run local preview server (serves docs/ and mounts dist/canonical/ at /models/)
+python -m pipeline serve
+
+# 5. Run unit tests & end-to-end Playwright WebGL smoke test
+python -m pytest tests/test_v2_pipeline.py
+python tools/smoke_v2_site.py
+
+# 6. Upload packaged ZIPs to GitHub Releases (dry-run first)
+python -m pipeline release --dry-run
+python -m pipeline release
 ```
 
-`tools/render_live2d_frames.mjs` expects temporary Node dependencies in
-`LIVE2D_RENDER_DEPS` (`live2d-renderer`, `playwright@1.55.0`, `esbuild`, and
-`path-browserify`) plus the official Live2D Cubism Core runtime. Set
-`NINEPETS_RENDER_LIVE2D=0` to force the static official-art fallback.
+## Directory Layout
 
-The build reads `data/characters.json` and writes:
+- `pipeline/` — Modular Python pipeline (`sync/`, `sanitize/`, `exporters/`, `qa/`, `registry/`, `vendor.py`, `server.py`, `release.py`)
+- `docs/` — Zero-build pure HTML/CSS/JS site (`index.html`, `character.html`, `guides.html`, `css/site.css`, `js/*.js`, `vendor/`, `registry/v1/`, `assets/thumbs/`)
+- `dist/` *(gitignored)* — Sanitized canonical models (`dist/canonical/`) and QA reports (`dist/qa/`)
+- `release-assets/` *(gitignored)* — Deterministic ZIP archives grouped by GitHub Release tag
+- `assets/source-cache/Reverse-1999-CN-Asset/` — Local mirror of upstream game assets
 
-- `pets/9Pets-*/pet.json`
-- `pets/9Pets-*/spritesheet.webp`
-- `docs/data/pets.json`
-- `docs/assets/source/*.png`
-- `docs/assets/spritesheets/*.webp`
-- `docs/downloads/9Pets-*.zip`
+## Sources & Notice
 
-## Verify
+- Upstream asset dump: https://github.com/myssal/Reverse-1999-CN-Asset
+- Official site: https://re.bluepoch.com/home/
 
-```powershell
-python tools\verify_build.py
-python tools\smoke_site.py
-```
-
-The smoke test checks the catalog, mobile layout, direct `file://` loading, and
-an interactive character detail page.
-
-## Audit
-
-Use `PET_AUDIT_TODO.md` as the durable checklist for the original normal/cute
-re-audit. Use `PET_SKIN_BUILD_TODO.md` for the skin-level build queue covering
-default, insight, and extra skins. Each character or skin row is accepted only
-after source QA, naming verification, visual QA, verification scripts, and a
-commit.
-
-Non-default skins must be packaged separately:
-
-- normal skin: `9Pets-Character-Skin-Name`
-- cute skin: `9Pets-Cute-Character-Skin-Name`
-- default/original skin: `9Pets-Character-Default` and `9Pets-Cute-Character-Default`
-
-Non-default cute skins must have an audited chibi Spine render profile before
-they can be marked complete; the builder refuses those packages until that
-profile exists.
-
-The helper script can rebuild one character, run structural QA, update the TODO,
-and commit the result after visual QA has been accepted:
-
-```powershell
-python tools\rebuild_one_pet.py "Kiperina" --visual-qa-pass --commit
-```
-
-## Sources
-
-- Bluepoch official home: https://re.bluepoch.com/home/
-- Huiji Wiki target source: https://res1999.huijiwiki.com/wiki/
-- Reverse-1999-CN-Asset dump: https://github.com/myssal/Reverse-1999-CN-Asset
-
-## Asset Use Notice
-
-This is a fan-made, non-commercial archive. Reverse: 1999 names and official
-website artwork belong to Bluepoch and their respective rightsholders. The site
-uses selected publicly exposed assets from the Bluepoch official home page for
-visual framing, including the logo, home page panels, character thumbnails, and
-the launch-site role artwork available from `character.js`.
-
-Huiji returned automated 403 responses to direct script downloads in this build
-environment. Character packages are built from official game assets mirrored in
-`myssal/Reverse-1999-CN-Asset`, using Live2D Cubism motion capture when a usable
-`.model3.json` folder is present in the local cache. When Cubism is unavailable,
-the builder selects the cleanest official dump artwork candidate it can find.
-Package metadata records the mapped Spine and Live2D asset paths, the selected
-skin, birthday when available, and whether Live2D rendering was used. All
-generated packages in this repository are marked `official-sourced`; future
-community uploads should use a separate non-official source category.
-
-`docs/data/pets-data.js` mirrors `docs/data/pets.json` so the catalog also works
-when `docs/index.html` is opened directly from disk. GitHub Pages can use either
-data file.
+This is a fan-made, non-commercial archive. Reverse: 1999 characters, names, and assets belong to Bluepoch and their respective rightsholders.

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3123",
+    "slug": "Ezio-Auditore",
+    "nameEn": "Ezio Auditore",
+    "nameZh": "艾吉奥·奥迪托雷",
+    "birthday": "6/24",
+    "thumb": "assets/thumbs/char-3123.webp",
+    "skins": [
+      {
+        "skinId": "312301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "出于家族，出于痛苦的复仇。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312301/s01_312301_aja.model3.json",
+            "upstreamDir": "live2d/roles/s01_312301_aja",
+            "entryFile": "s01_312301_aja.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312301_ajaadtl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312301/room/312301_ajaadtl_room.skel",
+                "localAtlas": "models/spine-chibi/312301/room/312301_ajaadtl.atlas",
+                "skelFile": "312301_ajaadtl_room.skel",
+                "atlasFile": "312301_ajaadtl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312301/fight/312301_ajaadtl_fight.skel",
+                "localAtlas": "models/spine-chibi/312301/fight/312301_ajaadtl.atlas",
+                "skelFile": "312301_ajaadtl_fight.skel",
+                "atlasFile": "312301_ajaadtl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ezio-Auditore-Default-312301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ezio-Auditore-Default-312301.zip",
+            "bytes": 5422549,
+            "sha256": "bc8ca4e2081d793c030c715f44526df7a4834415cc6c8a6b4a75b5e7459afd78"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ezio-Auditore-Default-312301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ezio-Auditore-Default-312301.zip",
+            "bytes": 2132064,
+            "sha256": "5005abaa24899b14924c242b84d0bdf9f92f06c585ea70b63bed4d1597546578"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ezio-Auditore-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ezio-Auditore-Default.zip",
+            "bytes": 1307294,
+            "sha256": "422e5eb1b610dcf217c9765dad01292eca9d2cfd4c981281758825ee8e980f34"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ezio-Auditore-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ezio-Auditore-Default.zip",
+            "bytes": 1019592,
+            "sha256": "4ab8b6a278f944c7bc5b96aa78fd72b2254a4716aa2476dee6d4f4b12eef8129"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312302",
+        "skinSlug": "Leap-of-Faith",
+        "skinNameEn": "Leap of Faith",
+        "skinNameZh": "信仰，于此跃下",
+        "skinDescription": "出于继承，出于真正的自由。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312302/s01_312302_aja.model3.json",
+            "upstreamDir": "live2d/roles/s01_312302_aja",
+            "entryFile": "s01_312302_aja.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312302_ajaadtl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312302/room/312302_ajaadtl_room.skel",
+                "localAtlas": "models/spine-chibi/312302/room/312302_ajaadtl.atlas",
+                "skelFile": "312302_ajaadtl_room.skel",
+                "atlasFile": "312302_ajaadtl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312302/fight/312302_ajaadtl_fight.skel",
+                "localAtlas": "models/spine-chibi/312302/fight/312302_ajaadtl.atlas",
+                "skelFile": "312302_ajaadtl_fight.skel",
+                "atlasFile": "312302_ajaadtl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ezio-Auditore-Leap-of-Faith-312302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ezio-Auditore-Leap-of-Faith-312302.zip",
+            "bytes": 6308400,
+            "sha256": "d62ebb4ff7954b932918af9a682b1b214d1ec136cc7c3f9e7d5ed29b3eb02de9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ezio-Auditore-Leap-of-Faith-312302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ezio-Auditore-Leap-of-Faith-312302.zip",
+            "bytes": 2216382,
+            "sha256": "24ee54534e865f9d4ec8f88718692db57b7038998b4d31efd2f03ec072229b1e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ezio-Auditore-Leap-of-Faith.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ezio-Auditore-Leap-of-Faith.zip",
+            "bytes": 1352033,
+            "sha256": "148fe84ef8e3984f608233a5fa449c1b01e7cae88bc51ecb8817e57359445a49"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ezio-Auditore-Leap-of-Faith.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ezio-Auditore-Leap-of-Faith.zip",
+            "bytes": 1063060,
+            "sha256": "d5aa8d069644a465392e34758ac7ff837136b10de0352bc271f5fa61d5472823"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

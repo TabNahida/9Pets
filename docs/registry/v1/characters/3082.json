@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3082",
+    "slug": "char-3082",
+    "nameEn": "Енисей",
+    "nameZh": "小叶尼塞",
+    "birthday": "3/4",
+    "thumb": "assets/thumbs/char-3082.webp",
+    "skins": [
+      {
+        "skinId": "308201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "宁静之地的夜晚，她习惯于裹紧大衣与肩披，好让身躯暖些，再暖些。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308201/v1a6_308201_xiaoyenisai.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308201_xiaoyenisai",
+            "entryFile": "v1a6_308201_xiaoyenisai.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308201_xyns",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308201/room/308201_xyns_room.skel",
+                "localAtlas": "models/spine-chibi/308201/room/308201_xyns.atlas",
+                "skelFile": "308201_xyns_room.skel",
+                "atlasFile": "308201_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308201/fight/308201_xyns_fight.skel",
+                "localAtlas": "models/spine-chibi/308201/fight/308201_xyns.atlas",
+                "skelFile": "308201_xyns_fight.skel",
+                "atlasFile": "308201_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3082-Default-308201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3082-Default-308201.zip",
+            "bytes": 4762662,
+            "sha256": "a62ace21f4703d81c130288fffc2520d14ddcef014ccac2eed7877ef426955bd"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3082-Default-308201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-Default-308201.zip",
+            "bytes": 542295,
+            "sha256": "dfc5fd481cfa61a56419f767ea8dea9ae077afe5dcbbdc549ab1af29326086f2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308202",
+        "skinSlug": "In-the-Same-River",
+        "skinNameEn": "In the Same River",
+        "skinNameZh": "在同一条河中",
+        "skinDescription": "但水流的话语总是呢喃着晃荡——“请贴近些，再近些吧”。直至将寒冷也忘却。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308202/v1a6_308202_xiaoyenisai.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308202_xiaoyenisai",
+            "entryFile": "v1a6_308202_xiaoyenisai.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 0,
+            "missingReplaced": 1,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308202_xyns",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308202/room/308202_xyns_room.skel",
+                "localAtlas": "models/spine-chibi/308202/room/308202_xyns.atlas",
+                "skelFile": "308202_xyns_room.skel",
+                "atlasFile": "308202_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308202/fight/308202_xyns_fight.skel",
+                "localAtlas": "models/spine-chibi/308202/fight/308202_xyns.atlas",
+                "skelFile": "308202_xyns_fight.skel",
+                "atlasFile": "308202_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3082-In-the-Same-River-308202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3082-In-the-Same-River-308202.zip",
+            "bytes": 7042850,
+            "sha256": "346b388e85f318a12795606d14f1bbdf3a21ba89fa9c582f1936f85d4b34e1b9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3082-In-the-Same-River-308202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-In-the-Same-River-308202.zip",
+            "bytes": 606447,
+            "sha256": "f35cce00c0a20d0f6848567ea0942f14b433fd927b460d804917d8750be8bbd7"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:missing_tex_replaced=1",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_0006_xyq.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308203",
+        "skinSlug": "Around-the-Riverbend",
+        "skinNameEn": "Around the Riverbend",
+        "skinNameZh": "蓝河湾",
+        "skinDescription": "她如此贴近水流，以至能看清其中数不尽的蓝。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308203/v2a2_308203_xyns.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_308203_xyns",
+            "entryFile": "v2a2_308203_xyns.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 15,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_308203_xyns",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308203/room/308203_xyns_room.skel",
+                "localAtlas": "models/spine-chibi/308203/room/308203_xyns.atlas",
+                "skelFile": "308203_xyns_room.skel",
+                "atlasFile": "308203_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308203/fight/308203_xyns_fight.skel",
+                "localAtlas": "models/spine-chibi/308203/fight/308203_xyns.atlas",
+                "skelFile": "308203_xyns_fight.skel",
+                "atlasFile": "308203_xyns.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3082-Around-the-Riverbend-308203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3082-Around-the-Riverbend-308203.zip",
+            "bytes": 8321854,
+            "sha256": "1bcc331fee8fb6174d9ed3d4b57f2522ba1204b0564078bedf2310032d629a62"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3082-Around-the-Riverbend-308203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-Around-the-Riverbend-308203.zip",
+            "bytes": 564906,
+            "sha256": "c331f2589f6dd4a52a3c360357f950add75a2af542123f8c5f3d819dd699e429"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=36",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

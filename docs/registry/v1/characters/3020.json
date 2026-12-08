@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3020",
+    "slug": "Bkornblume",
+    "nameEn": "Bkornblume",
+    "nameZh": "柏林以东",
+    "birthday": "2/9",
+    "thumb": "assets/thumbs/char-3020.webp",
+    "skins": [
+      {
+        "skinId": "302001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她很擅长做多余的事。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302001.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302001/standing/302001_bolinyidong_p.skel",
+            "localAtlas": "models/spine-standing/302001/standing/302001_bolinyidong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302001_bolinyidong_p",
+            "skelFile": "302001_bolinyidong_p.skel",
+            "atlasFile": "302001_bolinyidong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302001_bolinyidong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302001/room/302001_bolinyidong_room.skel",
+                "localAtlas": "models/spine-chibi/302001/room/302001_bolinyidong.atlas",
+                "skelFile": "302001_bolinyidong_room.skel",
+                "atlasFile": "302001_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302001/fight/302001_bolinyidong_fight.skel",
+                "localAtlas": "models/spine-chibi/302001/fight/302001_bolinyidong.atlas",
+                "skelFile": "302001_bolinyidong_fight.skel",
+                "atlasFile": "302001_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bkornblume-Default-302001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bkornblume-Default-302001.zip",
+            "bytes": 2083809,
+            "sha256": "fd37910d545f54c958a2a683eaeb0ff72d63dd729612d7c9220171c1839b0c73"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bkornblume-Default-302001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bkornblume-Default-302001.zip",
+            "bytes": 749014,
+            "sha256": "275fdfe1083a7e16d523ebdc5c8c9fc0800353d6924992ad4ff372d92ec599e2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bkornblume-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bkornblume-Default.zip",
+            "bytes": 1173200,
+            "sha256": "561af7725427214d4c1cce3bf92ce41c0eb5755e394fb62a60ac1535592d699d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bkornblume-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bkornblume-Default.zip",
+            "bytes": 1172842,
+            "sha256": "bb70a0f7542367a2831d4efb69853068b15bc095ec2bc9d07a83a7484d19f89c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302002",
+        "skinSlug": "The-Misfit",
+        "skinNameEn": "The Misfit",
+        "skinNameZh": "不合时宜者",
+        "skinDescription": "围巾可以有效地隔离寒冷，那些书也是。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302002.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302002/standing/302002_bolinyidong_p.skel",
+            "localAtlas": "models/spine-standing/302002/standing/302002_bolinyidong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302002_bolinyidong_p",
+            "skelFile": "302002_bolinyidong_p.skel",
+            "atlasFile": "302002_bolinyidong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302002_bolinyidong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302002/room/302002_bolinyidong_room.skel",
+                "localAtlas": "models/spine-chibi/302002/room/302002_bolinyidong.atlas",
+                "skelFile": "302002_bolinyidong_room.skel",
+                "atlasFile": "302002_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302002/fight/302002_bolinyidong_fight.skel",
+                "localAtlas": "models/spine-chibi/302002/fight/302002_bolinyidong.atlas",
+                "skelFile": "302002_bolinyidong_fight.skel",
+                "atlasFile": "302002_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bkornblume-The-Misfit-302002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bkornblume-The-Misfit-302002.zip",
+            "bytes": 1966997,
+            "sha256": "16ac5eaa5f59e1b1d8fbbf9007207914de64a6090ef9a65dc351003593d7e4ef"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bkornblume-The-Misfit-302002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bkornblume-The-Misfit-302002.zip",
+            "bytes": 804060,
+            "sha256": "23af4ba65210873f734f7959068a152a9928744f980bcac05f5340f89f9390f1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bkornblume-The-Misfit.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bkornblume-The-Misfit.zip",
+            "bytes": 1180175,
+            "sha256": "97ad987ce3ae3909faad76f9a6ca72e9a0f719c0b8cace45e191d32df1b71f70"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302003",
+        "skinSlug": "Truth-of-the-Dark-Red",
+        "skinNameEn": "Truth of the Dark Red",
+        "skinNameZh": "铅红的真相",
+        "skinDescription": "近一些，再近一些。最终，最后。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302003.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302003/standing/302003_bolinyidong_p.skel",
+            "localAtlas": "models/spine-standing/302003/standing/302003_bolinyidong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302003_bolinyidong_p",
+            "skelFile": "302003_bolinyidong_p.skel",
+            "atlasFile": "302003_bolinyidong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302003_bolinyidong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302003/room/302003_bolinyidong_room.skel",
+                "localAtlas": "models/spine-chibi/302003/room/302003_bolinyidong.atlas",
+                "skelFile": "302003_bolinyidong_room.skel",
+                "atlasFile": "302003_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302003/fight/302003_bolinyidong_fight.skel",
+                "localAtlas": "models/spine-chibi/302003/fight/302003_bolinyidong.atlas",
+                "skelFile": "302003_bolinyidong_fight.skel",
+                "atlasFile": "302003_bolinyidong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bkornblume-Truth-of-the-Dark-Red-302003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bkornblume-Truth-of-the-Dark-Red-302003.zip",
+            "bytes": 1297020,
+            "sha256": "aaaff1a2e0f01cbedf2710c2c02b319800ba96615afb26a29dcdd8bd5606e060"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bkornblume-Truth-of-the-Dark-Red-302003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bkornblume-Truth-of-the-Dark-Red-302003.zip",
+            "bytes": 945318,
+            "sha256": "aaa003be23994caa1606480983bdfc87a50739c0ecb35318425d9a221a4914f5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bkornblume-Truth-of-the-Dark-Red.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bkornblume-Truth-of-the-Dark-Red.zip",
+            "bytes": 1098542,
+            "sha256": "8335f36ffcdd1a5ef231930cf1d9dcaf07404ad04bf395a232e1f73fc39e73c2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

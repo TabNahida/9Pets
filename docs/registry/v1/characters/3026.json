@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3026",
+    "slug": "Mondlicht",
+    "nameEn": "Mondlicht",
+    "nameZh": "红斗篷",
+    "birthday": "1/1",
+    "thumb": "assets/thumbs/char-3026.webp",
+    "skins": [
+      {
+        "skinId": "302601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "在某个鲜血染红的夜晚，她举起了最后一杆猎枪。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302601/standing/302601_hongdoupeng_p.skel",
+            "localAtlas": "models/spine-standing/302601/standing/302601_hongdoupeng_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302601_hongdoupeng_p",
+            "skelFile": "302601_hongdoupeng_p.skel",
+            "atlasFile": "302601_hongdoupeng_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302601_hongdoupeng",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302601/room/302601_hongdoupeng_room.skel",
+                "localAtlas": "models/spine-chibi/302601/room/302601_hongdoupeng.atlas",
+                "skelFile": "302601_hongdoupeng_room.skel",
+                "atlasFile": "302601_hongdoupeng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302601/fight/302601_hongdoupeng_fight.skel",
+                "localAtlas": "models/spine-chibi/302601/fight/302601_hongdoupeng.atlas",
+                "skelFile": "302601_hongdoupeng_fight.skel",
+                "atlasFile": "302601_hongdoupeng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mondlicht-Default-302601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mondlicht-Default-302601.zip",
+            "bytes": 1079700,
+            "sha256": "fcbc9af2efad63f6675af33aaf7cfb5062da5ca0d18a789efe9708ec5df22e4f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mondlicht-Default-302601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mondlicht-Default-302601.zip",
+            "bytes": 375782,
+            "sha256": "82e8d7898b9e0603c4958e35b85325008b76af1a492baea74d15a1d45650ec2f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mondlicht-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mondlicht-Default.zip",
+            "bytes": 1290408,
+            "sha256": "74e0676299240783e6c293ce189d89dfa13378329bbd50565f7a774fc79ba452"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mondlicht-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mondlicht-Default.zip",
+            "bytes": 1034199,
+            "sha256": "1baa6efb46e4e2625fb4c845b07b9db24aa0389b1686f7ff6753655fb6cb45f5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302602",
+        "skinSlug": "Black-Rifle",
+        "skinNameEn": "Black Rifle",
+        "skinNameZh": "黑猎枪",
+        "skinDescription": "她抚摸着银弹、斧刃与发黑的枪口，完成了又一次复仇。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302602/standing/302602_hongdoupeng_p.skel",
+            "localAtlas": "models/spine-standing/302602/standing/302602_hongdoupeng_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302602_hongdoupeng_p",
+            "skelFile": "302602_hongdoupeng_p.skel",
+            "atlasFile": "302602_hongdoupeng_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302602_hongdoupeng",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302602/room/302602_hongdoupeng_room.skel",
+                "localAtlas": "models/spine-chibi/302602/room/302602_hongdoupeng.atlas",
+                "skelFile": "302602_hongdoupeng_room.skel",
+                "atlasFile": "302602_hongdoupeng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302602/fight/302602_hongdoupeng_fight.skel",
+                "localAtlas": "models/spine-chibi/302602/fight/302602_hongdoupeng.atlas",
+                "skelFile": "302602_hongdoupeng_fight.skel",
+                "atlasFile": "302602_hongdoupeng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mondlicht-Black-Rifle-302602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mondlicht-Black-Rifle-302602.zip",
+            "bytes": 1426817,
+            "sha256": "8b4da160396c941439818697abf5cb6cadc66d08a374155a63964b6ddead1d68"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mondlicht-Black-Rifle-302602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mondlicht-Black-Rifle-302602.zip",
+            "bytes": 479009,
+            "sha256": "522eaec855efb8f8ea871a2486bfffca9783079321392e97a20b25b88464684b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mondlicht-Black-Rifle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mondlicht-Black-Rifle.zip",
+            "bytes": 1125099,
+            "sha256": "c78f797b039cb0cf0f6d3a09fcbc0e5c2b3ee4f54a43b4d1fa47b0ebd78b57a2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302603",
+        "skinSlug": "Silver-Schirm",
+        "skinNameEn": "Silver Schirm",
+        "skinNameZh": "银枪管",
+        "skinDescription": "她的使命没有尽头，远及大洋孤舟之上。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302603.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302603/standing/302603_hdp_p.skel",
+            "localAtlas": "models/spine-standing/302603/standing/302603_hdp_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a4_302603_hdp_p",
+            "skelFile": "302603_hdp_p.skel",
+            "atlasFile": "302603_hdp_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_302603_hdp",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302603/room/302603_hdp_room.skel",
+                "localAtlas": "models/spine-chibi/302603/room/302603_hdp.atlas",
+                "skelFile": "302603_hdp_room.skel",
+                "atlasFile": "302603_hdp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302603/fight/302603_hdp_fight.skel",
+                "localAtlas": "models/spine-chibi/302603/fight/302603_hdp.atlas",
+                "skelFile": "302603_hdp_fight.skel",
+                "atlasFile": "302603_hdp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Mondlicht-Silver-Schirm-302603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Mondlicht-Silver-Schirm-302603.zip",
+            "bytes": 1406604,
+            "sha256": "67c7fff1bba8e6621fce80a42c7666064be33894490970f4f19bc0adeb335ba3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mondlicht-Silver-Schirm-302603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mondlicht-Silver-Schirm-302603.zip",
+            "bytes": 467327,
+            "sha256": "d901d616706f765bbd69c71c9918263644067ec3a229b2a3a9e897bb5d83970e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mondlicht-Silver-Schirm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mondlicht-Silver-Schirm.zip",
+            "bytes": 902131,
+            "sha256": "39f8d4fcdda57ccc362c11e7f76139487a44420c5d16e6c6dd00fd5ebb8f8129"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

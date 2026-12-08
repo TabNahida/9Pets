@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3106",
+    "slug": "Brimley",
+    "nameEn": "Brimley",
+    "nameZh": "宽檐帽",
+    "birthday": "10/31",
+    "thumb": "assets/thumbs/char-3106.webp",
+    "skins": [
+      {
+        "skinId": "310601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "出发，我的好伙计！",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310601/v2a3_310601_kym.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310601_kym",
+            "entryFile": "v2a3_310601_kym.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 1,
+              "Special": 5,
+              "Talk": 1
+            },
+            "motionsTotal": 9,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310601_kym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310601/room/310601_kym_room.skel",
+                "localAtlas": "models/spine-chibi/310601/room/310601_kym.atlas",
+                "skelFile": "310601_kym_room.skel",
+                "atlasFile": "310601_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310601/fight/310601_kym_fight.skel",
+                "localAtlas": "models/spine-chibi/310601/fight/310601_kym.atlas",
+                "skelFile": "310601_kym_fight.skel",
+                "atlasFile": "310601_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brimley-Default-310601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brimley-Default-310601.zip",
+            "bytes": 2261091,
+            "sha256": "10b64390744b4a4adb613d030fdaca0e473d12faee59fa5ffc023392f3f10c80"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brimley-Default-310601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brimley-Default-310601.zip",
+            "bytes": 563746,
+            "sha256": "414f2abedc320b4393c84ef26e5de1cf901398018cba87db5bdc84dcc28e49f6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brimley-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brimley-Default.zip",
+            "bytes": 1521820,
+            "sha256": "c5c116449ce4c39fa943fc43e07279d6e723d851f6a76fd850f8eb3bcf053daf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brimley-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brimley-Default.zip",
+            "bytes": 1132328,
+            "sha256": "66c4a605433aef267e86704f8c5c058ad17b701f7e9a77f8036f520cedd50897"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=9",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310602",
+        "skinSlug": "Sunset-Sartor",
+        "skinNameEn": "Sunset Sartor",
+        "skinNameZh": "午后密密缝",
+        "skinDescription": "他有时也会怀念没有牛冲过来的日子。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310602/v2a3_310602_kym.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310602_kym",
+            "entryFile": "v2a3_310602_kym.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 1,
+              "Special": 6,
+              "Talk": 1
+            },
+            "motionsTotal": 10,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310602_kym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310602/room/310602_kym_room.skel",
+                "localAtlas": "models/spine-chibi/310602/room/310602_kym.atlas",
+                "skelFile": "310602_kym_room.skel",
+                "atlasFile": "310602_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310602/fight/310602_kym_fight.skel",
+                "localAtlas": "models/spine-chibi/310602/fight/310602_kym.atlas",
+                "skelFile": "310602_kym_fight.skel",
+                "atlasFile": "310602_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brimley-Sunset-Sartor-310602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brimley-Sunset-Sartor-310602.zip",
+            "bytes": 2817451,
+            "sha256": "1442d9b55244cb5b2b69575d7627b0ed504a9ea97381dd5a32b0ba817f07d2d2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brimley-Sunset-Sartor-310602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brimley-Sunset-Sartor-310602.zip",
+            "bytes": 613453,
+            "sha256": "d71dbe1de7137aa839a5e883cb4a36276b93fbeb3163201a89d8deb848bf7b32"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brimley-Sunset-Sartor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brimley-Sunset-Sartor.zip",
+            "bytes": 1136458,
+            "sha256": "b6185d0bf58c3b53b5c85c40b45ddf105a7b848d08ad2497e54626bcb3dcf096"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brimley-Sunset-Sartor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brimley-Sunset-Sartor.zip",
+            "bytes": 1075057,
+            "sha256": "994a35a8de65760f5e5b3d91c055bcb89c2850ebfd77d757d44f1f2c7ff6bf09"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=10",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310604",
+        "skinSlug": "THOUGHT-Ranger",
+        "skinNameEn": "THOUGHT Ranger",
+        "skinNameZh": "思维驾驶者",
+        "skinDescription": "多种艺术设计款式，让您时尚地驰骋思维的疆域！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310604.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310604/s02_310604_kym.model3.json",
+            "upstreamDir": "live2d/roles/s02_310604_kym",
+            "entryFile": "s02_310604_kym.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 1,
+              "Special": 6,
+              "Talk": 1
+            },
+            "motionsTotal": 11,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_310604_kym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310604/room/310604_kym_room.skel",
+                "localAtlas": "models/spine-chibi/310604/room/310604_kym.atlas",
+                "skelFile": "310604_kym_room.skel",
+                "atlasFile": "310604_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310604/fight/310604_kym_fight.skel",
+                "localAtlas": "models/spine-chibi/310604/fight/310604_kym.atlas",
+                "skelFile": "310604_kym_fight.skel",
+                "atlasFile": "310604_kym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brimley-THOUGHT-Ranger-310604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brimley-THOUGHT-Ranger-310604.zip",
+            "bytes": 4593388,
+            "sha256": "d06c4b2d91e138ee6e63d9e15a099c9d4e778a5d13bd5fa2e67d2e16e8ecb296"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brimley-THOUGHT-Ranger-310604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brimley-THOUGHT-Ranger-310604.zip",
+            "bytes": 608850,
+            "sha256": "ba0bbc76d6ec5b6212f510a14fd374a79b96c8f161a3d85d80c45cfe418cb5f3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

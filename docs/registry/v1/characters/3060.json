@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3060",
+    "slug": "Blonney",
+    "nameEn": "Blonney",
+    "nameZh": "金蜜儿",
+    "birthday": "7/22",
+    "thumb": "assets/thumbs/char-3060.webp",
+    "skins": [
+      {
+        "skinId": "306001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "去告诉你所有的朋友，你认识了一位如何厉害的人物。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306001/306001_jinmier.model3.json",
+            "upstreamDir": "live2d/roles/306001_jinmier",
+            "entryFile": "306001_jinmier.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 3,
+              "Mood": 12,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306001_jinmier",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306001/room/306001_jinmier_room.skel",
+                "localAtlas": "models/spine-chibi/306001/room/306001_jinmier.atlas",
+                "skelFile": "306001_jinmier_room.skel",
+                "atlasFile": "306001_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306001/fight/306001_jinmier_fight.skel",
+                "localAtlas": "models/spine-chibi/306001/fight/306001_jinmier.atlas",
+                "skelFile": "306001_jinmier_fight.skel",
+                "atlasFile": "306001_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Blonney-Default-306001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Blonney-Default-306001.zip",
+            "bytes": 4719830,
+            "sha256": "90cf9c76874ad4875160eee51b3b1f6529799b02464d1d303843e562930fed47"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Blonney-Default-306001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Blonney-Default-306001.zip",
+            "bytes": 1518726,
+            "sha256": "fdddda9942e475517a8c3bb906723fa6d00917f095642baad0e1c28968d60810"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Blonney-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Blonney-Default.zip",
+            "bytes": 1083289,
+            "sha256": "361acd0df51d73434e1a02686aac6d5ba3968e4d0ddef7d073517defe18bc452"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Blonney-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Blonney-Default.zip",
+            "bytes": 1147991,
+            "sha256": "ea883895eae4ac2eaf707ff54aa3a1fb5457e11669b44a5619c6cce7300f8664"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306002",
+        "skinSlug": "P-P-Pink-Lady",
+        "skinNameEn": "P-P-Pink Lady",
+        "skinNameZh": "粉-粉-粉色女郎",
+        "skinDescription": "她会带你见识她的那些朋友，你需要注意的只有——跑快点儿。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306002/306002_jinmier.model3.json",
+            "upstreamDir": "live2d/roles/306002_jinmier",
+            "entryFile": "306002_jinmier.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 12,
+              "Talk": 1
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306002_jinmier",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306002/room/306002_jinmier_room.skel",
+                "localAtlas": "models/spine-chibi/306002/room/306002_jinmier.atlas",
+                "skelFile": "306002_jinmier_room.skel",
+                "atlasFile": "306002_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306002/fight/306002_jinmier_fight.skel",
+                "localAtlas": "models/spine-chibi/306002/fight/306002_jinmier.atlas",
+                "skelFile": "306002_jinmier_fight.skel",
+                "atlasFile": "306002_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Blonney-P-P-Pink-Lady-306002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Blonney-P-P-Pink-Lady-306002.zip",
+            "bytes": 4552416,
+            "sha256": "5e924450a6f628f8173a357a745644cb2745ab02e41684ecafdee35a885e6558"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Blonney-P-P-Pink-Lady-306002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Blonney-P-P-Pink-Lady-306002.zip",
+            "bytes": 1538753,
+            "sha256": "07356e433373af42dfd396be9c8e6a2b4e278a371d1a8c73945683e2cd1fb373"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Blonney-P-P-Pink-Lady.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Blonney-P-P-Pink-Lady.zip",
+            "bytes": 1031339,
+            "sha256": "b11faff6f8bb189966406f5dedaa7e2dd209041a7ce107a0ffddb9282d18079a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Blonney-P-P-Pink-Lady.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Blonney-P-P-Pink-Lady.zip",
+            "bytes": 1139264,
+            "sha256": "a8052267ae07e837ab3f9b24f1a4ffc1dd56838ab1ee427f6bc2b12276c98d23"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306003",
+        "skinSlug": "The-Giallo-Grind",
+        "skinNameEn": "The Giallo Grind",
+        "skinNameZh": "铅黄色磨坊",
+        "skinDescription": "我们有湖，有小屋，还有意想不到的邂逅！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306003/v2a1_306003_jinmier.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_306003_jinmier",
+            "entryFile": "v2a1_306003_jinmier.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 12,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_306003_jinmier",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306003/room/306003_jinmier_room.skel",
+                "localAtlas": "models/spine-chibi/306003/room/306003_jinmier.atlas",
+                "skelFile": "306003_jinmier_room.skel",
+                "atlasFile": "306003_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306003/fight/306003_jinmier_fight.skel",
+                "localAtlas": "models/spine-chibi/306003/fight/306003_jinmier.atlas",
+                "skelFile": "306003_jinmier_fight.skel",
+                "atlasFile": "306003_jinmier.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Blonney-The-Giallo-Grind-306003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Blonney-The-Giallo-Grind-306003.zip",
+            "bytes": 5442054,
+            "sha256": "db7fcc5104f2445fe2d1bdefcffcc01ee6a90a06d3ecbb7c9384c24d8dc50050"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Blonney-The-Giallo-Grind-306003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Blonney-The-Giallo-Grind-306003.zip",
+            "bytes": 1740263,
+            "sha256": "bec4ec52bedb70d20021ba088ba0fb2bb95315942c7fb6e9a67aa8d4f72731bd"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Blonney-The-Giallo-Grind.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Blonney-The-Giallo-Grind.zip",
+            "bytes": 1305899,
+            "sha256": "d152a3ba03f85a9525688c525cab393692a43d6ea77389b886c875ca82bce8a0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Blonney-The-Giallo-Grind.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Blonney-The-Giallo-Grind.zip",
+            "bytes": 1304368,
+            "sha256": "24828486e3af5eaa6b464152f15b9b680761d9c5bdea99e176a08ddb1e7e2356"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

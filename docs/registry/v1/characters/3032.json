@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3032",
+    "slug": "Centurion",
+    "nameEn": "Centurion",
+    "nameZh": "百夫长",
+    "birthday": "8/13",
+    "thumb": "assets/thumbs/char-3032.webp",
+    "skins": [
+      {
+        "skinId": "303201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "是有些跌宕起伏的过往，但好在一切足够有趣。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303201.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303201/standing/303201_baifuzhang_p.skel",
+            "localAtlas": "models/spine-standing/303201/standing/303201_baifuzhang_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303201_baifuzhang_p",
+            "skelFile": "303201_baifuzhang_p.skel",
+            "atlasFile": "303201_baifuzhang_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303201_baifuzhang",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303201/room/303201_baifuzhang_room.skel",
+                "localAtlas": "models/spine-chibi/303201/room/303201_baifuzhang.atlas",
+                "skelFile": "303201_baifuzhang_room.skel",
+                "atlasFile": "303201_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303201/fight/303201_baifuzhang_fight.skel",
+                "localAtlas": "models/spine-chibi/303201/fight/303201_baifuzhang.atlas",
+                "skelFile": "303201_baifuzhang_fight.skel",
+                "atlasFile": "303201_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Centurion-Default-303201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Centurion-Default-303201.zip",
+            "bytes": 2489325,
+            "sha256": "dbfd2da5c30316b1f4b6502e52bb82b44626fdc7de0c697a3bcadb2bbde2919b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Centurion-Default-303201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Centurion-Default-303201.zip",
+            "bytes": 1667438,
+            "sha256": "d0e512309bd1dd6c75b208b394e0944a1b7e208649c0b0312d57f8cfcba9571a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Centurion-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Centurion-Default.zip",
+            "bytes": 1245794,
+            "sha256": "9ff7b0cdcf5038a864456bcf8c8d78adb836df4deaa052fa553d292029e5de1e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Centurion-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Centurion-Default.zip",
+            "bytes": 622702,
+            "sha256": "0742d4f8682aea1cd050de2c0980301370a9628de22f8fd8714dff0eee5ef6f0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303202",
+        "skinSlug": "The-Great-Show",
+        "skinNameEn": "The Great Show",
+        "skinNameZh": "伟大秀场",
+        "skinDescription": "掌声雷动，欢呼与喝彩，她是野心，是奇遇，是幸运女神耳畔的一枚金珠。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303202.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303202/standing/303202_baifuzhang_p.skel",
+            "localAtlas": "models/spine-standing/303202/standing/303202_baifuzhang_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303202_baifuzhang_p",
+            "skelFile": "303202_baifuzhang_p.skel",
+            "atlasFile": "303202_baifuzhang_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303202_baifuzhang",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303202/room/303202_baifuzhang_room.skel",
+                "localAtlas": "models/spine-chibi/303202/room/303202_baifuzhang.atlas",
+                "skelFile": "303202_baifuzhang_room.skel",
+                "atlasFile": "303202_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303202/fight/303202_baifuzhang_fight.skel",
+                "localAtlas": "models/spine-chibi/303202/fight/303202_baifuzhang.atlas",
+                "skelFile": "303202_baifuzhang_fight.skel",
+                "atlasFile": "303202_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Centurion-The-Great-Show-303202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Centurion-The-Great-Show-303202.zip",
+            "bytes": 2335164,
+            "sha256": "f4fb460e5a5d28818c5e5f2eccd5195a61008893ebeb5a701af458a813b375de"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Centurion-The-Great-Show-303202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Centurion-The-Great-Show-303202.zip",
+            "bytes": 1622047,
+            "sha256": "6afaa0eeb0727f953df1c1c595dd3d9f3f441e71952a6fa5100d88c182ac251f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Centurion-The-Great-Show.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Centurion-The-Great-Show.zip",
+            "bytes": 1003276,
+            "sha256": "76d28440348b6de258ccc58fcf3ac538cc131fd8ff00d49e92d8279bd19dc48c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303203",
+        "skinSlug": "The-Universal-Star",
+        "skinNameEn": "The Universal Star",
+        "skinNameZh": "环球之星",
+        "skinDescription": "人潮前仆后继而来，只为一触这绝佳好运的衣袂。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303203.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303203/standing/303203_baifuzhang_p.skel",
+            "localAtlas": "models/spine-standing/303203/standing/303203_baifuzhang_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303203_baifuzhang_p",
+            "skelFile": "303203_baifuzhang_p.skel",
+            "atlasFile": "303203_baifuzhang_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303203_baifuzhang",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303203/room/303203_baifuzhang_room.skel",
+                "localAtlas": "models/spine-chibi/303203/room/303203_baifuzhang.atlas",
+                "skelFile": "303203_baifuzhang_room.skel",
+                "atlasFile": "303203_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303203/fight/303203_baifuzhang_fight.skel",
+                "localAtlas": "models/spine-chibi/303203/fight/303203_baifuzhang.atlas",
+                "skelFile": "303203_baifuzhang_fight.skel",
+                "atlasFile": "303203_baifuzhang.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Centurion-The-Universal-Star-303203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Centurion-The-Universal-Star-303203.zip",
+            "bytes": 2795296,
+            "sha256": "bbf10753aa0dbf8fb1fa9b35797785c6d627510bf2839aa8b6efc5a46ee02372"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Centurion-The-Universal-Star-303203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Centurion-The-Universal-Star-303203.zip",
+            "bytes": 2105877,
+            "sha256": "5b2ba08a831cbc4ceb610eed015eeae490bc412ffcd34a5297d1a91f067fb2ce"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Centurion-The-Universal-Star.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Centurion-The-Universal-Star.zip",
+            "bytes": 1283827,
+            "sha256": "f466dbccd801fec030538daa727e9cef1f86b02fe9470782007e646d38260db4"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

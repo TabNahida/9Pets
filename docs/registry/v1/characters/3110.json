@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3110",
+    "slug": "Liang",
+    "nameEn": "Liang",
+    "nameZh": "梁月",
+    "birthday": "5/6",
+    "thumb": "assets/thumbs/char-3110.webp",
+    "skins": [
+      {
+        "skinId": "311001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "在她的梦里，曾响起雷鸣。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311001/v2a5_311001_liangyue.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311001_liangyue",
+            "entryFile": "v2a5_311001_liangyue.model3.json",
+            "texturesKept": 51,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 12,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311001_ly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311001/room/311001_ly_room.skel",
+                "localAtlas": "models/spine-chibi/311001/room/311001_ly.atlas",
+                "skelFile": "311001_ly_room.skel",
+                "atlasFile": "311001_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311001/fight/311001_ly_fight.skel",
+                "localAtlas": "models/spine-chibi/311001/fight/311001_ly.atlas",
+                "skelFile": "311001_ly_fight.skel",
+                "atlasFile": "311001_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Liang-Default-311001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Liang-Default-311001.zip",
+            "bytes": 5242016,
+            "sha256": "497c1a56223c7b7c20063b64b0400f8837376f04a5634c1c935736f05451d4d5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Liang-Default-311001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-Default-311001.zip",
+            "bytes": 816986,
+            "sha256": "e8b151178e1a8225623b1b79e24ed965b89445c0327d42cb86411be3c6deedd9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311002",
+        "skinSlug": "Above-the-Green-Tiles",
+        "skinNameEn": "Above the Green Tiles",
+        "skinNameZh": "青瓦之上",
+        "skinDescription": "钟声破晓，今时与彼日归于一处。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311002/v2a5_311002_liangyue.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311002_liangyue",
+            "entryFile": "v2a5_311002_liangyue.model3.json",
+            "texturesKept": 59,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 11,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311002_ly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311002/room/311002_ly_room.skel",
+                "localAtlas": "models/spine-chibi/311002/room/311002_ly.atlas",
+                "skelFile": "311002_ly_room.skel",
+                "atlasFile": "311002_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311002/fight/311002_ly_fight.skel",
+                "localAtlas": "models/spine-chibi/311002/fight/311002_ly.atlas",
+                "skelFile": "311002_ly_fight.skel",
+                "atlasFile": "311002_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Liang-Above-the-Green-Tiles-311002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Liang-Above-the-Green-Tiles-311002.zip",
+            "bytes": 9445876,
+            "sha256": "b417b9757a16c14c640bf3bc4161cd870aff694ee8e1a9dc9b1c195dc25539dd"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Liang-Above-the-Green-Tiles-311002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-Above-the-Green-Tiles-311002.zip",
+            "bytes": 1672355,
+            "sha256": "1d69469883cf32df366b01ae2e5665f73f76b10d94acb8f1ba14cb1fd647981a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311003",
+        "skinSlug": "The-Moon-s-Reflection",
+        "skinNameEn": "The Moon's Reflection",
+        "skinNameZh": "照雪明",
+        "skinDescription": "刀下魑魅巷中走，阙上朗月照锦衣。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311003/v3a4_311003_ly.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_311003_ly",
+            "entryFile": "v3a4_311003_ly.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 20,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 40,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_311003_ly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311003/room/311003_ly_room.skel",
+                "localAtlas": "models/spine-chibi/311003/room/311003_ly.atlas",
+                "skelFile": "311003_ly_room.skel",
+                "atlasFile": "311003_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311003/fight/311003_ly_fight.skel",
+                "localAtlas": "models/spine-chibi/311003/fight/311003_ly.atlas",
+                "skelFile": "311003_ly_fight.skel",
+                "atlasFile": "311003_ly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Liang-The-Moon-s-Reflection-311003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Liang-The-Moon-s-Reflection-311003.zip",
+            "bytes": 8758734,
+            "sha256": "6a1f7c0cb0b2c43432831b3c86785912427d0b9162b983df5510db4c8c493acb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Liang-The-Moon-s-Reflection-311003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-The-Moon-s-Reflection-311003.zip",
+            "bytes": 1891144,
+            "sha256": "4652e8fd4cf4b8157c76bf7379dea5d4d452c602613f8f2be08e1305da8adc85"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=40",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

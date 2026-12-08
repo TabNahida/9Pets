@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3003",
+    "slug": "Druvis-III",
+    "nameEn": "Druvis III",
+    "nameZh": "槲寄生",
+    "birthday": "10/23",
+    "thumb": "assets/thumbs/char-3003.webp",
+    "skins": [
+      {
+        "skinId": "300301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "酒会从来都是不适合她的。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300301/300301_hujisheng.model3.json",
+            "upstreamDir": "live2d/roles/300301_hujisheng",
+            "entryFile": "300301_hujisheng.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300301/standing/300301_hujisheng_p.skel",
+            "localAtlas": "models/spine-standing/300301/standing/300301_hujisheng_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300301_hujisheng_p",
+            "skelFile": "300301_hujisheng_p.skel",
+            "atlasFile": "300301_hujisheng_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300301_hujisheng",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300301/room/300301_hujisheng_room.skel",
+                "localAtlas": "models/spine-chibi/300301/room/300301_hujisheng.atlas",
+                "skelFile": "300301_hujisheng_room.skel",
+                "atlasFile": "300301_hujisheng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300301/fight/300301_hujisheng_fight.skel",
+                "localAtlas": "models/spine-chibi/300301/fight/300301_hujisheng.atlas",
+                "skelFile": "300301_hujisheng_fight.skel",
+                "atlasFile": "300301_hujisheng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Druvis-III-Default-300301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Druvis-III-Default-300301.zip",
+            "bytes": 3418171,
+            "sha256": "49e06c163dc3909277d5227822dabe3e093e31d97cc3cb983c946f9a8acca437"
+          },
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Druvis-III-Default-300301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Druvis-III-Default-300301.zip",
+            "bytes": 2273031,
+            "sha256": "f6a1dd97c545c98afe8e39cc4dd8f233ec5fab90ff72ba57135bd1fae0a038e4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Druvis-III-Default-300301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Druvis-III-Default-300301.zip",
+            "bytes": 1268106,
+            "sha256": "b2361204352ad9d21a36c9f59fe4ff10660cfc24c81c32fde2993ceba17d229b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Druvis-III-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Druvis-III-Default.zip",
+            "bytes": 984005,
+            "sha256": "73e11079bc029d47800b640bec367ad0213bc4f8dcdb10e156baefef0c3d236b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Druvis-III-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Druvis-III-Default.zip",
+            "bytes": 784887,
+            "sha256": "8ea32834e714ff2439aaf075b91179ef8d98187494838436f46d885e19401047"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300302",
+        "skinSlug": "The-Druid",
+        "skinNameEn": "The Druid",
+        "skinNameZh": "熟识橡树之人",
+        "skinDescription": "她回到橡木树梢，像是回到母亲的怀抱。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300302/300303_hujisheng.model3.json",
+            "upstreamDir": "live2d/roles/300303_hujisheng",
+            "entryFile": "300303_hujisheng.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300303_hujisheng",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300302/room/300303_hujisheng_room.skel",
+                "localAtlas": "models/spine-chibi/300302/room/300303_hujisheng.atlas",
+                "skelFile": "300303_hujisheng_room.skel",
+                "atlasFile": "300303_hujisheng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300302/fight/300303_hujisheng_fight.skel",
+                "localAtlas": "models/spine-chibi/300302/fight/300303_hujisheng.atlas",
+                "skelFile": "300303_hujisheng_fight.skel",
+                "atlasFile": "300303_hujisheng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Druvis-III-The-Druid-300302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Druvis-III-The-Druid-300302.zip",
+            "bytes": 3333943,
+            "sha256": "616418a0aba50c2ce73607a5e3d5833827faef2e728fb6d881120a568c5193b5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Druvis-III-The-Druid-300302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Druvis-III-The-Druid-300302.zip",
+            "bytes": 1405428,
+            "sha256": "ab6f7d2ec182706cbf28d33449f4167aad16e63e753eca145cbe28c0e96954d1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Druvis-III-The-Druid.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Druvis-III-The-Druid.zip",
+            "bytes": 1411460,
+            "sha256": "662d35c071db1a9eda99305cada6ec101a6aaf1338e90d5b8df37a683d12119e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Druvis-III-The-Druid.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Druvis-III-The-Druid.zip",
+            "bytes": 827850,
+            "sha256": "b779a6f8229fb83e0cb5e76b8d466d0e72394ab0986022812f69e2eb91893c6b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300305",
+        "skinSlug": "Lady-With-Nao-E",
+        "skinNameEn": "Lady With Nao'E",
+        "skinNameZh": "闹蛾儿",
+        "skinDescription": "正是春归时。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300305.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300305/v1a6_300305_hujisheng.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_300305_hujisheng",
+            "entryFile": "v1a6_300305_hujisheng.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 12,
+              "Talk": 5
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_300305_hjs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300305/room/300305_hjs_room.skel",
+                "localAtlas": "models/spine-chibi/300305/room/300305_hjs.atlas",
+                "skelFile": "300305_hjs_room.skel",
+                "atlasFile": "300305_hjs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300305/fight/300305_hjs_fight.skel",
+                "localAtlas": "models/spine-chibi/300305/fight/300305_hjs.atlas",
+                "skelFile": "300305_hjs_fight.skel",
+                "atlasFile": "300305_hjs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Druvis-III-Lady-With-Nao-E-300305.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Druvis-III-Lady-With-Nao-E-300305.zip",
+            "bytes": 6328663,
+            "sha256": "b8ef9946aeee2f3dcea0941b2b43606c00e09dec9637c8cda634bc6e28b17a3e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Druvis-III-Lady-With-Nao-E-300305.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Druvis-III-Lady-With-Nao-E-300305.zip",
+            "bytes": 1565472,
+            "sha256": "f187067857e94e948c04787ea8d2f7510f030c8bbb84088320f8dbb6269dabd0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Druvis-III-Lady-With-Nao-E.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Druvis-III-Lady-With-Nao-E.zip",
+            "bytes": 1516930,
+            "sha256": "c97142187add28959c087d4411b59a758f808fd8241471d92f955144ebcf842b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Druvis-III-Lady-With-Nao-E.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Druvis-III-Lady-With-Nao-E.zip",
+            "bytes": 1196506,
+            "sha256": "796cf5058b464831aef79f5f05dcd5788ea015a17c8be65aa48c67ae1ad0ea63"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300306",
+        "skinSlug": "Shrouded-in-Thorns",
+        "skinNameEn": "Shrouded in Thorns",
+        "skinNameZh": "荆棘环绕处",
+        "skinDescription": "乌鸦们齐声高唱：月已升起。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300306.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300306/v2a5_300306_hjs.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_300306_hjs",
+            "entryFile": "v2a5_300306_hjs.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 12,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_300306_hjs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300306/room/300306_hjs_room.skel",
+                "localAtlas": "models/spine-chibi/300306/room/300306_hjs.atlas",
+                "skelFile": "300306_hjs_room.skel",
+                "atlasFile": "300306_hjs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300306/fight/300306_hjs_fight.skel",
+                "localAtlas": "models/spine-chibi/300306/fight/300306_hjs.atlas",
+                "skelFile": "300306_hjs_fight.skel",
+                "atlasFile": "300306_hjs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Druvis-III-Shrouded-in-Thorns-300306.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Druvis-III-Shrouded-in-Thorns-300306.zip",
+            "bytes": 5234114,
+            "sha256": "1ab925202e4efeccf172221c5e3f71ada7eb321639d943483dec218d03625cec"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Druvis-III-Shrouded-in-Thorns-300306.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Druvis-III-Shrouded-in-Thorns-300306.zip",
+            "bytes": 1587023,
+            "sha256": "f559c2acae9d28b28a16b1af38547b9a11706018504b5038c65fe1d01a1e872c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Druvis-III-Shrouded-in-Thorns.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Druvis-III-Shrouded-in-Thorns.zip",
+            "bytes": 1414911,
+            "sha256": "47329ee74421d1b1c5d8064e5ab07165ab059036347e5b878570d54106704db6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Druvis-III-Shrouded-in-Thorns.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Druvis-III-Shrouded-in-Thorns.zip",
+            "bytes": 1181669,
+            "sha256": "b573385c16cc4576245d5add0ff65d449af655db3524e5a9119d76bb2a8d2819"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

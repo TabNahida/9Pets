@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3155",
+    "slug": "Huntsworn-Lilya",
+    "nameEn": "Huntsworn Lilya",
+    "nameZh": "狩勋女巫红弩箭",
+    "birthday": "11/14",
+    "thumb": "assets/thumbs/char-3155.webp",
+    "skins": [
+      {
+        "skinId": "315501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她只是比我们更早走上这条航路，循着她的笑声，跟紧她。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315501/v4a0_315501_sxnwhnj.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_315501_sxnwhnj",
+            "entryFile": "v4a0_315501_sxnwhnj.model3.json",
+            "texturesKept": 20,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 11,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 12
+            },
+            "motionsTotal": 42,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_315501_sxnwhnj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315501/room/315501_sxnwhnj_room.skel",
+                "localAtlas": "models/spine-chibi/315501/room/315501_sxnwhnj.atlas",
+                "skelFile": "315501_sxnwhnj_room.skel",
+                "atlasFile": "315501_sxnwhnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315501/fight/315501_sxnwhnj_fight.skel",
+                "localAtlas": "models/spine-chibi/315501/fight/315501_sxnwhnj.atlas",
+                "skelFile": "315501_sxnwhnj_fight.skel",
+                "atlasFile": "315501_sxnwhnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Huntsworn-Lilya-Default-315501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Huntsworn-Lilya-Default-315501.zip",
+            "bytes": 14229958,
+            "sha256": "ceea7b2f1a490ca9d0f9f3ebb8129cd1a702d364366bfc79bc5bcafb4c97b025"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Huntsworn-Lilya-Default-315501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-Default-315501.zip",
+            "bytes": 1462887,
+            "sha256": "082fb6fa7200ab1bdb1ac1ecc1be756554bcf11cb4de8cb7813808693309b997"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315502",
+        "skinSlug": "The-Arrow-That-Sunders-the-Tempest",
+        "skinNameEn": "The Arrow That Sunders the Tempest",
+        "skinNameZh": "越过雨幕的飞梭",
+        "skinDescription": "她麾下的“小天才”们闯了点小祸，不过那对她而言同样无伤大雅。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315502/v4a0_315502_sxnwhnj.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_315502_sxnwhnj",
+            "entryFile": "v4a0_315502_sxnwhnj.model3.json",
+            "texturesKept": 27,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 11,
+              "Special": 9,
+              "Mood": 11,
+              "Talk": 13
+            },
+            "motionsTotal": 46,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_315502_sxnwhnj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315502/room/315502_sxnwhnj_room.skel",
+                "localAtlas": "models/spine-chibi/315502/room/315502_sxnwhnj.atlas",
+                "skelFile": "315502_sxnwhnj_room.skel",
+                "atlasFile": "315502_sxnwhnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315502/fight/315502_sxnwhnj_fight.skel",
+                "localAtlas": "models/spine-chibi/315502/fight/315502_sxnwhnj.atlas",
+                "skelFile": "315502_sxnwhnj_fight.skel",
+                "atlasFile": "315502_sxnwhnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest-315502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest-315502.zip",
+            "bytes": 16326695,
+            "sha256": "c3445689d027f1986caff9e40d8c3d283fdaaeb426e6db334d39434b5264a798"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest-315502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest-315502.zip",
+            "bytes": 1477894,
+            "sha256": "2c4cbd8c6a87e0a0c4693a33d5357c1aebe9f1a53e09e53d27d48d3b626c9072"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315503",
+        "skinSlug": "Rainbow-Colored-Crown",
+        "skinNameEn": "Rainbow-Colored Crown",
+        "skinNameZh": "虹色冠冕",
+        "skinDescription": "胜利女神也无法轻言永远的胜利，但心脏雀跃着说：我能。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315503/v4a0_315503_tlzchnj.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_315503_tlzchnj",
+            "entryFile": "v4a0_315503_tlzchnj.model3.json",
+            "texturesKept": 29,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 10,
+              "Special": 8,
+              "Mood": 6,
+              "Talk": 10
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 12
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_315503_tlzchnj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315503/room/315503_tlzchnj_room.skel",
+                "localAtlas": "models/spine-chibi/315503/room/315503_tlzchnj.atlas",
+                "skelFile": "315503_tlzchnj_room.skel",
+                "atlasFile": "315503_tlzchnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315503/fight/315503_tlzchnj_fight.skel",
+                "localAtlas": "models/spine-chibi/315503/fight/315503_tlzchnj.atlas",
+                "skelFile": "315503_tlzchnj_fight.skel",
+                "atlasFile": "315503_tlzchnj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Huntsworn-Lilya-Rainbow-Colored-Crown-315503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Huntsworn-Lilya-Rainbow-Colored-Crown-315503.zip",
+            "bytes": 18977804,
+            "sha256": "adde9fba89b06cd04e887f86ba870a2bf2c442e7ac8ce1747327f6b97583ae80"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Huntsworn-Lilya-Rainbow-Colored-Crown-315503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-Rainbow-Colored-Crown-315503.zip",
+            "bytes": 1601163,
+            "sha256": "ea75dc487890f79e8a612bf0da52b839cf960cf75f198f50bd64b73a5cd3fc7a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=12"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

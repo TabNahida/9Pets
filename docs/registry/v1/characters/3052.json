@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3052",
+    "slug": "Ms-NewBabel",
+    "nameEn": "Ms. NewBabel",
+    "nameZh": "新巴别塔",
+    "birthday": "11/16",
+    "thumb": "assets/thumbs/char-3052.webp",
+    "skins": [
+      {
+        "skinId": "305201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她会让你放下那些不该有的戒心。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305201/305201_xinbabieta.model3.json",
+            "upstreamDir": "live2d/roles/305201_xinbabieta",
+            "entryFile": "305201_xinbabieta.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305201_xinbabieta",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305201/room/305201_xinbabieta_room.skel",
+                "localAtlas": "models/spine-chibi/305201/room/305201_xinbabieta.atlas",
+                "skelFile": "305201_xinbabieta_room.skel",
+                "atlasFile": "305201_xinbabieta.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305201/fight/305201_xinbabieta_fight.skel",
+                "localAtlas": "models/spine-chibi/305201/fight/305201_xinbabieta.atlas",
+                "skelFile": "305201_xinbabieta_fight.skel",
+                "atlasFile": "305201_xinbabieta.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-NewBabel-Default-305201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-NewBabel-Default-305201.zip",
+            "bytes": 3289231,
+            "sha256": "3a54c6bed559c60e74315632b14fd4f984d893eb8fe839536c7df8fd2a77a7ce"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-NewBabel-Default-305201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-NewBabel-Default-305201.zip",
+            "bytes": 1624951,
+            "sha256": "ebab51d29363e7c185c929fff36546dac56cb5f547a0615dd62fc5c2dc786c3e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-NewBabel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-NewBabel-Default.zip",
+            "bytes": 1553020,
+            "sha256": "3987b9aff73439e086259c66c23b4bb49a6b09aa299d99073b45a9885fe3aaee"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-NewBabel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-NewBabel-Default.zip",
+            "bytes": 953335,
+            "sha256": "f177153c733653ea3861aeecd3b413f8e4b534da675424ed706c373021218e3e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305202",
+        "skinSlug": "Creator-of-the-New-Era",
+        "skinNameEn": "Creator of the New Era",
+        "skinNameZh": "时代的缔造者",
+        "skinDescription": "致：美丽的新时代。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305202/305202_xinbabieta.model3.json",
+            "upstreamDir": "live2d/roles/305202_xinbabieta",
+            "entryFile": "305202_xinbabieta.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305202_xinbabieta",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305202/room/305202_xinbabieta_room.skel",
+                "localAtlas": "models/spine-chibi/305202/room/305202_xinbabieta.atlas",
+                "skelFile": "305202_xinbabieta_room.skel",
+                "atlasFile": "305202_xinbabieta.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305202/fight/305202_xinbabieta_fight.skel",
+                "localAtlas": "models/spine-chibi/305202/fight/305202_xinbabieta.atlas",
+                "skelFile": "305202_xinbabieta_fight.skel",
+                "atlasFile": "305202_xinbabieta.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-NewBabel-Creator-of-the-New-Era-305202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-NewBabel-Creator-of-the-New-Era-305202.zip",
+            "bytes": 3779757,
+            "sha256": "f8c603b94250a4a0460068e4886036c38e80cdc4121ac93deb77b419c8a705bc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-NewBabel-Creator-of-the-New-Era-305202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-NewBabel-Creator-of-the-New-Era-305202.zip",
+            "bytes": 1720405,
+            "sha256": "736e1ac0d4da40f090e8ff115b8982969ee3b4814b2dd3c2923265fbc43bbc67"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-NewBabel-Creator-of-the-New-Era.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-NewBabel-Creator-of-the-New-Era.zip",
+            "bytes": 1579892,
+            "sha256": "2fe93292fce558478e38fc647260b4d34abcc7fa2ce579356a5f11bd77e8d59e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-NewBabel-Creator-of-the-New-Era.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-NewBabel-Creator-of-the-New-Era.zip",
+            "bytes": 955345,
+            "sha256": "8553199085f99d37051cd7ccb117a6a58763819ddb7b97f1ed5cc2f049690c62"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305203",
+        "skinSlug": "Raise-the-Bid",
+        "skinNameEn": "Raise the Bid",
+        "skinNameZh": "以善意加码",
+        "skinDescription": "毋庸置疑，您是今晚最大的赢家。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305203/v2a4_305203_xbbt.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_305203_xbbt",
+            "entryFile": "v2a4_305203_xbbt.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_305203_xbbt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305203/room/305203_xbbt_room.skel",
+                "localAtlas": "models/spine-chibi/305203/room/305203_xbbt.atlas",
+                "skelFile": "305203_xbbt_room.skel",
+                "atlasFile": "305203_xbbt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305203/fight/305203_xbbt_fight.skel",
+                "localAtlas": "models/spine-chibi/305203/fight/305203_xbbt.atlas",
+                "skelFile": "305203_xbbt_fight.skel",
+                "atlasFile": "305203_xbbt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-NewBabel-Raise-the-Bid-305203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-NewBabel-Raise-the-Bid-305203.zip",
+            "bytes": 6877475,
+            "sha256": "1dfca5afe7f1f00cdad35485d82389ad74a5ce4c95e6b40887f01e43b1a4d82d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-NewBabel-Raise-the-Bid-305203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-NewBabel-Raise-the-Bid-305203.zip",
+            "bytes": 2195885,
+            "sha256": "69ee28a8e612315354084587a41064fcb9e6b521715183675baf182528490bf2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-NewBabel-Raise-the-Bid.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-NewBabel-Raise-the-Bid.zip",
+            "bytes": 1811778,
+            "sha256": "fba85d3eb5e8458388ddd49ee6996b6447044fbb8f9626f74bb2050b87be1f5f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-NewBabel-Raise-the-Bid.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-NewBabel-Raise-the-Bid.zip",
+            "bytes": 1138232,
+            "sha256": "777653ce50a79c5a0dfc299409442223e19748ec0d680bf58a8fcc245b2dbc1f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

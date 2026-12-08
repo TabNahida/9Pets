@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3092",
+    "slug": "Igor",
+    "nameEn": "Igor",
+    "nameZh": "伊戈尔",
+    "birthday": "2/23",
+    "thumb": "assets/thumbs/char-3092.webp",
+    "skins": [
+      {
+        "skinId": "309201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他所负众多——罪行，背叛，与牺牲者的、战友们的名字。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309201/v3a3_309201_yge.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_309201_yge",
+            "entryFile": "v3a3_309201_yge.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 1,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_309201_yge",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309201/room/309201_yge_room.skel",
+                "localAtlas": "models/spine-chibi/309201/room/309201_yge.atlas",
+                "skelFile": "309201_yge_room.skel",
+                "atlasFile": "309201_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309201/fight/309201_yge_fight.skel",
+                "localAtlas": "models/spine-chibi/309201/fight/309201_yge.atlas",
+                "skelFile": "309201_yge_fight.skel",
+                "atlasFile": "309201_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Igor-Default-309201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Igor-Default-309201.zip",
+            "bytes": 5354580,
+            "sha256": "39e470d3ec7226224718ce29a240316b7172a88feea9e575bc59033859b9b9e8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Igor-Default-309201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Igor-Default-309201.zip",
+            "bytes": 2332209,
+            "sha256": "7f82f8cd42206095e934d2deca2c07dfd85ba25126a00264fcc448b4c354c6c9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Igor-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Igor-Default.zip",
+            "bytes": 1185656,
+            "sha256": "d9527f5b8651614e2b8f9b844249ce5d541a7629561fa9dd407bee79bb2a0714"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Igor-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Igor-Default.zip",
+            "bytes": 1105280,
+            "sha256": "baf0d3dbe88a25ea495763d83335d2a52aa4ff5525b547f5a2850b5d4dea56cf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309202",
+        "skinSlug": "Where-the-Banner-Points",
+        "skinNameEn": "Where the Banner Points",
+        "skinNameZh": "旗帜所指向的",
+        "skinDescription": "为一面无形的旗帜，生者与亡魂齐列冲锋。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309202/v3a3_309202_yge.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_309202_yge",
+            "entryFile": "v3a3_309202_yge.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 2,
+              "Mood": 4,
+              "Talk": 10
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_309202_yge",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309202/room/309202_yge_room.skel",
+                "localAtlas": "models/spine-chibi/309202/room/309202_yge.atlas",
+                "skelFile": "309202_yge_room.skel",
+                "atlasFile": "309202_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309202/fight/309202_yge_fight.skel",
+                "localAtlas": "models/spine-chibi/309202/fight/309202_yge.atlas",
+                "skelFile": "309202_yge_fight.skel",
+                "atlasFile": "309202_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Igor-Where-the-Banner-Points-309202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Igor-Where-the-Banner-Points-309202.zip",
+            "bytes": 7611756,
+            "sha256": "e7e6e31c78890faad05e1cb6eac2bb82621b5eaa7430bec004f2a5ac4ed26505"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Igor-Where-the-Banner-Points-309202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Igor-Where-the-Banner-Points-309202.zip",
+            "bytes": 2130072,
+            "sha256": "2e8006f7b0986cde6f11d5f8c048ff4c8c263638c59f7b895ec25c467e74839b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Igor-Where-the-Banner-Points.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Igor-Where-the-Banner-Points.zip",
+            "bytes": 1116631,
+            "sha256": "47984d049875927cc0b215566495bb3721726b393a4d94854b0556506ccb7ffe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Igor-Where-the-Banner-Points.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Igor-Where-the-Banner-Points.zip",
+            "bytes": 1201165,
+            "sha256": "393fcc3328adc412d55ac3affdfb694d208233b2d6b1349daa12b10667f752a5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309203",
+        "skinSlug": "Returning-Nevermore",
+        "skinNameEn": "Returning Nevermore",
+        "skinNameZh": "幽冥无归",
+        "skinDescription": "于是他离开光，重回至暗之地。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309203/v3a8_309203_yge.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_309203_yge",
+            "entryFile": "v3a8_309203_yge.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 12
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_309203_yge",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309203/room/309203_yge_room.skel",
+                "localAtlas": "models/spine-chibi/309203/room/309203_yge.atlas",
+                "skelFile": "309203_yge_room.skel",
+                "atlasFile": "309203_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309203/fight/309203_yge_fight.skel",
+                "localAtlas": "models/spine-chibi/309203/fight/309203_yge.atlas",
+                "skelFile": "309203_yge_fight.skel",
+                "atlasFile": "309203_yge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Igor-Returning-Nevermore-309203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Igor-Returning-Nevermore-309203.zip",
+            "bytes": 8582030,
+            "sha256": "aae7fc79d1a15e9381d124d7f1143f2cbe7516ec0c4fdb6fd57352c55140210a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Igor-Returning-Nevermore-309203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Igor-Returning-Nevermore-309203.zip",
+            "bytes": 1700479,
+            "sha256": "479b032af65b6142a5168392a8d0d142818b37ed5bd07c333d6246ee7f9c212a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Igor-Returning-Nevermore.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Igor-Returning-Nevermore.zip",
+            "bytes": 1552034,
+            "sha256": "5902ee8923385bcc9c75d0b76beeef2436dbe0ed1b25e63e43d04796a1c6a237"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Igor-Returning-Nevermore.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Igor-Returning-Nevermore.zip",
+            "bytes": 1434523,
+            "sha256": "f6aa0ce1f603fc88342bbece8a153bc8bdd469b2775ef32fa082757ee8f1205f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

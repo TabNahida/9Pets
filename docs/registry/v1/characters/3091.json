@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3091",
+    "slug": "Lorelei",
+    "nameEn": "Lorelei",
+    "nameZh": "罗蕾莱",
+    "birthday": "4/16",
+    "thumb": "assets/thumbs/char-3091.webp",
+    "skins": [
+      {
+        "skinId": "309101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一支歌儿，柔和更胜呢喃，轻盈更胜水波。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309101/v1a9_309101_luoleilai.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_309101_luoleilai",
+            "entryFile": "v1a9_309101_luoleilai.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_309101_lorelei",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309101/room/309101_lorelei_room.skel",
+                "localAtlas": "models/spine-chibi/309101/room/309101_lorelei.atlas",
+                "skelFile": "309101_lorelei_room.skel",
+                "atlasFile": "309101_lorelei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309101/fight/309101_lorelei_fight.skel",
+                "localAtlas": "models/spine-chibi/309101/fight/309101_lorelei.atlas",
+                "skelFile": "309101_lorelei_fight.skel",
+                "atlasFile": "309101_lorelei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorelei-Default-309101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorelei-Default-309101.zip",
+            "bytes": 4767035,
+            "sha256": "edf1770944844c3229ab9be6d946a14aafccee8a3f419fd82066eafaff2e754f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorelei-Default-309101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorelei-Default-309101.zip",
+            "bytes": 809314,
+            "sha256": "0e0d7bde3128f3de4722e555e0bec572dbd586c0af0e268cca3189df93907f63"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorelei-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorelei-Default.zip",
+            "bytes": 1297232,
+            "sha256": "966c6cb93319e6458da7ab09c90b4e7425ff784115707c47ef3f1f0e672cfb78"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorelei-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorelei-Default.zip",
+            "bytes": 1351329,
+            "sha256": "ab971b54c3235bca5aae5674bf731eeb53b914d476554512662ca2591ff44924"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309102",
+        "skinSlug": "Time-to-Pray",
+        "skinNameEn": "Time to Pray",
+        "skinNameZh": "应祝祷之时",
+        "skinDescription": "人们从四面八方来，于水泉边沉沉入梦。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309102/v1a9_309102_luoleilai.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_309102_luoleilai",
+            "entryFile": "v1a9_309102_luoleilai.model3.json",
+            "texturesKept": 23,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_309102_lorelei",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309102/room/309102_lorelei_room.skel",
+                "localAtlas": "models/spine-chibi/309102/room/309102_lorelei.atlas",
+                "skelFile": "309102_lorelei_room.skel",
+                "atlasFile": "309102_lorelei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309102/fight/309102_lorelei_fight.skel",
+                "localAtlas": "models/spine-chibi/309102/fight/309102_lorelei.atlas",
+                "skelFile": "309102_lorelei_fight.skel",
+                "atlasFile": "309102_lorelei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorelei-Time-to-Pray-309102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorelei-Time-to-Pray-309102.zip",
+            "bytes": 9392774,
+            "sha256": "49dbd45115467ac1f7449eb9c6989943ccaa53eaeca9661aea2d578d09dc03ff"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorelei-Time-to-Pray-309102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorelei-Time-to-Pray-309102.zip",
+            "bytes": 870638,
+            "sha256": "bd3c02d5de24092b4ffc8f792b02f86b486581aae07ac54771a008a1fe30b855"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorelei-Time-to-Pray.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorelei-Time-to-Pray.zip",
+            "bytes": 1347823,
+            "sha256": "4d2c8c58de8e7ef8690d7f14d215d3b72e198210b42e03ffddb15624a921ccd1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorelei-Time-to-Pray.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorelei-Time-to-Pray.zip",
+            "bytes": 1449167,
+            "sha256": "ba2e5ae506b77468e64dc0eb735702e141d7507f4af91b93c39c91908f720c2c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309103",
+        "skinSlug": "Song-of-the-Skeletal-Reefs",
+        "skinNameEn": "Song of the Skeletal Reefs",
+        "skinNameZh": "礁骨回响",
+        "skinDescription": "以指节，以歌声，以魂灵的仪容……驻足聆听，如痴如醉地搁浅。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309103/v4a0_309103_lll.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_309103_lll",
+            "entryFile": "v4a0_309103_lll.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 4
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_309103_lll",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309103/room/309103_lll_room.skel",
+                "localAtlas": "models/spine-chibi/309103/room/309103_lll.atlas",
+                "skelFile": "309103_lll_room.skel",
+                "atlasFile": "309103_lll.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309103/fight/309103_lll_fight.skel",
+                "localAtlas": "models/spine-chibi/309103/fight/309103_lll.atlas",
+                "skelFile": "309103_lll_fight.skel",
+                "atlasFile": "309103_lll.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorelei-Song-of-the-Skeletal-Reefs-309103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorelei-Song-of-the-Skeletal-Reefs-309103.zip",
+            "bytes": 5936766,
+            "sha256": "e7d2fa0e83e7c9ff0593b7bcde2834b5bb3356fd4085eb0d3402839441be4666"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorelei-Song-of-the-Skeletal-Reefs-309103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorelei-Song-of-the-Skeletal-Reefs-309103.zip",
+            "bytes": 825856,
+            "sha256": "42d2f518342411285d47b1b1813960173dddb47de2a96b7e700a63cd87f45bd8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

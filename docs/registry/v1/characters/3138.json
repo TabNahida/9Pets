@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3138",
+    "slug": "Reed",
+    "nameEn": "Reed",
+    "nameZh": "芦草结",
+    "birthday": "4/2",
+    "thumb": "assets/thumbs/char-3138.webp",
+    "skins": [
+      {
+        "skinId": "313801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "得快点记下来……再快一点！",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313801.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/313801/standing/313801_lcj_p.skel",
+            "localAtlas": "models/spine-standing/313801/standing/313801_lcj_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a4_313801_lcj_p",
+            "skelFile": "313801_lcj_p.skel",
+            "atlasFile": "313801_lcj_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_313801_lcj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313801/room/313801_lcj_room.skel",
+                "localAtlas": "models/spine-chibi/313801/room/313801_lcj.atlas",
+                "skelFile": "313801_lcj_room.skel",
+                "atlasFile": "313801_lcj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313801/fight/313801_lcj_fight.skel",
+                "localAtlas": "models/spine-chibi/313801/fight/313801_lcj.atlas",
+                "skelFile": "313801_lcj_fight.skel",
+                "atlasFile": "313801_lcj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Reed-Default-313801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Reed-Default-313801.zip",
+            "bytes": 10132017,
+            "sha256": "b92bd4e3d8df8bd398b7033883e6187fd842d6f929717277ddc5bc80d1a9310d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Reed-Default-313801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Reed-Default-313801.zip",
+            "bytes": 878723,
+            "sha256": "e24c2667760ed1183a0ccfe0129f0b64b0433c58cd2c4d113cc003460fa6c6f8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Reed-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Reed-Default.zip",
+            "bytes": 1289043,
+            "sha256": "826e6a984852600bc39f2c58d9df8ae9f1b8dbdb4abd173a73db026ff95bb777"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Reed-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Reed-Default.zip",
+            "bytes": 1410530,
+            "sha256": "6b2e35038a8dabc16075911d21bfdd9d538120b471ea5b9b798676e60ac5b233"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313802",
+        "skinSlug": "The-Everlasting-Scribbler",
+        "skinNameEn": "The Everlasting Scribbler",
+        "skinNameZh": "不息的沙沙声",
+        "skinDescription": "在短暂的将来，记叙漫长的过去。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313802.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/313802/standing/313802_lcj_p.skel",
+            "localAtlas": "models/spine-standing/313802/standing/313802_lcj_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a4_313802_lcj_p",
+            "skelFile": "313802_lcj_p.skel",
+            "atlasFile": "313802_lcj_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_313802_lcj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313802/room/313802_lcj_room.skel",
+                "localAtlas": "models/spine-chibi/313802/room/313802_lcj.atlas",
+                "skelFile": "313802_lcj_room.skel",
+                "atlasFile": "313802_lcj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313802/fight/313802_lcj_fight.skel",
+                "localAtlas": "models/spine-chibi/313802/fight/313802_lcj.atlas",
+                "skelFile": "313802_lcj_fight.skel",
+                "atlasFile": "313802_lcj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Reed-The-Everlasting-Scribbler-313802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Reed-The-Everlasting-Scribbler-313802.zip",
+            "bytes": 7666917,
+            "sha256": "c512daf14d6b4fb198a7e77e40e8e0e6438eaa2a089af95880d457aba57dbecf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Reed-The-Everlasting-Scribbler-313802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Reed-The-Everlasting-Scribbler-313802.zip",
+            "bytes": 896438,
+            "sha256": "3cafabbd2caec3feadb8b104ebea501258ba973a0d6e7b97f8c14a7632b391f9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Reed-The-Everlasting-Scribbler.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Reed-The-Everlasting-Scribbler.zip",
+            "bytes": 1433333,
+            "sha256": "bb0bb2c3034cf32a73d25bb9171375ff20d3b9b6a3cc7c37e0f5d0a332ae4cd5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

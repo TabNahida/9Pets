@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3012",
+    "slug": "The-Fool",
+    "nameEn": "The Fool",
+    "nameZh": "弄臣",
+    "birthday": "9/4",
+    "thumb": "assets/thumbs/char-3012.webp",
+    "skins": [
+      {
+        "skinId": "301201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一朵小花，一副面具，以及一个并非来自宫廷的弄臣。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301201.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301201/standing/301201_nongchen_p.skel",
+            "localAtlas": "models/spine-standing/301201/standing/301201_nongchen_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301201_nongchen_p",
+            "skelFile": "301201_nongchen_p.skel",
+            "atlasFile": "301201_nongchen_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301201_nongchen",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301201/room/301201_nongchen_room.skel",
+                "localAtlas": "models/spine-chibi/301201/room/301201_nongchen.atlas",
+                "skelFile": "301201_nongchen_room.skel",
+                "atlasFile": "301201_nongchen.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301201/fight/301201_nongchen_fight.skel",
+                "localAtlas": "models/spine-chibi/301201/fight/301201_nongchen.atlas",
+                "skelFile": "301201_nongchen_fight.skel",
+                "atlasFile": "301201_nongchen.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-The-Fool-Default-301201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-The-Fool-Default-301201.zip",
+            "bytes": 1804434,
+            "sha256": "2093dd0ec5379b712e5b244b7eb1a052ccae6e6a6be51916f271ab9a81e7c73b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-The-Fool-Default-301201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Fool-Default-301201.zip",
+            "bytes": 514924,
+            "sha256": "51dc752c8b38ce83475e090694d37c815b7fae1c6dccc8b58a564ea21cf81873"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-The-Fool-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-The-Fool-Default.zip",
+            "bytes": 950494,
+            "sha256": "1a6f45d47c916a79b8e37e87229be66a8cdbd752b2e1cf2e531f3254893acd3c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-The-Fool-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-The-Fool-Default.zip",
+            "bytes": 985753,
+            "sha256": "55e6181f2353cbcc0aa12739185b3c85575536fd841438f12b3be37e66856b36"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301202",
+        "skinSlug": "The-Shadow-Play-Master",
+        "skinNameEn": "The Shadow Play Master",
+        "skinNameZh": "影子巧挑班",
+        "skinDescription": "身外身，影中影，戏里戏外，丝竹不歇。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301202.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301202/standing/301202_nc_p.skel",
+            "localAtlas": "models/spine-standing/301202/standing/301202_nc_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a5_301202_nc_p",
+            "skelFile": "301202_nc_p.skel",
+            "atlasFile": "301202_nc_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_301202_nc",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301202/room/301202_nc_room.skel",
+                "localAtlas": "models/spine-chibi/301202/room/301202_nc.atlas",
+                "skelFile": "301202_nc_room.skel",
+                "atlasFile": "301202_nc.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301202/fight/301202_nc_fight.skel",
+                "localAtlas": "models/spine-chibi/301202/fight/301202_nc.atlas",
+                "skelFile": "301202_nc_fight.skel",
+                "atlasFile": "301202_nc.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-The-Fool-The-Shadow-Play-Master-301202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-The-Fool-The-Shadow-Play-Master-301202.zip",
+            "bytes": 1811630,
+            "sha256": "e5505a25ccd3c8c57a86d10d6dfe0c5ca22ac7a2baae844e650c9b751dc9a0c8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-The-Fool-The-Shadow-Play-Master-301202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Fool-The-Shadow-Play-Master-301202.zip",
+            "bytes": 615194,
+            "sha256": "66730e46a9c1a40e921edd217865fa170f1795154fe602c5fc7db2b3fcb6b42a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-The-Fool-The-Shadow-Play-Master.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-The-Fool-The-Shadow-Play-Master.zip",
+            "bytes": 1174293,
+            "sha256": "ee3eb2e5ac1a288ad47c92bc016f0f5781794abd74d85cbf0e000d87df10ab13"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

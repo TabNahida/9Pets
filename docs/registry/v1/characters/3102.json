@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3102",
+    "slug": "Lopera",
+    "nameEn": "Lopera",
+    "nameZh": "洛佩拉",
+    "birthday": "5/6",
+    "thumb": "assets/thumbs/char-3102.webp",
+    "skins": [
+      {
+        "skinId": "310201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她不知何为畏惧与退缩。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310201/v2a2_310201_luopeila.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310201_luopeila",
+            "entryFile": "v2a2_310201_luopeila.model3.json",
+            "texturesKept": 20,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310201_lopera",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310201/room/310201_lopera_room.skel",
+                "localAtlas": "models/spine-chibi/310201/room/310201_lopera.atlas",
+                "skelFile": "310201_lopera_room.skel",
+                "atlasFile": "310201_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310201/fight/310201_lopera_fight.skel",
+                "localAtlas": "models/spine-chibi/310201/fight/310201_lopera.atlas",
+                "skelFile": "310201_lopera_fight.skel",
+                "atlasFile": "310201_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lopera-Default-310201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lopera-Default-310201.zip",
+            "bytes": 5038366,
+            "sha256": "df742940efdc0fe3be853a55bc433c00f2798eb53acafb2d36cbc011036d4aa6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lopera-Default-310201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lopera-Default-310201.zip",
+            "bytes": 1686470,
+            "sha256": "5b3af06a00e1ab6c1ac9cea9c210dd99b1a9729a69f1a1f01449d48ee3abd611"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lopera-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lopera-Default.zip",
+            "bytes": 1057418,
+            "sha256": "6eb2d2924396ac21e18f8fb837db31090aff6565f07d52acc78eb56f85137257"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lopera-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lopera-Default.zip",
+            "bytes": 1378896,
+            "sha256": "30b8a0177612280825f403a80f3fe44de6cd8f8f8a362f1ac806b020d13fd548"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310202",
+        "skinSlug": "The-Wayward-Soul-Returns",
+        "skinNameEn": "The Wayward Soul Returns",
+        "skinNameZh": "落日归途",
+        "skinDescription": "她清楚这是久违的宁静。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310202/v2a2_310202_luopeila.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310202_luopeila",
+            "entryFile": "v2a2_310202_luopeila.model3.json",
+            "texturesKept": 20,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310202_lopera",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310202/room/310202_lopera_room.skel",
+                "localAtlas": "models/spine-chibi/310202/room/310202_lopera.atlas",
+                "skelFile": "310202_lopera_room.skel",
+                "atlasFile": "310202_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310202/fight/310202_lopera_fight.skel",
+                "localAtlas": "models/spine-chibi/310202/fight/310202_lopera.atlas",
+                "skelFile": "310202_lopera_fight.skel",
+                "atlasFile": "310202_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lopera-The-Wayward-Soul-Returns-310202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lopera-The-Wayward-Soul-Returns-310202.zip",
+            "bytes": 6131077,
+            "sha256": "7e4b7fae6f65e0d231fbcb20fb57cf3e28b9ce2c9b85bfade515456f0ec68bce"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lopera-The-Wayward-Soul-Returns-310202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lopera-The-Wayward-Soul-Returns-310202.zip",
+            "bytes": 1693754,
+            "sha256": "f037fa1a3bc179b2e343b534ce89e20c808856f9f29eca3b1245e0774d630b8e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lopera-The-Wayward-Soul-Returns.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lopera-The-Wayward-Soul-Returns.zip",
+            "bytes": 1059869,
+            "sha256": "6e472dfdb2e8f19ff634ce222b40704db5a4e2a532ba6508557f43229c202b64"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lopera-The-Wayward-Soul-Returns.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lopera-The-Wayward-Soul-Returns.zip",
+            "bytes": 1327700,
+            "sha256": "376c1638f9df9f15ef4d9d8be04678ed8be5567b1818632e446de71476552da3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310203",
+        "skinSlug": "Friend-of-the-Splintercat",
+        "skinNameEn": "Friend of the Splintercat",
+        "skinNameZh": "与风暴同行",
+        "skinDescription": "和动物打交道只需运用一点游侠技能，这比和人交际容易太多了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310203/v2a6_310203_luopeila.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_310203_luopeila",
+            "entryFile": "v2a6_310203_luopeila.model3.json",
+            "texturesKept": 38,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 11
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 12
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_310203_lopera",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310203/room/310203_lopera_room.skel",
+                "localAtlas": "models/spine-chibi/310203/room/310203_lopera.atlas",
+                "skelFile": "310203_lopera_room.skel",
+                "atlasFile": "310203_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310203/fight/310203_lopera_fight.skel",
+                "localAtlas": "models/spine-chibi/310203/fight/310203_lopera.atlas",
+                "skelFile": "310203_lopera_fight.skel",
+                "atlasFile": "310203_lopera.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lopera-Friend-of-the-Splintercat-310203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lopera-Friend-of-the-Splintercat-310203.zip",
+            "bytes": 6348819,
+            "sha256": "c5c19dea21cff90603c6e157561cabb8025cb03255479d4b2f9329fbd52f7d9d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lopera-Friend-of-the-Splintercat-310203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lopera-Friend-of-the-Splintercat-310203.zip",
+            "bytes": 1750089,
+            "sha256": "16ce809f4840467ebad0fda012a992f47c173c7571ca9445f9fc8b949aac49ca"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lopera-Friend-of-the-Splintercat.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lopera-Friend-of-the-Splintercat.zip",
+            "bytes": 964390,
+            "sha256": "a0dafc1137fa3409afa20cffacde5f3eb49f184bed85d4d558ac0834402112dc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lopera-Friend-of-the-Splintercat.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lopera-Friend-of-the-Splintercat.zip",
+            "bytes": 1375937,
+            "sha256": "90bb7246bd05469e3b67286756ddd583fd3a10a50f498d9a197c21a57f179aa7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=12"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

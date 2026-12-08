@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3075",
+    "slug": "Desert-Flannel",
+    "nameEn": "Desert Flannel",
+    "nameZh": "沙丝绒",
+    "birthday": "9/22",
+    "thumb": "assets/thumbs/char-3075.webp",
+    "skins": [
+      {
+        "skinId": "307501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她在路上。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307501/v1a5_307501_shasirong.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307501_shasirong",
+            "entryFile": "v1a5_307501_shasirong.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307501_shasirong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307501/room/307501_shasirong_room.skel",
+                "localAtlas": "models/spine-chibi/307501/room/307501_shasirong.atlas",
+                "skelFile": "307501_shasirong_room.skel",
+                "atlasFile": "307501_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307501/fight/307501_shasirong_fight.skel",
+                "localAtlas": "models/spine-chibi/307501/fight/307501_shasirong.atlas",
+                "skelFile": "307501_shasirong_fight.skel",
+                "atlasFile": "307501_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Desert-Flannel-Default-307501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Desert-Flannel-Default-307501.zip",
+            "bytes": 4398408,
+            "sha256": "2802da50a6d6c0716c6e1bd5fb87beac76c1f39bb73e2753ee255abe7ec4e36c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Desert-Flannel-Default-307501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Desert-Flannel-Default-307501.zip",
+            "bytes": 532873,
+            "sha256": "2adb924703a4d5dd49aaa12649fa2fbedcf36e5c37444660be338e8e9174e990"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Desert-Flannel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Desert-Flannel-Default.zip",
+            "bytes": 881277,
+            "sha256": "31306c4c34abcfc4ac4d763afd9b9d12ff0d40dfca4f0e0405d35276bd95a3c9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Desert-Flannel-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Desert-Flannel-Default.zip",
+            "bytes": 970506,
+            "sha256": "f2b4781818cf65da719d654cfc947f1be522dcf4a5d05e49c142e13e9d806d75"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307502",
+        "skinSlug": "Red-Desert-Special-Offer",
+        "skinNameEn": "Red Desert Special Offer",
+        "skinNameZh": "红沙特卖",
+        "skinDescription": "是的，她会一直在路上。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307502/v1a5_307502_shasirong.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307502_shasirong",
+            "entryFile": "v1a5_307502_shasirong.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307502_shasirong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307502/room/307502_shasirong_room.skel",
+                "localAtlas": "models/spine-chibi/307502/room/307502_shasirong.atlas",
+                "skelFile": "307502_shasirong_room.skel",
+                "atlasFile": "307502_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307502/fight/307502_shasirong_fight.skel",
+                "localAtlas": "models/spine-chibi/307502/fight/307502_shasirong.atlas",
+                "skelFile": "307502_shasirong_fight.skel",
+                "atlasFile": "307502_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Desert-Flannel-Red-Desert-Special-Offer-307502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Desert-Flannel-Red-Desert-Special-Offer-307502.zip",
+            "bytes": 4535803,
+            "sha256": "4af30b60b05d0610a2e57f5d1213bb731dbce67876b5f45287d19a610f729455"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Desert-Flannel-Red-Desert-Special-Offer-307502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Desert-Flannel-Red-Desert-Special-Offer-307502.zip",
+            "bytes": 577986,
+            "sha256": "95a92bda4a65c5473adc47225397a4a01e9fb52fb375088e2e2adcd95a6f726b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Desert-Flannel-Red-Desert-Special-Offer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Desert-Flannel-Red-Desert-Special-Offer.zip",
+            "bytes": 964996,
+            "sha256": "e4c29b17ecd75a02e16de856a0a5a67754e31a6be96cbdff45db70e603a7a69a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Desert-Flannel-Red-Desert-Special-Offer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Desert-Flannel-Red-Desert-Special-Offer.zip",
+            "bytes": 1057024,
+            "sha256": "c2db47258391d34a6667538208602d752abfd76a6a9e94b7e3108f21ade522a3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307503",
+        "skinSlug": "Call-of-the-Wild",
+        "skinNameEn": "Call of the Wild",
+        "skinNameZh": "野性的倾洒",
+        "skinDescription": "再次闪耀在红土大地上。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307503/v1a9_307503_shasirong.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_307503_shasirong",
+            "entryFile": "v1a9_307503_shasirong.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_307503_shasirong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307503/room/307503_shasirong_room.skel",
+                "localAtlas": "models/spine-chibi/307503/room/307503_shasirong.atlas",
+                "skelFile": "307503_shasirong_room.skel",
+                "atlasFile": "307503_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307503/fight/307503_shasirong_fight.skel",
+                "localAtlas": "models/spine-chibi/307503/fight/307503_shasirong.atlas",
+                "skelFile": "307503_shasirong_fight.skel",
+                "atlasFile": "307503_shasirong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Desert-Flannel-Call-of-the-Wild-307503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Desert-Flannel-Call-of-the-Wild-307503.zip",
+            "bytes": 4108844,
+            "sha256": "7b30f0af0cc788304a7f3645d22051f6436c96ecdb799c8406d987016a044b0d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Desert-Flannel-Call-of-the-Wild-307503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Desert-Flannel-Call-of-the-Wild-307503.zip",
+            "bytes": 740408,
+            "sha256": "9432f734f5b4f6e89fcd914ff1de94231c220edd3d5a9ce6805cc420d790d7a3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Desert-Flannel-Call-of-the-Wild.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Desert-Flannel-Call-of-the-Wild.zip",
+            "bytes": 1107728,
+            "sha256": "72051014e091f20ebadb932a143bba6a7ac2da453d5553d9e8a66894afdcd94d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Desert-Flannel-Call-of-the-Wild.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Desert-Flannel-Call-of-the-Wild.zip",
+            "bytes": 1128244,
+            "sha256": "754275332e9d9b9f68fc34ac2235f7dc046f11da8773af4625f28b5124ab03f9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

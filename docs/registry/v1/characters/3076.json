@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3076",
+    "slug": "Ulu",
+    "nameEn": "Ulu",
+    "nameZh": "和平乌鲁",
+    "birthday": "1/12",
+    "thumb": "assets/thumbs/char-3076.webp",
+    "skins": [
+      {
+        "skinId": "307601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一个绵长的、自红土初生便开始的梦。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/307601/standing/307601_hepingwulu_p.skel",
+            "localAtlas": "models/spine-standing/307601/standing/307601_hepingwulu_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a5_307601_hepingwulu_p",
+            "skelFile": "307601_hepingwulu_p.skel",
+            "atlasFile": "307601_hepingwulu_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307601_hepingwulu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307601/room/307601_hepingwulu_room.skel",
+                "localAtlas": "models/spine-chibi/307601/room/307601_hepingwulu.atlas",
+                "skelFile": "307601_hepingwulu_room.skel",
+                "atlasFile": "307601_hepingwulu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307601/fight/307601_hepingwulu_fight.skel",
+                "localAtlas": "models/spine-chibi/307601/fight/307601_hepingwulu.atlas",
+                "skelFile": "307601_hepingwulu_fight.skel",
+                "atlasFile": "307601_hepingwulu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ulu-Default-307601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ulu-Default-307601.zip",
+            "bytes": 2757070,
+            "sha256": "28e35e63c30882f169f14a64b7ddee093e19aade0a8a4ca2a5c32b62741bc878"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ulu-Default-307601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ulu-Default-307601.zip",
+            "bytes": 762834,
+            "sha256": "56db1f458c6edfcc03bfa035ef3c3cb0190c232da8856aec13fb3dabdeea8718"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ulu-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ulu-Default.zip",
+            "bytes": 1609287,
+            "sha256": "c4752fd3e48c94184e09b918a704397a925c0b0db5d8af87f4cecc875d63e949"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ulu-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ulu-Default.zip",
+            "bytes": 1090614,
+            "sha256": "61a3464be4d82d55eda621f38c570248ab0269566b5ea5555fef5c87f4097004"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307602",
+        "skinSlug": "Flammy-s-Dream",
+        "skinNameEn": "Flammy's Dream",
+        "skinNameZh": "星火梦见之物",
+        "skinDescription": "它终会实现。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/307602/standing/307602_hepingwulu_p.skel",
+            "localAtlas": "models/spine-standing/307602/standing/307602_hepingwulu_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a5_307602_hepingwulu_p",
+            "skelFile": "307602_hepingwulu_p.skel",
+            "atlasFile": "307602_hepingwulu_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307602_hepingwulu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307602/room/307602_hepingwulu_room.skel",
+                "localAtlas": "models/spine-chibi/307602/room/307602_hepingwulu.atlas",
+                "skelFile": "307602_hepingwulu_room.skel",
+                "atlasFile": "307602_hepingwulu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307602/fight/307602_hepingwulu_fight.skel",
+                "localAtlas": "models/spine-chibi/307602/fight/307602_hepingwulu.atlas",
+                "skelFile": "307602_hepingwulu_fight.skel",
+                "atlasFile": "307602_hepingwulu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ulu-Flammy-s-Dream-307602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ulu-Flammy-s-Dream-307602.zip",
+            "bytes": 3071136,
+            "sha256": "0860ca3f37a9e96af273bbeb5eb70d6b50f484398f34d5c7d8e554026317e79a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ulu-Flammy-s-Dream-307602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ulu-Flammy-s-Dream-307602.zip",
+            "bytes": 983550,
+            "sha256": "04a4d8e3227e32e0edc508666eaf58b804eb5f4a59e44861efe76055fa5fe88d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ulu-Flammy-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ulu-Flammy-s-Dream.zip",
+            "bytes": 1109500,
+            "sha256": "52c84d68bf21f14f04b35b5077117696578dc4323bf6306ed1b71d863fef0fe3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

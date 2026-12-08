@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3072",
+    "slug": "Shamane",
+    "nameEn": "Shamane",
+    "nameZh": "鬃毛沙砾",
+    "birthday": "3/22",
+    "thumb": "assets/thumbs/char-3072.webp",
+    "skins": [
+      {
+        "skinId": "307201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "是否迈步，无关时间的流逝。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307201/307201_zongmaoshali.model3.json",
+            "upstreamDir": "live2d/roles/307201_zongmaoshali",
+            "entryFile": "307201_zongmaoshali.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307201_zongmaoshali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307201/room/307201_zongmaoshali_room.skel",
+                "localAtlas": "models/spine-chibi/307201/room/307201_zongmaoshali.atlas",
+                "skelFile": "307201_zongmaoshali_room.skel",
+                "atlasFile": "307201_zongmaoshali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307201/fight/307201_zongmaoshali_fight.skel",
+                "localAtlas": "models/spine-chibi/307201/fight/307201_zongmaoshali.atlas",
+                "skelFile": "307201_zongmaoshali_fight.skel",
+                "atlasFile": "307201_zongmaoshali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Shamane-Default-307201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Shamane-Default-307201.zip",
+            "bytes": 5097488,
+            "sha256": "1242283a1d32f4a4a72c27051e4c2bf32f9cec504d9c9bd58216e7e85c9b340e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Shamane-Default-307201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Shamane-Default-307201.zip",
+            "bytes": 1696054,
+            "sha256": "a6ccf40219a1429347a18f029ab4b5690b3ae7116dc3ed9804970146aaf3512d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Shamane-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Shamane-Default.zip",
+            "bytes": 988656,
+            "sha256": "b17c4e5bcca9f283697e24ec8901ad906371041905dfab5c29793b53c39daaed"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Shamane-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Shamane-Default.zip",
+            "bytes": 1096804,
+            "sha256": "c6fe201dc6b161692f5c600cc5023f1f92f774b552820fe4efb7018eb97fafae"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307202",
+        "skinSlug": "South-of-the-Mountain",
+        "skinNameEn": "South of the Mountain",
+        "skinNameZh": "山麓以南",
+        "skinDescription": "直到融雪之时。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307202/307202_zongmaoshali.model3.json",
+            "upstreamDir": "live2d/roles/307202_zongmaoshali",
+            "entryFile": "307202_zongmaoshali.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 6
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307202_zongmaoshali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307202/room/307202_zongmaoshali_room.skel",
+                "localAtlas": "models/spine-chibi/307202/room/307202_zongmaoshali.atlas",
+                "skelFile": "307202_zongmaoshali_room.skel",
+                "atlasFile": "307202_zongmaoshali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307202/fight/307202_zongmaoshali_fight.skel",
+                "localAtlas": "models/spine-chibi/307202/fight/307202_zongmaoshali.atlas",
+                "skelFile": "307202_zongmaoshali_fight.skel",
+                "atlasFile": "307202_zongmaoshali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Shamane-South-of-the-Mountain-307202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Shamane-South-of-the-Mountain-307202.zip",
+            "bytes": 6508372,
+            "sha256": "a0eb6387047d123851a7302c720ed10ca557efdeecc5e576c2cb3297cd138a74"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Shamane-South-of-the-Mountain-307202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Shamane-South-of-the-Mountain-307202.zip",
+            "bytes": 1792538,
+            "sha256": "4e313cea6ce602589e0cb0db53bee02347ca96e5f77c6b4ab2cc3ea7be799162"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Shamane-South-of-the-Mountain.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Shamane-South-of-the-Mountain.zip",
+            "bytes": 1203650,
+            "sha256": "d89a26373874b43f36ce8e412fc1a13624daf933217e5a7ecdedf6cac4082d3d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Shamane-South-of-the-Mountain.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Shamane-South-of-the-Mountain.zip",
+            "bytes": 1285516,
+            "sha256": "26667ed8caa00d23b0e92b9f9578faabc9f2e6fa9e6c404e96e3813ca9dcca6e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307203",
+        "skinSlug": "Beneath-the-Jungle-Canopy",
+        "skinNameEn": "Beneath the Jungle Canopy",
+        "skinNameZh": "玛瑙斯印迹",
+        "skinDescription": "留下三种足迹。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307203/v2a2_307203_zmsl.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_307203_zmsl",
+            "entryFile": "v2a2_307203_zmsl.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_307203_zmsl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307203/room/307203_zmsl_room.skel",
+                "localAtlas": "models/spine-chibi/307203/room/307203_zmsl.atlas",
+                "skelFile": "307203_zmsl_room.skel",
+                "atlasFile": "307203_zmsl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307203/fight/307203_zmsl_fight.skel",
+                "localAtlas": "models/spine-chibi/307203/fight/307203_zmsl.atlas",
+                "skelFile": "307203_zmsl_fight.skel",
+                "atlasFile": "307203_zmsl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Shamane-Beneath-the-Jungle-Canopy-307203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Shamane-Beneath-the-Jungle-Canopy-307203.zip",
+            "bytes": 7125791,
+            "sha256": "6bb04b5e9782b6ecd008f1027c2644f143c55fe3b3ff87c05e38e673a9fb0f2e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Shamane-Beneath-the-Jungle-Canopy-307203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Shamane-Beneath-the-Jungle-Canopy-307203.zip",
+            "bytes": 1355076,
+            "sha256": "a2839d042cc294cd4ae48a6bf2ab7e355391fd64b1e39f504e4704940c9e1aa3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Shamane-Beneath-the-Jungle-Canopy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Shamane-Beneath-the-Jungle-Canopy.zip",
+            "bytes": 1059806,
+            "sha256": "cd9072611d0ac40289e96eb4f5045d709ed588cf9b68f3df44039260b0cefb18"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Shamane-Beneath-the-Jungle-Canopy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Shamane-Beneath-the-Jungle-Canopy.zip",
+            "bytes": 1235761,
+            "sha256": "a450ad1a9e52f9688d547802bea2e2bffc3369b2b324e432c549493e1cbaee3e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

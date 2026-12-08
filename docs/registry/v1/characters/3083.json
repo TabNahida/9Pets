@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3083",
+    "slug": "Jiu-Niangzi",
+    "nameEn": "Jiu Niangzi",
+    "nameZh": "曲娘",
+    "birthday": "2/10",
+    "thumb": "assets/thumbs/char-3083.webp",
+    "skins": [
+      {
+        "skinId": "308301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一只幼兽，不慎迷失在泥泞的道路上。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308301/v1a6_308301_quniang.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308301_quniang",
+            "entryFile": "v1a6_308301_quniang.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308301_qn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308301/room/308301_qn_room.skel",
+                "localAtlas": "models/spine-chibi/308301/room/308301_qn.atlas",
+                "skelFile": "308301_qn_room.skel",
+                "atlasFile": "308301_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308301/fight/308301_qn_fight.skel",
+                "localAtlas": "models/spine-chibi/308301/fight/308301_qn.atlas",
+                "skelFile": "308301_qn_fight.skel",
+                "atlasFile": "308301_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Jiu-Niangzi-Default-308301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Jiu-Niangzi-Default-308301.zip",
+            "bytes": 5828567,
+            "sha256": "b5e5083f773124e8bbeb50daaff8bc0b193c214c53b0ae4229ce4cc20b9afd65"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Jiu-Niangzi-Default-308301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Jiu-Niangzi-Default-308301.zip",
+            "bytes": 2392646,
+            "sha256": "3ac9819adc435181f32d3aa0245a3b5a6feec299381d67691a61fcd853976239"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Jiu-Niangzi-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Jiu-Niangzi-Default.zip",
+            "bytes": 1059145,
+            "sha256": "0b5a99b83b7e33efa17acf459b99a06b59e37cb801a88b2df625df4632b09b4f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Jiu-Niangzi-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Jiu-Niangzi-Default.zip",
+            "bytes": 1069847,
+            "sha256": "81513d056d847ae6f0a44e886624527be9030707c90cfbace7842f421b9790f1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308302",
+        "skinSlug": "Let-There-Be-Way-Out",
+        "skinNameEn": "Let There Be Way Out",
+        "skinNameZh": "天光照衣",
+        "skinDescription": "她终于明白，有些道路需要自己来开辟。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308302/v1a6_308302_quniang.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_308302_quniang",
+            "entryFile": "v1a6_308302_quniang.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_308302_qn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308302/room/308302_qn_room.skel",
+                "localAtlas": "models/spine-chibi/308302/room/308302_qn.atlas",
+                "skelFile": "308302_qn_room.skel",
+                "atlasFile": "308302_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308302/fight/308302_qn_fight.skel",
+                "localAtlas": "models/spine-chibi/308302/fight/308302_qn.atlas",
+                "skelFile": "308302_qn_fight.skel",
+                "atlasFile": "308302_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Jiu-Niangzi-Let-There-Be-Way-Out-308302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Jiu-Niangzi-Let-There-Be-Way-Out-308302.zip",
+            "bytes": 6308175,
+            "sha256": "ba4d7fe98b52feeac5439e0954c4ee0ba49b859a2a5e792fd3d0a5aad8a2460e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Jiu-Niangzi-Let-There-Be-Way-Out-308302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Jiu-Niangzi-Let-There-Be-Way-Out-308302.zip",
+            "bytes": 2747005,
+            "sha256": "7afb061e8a09c29ec46cfeea8ba152e951903812381c3e8a7c49c36643070df8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Jiu-Niangzi-Let-There-Be-Way-Out.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Jiu-Niangzi-Let-There-Be-Way-Out.zip",
+            "bytes": 1089055,
+            "sha256": "bb247f8c4e9c43862cccfdd9084891c39f33dd256f86f4d22a36cd97bc91f6bc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Jiu-Niangzi-Let-There-Be-Way-Out.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Jiu-Niangzi-Let-There-Be-Way-Out.zip",
+            "bytes": 1030088,
+            "sha256": "c5cfdc13970dbf71f40e98859ceaa0cb8e4408d893aad4ef3f05f40a5e00eeaf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308303",
+        "skinSlug": "Blossom-Spring-Fairy",
+        "skinNameEn": "Blossom Spring Fairy",
+        "skinNameZh": "壁上桃源",
+        "skinDescription": "画中无甲子，同酌酒一杯。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308303/v2a5_308303_quniang.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_308303_quniang",
+            "entryFile": "v2a5_308303_quniang.model3.json",
+            "texturesKept": 53,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 12,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_308303_qn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308303/room/308303_qn_room.skel",
+                "localAtlas": "models/spine-chibi/308303/room/308303_qn.atlas",
+                "skelFile": "308303_qn_room.skel",
+                "atlasFile": "308303_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308303/fight/308303_qn_fight.skel",
+                "localAtlas": "models/spine-chibi/308303/fight/308303_qn.atlas",
+                "skelFile": "308303_qn_fight.skel",
+                "atlasFile": "308303_qn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Jiu-Niangzi-Blossom-Spring-Fairy-308303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Jiu-Niangzi-Blossom-Spring-Fairy-308303.zip",
+            "bytes": 11974987,
+            "sha256": "b203609133f7d53195e1785f7ed25f532a4d5febe61358c3e2441577fe248835"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Jiu-Niangzi-Blossom-Spring-Fairy-308303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Jiu-Niangzi-Blossom-Spring-Fairy-308303.zip",
+            "bytes": 1979212,
+            "sha256": "b6451725cf0f66f823d53af063affb44329400c85f76bf713a20bc716c79cc47"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Jiu-Niangzi-Blossom-Spring-Fairy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Jiu-Niangzi-Blossom-Spring-Fairy.zip",
+            "bytes": 1043930,
+            "sha256": "0f9a1b08c31d68b62a066d9917996e96d2196e07d722954ac66b5a586c05d8cb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Jiu-Niangzi-Blossom-Spring-Fairy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Jiu-Niangzi-Blossom-Spring-Fairy.zip",
+            "bytes": 1414631,
+            "sha256": "d024b952f5202cead2506d59f1f659924df843ffdbf91e1b5ccffaffdd713d9d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=36",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

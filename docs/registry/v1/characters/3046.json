@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3046",
+    "slug": "Poltergeist",
+    "nameEn": "Poltergeist",
+    "nameZh": "吵闹鬼",
+    "birthday": "7/12",
+    "thumb": "assets/thumbs/char-3046.webp",
+    "skins": [
+      {
+        "skinId": "304601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "人是不该有三条腿的，她终于知道了这一点。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304601/standing/304601_chaonaogui_p.skel",
+            "localAtlas": "models/spine-standing/304601/standing/304601_chaonaogui_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304601_chaonaogui_p",
+            "skelFile": "304601_chaonaogui_p.skel",
+            "atlasFile": "304601_chaonaogui_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304601_chaonaogui",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304601/room/304601_chaonaogui_room.skel",
+                "localAtlas": "models/spine-chibi/304601/room/304601_chaonaogui.atlas",
+                "skelFile": "304601_chaonaogui_room.skel",
+                "atlasFile": "304601_chaonaogui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304601/fight/304601_chaonaogui_fight.skel",
+                "localAtlas": "models/spine-chibi/304601/fight/304601_chaonaogui.atlas",
+                "skelFile": "304601_chaonaogui_fight.skel",
+                "atlasFile": "304601_chaonaogui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Poltergeist-Default-304601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Poltergeist-Default-304601.zip",
+            "bytes": 750778,
+            "sha256": "ff924dc36e8d157f25ed37ae8fa00f4aff32fea5996c4f3460b597241885b0c8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Poltergeist-Default-304601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Poltergeist-Default-304601.zip",
+            "bytes": 489677,
+            "sha256": "121dd889d771ef4693b1ac2bf64f4070cec7365cda20db3a44f49c2f353aef1d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Poltergeist-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Poltergeist-Default.zip",
+            "bytes": 860280,
+            "sha256": "b165e0b2dc4f5f756cef5f6f15601a4f2f69f629b2b7d55f23d3687f08a3bd7f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Poltergeist-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Poltergeist-Default.zip",
+            "bytes": 962732,
+            "sha256": "3ad88fc52b01048e9dd3289322969afd098f70761a1f6bb4e04b4915a1bd6f97"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304602",
+        "skinSlug": "Summertime-Shyness",
+        "skinNameEn": "Summertime Shyness",
+        "skinNameZh": "羞怯的夏日",
+        "skinDescription": "朋友总是多多益善，或许腿也一样。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304602/standing/304602_chaonaogui_p.skel",
+            "localAtlas": "models/spine-standing/304602/standing/304602_chaonaogui_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304602_chaonaogui_p",
+            "skelFile": "304602_chaonaogui_p.skel",
+            "atlasFile": "304602_chaonaogui_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304602_chaonaogui",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304602/room/304602_chaonaogui_room.skel",
+                "localAtlas": "models/spine-chibi/304602/room/304602_chaonaogui.atlas",
+                "skelFile": "304602_chaonaogui_room.skel",
+                "atlasFile": "304602_chaonaogui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304602/fight/304602_chaonaogui_fight.skel",
+                "localAtlas": "models/spine-chibi/304602/fight/304602_chaonaogui.atlas",
+                "skelFile": "304602_chaonaogui_fight.skel",
+                "atlasFile": "304602_chaonaogui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Poltergeist-Summertime-Shyness-304602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Poltergeist-Summertime-Shyness-304602.zip",
+            "bytes": 1849019,
+            "sha256": "5455384c42113bbfee099f56bc71a68e50de3c47767fd5b39f00b3eeca4eec30"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Poltergeist-Summertime-Shyness-304602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Poltergeist-Summertime-Shyness-304602.zip",
+            "bytes": 696825,
+            "sha256": "3b7662d069bdaa3d5a9bba1a1ee140d2145808e19c142b21f010ce7f7a84bed0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Poltergeist-Summertime-Shyness.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Poltergeist-Summertime-Shyness.zip",
+            "bytes": 1086379,
+            "sha256": "280186c3d3a8c94a84872565400692dbd10fc2601cb32b08fb45de910333a330"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304603",
+        "skinSlug": "Under-a-Different-Sea",
+        "skinNameEn": "Under a Different Sea",
+        "skinNameZh": "另一个夏日",
+        "skinDescription": "她鼓足勇气，再一次挑战，这次她要抓住阳光与泡沫。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304603.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304603/standing/304603_cng_p.skel",
+            "localAtlas": "models/spine-standing/304603/standing/304603_cng_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a2_304603_cng_p",
+            "skelFile": "304603_cng_p.skel",
+            "atlasFile": "304603_cng_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_304603_cng",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304603/room/304603_cng_room.skel",
+                "localAtlas": "models/spine-chibi/304603/room/304603_cng.atlas",
+                "skelFile": "304603_cng_room.skel",
+                "atlasFile": "304603_cng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304603/fight/304603_cng_fight.skel",
+                "localAtlas": "models/spine-chibi/304603/fight/304603_cng.atlas",
+                "skelFile": "304603_cng_fight.skel",
+                "atlasFile": "304603_cng.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Poltergeist-Under-a-Different-Sea-304603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Poltergeist-Under-a-Different-Sea-304603.zip",
+            "bytes": 2004262,
+            "sha256": "53b0e57c3cab2ca7a005c991ea42d58f2a3aa4e0771e7e8fb7968e5ed10db19c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Poltergeist-Under-a-Different-Sea-304603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Poltergeist-Under-a-Different-Sea-304603.zip",
+            "bytes": 809765,
+            "sha256": "27935abe7a4ce8d2445f4c6c620a45d82cf8ba06415b92e665fe8f305c1495ee"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Poltergeist-Under-a-Different-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Poltergeist-Under-a-Different-Sea.zip",
+            "bytes": 1231398,
+            "sha256": "65191c3201c5ce01bcb5b2f320715fa50b360aac479bd0ed3d6575abc2ad7bbe"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

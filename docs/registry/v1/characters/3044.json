@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3044",
+    "slug": "Ms-Moissan",
+    "nameEn": "Ms. Moissan",
+    "nameZh": "莫桑女士",
+    "birthday": "11/25",
+    "thumb": "assets/thumbs/char-3044.webp",
+    "skins": [
+      {
+        "skinId": "304401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她很清楚他们想要的标准答案是什么。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304401.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304401/standing/304401_mosangnvshi_p.skel",
+            "localAtlas": "models/spine-standing/304401/standing/304401_mosangnvshi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304401_mosangnvshi_p",
+            "skelFile": "304401_mosangnvshi_p.skel",
+            "atlasFile": "304401_mosangnvshi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304401_mosangnvshi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304401/room/304401_mosangnvshi_room.skel",
+                "localAtlas": "models/spine-chibi/304401/room/304401_mosangnvshi.atlas",
+                "skelFile": "304401_mosangnvshi_room.skel",
+                "atlasFile": "304401_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304401/fight/304401_mosangnvshi_fight.skel",
+                "localAtlas": "models/spine-chibi/304401/fight/304401_mosangnvshi.atlas",
+                "skelFile": "304401_mosangnvshi_fight.skel",
+                "atlasFile": "304401_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ms-Moissan-Default-304401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ms-Moissan-Default-304401.zip",
+            "bytes": 1778241,
+            "sha256": "7b15533f6b331d354b80e18177320ef439df32e2f5ea7a8bf0ac5b0ef440658b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Moissan-Default-304401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Moissan-Default-304401.zip",
+            "bytes": 856528,
+            "sha256": "98195797ad35f3ab7e25d02438664bd7696cb897d3dfa9f9720f6ad8778c142d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Moissan-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Moissan-Default.zip",
+            "bytes": 1131137,
+            "sha256": "778b8c48804801e1c5b83cbab1a70de89de0e9d6ba089833d70a40fd7269cb8c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Moissan-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Moissan-Default.zip",
+            "bytes": 1075680,
+            "sha256": "2f4e64bed2e58b21cdbdb0668d93ba03dd7455d1fccc96f523bd2f211154dce5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304402",
+        "skinSlug": "Another-Answer",
+        "skinNameEn": "Another Answer",
+        "skinNameZh": "另一种答案",
+        "skinDescription": "但瓷器的花纹并无定格，她的回答亦不止一种。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304402.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304402/standing/304402_mosangnvshi_p.skel",
+            "localAtlas": "models/spine-standing/304402/standing/304402_mosangnvshi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304402_mosangnvshi_p",
+            "skelFile": "304402_mosangnvshi_p.skel",
+            "atlasFile": "304402_mosangnvshi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304402_mosangnvshi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304402/room/304402_mosangnvshi_room.skel",
+                "localAtlas": "models/spine-chibi/304402/room/304402_mosangnvshi.atlas",
+                "skelFile": "304402_mosangnvshi_room.skel",
+                "atlasFile": "304402_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304402/fight/304402_mosangnvshi_fight.skel",
+                "localAtlas": "models/spine-chibi/304402/fight/304402_mosangnvshi.atlas",
+                "skelFile": "304402_mosangnvshi_fight.skel",
+                "atlasFile": "304402_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ms-Moissan-Another-Answer-304402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ms-Moissan-Another-Answer-304402.zip",
+            "bytes": 1899339,
+            "sha256": "5ef73a0fbf0b109c7faea925688d9c2585fe5469a719085d152e711846bc1fc4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Moissan-Another-Answer-304402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Moissan-Another-Answer-304402.zip",
+            "bytes": 889194,
+            "sha256": "583f4748c0357402f80ffea23a9c230bff87e6fab7b764c55c653f7856d92f28"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Moissan-Another-Answer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Moissan-Another-Answer.zip",
+            "bytes": 1211308,
+            "sha256": "e084a81e9cfc9b71248fd944735d0dceebc8ebfda329d4c4236c14abb6722322"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304403",
+        "skinSlug": "Outside-the-Church",
+        "skinNameEn": "Outside the Church",
+        "skinNameZh": "教堂之外",
+        "skinDescription": "只为一朵可爱的小花。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304403.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304403/standing/304403_msns_p.skel",
+            "localAtlas": "models/spine-standing/304403/standing/304403_msns_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a7_304403_msns_p",
+            "skelFile": "304403_msns_p.skel",
+            "atlasFile": "304403_msns_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_304403_mosangnvshi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304403/room/304403_mosangnvshi_room.skel",
+                "localAtlas": "models/spine-chibi/304403/room/304403_mosangnvshi.atlas",
+                "skelFile": "304403_mosangnvshi_room.skel",
+                "atlasFile": "304403_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304403/fight/304403_mosangnvshi_fight.skel",
+                "localAtlas": "models/spine-chibi/304403/fight/304403_mosangnvshi.atlas",
+                "skelFile": "304403_mosangnvshi_fight.skel",
+                "atlasFile": "304403_mosangnvshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ms-Moissan-Outside-the-Church-304403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ms-Moissan-Outside-the-Church-304403.zip",
+            "bytes": 1721602,
+            "sha256": "87af65f5d0c90746f035923d0451cfb75ae3a0a7a7ead08901bdae2268ad2c02"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Moissan-Outside-the-Church-304403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Moissan-Outside-the-Church-304403.zip",
+            "bytes": 994103,
+            "sha256": "d1e45d4de65101b9d8b26053227a67ce4c743e716a0bbc64772109dc2f5eff06"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Moissan-Outside-the-Church.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Moissan-Outside-the-Church.zip",
+            "bytes": 1428226,
+            "sha256": "c2e42c9dd293498f0600c91ea208c8c2d6c8acf7ce9cf77210b23e4a40405d01"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

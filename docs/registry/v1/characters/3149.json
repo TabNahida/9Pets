@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3149",
+    "slug": "The-Twins",
+    "nameEn": "The Twins",
+    "nameZh": "双生舞伶",
+    "birthday": "6/19",
+    "thumb": "assets/thumbs/char-3149.webp",
+    "skins": [
+      {
+        "skinId": "314901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她们正在表演属于未来的芭蕾。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314901/s02_314901_sswl.model3.json",
+            "upstreamDir": "live2d/roles/s02_314901_sswl",
+            "entryFile": "s02_314901_sswl.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 16,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_314901_sswl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314901/room/314901_sswl_room.skel",
+                "localAtlas": "models/spine-chibi/314901/room/314901_sswl.atlas",
+                "skelFile": "314901_sswl_room.skel",
+                "atlasFile": "314901_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314901/fight/314901_sswl_fight.skel",
+                "localAtlas": "models/spine-chibi/314901/fight/314901_sswl.atlas",
+                "skelFile": "314901_sswl_fight.skel",
+                "atlasFile": "314901_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-The-Twins-Default-314901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-The-Twins-Default-314901.zip",
+            "bytes": 7658175,
+            "sha256": "5edd0f13bf15e9d0a2400439d67558afd9841123d171b9d6642738d3ab7599be"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-The-Twins-Default-314901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Default-314901.zip",
+            "bytes": 2549750,
+            "sha256": "5312d5199d3bdcb0bcffaecac1b2bee66a8baadb100f65afb4732fa29cf5e59e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314902",
+        "skinSlug": "Visitors-from-Utopia",
+        "skinNameEn": "Visitors from \"Utopia\"",
+        "skinNameZh": "异托邦来客",
+        "skinDescription": "理性与感性取得了微妙的平衡，而她并非在镜中。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314902/s02_314902_sswl.model3.json",
+            "upstreamDir": "live2d/roles/s02_314902_sswl",
+            "entryFile": "s02_314902_sswl.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 14,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_314902_sswl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314902/room/314902_sswl_room.skel",
+                "localAtlas": "models/spine-chibi/314902/room/314902_sswl.atlas",
+                "skelFile": "314902_sswl_room.skel",
+                "atlasFile": "314902_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314902/fight/314902_sswl_fight.skel",
+                "localAtlas": "models/spine-chibi/314902/fight/314902_sswl.atlas",
+                "skelFile": "314902_sswl_fight.skel",
+                "atlasFile": "314902_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-The-Twins-Visitors-from-Utopia-314902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-The-Twins-Visitors-from-Utopia-314902.zip",
+            "bytes": 9155376,
+            "sha256": "735f866f255e48c697761db55e282a08f63941b6247e3df285b957bd588ece88"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-The-Twins-Visitors-from-Utopia-314902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Visitors-from-Utopia-314902.zip",
+            "bytes": 2619673,
+            "sha256": "6690abb4d8752b90f929ffb724f5182c178acf243b22053f061bccae6ce38dea"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314903",
+        "skinSlug": "Programmed-Eulogy",
+        "skinNameEn": "Programmed Eulogy",
+        "skinNameZh": "可编程挽歌",
+        "skinDescription": "一圈、再一圈挥鞭转，机械天鹅不会流出真心的眼泪吗？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314903/s02_314903_sswl.model3.json",
+            "upstreamDir": "live2d/roles/s02_314903_sswl",
+            "entryFile": "s02_314903_sswl.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 11,
+              "Talk": 1
+            },
+            "motionsTotal": 18,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_314903_sswl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314903/room/314903_sswl_room.skel",
+                "localAtlas": "models/spine-chibi/314903/room/314903_sswl.atlas",
+                "skelFile": "314903_sswl_room.skel",
+                "atlasFile": "314903_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314903/fight/314903_sswl_fight.skel",
+                "localAtlas": "models/spine-chibi/314903/fight/314903_sswl.atlas",
+                "skelFile": "314903_sswl_fight.skel",
+                "atlasFile": "314903_sswl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-The-Twins-Programmed-Eulogy-314903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-The-Twins-Programmed-Eulogy-314903.zip",
+            "bytes": 7986446,
+            "sha256": "eb932bf70c5524d4c086b44e71faf08b7f314b0bf66bc295a5df51110c2101cf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-The-Twins-Programmed-Eulogy-314903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Programmed-Eulogy-314903.zip",
+            "bytes": 3295793,
+            "sha256": "bd74eb461137206949c8c79f986b1123f2f767d1b2dd9ce5a804470f51f19a83"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

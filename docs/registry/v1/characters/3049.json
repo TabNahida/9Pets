@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3049",
+    "slug": "Click",
+    "nameEn": "Click",
+    "nameZh": "喀嚓喀嚓",
+    "birthday": "6/28",
+    "thumb": "assets/thumbs/char-3049.webp",
+    "skins": [
+      {
+        "skinId": "304901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "近一些，再近一些。他要将所有细节都装进镜头之中。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304901/304901_kachakacha.model3.json",
+            "upstreamDir": "live2d/roles/304901_kachakacha",
+            "entryFile": "304901_kachakacha.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304901_kachakacha",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304901/room/304901_kachakacha_room.skel",
+                "localAtlas": "models/spine-chibi/304901/room/304901_kachakacha.atlas",
+                "skelFile": "304901_kachakacha_room.skel",
+                "atlasFile": "304901_kachakacha.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304901/fight/304901_kachakacha_fight.skel",
+                "localAtlas": "models/spine-chibi/304901/fight/304901_kachakacha.atlas",
+                "skelFile": "304901_kachakacha_fight.skel",
+                "atlasFile": "304901_kachakacha.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Click-Default-304901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Click-Default-304901.zip",
+            "bytes": 3393652,
+            "sha256": "edef3572f7be3ab2852f2be1df75d7589aea1e503ebe3e5f49fee44cce15c90d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Click-Default-304901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Click-Default-304901.zip",
+            "bytes": 952699,
+            "sha256": "e6f8e96a729d0e85c74753b5271ff9a71b3a398294fbac0fa55b3e98f6e027ab"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Click-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Click-Default.zip",
+            "bytes": 930938,
+            "sha256": "5fd0f1013ce7e32b1e0d4ddb7a1ccc43719da12e91dce65be42970c26ae53802"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Click-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Click-Default.zip",
+            "bytes": 851548,
+            "sha256": "5b8ce23e292f395591efe82671c02a4cffdb3b9fa6e8de1b93b81b0bda00e822"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304902",
+        "skinSlug": "The-Best-Angle",
+        "skinNameEn": "The Best Angle",
+        "skinNameZh": "绝妙的角度",
+        "skinDescription": "他拍摄战争的残酷，从绝妙的角度。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304902/304902_kachakacha.model3.json",
+            "upstreamDir": "live2d/roles/304902_kachakacha",
+            "entryFile": "304902_kachakacha.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304902_kachakacha",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304902/room/304902_kachakacha_room.skel",
+                "localAtlas": "models/spine-chibi/304902/room/304902_kachakacha.atlas",
+                "skelFile": "304902_kachakacha_room.skel",
+                "atlasFile": "304902_kachakacha.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304902/fight/304902_kachakacha_fight.skel",
+                "localAtlas": "models/spine-chibi/304902/fight/304902_kachakacha.atlas",
+                "skelFile": "304902_kachakacha_fight.skel",
+                "atlasFile": "304902_kachakacha.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Click-The-Best-Angle-304902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Click-The-Best-Angle-304902.zip",
+            "bytes": 3208572,
+            "sha256": "61d760f34ab83fee4f72605acd1e0d26172c4cd0c6ef3b7c76802b8a43ff5950"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Click-The-Best-Angle-304902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Click-The-Best-Angle-304902.zip",
+            "bytes": 832277,
+            "sha256": "a4060773c1afe89a1b633e717580e2f06a0b6b20d5e3da21383732a728b0fce4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Click-The-Best-Angle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Click-The-Best-Angle.zip",
+            "bytes": 807776,
+            "sha256": "434272da8477ce64442f53dc2ca5636e713dc447f6616cb55324562921694ec4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Click-The-Best-Angle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Click-The-Best-Angle.zip",
+            "bytes": 802041,
+            "sha256": "94cf6f5f567acb52512c0b72bdb90caf32d0305cc78e325f9bb64025665b8e54"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3073",
+    "slug": "Spathodea",
+    "nameEn": "Spathodea",
+    "nameZh": "可燃点",
+    "birthday": "1/10",
+    "thumb": "assets/thumbs/char-3073.webp",
+    "skins": [
+      {
+        "skinId": "307301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "训练、作业、遛狗、训练……下一项是？",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307301/v1a5_307301_kerandian.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307301_kerandian",
+            "entryFile": "v1a5_307301_kerandian.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 2,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 12,
+              "Talk": 2
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307301_kerandian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307301/room/307301_kerandian_room.skel",
+                "localAtlas": "models/spine-chibi/307301/room/307301_kerandian.atlas",
+                "skelFile": "307301_kerandian_room.skel",
+                "atlasFile": "307301_kerandian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307301/fight/307301_kerandian_fight.skel",
+                "localAtlas": "models/spine-chibi/307301/fight/307301_kerandian.atlas",
+                "skelFile": "307301_kerandian_fight.skel",
+                "atlasFile": "307301_kerandian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Spathodea-Default-307301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Spathodea-Default-307301.zip",
+            "bytes": 7059259,
+            "sha256": "0dc841f1bde4abd3d238ccc245b14b40ae97c997110a44db98594d7fbb71d913"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Spathodea-Default-307301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Spathodea-Default-307301.zip",
+            "bytes": 1376944,
+            "sha256": "cfc78696e5e5dac22f60744fd3be6bd452c58d96c3727ef75b0e4f752e11c2b2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Spathodea-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Spathodea-Default.zip",
+            "bytes": 1114071,
+            "sha256": "76030ddc3406fd87119113db4cbe2f383f0570f681b6e3c07a0175d600cb8a4d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Spathodea-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Spathodea-Default.zip",
+            "bytes": 1536718,
+            "sha256": "9034649d73fc269ac862441170a2d8248b0fd42872f854dd2ffc55793349510e"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_0006_xyq.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_006_dy.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307302",
+        "skinSlug": "Sparrow-Hummingbird-Flower",
+        "skinNameEn": "Sparrow, Hummingbird, Flower",
+        "skinNameZh": "雀儿、火焰、花",
+        "skinDescription": "——捧起最明亮的火星，一如既往。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307302/v1a5_307302_kerandian.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307302_kerandian",
+            "entryFile": "v1a5_307302_kerandian.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 4,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307302_kerandian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307302/room/307302_kerandian_room.skel",
+                "localAtlas": "models/spine-chibi/307302/room/307302_kerandian.atlas",
+                "skelFile": "307302_kerandian_room.skel",
+                "atlasFile": "307302_kerandian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307302/fight/307302_kerandian_fight.skel",
+                "localAtlas": "models/spine-chibi/307302/fight/307302_kerandian.atlas",
+                "skelFile": "307302_kerandian_fight.skel",
+                "atlasFile": "307302_kerandian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Spathodea-Sparrow-Hummingbird-Flower-307302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Spathodea-Sparrow-Hummingbird-Flower-307302.zip",
+            "bytes": 9429146,
+            "sha256": "7f1eba5577742efc51dcf64b299b3fba19915e3b8c7f8cf0a94aa1ed243f9f5c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Spathodea-Sparrow-Hummingbird-Flower-307302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Spathodea-Sparrow-Hummingbird-Flower-307302.zip",
+            "bytes": 1642738,
+            "sha256": "0acf5d3ad81941f9d23394dbff6eae3cf10b96e82ddc2b74d6e3f1cff2e75976"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Spathodea-Sparrow-Hummingbird-Flower.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Spathodea-Sparrow-Hummingbird-Flower.zip",
+            "bytes": 1369528,
+            "sha256": "86c26246fa4acd9a601080be93e4a01dc4962016170d8bc4b26a32765cf70954"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Spathodea-Sparrow-Hummingbird-Flower.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Spathodea-Sparrow-Hummingbird-Flower.zip",
+            "bytes": 1714418,
+            "sha256": "12c7b3737c9aea425253a756e6a7fae73fe1e4fb4206178f4218514210049042"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=4",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_0006_xyq.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_006_dy.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_007_dzx.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_011_ch.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307303",
+        "skinSlug": "Onwards-To-Victory",
+        "skinNameEn": "Onwards, To Victory!",
+        "skinNameZh": "胜利冲刺",
+        "skinDescription": "目标只有一个：关底BOSS。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307303/v2a0_307303_kerandian.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_307303_kerandian",
+            "entryFile": "v2a0_307303_kerandian.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_307303_krd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307303/room/307303_krd_room.skel",
+                "localAtlas": "models/spine-chibi/307303/room/307303_krd.atlas",
+                "skelFile": "307303_krd_room.skel",
+                "atlasFile": "307303_krd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307303/fight/307303_krd_fight.skel",
+                "localAtlas": "models/spine-chibi/307303/fight/307303_krd.atlas",
+                "skelFile": "307303_krd_fight.skel",
+                "atlasFile": "307303_krd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Spathodea-Onwards-To-Victory-307303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Spathodea-Onwards-To-Victory-307303.zip",
+            "bytes": 7587841,
+            "sha256": "c1a6e4720235874a7016ec1473bcbc7518a8b9e2e5ac0242226f8a8f193e6300"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Spathodea-Onwards-To-Victory-307303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Spathodea-Onwards-To-Victory-307303.zip",
+            "bytes": 1031399,
+            "sha256": "95ec777756b34e0894885d1b48dc6e984ba56adee8a59a9c9d029333e34e5db8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Spathodea-Onwards-To-Victory.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Spathodea-Onwards-To-Victory.zip",
+            "bytes": 1023223,
+            "sha256": "bbc89d40f571772783672063df8f8b79ceb011bc131f6b3212b856ca0dfa6e0d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Spathodea-Onwards-To-Victory.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Spathodea-Onwards-To-Victory.zip",
+            "bytes": 1216550,
+            "sha256": "906cb6515c8bac36be727cc7f6b383be74203de57913d731ff462ce0171d8c4a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307304",
+        "skinSlug": "Fire-Lotus",
+        "skinNameEn": "Fire Lotus",
+        "skinNameZh": "火芙蕖",
+        "skinDescription": "幻人振衣星火落，余烬翻飞新萼还。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307304.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307304/v3a7_307304_krd.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_307304_krd",
+            "entryFile": "v3a7_307304_krd.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_307304_krd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307304/room/307304_krd_room.skel",
+                "localAtlas": "models/spine-chibi/307304/room/307304_krd.atlas",
+                "skelFile": "307304_krd_room.skel",
+                "atlasFile": "307304_krd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307304/fight/307304_krd_fight.skel",
+                "localAtlas": "models/spine-chibi/307304/fight/307304_krd.atlas",
+                "skelFile": "307304_krd_fight.skel",
+                "atlasFile": "307304_krd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Spathodea-Fire-Lotus-307304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Spathodea-Fire-Lotus-307304.zip",
+            "bytes": 10728975,
+            "sha256": "f5723a644503a481cd640db02ff4c5e5907686a230adfcbecd539a184065c7e6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Spathodea-Fire-Lotus-307304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Spathodea-Fire-Lotus-307304.zip",
+            "bytes": 1907412,
+            "sha256": "1cad5f3bf9d7053ca6492b5be4a8b97cd559b7440c1da6e93c3f97310ba8fc4f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Spathodea-Fire-Lotus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Spathodea-Fire-Lotus.zip",
+            "bytes": 1668191,
+            "sha256": "664075f0b70e8ec66a36a601954856d95dcb0a837e1232fde8db7d5b02d2ac82"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Spathodea-Fire-Lotus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Spathodea-Fire-Lotus.zip",
+            "bytes": 1864389,
+            "sha256": "bdef077340665307323587c0b0cb908996e2f6863d6f837f76f6c5165f8ec0f5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

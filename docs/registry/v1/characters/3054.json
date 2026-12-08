@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3054",
+    "slug": "ONiON",
+    "nameEn": "ONiON",
+    "nameZh": "洋葱头",
+    "birthday": "2/5",
+    "thumb": "assets/thumbs/char-3054.webp",
+    "skins": [
+      {
+        "skinId": "305401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她明白，真相总需要抽丝剥茧。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305401.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305401/standing/305401_yangcongtou_p.skel",
+            "localAtlas": "models/spine-standing/305401/standing/305401_yangcongtou_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305401_yangcongtou_p",
+            "skelFile": "305401_yangcongtou_p.skel",
+            "atlasFile": "305401_yangcongtou_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305401_yangcongtou",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305401/room/305401_yangcongtou_room.skel",
+                "localAtlas": "models/spine-chibi/305401/room/305401_yangcongtou.atlas",
+                "skelFile": "305401_yangcongtou_room.skel",
+                "atlasFile": "305401_yangcongtou.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305401/fight/305401_yangcongtou_fight.skel",
+                "localAtlas": "models/spine-chibi/305401/fight/305401_yangcongtou.atlas",
+                "skelFile": "305401_yangcongtou_fight.skel",
+                "atlasFile": "305401_yangcongtou.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-ONiON-Default-305401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-ONiON-Default-305401.zip",
+            "bytes": 1843750,
+            "sha256": "d650c4b521ab284f0afe245cad499b9d18571d49cf2f8928fbc344ab9954c5e7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-ONiON-Default-305401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-ONiON-Default-305401.zip",
+            "bytes": 1283367,
+            "sha256": "9907fa0846a646c12796be82ffeb61f310cefb41ce732d8a6612dc8a62f9fdd3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-ONiON-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-ONiON-Default.zip",
+            "bytes": 683689,
+            "sha256": "d82bf07eda83cf800bff505616b623345e63d91c1fb0a2114facf6d30d1dc316"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-ONiON-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-ONiON-Default.zip",
+            "bytes": 888121,
+            "sha256": "cf4bc06bf89481b6d7203e27d8147fe5a81e299ec17671262207450fa1bb0c48"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305403",
+        "skinSlug": "Front-Page-Exclusive",
+        "skinNameEn": "Front Page Exclusive",
+        "skinNameZh": "体育快讯",
+        "skinDescription": "欢迎来到第一现场，正向大海冲锋的是……一辆巨大的小黄鸭！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305403.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305403/standing/305403_yct_p.skel",
+            "localAtlas": "models/spine-standing/305403/standing/305403_yct_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a9_305403_yct_p",
+            "skelFile": "305403_yct_p.skel",
+            "atlasFile": "305403_yct_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_305403_yct",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305403/room/305403_yct_room.skel",
+                "localAtlas": "models/spine-chibi/305403/room/305403_yct.atlas",
+                "skelFile": "305403_yct_room.skel",
+                "atlasFile": "305403_yct.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305403/fight/305403_yct_fight.skel",
+                "localAtlas": "models/spine-chibi/305403/fight/305403_yct.atlas",
+                "skelFile": "305403_yct_fight.skel",
+                "atlasFile": "305403_yct.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-ONiON-Front-Page-Exclusive-305403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-ONiON-Front-Page-Exclusive-305403.zip",
+            "bytes": 2380835,
+            "sha256": "b8d91c2905cb381986f28ed8ea7a34fde8610566be86df90fbe281a919d54f02"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-ONiON-Front-Page-Exclusive-305403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-ONiON-Front-Page-Exclusive-305403.zip",
+            "bytes": 1356673,
+            "sha256": "98c1ab5fdf4198c1da914e83c838b631e07202e6b262f37a5730a488dbb43a72"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3145",
+    "slug": "Everecho",
+    "nameEn": "Everecho",
+    "nameZh": "回声谣",
+    "birthday": "4/16",
+    "thumb": "assets/thumbs/char-3145.webp",
+    "skins": [
+      {
+        "skinId": "314501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "布满灰尘的表演手偶、歌声与梦。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314501/v3a8_314501_hsy.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_314501_hsy",
+            "entryFile": "v3a8_314501_hsy.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 12,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_314501_hsy",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314501/room/314501_hsy_room.skel",
+                "localAtlas": "models/spine-chibi/314501/room/314501_hsy.atlas",
+                "skelFile": "314501_hsy_room.skel",
+                "atlasFile": "314501_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314501/fight/314501_hsy_fight.skel",
+                "localAtlas": "models/spine-chibi/314501/fight/314501_hsy.atlas",
+                "skelFile": "314501_hsy_fight.skel",
+                "atlasFile": "314501_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Everecho-Default-314501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Everecho-Default-314501.zip",
+            "bytes": 7309072,
+            "sha256": "a6727e38760648a20d6c626cdad41c872f34f028a211e54e2550496ea42dde4e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Everecho-Default-314501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-Default-314501.zip",
+            "bytes": 1137762,
+            "sha256": "8bc3380d7f1ffe1ab3390a6606a4842220dcf7eaaf5756556bd48bec152aac5e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314502",
+        "skinSlug": "Silence-and-Light",
+        "skinNameEn": "Silence and Light",
+        "skinNameZh": "静谧与光明",
+        "skinDescription": "废墟中的一朵雏菊，跃进一束光线，请将其作为无言的呼唤。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314502/v3a8_314502_hsy.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_314502_hsy",
+            "entryFile": "v3a8_314502_hsy.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_314502_hsy",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314502/room/314502_hsy_room.skel",
+                "localAtlas": "models/spine-chibi/314502/room/314502_hsy.atlas",
+                "skelFile": "314502_hsy_room.skel",
+                "atlasFile": "314502_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314502/fight/314502_hsy_fight.skel",
+                "localAtlas": "models/spine-chibi/314502/fight/314502_hsy.atlas",
+                "skelFile": "314502_hsy_fight.skel",
+                "atlasFile": "314502_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Everecho-Silence-and-Light-314502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Everecho-Silence-and-Light-314502.zip",
+            "bytes": 7360769,
+            "sha256": "75f826a76173aee8c5feeef97caf4a7b0f14947d72f7d8d686371be63a532bbe"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Everecho-Silence-and-Light-314502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-Silence-and-Light-314502.zip",
+            "bytes": 965642,
+            "sha256": "0bbee2673f5a9988da236dec17f00876fb39bebaf0f78e68c46652dce2a6475c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314503",
+        "skinSlug": "A-Lullaby-for-the-Spirits",
+        "skinNameEn": "A Lullaby for the Spirits",
+        "skinNameZh": "为魂灵歌",
+        "skinDescription": "来自阳光下的客人呀，可愿与我同颂影中的誓言？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314503/v4a0_314503_hsy.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_314503_hsy",
+            "entryFile": "v4a0_314503_hsy.model3.json",
+            "texturesKept": 22,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 19,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 37,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_314503_hsy",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314503/room/314503_hsy_room.skel",
+                "localAtlas": "models/spine-chibi/314503/room/314503_hsy.atlas",
+                "skelFile": "314503_hsy_room.skel",
+                "atlasFile": "314503_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314503/fight/314503_hsy_fight.skel",
+                "localAtlas": "models/spine-chibi/314503/fight/314503_hsy.atlas",
+                "skelFile": "314503_hsy_fight.skel",
+                "atlasFile": "314503_hsy.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Everecho-A-Lullaby-for-the-Spirits-314503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Everecho-A-Lullaby-for-the-Spirits-314503.zip",
+            "bytes": 10072125,
+            "sha256": "fc6345b916379b53f1ac07ddc7ddc2a61898762392c587e70cda2a726b544c34"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Everecho-A-Lullaby-for-the-Spirits-314503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-A-Lullaby-for-the-Spirits-314503.zip",
+            "bytes": 1159980,
+            "sha256": "5cbcf689dc915f0ab16706d9783d8fc554f718f6a4367d5a36c7d13149897371"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

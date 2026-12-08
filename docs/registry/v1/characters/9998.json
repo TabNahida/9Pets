@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "9998",
+    "slug": "Machine-D-III",
+    "nameEn": "Machine D III",
+    "nameZh": "???",
+    "birthday": "",
+    "thumb": "assets/thumbs/char-9998.webp",
+    "skins": [
+      {
+        "skinId": "999801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-999801.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/999801/standing/301101_malilian_p.skel",
+            "localAtlas": "models/spine-standing/999801/standing/301101_malilian_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301101_malilian_p",
+            "skelFile": "301101_malilian_p.skel",
+            "atlasFile": "301101_malilian_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301101_malilian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/999801/room/301101_malilian_room.skel",
+                "localAtlas": "models/spine-chibi/999801/room/301101_malilian.atlas",
+                "skelFile": "301101_malilian_room.skel",
+                "atlasFile": "301101_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/999801/fight/301101_malilian_fight.skel",
+                "localAtlas": "models/spine-chibi/999801/fight/301101_malilian.atlas",
+                "skelFile": "301101_malilian_fight.skel",
+                "atlasFile": "301101_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Machine-D-III-Default-999801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Machine-D-III-Default-999801.zip",
+            "bytes": 1858596,
+            "sha256": "7f88da05b7fea2985d4f954c4b9f85ae427d87dc7eb4239cfba4077cdac72181"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Machine-D-III-Default-999801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Machine-D-III-Default-999801.zip",
+            "bytes": 940269,
+            "sha256": "f8a153b8ca79208cd6e1bf2bd70a6b2a39ff7d891238face47b4336f8cc79667"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

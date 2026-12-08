@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3024",
+    "slug": "Balloon-Party",
+    "nameEn": "Balloon Party",
+    "nameZh": "气球派对",
+    "birthday": "4/14",
+    "thumb": "assets/thumbs/char-3024.webp",
+    "skins": [
+      {
+        "skinId": "302401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "嗝，嗝……小心，嗝。\n她——嗝——她来了。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302401.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302401/standing/302401_qiqiupaidui_p.skel",
+            "localAtlas": "models/spine-standing/302401/standing/302401_qiqiupaidui_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302401_qiqiupaidui_p",
+            "skelFile": "302401_qiqiupaidui_p.skel",
+            "atlasFile": "302401_qiqiupaidui_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302401_qiqiupaidui",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302401/room/302401_qiqiupaidui_room.skel",
+                "localAtlas": "models/spine-chibi/302401/room/302401_qiqiupaidui.atlas",
+                "skelFile": "302401_qiqiupaidui_room.skel",
+                "atlasFile": "302401_qiqiupaidui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302401/fight/302401_qiqiupaidui_fight.skel",
+                "localAtlas": "models/spine-chibi/302401/fight/302401_qiqiupaidui.atlas",
+                "skelFile": "302401_qiqiupaidui_fight.skel",
+                "atlasFile": "302401_qiqiupaidui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Balloon-Party-Default-302401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Balloon-Party-Default-302401.zip",
+            "bytes": 1676520,
+            "sha256": "a9b327429ca8fc35e0067ac79cef72dbcb643eed8e4c5fe4774b6692974ef70c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Balloon-Party-Default-302401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Balloon-Party-Default-302401.zip",
+            "bytes": 1958670,
+            "sha256": "cd6c7b74a971bf63e25d05bc2c8280d51a8e1f506fa97a7b4cac40dfcfd070eb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Balloon-Party-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Balloon-Party-Default.zip",
+            "bytes": 582370,
+            "sha256": "acf4ea3b0e4bda8ec7f5c71291af9bbe428879310d96445decbd36516fa2259c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302402",
+        "skinSlug": "An-Uninvited-Guest",
+        "skinNameEn": "An Uninvited Guest",
+        "skinNameZh": "不请自来的客人",
+        "skinDescription": "别担心，\n她很快就到，很快。\n很——快————",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302402.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302402/standing/302402_qiqiupaidui_p.skel",
+            "localAtlas": "models/spine-standing/302402/standing/302402_qiqiupaidui_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302402_qiqiupaidui_p",
+            "skelFile": "302402_qiqiupaidui_p.skel",
+            "atlasFile": "302402_qiqiupaidui_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302402_qiqiupaidui",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302402/room/302402_qiqiupaidui_room.skel",
+                "localAtlas": "models/spine-chibi/302402/room/302402_qiqiupaidui.atlas",
+                "skelFile": "302402_qiqiupaidui_room.skel",
+                "atlasFile": "302402_qiqiupaidui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302402/fight/302402_qiqiupaidui_fight.skel",
+                "localAtlas": "models/spine-chibi/302402/fight/302402_qiqiupaidui.atlas",
+                "skelFile": "302402_qiqiupaidui_fight.skel",
+                "atlasFile": "302402_qiqiupaidui.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Balloon-Party-An-Uninvited-Guest-302402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Balloon-Party-An-Uninvited-Guest-302402.zip",
+            "bytes": 2330695,
+            "sha256": "06b9144507636550b245edb9f756fc9e0c38c68352c65d0fb785d9a17f435729"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Balloon-Party-An-Uninvited-Guest-302402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Balloon-Party-An-Uninvited-Guest-302402.zip",
+            "bytes": 2185939,
+            "sha256": "ba24bfcb1e76d2720d02f2844c22f26164236e52ca89f9fb6a0629edee8504b8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Balloon-Party-An-Uninvited-Guest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Balloon-Party-An-Uninvited-Guest.zip",
+            "bytes": 1042139,
+            "sha256": "75a8a4cc9474a89116b611544ff379d438058035a5673a9976a98d7862093a1c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302403",
+        "skinSlug": "The-Folk-Song-of-Silver-Butterfly",
+        "skinNameEn": "The Folk Song of Silver Butterfly",
+        "skinNameZh": "银翅谣",
+        "skinDescription": "嘘，那是？啊呀——是一簇蝶！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302403.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302403/standing/302403_qqpd_p.skel",
+            "localAtlas": "models/spine-standing/302403/standing/302403_qqpd_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a6_302403_qqpd_p",
+            "skelFile": "302403_qqpd_p.skel",
+            "atlasFile": "302403_qqpd_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_302403_qqpd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302403/room/302403_qqpd_room.skel",
+                "localAtlas": "models/spine-chibi/302403/room/302403_qqpd.atlas",
+                "skelFile": "302403_qqpd_room.skel",
+                "atlasFile": "302403_qqpd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302403/fight/302403_qqpd_fight.skel",
+                "localAtlas": "models/spine-chibi/302403/fight/302403_qqpd.atlas",
+                "skelFile": "302403_qqpd_fight.skel",
+                "atlasFile": "302403_qqpd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Balloon-Party-The-Folk-Song-of-Silver-Butterfly-302403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Balloon-Party-The-Folk-Song-of-Silver-Butterfly-302403.zip",
+            "bytes": 1631157,
+            "sha256": "b14fd9e500f66049d639a9893f16bd04924b23b409016a0155ebd9fe8bbfbb6a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Balloon-Party-The-Folk-Song-of-Silver-Butterfly-302403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Balloon-Party-The-Folk-Song-of-Silver-Butterfly-302403.zip",
+            "bytes": 2167699,
+            "sha256": "27ede07bc6d91fc495b7eedb05cb4a6cc926559538fd7e59ceb0eb7707c22214"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Balloon-Party-The-Folk-Song-of-Silver-Butterfly.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Balloon-Party-The-Folk-Song-of-Silver-Butterfly.zip",
+            "bytes": 1053880,
+            "sha256": "e208c3d35d79787fddaff4ae99f0816b299a4ce78ca44f49ed6b5c5597006b90"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

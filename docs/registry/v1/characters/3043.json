@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3043",
+    "slug": "Tennant",
+    "nameEn": "Tennant",
+    "nameZh": "坦南特",
+    "birthday": "9/8",
+    "thumb": "assets/thumbs/char-3043.webp",
+    "skins": [
+      {
+        "skinId": "304301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "小心点儿，她的魅力危险又迷人。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304301/304301_tannante.model3.json",
+            "upstreamDir": "live2d/roles/304301_tannante",
+            "entryFile": "304301_tannante.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 5,
+              "Talk": 3
+            },
+            "motionsTotal": 17,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304301_tannante",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304301/room/304301_tannante_room.skel",
+                "localAtlas": "models/spine-chibi/304301/room/304301_tannante.atlas",
+                "skelFile": "304301_tannante_room.skel",
+                "atlasFile": "304301_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304301/fight/304301_tannante_fight.skel",
+                "localAtlas": "models/spine-chibi/304301/fight/304301_tannante.atlas",
+                "skelFile": "304301_tannante_fight.skel",
+                "atlasFile": "304301_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tennant-Default-304301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tennant-Default-304301.zip",
+            "bytes": 2918614,
+            "sha256": "f5af70d6dabc12c059a635e3e072d951f79e879b253b9f7eaf13b93a96a82582"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tennant-Default-304301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tennant-Default-304301.zip",
+            "bytes": 855525,
+            "sha256": "fdb83bf114f841a95408cc73f49ec8d157816095e1c86c9c9a57565fd1f024b6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tennant-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tennant-Default.zip",
+            "bytes": 981094,
+            "sha256": "2706e44040101f747f472745ce8730a3a022204b586c7a33bb08999af5556912"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tennant-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tennant-Default.zip",
+            "bytes": 835817,
+            "sha256": "7e312f1d541a336c95b087bd44b4e2545c674c24448c96accd492ebfdd0b7b53"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=17",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304302",
+        "skinSlug": "Gent-Cullinan",
+        "skinNameEn": "Gent Cullinan",
+        "skinNameZh": "库里南绅士",
+        "skinDescription": "她时刻准备着优雅的话术、耀眼的“钻石”与甜蜜的谎言。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304302/304302_tannante.model3.json",
+            "upstreamDir": "live2d/roles/304302_tannante",
+            "entryFile": "304302_tannante.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 5,
+              "Talk": 3
+            },
+            "motionsTotal": 18,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304302_tannante",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304302/room/304302_tannante_room.skel",
+                "localAtlas": "models/spine-chibi/304302/room/304302_tannante.atlas",
+                "skelFile": "304302_tannante_room.skel",
+                "atlasFile": "304302_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304302/fight/304302_tannante_fight.skel",
+                "localAtlas": "models/spine-chibi/304302/fight/304302_tannante.atlas",
+                "skelFile": "304302_tannante_fight.skel",
+                "atlasFile": "304302_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tennant-Gent-Cullinan-304302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tennant-Gent-Cullinan-304302.zip",
+            "bytes": 3421403,
+            "sha256": "60311324e2214397af43719c05cbc8988293112bf382f312f887a85210666267"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tennant-Gent-Cullinan-304302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tennant-Gent-Cullinan-304302.zip",
+            "bytes": 868871,
+            "sha256": "5c428e217fdb01bac404a34560fbf8d785672b9d2effa8c8de5de2522bbbbe5c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tennant-Gent-Cullinan.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tennant-Gent-Cullinan.zip",
+            "bytes": 951358,
+            "sha256": "bd06b613c267b6cdd8c79d29bf9f7941f5fb654a540286ffba584f2a161a7c77"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tennant-Gent-Cullinan.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tennant-Gent-Cullinan.zip",
+            "bytes": 802642,
+            "sha256": "f3a1c603e65a5e9ac98be4e45da813b729c2315a80ead08555129deb5ee4833f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=18",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304303",
+        "skinSlug": "Roaming-in-Delhi",
+        "skinNameEn": "Roaming in Delhi",
+        "skinNameZh": "德里漫步",
+        "skinDescription": "她以玩赏的目光寻味曾经。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304303/304303_tannante.model3.json",
+            "upstreamDir": "live2d/roles/304303_tannante",
+            "entryFile": "304303_tannante.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 9,
+              "Talk": 6
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_304303_tannante",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304303/room/304303_tannante_room.skel",
+                "localAtlas": "models/spine-chibi/304303/room/304303_tannante.atlas",
+                "skelFile": "304303_tannante_room.skel",
+                "atlasFile": "304303_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304303/fight/304303_tannante_fight.skel",
+                "localAtlas": "models/spine-chibi/304303/fight/304303_tannante.atlas",
+                "skelFile": "304303_tannante_fight.skel",
+                "atlasFile": "304303_tannante.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tennant-Roaming-in-Delhi-304303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tennant-Roaming-in-Delhi-304303.zip",
+            "bytes": 4287863,
+            "sha256": "2250725c9ed9a9305a2f352d708b5d79ab99271459b999d5e8cde10e4fb25e99"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tennant-Roaming-in-Delhi-304303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tennant-Roaming-in-Delhi-304303.zip",
+            "bytes": 1676505,
+            "sha256": "5dc8019cb5f37c4485d5e15566b8a664964c03a4ee50560b747b80721a1c0120"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tennant-Roaming-in-Delhi.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tennant-Roaming-in-Delhi.zip",
+            "bytes": 995675,
+            "sha256": "3bf96f534f2ed4f4ae7d7a59a9e2a94d1dafbac7099bd149078a57c626eb12a5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tennant-Roaming-in-Delhi.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tennant-Roaming-in-Delhi.zip",
+            "bytes": 927116,
+            "sha256": "4b007c4e468a4965b9f5b76390130e0612d3022697c7f6ef32c3375824857d87"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304304",
+        "skinSlug": "Dueling-Connoisseurs",
+        "skinNameEn": "Dueling Connoisseurs",
+        "skinNameZh": "鉴赏家之战",
+        "skinDescription": "精准、果决，以及一点点必要的冷酷，她精于此道。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304304.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304304/v2a3_304304_tnt.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_304304_tnt",
+            "entryFile": "v2a3_304304_tnt.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 7,
+              "Talk": 10
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_304304_tnt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304304/room/304304_tnt_room.skel",
+                "localAtlas": "models/spine-chibi/304304/room/304304_tnt.atlas",
+                "skelFile": "304304_tnt_room.skel",
+                "atlasFile": "304304_tnt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304304/fight/304304_tnt_fight.skel",
+                "localAtlas": "models/spine-chibi/304304/fight/304304_tnt.atlas",
+                "skelFile": "304304_tnt_fight.skel",
+                "atlasFile": "304304_tnt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tennant-Dueling-Connoisseurs-304304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tennant-Dueling-Connoisseurs-304304.zip",
+            "bytes": 5360094,
+            "sha256": "c56f86acf877188c27be09091f596fb5716ebd2ec82b0b5587ef885eac594ade"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tennant-Dueling-Connoisseurs-304304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tennant-Dueling-Connoisseurs-304304.zip",
+            "bytes": 1134368,
+            "sha256": "5e3145449cc2f223487da23eeb9f59f192da60e930c1fb51b06d99a9a9f466ee"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tennant-Dueling-Connoisseurs.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tennant-Dueling-Connoisseurs.zip",
+            "bytes": 720941,
+            "sha256": "613f34663d40e043300da53c1e670f5f2e79d4b72f0973549d658774e4f6d701"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tennant-Dueling-Connoisseurs.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tennant-Dueling-Connoisseurs.zip",
+            "bytes": 888675,
+            "sha256": "10f147fae83e4ac3e7d8cbbdcd1ac2956671ae53e13f64acc6f4682659d55338"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

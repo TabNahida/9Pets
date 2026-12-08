@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3095",
+    "slug": "Mercuria",
+    "nameEn": "Mercuria",
+    "nameZh": "环状水星",
+    "birthday": "2/18",
+    "thumb": "assets/thumbs/char-3095.webp",
+    "skins": [
+      {
+        "skinId": "309501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "清冷的、流动的、难以挽留的。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309501/v2a0_309501_huanzhuangshuixing.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_309501_huanzhuangshuixing",
+            "entryFile": "v2a0_309501_huanzhuangshuixing.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_309501_hzsx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309501/room/309501_hzsx_room.skel",
+                "localAtlas": "models/spine-chibi/309501/room/309501_hzsx.atlas",
+                "skelFile": "309501_hzsx_room.skel",
+                "atlasFile": "309501_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309501/fight/309501_hzsx_fight.skel",
+                "localAtlas": "models/spine-chibi/309501/fight/309501_hzsx.atlas",
+                "skelFile": "309501_hzsx_fight.skel",
+                "atlasFile": "309501_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mercuria-Default-309501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mercuria-Default-309501.zip",
+            "bytes": 6631495,
+            "sha256": "d80cd339216803dae33e1ed93295bed05079c942dfea0a4df6357e1e6a63bd1c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mercuria-Default-309501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mercuria-Default-309501.zip",
+            "bytes": 1058782,
+            "sha256": "281c023f4d74c4f89a1fc0fbbb65fe9295a5a61a01d2b62fe29f720d39f9d42c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mercuria-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mercuria-Default.zip",
+            "bytes": 748070,
+            "sha256": "a0cf41387176fa0b2a21b79788c53bcba39a2f62433858729e81829d1446edd8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mercuria-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mercuria-Default.zip",
+            "bytes": 1002684,
+            "sha256": "2581be086d3813503934dc43ece63de7e3773123f2aca51a992a671f1cf91c8b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309502",
+        "skinSlug": "The-Universe-Holds-Its-Breath",
+        "skinNameEn": "The Universe Holds Its Breath",
+        "skinNameZh": "宇宙屏息时",
+        "skinDescription": "喧嚷如潮汐退却，她在明日前片刻驻足。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309502/v2a0_309502_huanzhuangshuixing.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_309502_huanzhuangshuixing",
+            "entryFile": "v2a0_309502_huanzhuangshuixing.model3.json",
+            "texturesKept": 15,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_309502_hzsx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309502/room/309502_hzsx_room.skel",
+                "localAtlas": "models/spine-chibi/309502/room/309502_hzsx.atlas",
+                "skelFile": "309502_hzsx_room.skel",
+                "atlasFile": "309502_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309502/fight/309502_hzsx_fight.skel",
+                "localAtlas": "models/spine-chibi/309502/fight/309502_hzsx.atlas",
+                "skelFile": "309502_hzsx_fight.skel",
+                "atlasFile": "309502_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mercuria-The-Universe-Holds-Its-Breath-309502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mercuria-The-Universe-Holds-Its-Breath-309502.zip",
+            "bytes": 7116889,
+            "sha256": "a00a823668ff89f772081d969e997fa2fc01cec91e27de2847b975f9401cb0a1"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mercuria-The-Universe-Holds-Its-Breath-309502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mercuria-The-Universe-Holds-Its-Breath-309502.zip",
+            "bytes": 2051971,
+            "sha256": "804c77d1c7bb36ea9bb55cdb8434185f93c464db2e3c2a93b3727a8244e18e61"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mercuria-The-Universe-Holds-Its-Breath.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mercuria-The-Universe-Holds-Its-Breath.zip",
+            "bytes": 889427,
+            "sha256": "42ead27235efabe6b44a3a81ab8bfae432e0844b4a611e147f7dfa6522987efe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mercuria-The-Universe-Holds-Its-Breath.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mercuria-The-Universe-Holds-Its-Breath.zip",
+            "bytes": 1296116,
+            "sha256": "9d4472d083667b06d32d0bf7c9dd2948c8220197e47d2f861bcb63c6b8eccb3e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309503",
+        "skinSlug": "Midnight-Mistmancer",
+        "skinNameEn": "Midnight Mistmancer",
+        "skinNameZh": "午夜曼波",
+        "skinDescription": "摇曳，摇曳，虚幻中看见真我。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309503/v2a4_309503_hzsx.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_309503_hzsx",
+            "entryFile": "v2a4_309503_hzsx.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 4,
+              "Talk": 11
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_309503_hzsx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309503/room/309503_hzsx_room.skel",
+                "localAtlas": "models/spine-chibi/309503/room/309503_hzsx.atlas",
+                "skelFile": "309503_hzsx_room.skel",
+                "atlasFile": "309503_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309503/fight/309503_hzsx_fight.skel",
+                "localAtlas": "models/spine-chibi/309503/fight/309503_hzsx.atlas",
+                "skelFile": "309503_hzsx_fight.skel",
+                "atlasFile": "309503_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mercuria-Midnight-Mistmancer-309503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mercuria-Midnight-Mistmancer-309503.zip",
+            "bytes": 7890201,
+            "sha256": "18ee06ee4bc244fd98dd371f46fce95da737021fbb66fc369906bb47b09d2465"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mercuria-Midnight-Mistmancer-309503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mercuria-Midnight-Mistmancer-309503.zip",
+            "bytes": 1084494,
+            "sha256": "bc0b2bc66a8306c2a4d5780c3092978410f363e53f2f50861ef9d747166f1058"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mercuria-Midnight-Mistmancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mercuria-Midnight-Mistmancer.zip",
+            "bytes": 985529,
+            "sha256": "700800525867ed038ccf1217b60341071207f282c94f3c56d52e8db3c96075e0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mercuria-Midnight-Mistmancer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mercuria-Midnight-Mistmancer.zip",
+            "bytes": 1213220,
+            "sha256": "2033dae5048a57d7f100eb08b4b65cd1de1bdd62835eb43c54ef697aaf341970"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309504",
+        "skinSlug": "The-Nightmare-s-Carol",
+        "skinNameEn": "The Nightmare's Carol",
+        "skinNameZh": "惊魂夜颂歌",
+        "skinDescription": "为那不被祝福，不被关照，不被重视的，献上小小的礼物。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309504.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309504/v3a3_309504_hzsx.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_309504_hzsx",
+            "entryFile": "v3a3_309504_hzsx.model3.json",
+            "texturesKept": 28,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 4,
+              "Talk": 11
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_309504_hzsx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309504/room/309504_hzsx_room.skel",
+                "localAtlas": "models/spine-chibi/309504/room/309504_hzsx.atlas",
+                "skelFile": "309504_hzsx_room.skel",
+                "atlasFile": "309504_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309504/fight/309504_hzsx_fight.skel",
+                "localAtlas": "models/spine-chibi/309504/fight/309504_hzsx.atlas",
+                "skelFile": "309504_hzsx_fight.skel",
+                "atlasFile": "309504_hzsx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mercuria-The-Nightmare-s-Carol-309504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mercuria-The-Nightmare-s-Carol-309504.zip",
+            "bytes": 7661869,
+            "sha256": "fd58951b9b8b00199d1cf8bbe955904b8a432a90b4a2b72b214eedbf27d5df39"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mercuria-The-Nightmare-s-Carol-309504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mercuria-The-Nightmare-s-Carol-309504.zip",
+            "bytes": 729150,
+            "sha256": "5d07699b1ea9a90c3f8389608c646620a0dcaf7713a92dc1963f0df57305f317"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mercuria-The-Nightmare-s-Carol.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mercuria-The-Nightmare-s-Carol.zip",
+            "bytes": 840857,
+            "sha256": "9f16e0fd3dd93961fef7c562e630dafdeb7326afc729bf45ada5751bf0227906"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mercuria-The-Nightmare-s-Carol.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mercuria-The-Nightmare-s-Carol.zip",
+            "bytes": 1163580,
+            "sha256": "cea1a530ea45d44f25bdb34dec8315d13dc584cd64ff7c35fc129f2a76e8d124"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

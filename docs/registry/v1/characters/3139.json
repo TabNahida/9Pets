@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3139",
+    "slug": "Lorentz-Butterfly",
+    "nameEn": "Lorentz Butterfly",
+    "nameZh": "洛伦兹蝴蝶",
+    "birthday": "9/19",
+    "thumb": "assets/thumbs/char-3139.webp",
+    "skins": [
+      {
+        "skinId": "313901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "为逻辑的链条，创造一节小小的脱轨。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313901/v3a5_313901_llzhd.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_313901_llzhd",
+            "entryFile": "v3a5_313901_llzhd.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 3,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_313901_llzhd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313901/room/313901_llzhd_room.skel",
+                "localAtlas": "models/spine-chibi/313901/room/313901_llzhd.atlas",
+                "skelFile": "313901_llzhd_room.skel",
+                "atlasFile": "313901_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313901/fight/313901_llzhd_fight.skel",
+                "localAtlas": "models/spine-chibi/313901/fight/313901_llzhd.atlas",
+                "skelFile": "313901_llzhd_fight.skel",
+                "atlasFile": "313901_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorentz-Butterfly-Default-313901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorentz-Butterfly-Default-313901.zip",
+            "bytes": 7649243,
+            "sha256": "31f8126eac76f1626ded51b930f560afd49722d6c739ce70a0016cf4a11e1cd8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorentz-Butterfly-Default-313901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorentz-Butterfly-Default-313901.zip",
+            "bytes": 1625916,
+            "sha256": "ce9d459ca779a77be3282ac01717845e974c7d9301cb48c52b0dd5e40a601a6c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorentz-Butterfly-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorentz-Butterfly-Default.zip",
+            "bytes": 1274025,
+            "sha256": "4e3b74048307231565e6290e60790f071a6a925495711857f0a728d75c36ba5b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorentz-Butterfly-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorentz-Butterfly-Default.zip",
+            "bytes": 1363253,
+            "sha256": "f36f2793d42b74cab305a93f4d01dbaf3a9fc9661a333962ed73f832653ba3a6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313902",
+        "skinSlug": "Rain-Chaos-and-Fluttering",
+        "skinNameEn": "Rain, Chaos and Fluttering",
+        "skinNameZh": "雨、混沌、翅震颤",
+        "skinDescription": "世界本身即为无序的综合。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313902/v3a5_313902_llzhd.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_313902_llzhd",
+            "entryFile": "v3a5_313902_llzhd.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 5,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_313902_llzhd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313902/room/313902_llzhd_room.skel",
+                "localAtlas": "models/spine-chibi/313902/room/313902_llzhd.atlas",
+                "skelFile": "313902_llzhd_room.skel",
+                "atlasFile": "313902_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313902/fight/313902_llzhd_fight.skel",
+                "localAtlas": "models/spine-chibi/313902/fight/313902_llzhd.atlas",
+                "skelFile": "313902_llzhd_fight.skel",
+                "atlasFile": "313902_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorentz-Butterfly-Rain-Chaos-and-Fluttering-313902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorentz-Butterfly-Rain-Chaos-and-Fluttering-313902.zip",
+            "bytes": 7590442,
+            "sha256": "0839cf9a58cda1f2a369df4a3b584aec21f938db8f0771dc5e64a5c72627ea82"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorentz-Butterfly-Rain-Chaos-and-Fluttering-313902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorentz-Butterfly-Rain-Chaos-and-Fluttering-313902.zip",
+            "bytes": 1445158,
+            "sha256": "3bd4b615fb5527ddfd7775b1cf903b054c0d4a620a132202e2028c895aa25575"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorentz-Butterfly-Rain-Chaos-and-Fluttering.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorentz-Butterfly-Rain-Chaos-and-Fluttering.zip",
+            "bytes": 1029816,
+            "sha256": "23eff7c8cad7e2c70560efbd082290ab172201a4412e6051ff3ed15be2cf80c3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorentz-Butterfly-Rain-Chaos-and-Fluttering.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorentz-Butterfly-Rain-Chaos-and-Fluttering.zip",
+            "bytes": 1231457,
+            "sha256": "56aea138b9c0be86f3ec15b4214cc3e70b709c24e1abb5f8298501ffba667b7c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313903",
+        "skinSlug": "Finale-in-Silver",
+        "skinNameEn": "Finale in Silver",
+        "skinNameZh": "致命银弦",
+        "skinDescription": "藏木于林，藏悲鸣于乐音齐奏，一个小小的窍门。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313903/v3a8_313903_llzhd.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_313903_llzhd",
+            "entryFile": "v3a8_313903_llzhd.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 11,
+              "Mood": 2,
+              "Talk": 13
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_313903_llzhd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313903/room/313903_llzhd_room.skel",
+                "localAtlas": "models/spine-chibi/313903/room/313903_llzhd.atlas",
+                "skelFile": "313903_llzhd_room.skel",
+                "atlasFile": "313903_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313903/fight/313903_llzhd_fight.skel",
+                "localAtlas": "models/spine-chibi/313903/fight/313903_llzhd.atlas",
+                "skelFile": "313903_llzhd_fight.skel",
+                "atlasFile": "313903_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorentz-Butterfly-Finale-in-Silver-313903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorentz-Butterfly-Finale-in-Silver-313903.zip",
+            "bytes": 6736577,
+            "sha256": "9d01fe91d3722dcef4d1b0b54a567eb3ae7fbce3fbb690f660f0cc46cde1db95"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorentz-Butterfly-Finale-in-Silver-313903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorentz-Butterfly-Finale-in-Silver-313903.zip",
+            "bytes": 1549462,
+            "sha256": "594e8bf545a85735b2b0b27fe4b21f96bcbca2ad2f098b2adce23d6a2d787b84"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorentz-Butterfly-Finale-in-Silver.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorentz-Butterfly-Finale-in-Silver.zip",
+            "bytes": 1341716,
+            "sha256": "129805c8a28517aebd43eebf1c1f9674960dbd39fc572a5387f4e9be49d36d5a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorentz-Butterfly-Finale-in-Silver.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorentz-Butterfly-Finale-in-Silver.zip",
+            "bytes": 1423320,
+            "sha256": "d3edff0bafa0edac4254c4e4e1b2eb6fcb6c20ae2b74bfcc73fa2b8e1d85f5b9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313904",
+        "skinSlug": "The-Beast-Within-Me",
+        "skinNameEn": "The Beast Within Me",
+        "skinNameZh": "我之野兽",
+        "skinDescription": "她曾被写进两个关于国王的故事，后来两个故事都没有了国王。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313904.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313904/v4a1_313904_llzhd.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_313904_llzhd",
+            "entryFile": "v4a1_313904_llzhd.model3.json",
+            "texturesKept": 19,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 10,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_313904_llzhd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313904/room/313904_llzhd_room.skel",
+                "localAtlas": "models/spine-chibi/313904/room/313904_llzhd.atlas",
+                "skelFile": "313904_llzhd_room.skel",
+                "atlasFile": "313904_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313904/fight/313904_llzhd_fight.skel",
+                "localAtlas": "models/spine-chibi/313904/fight/313904_llzhd.atlas",
+                "skelFile": "313904_llzhd_fight.skel",
+                "atlasFile": "313904_llzhd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lorentz-Butterfly-The-Beast-Within-Me-313904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lorentz-Butterfly-The-Beast-Within-Me-313904.zip",
+            "bytes": 9416920,
+            "sha256": "6cf0163bbbba11cbb4c8450058beb2f5fde1be4f5a4a8369a7d251bd7b97d476"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lorentz-Butterfly-The-Beast-Within-Me-313904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorentz-Butterfly-The-Beast-Within-Me-313904.zip",
+            "bytes": 1218674,
+            "sha256": "ca15053f4841c2f82e6013f4a4de05f33617afb9ffda1d10dc31b519fe69f401"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

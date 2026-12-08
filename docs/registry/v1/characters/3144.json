@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3144",
+    "slug": "Coppelia",
+    "nameEn": "Coppélia",
+    "nameZh": "珐琅眼",
+    "birthday": "4/11",
+    "thumb": "assets/thumbs/char-3144.webp",
+    "skins": [
+      {
+        "skinId": "314401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "注意分清她和胡桃夹子。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314401/v3a7_314401_fly.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314401_fly",
+            "entryFile": "v3a7_314401_fly.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 15,
+              "Talk": 2
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314401_fly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314401/room/314401_fly_room.skel",
+                "localAtlas": "models/spine-chibi/314401/room/314401_fly.atlas",
+                "skelFile": "314401_fly_room.skel",
+                "atlasFile": "314401_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314401/fight/314401_fly_fight.skel",
+                "localAtlas": "models/spine-chibi/314401/fight/314401_fly.atlas",
+                "skelFile": "314401_fly_fight.skel",
+                "atlasFile": "314401_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Coppelia-Default-314401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Coppelia-Default-314401.zip",
+            "bytes": 7371644,
+            "sha256": "a6bafc432b73d5fdcfaaceafa36ddd9d71f03b203ffbb573ec95a781b8e9c7a8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Coppelia-Default-314401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Coppelia-Default-314401.zip",
+            "bytes": 1255455,
+            "sha256": "9d5721b9f9930f9af861b789e8d5c19ae83c8177714291d765342c7508a7064f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Coppelia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Coppelia-Default.zip",
+            "bytes": 1045754,
+            "sha256": "71950a2221862939be083f359d72121d249fc72231ca66c744be809187123126"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Coppelia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Coppelia-Default.zip",
+            "bytes": 1298414,
+            "sha256": "36b4c03bb0e5bcdc907a40f7fa2e16c067c3e22e931fc7975811ab1504dedb9d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314402",
+        "skinSlug": "Song-of-the-Self-Playing-Instrument",
+        "skinNameEn": "Song of the Self-Playing Instrument",
+        "skinNameZh": "自鸣乐器之歌",
+        "skinDescription": "你听到乐器唱歌了吗？那是首关于自我的歌。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314402/v3a7_314402_fly.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314402_fly",
+            "entryFile": "v3a7_314402_fly.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 11,
+              "Talk": 2
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314402_fly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314402/room/314402_fly_room.skel",
+                "localAtlas": "models/spine-chibi/314402/room/314402_fly.atlas",
+                "skelFile": "314402_fly_room.skel",
+                "atlasFile": "314402_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314402/fight/314402_fly_fight.skel",
+                "localAtlas": "models/spine-chibi/314402/fight/314402_fly.atlas",
+                "skelFile": "314402_fly_fight.skel",
+                "atlasFile": "314402_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Coppelia-Song-of-the-Self-Playing-Instrument-314402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Coppelia-Song-of-the-Self-Playing-Instrument-314402.zip",
+            "bytes": 10946423,
+            "sha256": "41b290b4692e623b490d0e790f1d642cd095c42729906eea594d88476a4d1805"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Coppelia-Song-of-the-Self-Playing-Instrument-314402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Coppelia-Song-of-the-Self-Playing-Instrument-314402.zip",
+            "bytes": 1447939,
+            "sha256": "42488dfdbf94c950b886826611aa7f45c24544cf0d3a431de2d8e0caf4c1303a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Coppelia-Song-of-the-Self-Playing-Instrument.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Coppelia-Song-of-the-Self-Playing-Instrument.zip",
+            "bytes": 1202541,
+            "sha256": "1a3bf1ac86d7e8182c023330f4aa3a623ed70bc3254d5c02892e6ceb3c1c66a5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Coppelia-Song-of-the-Self-Playing-Instrument.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Coppelia-Song-of-the-Self-Playing-Instrument.zip",
+            "bytes": 1401979,
+            "sha256": "dc27bd8e47ec2eceb9f681c2ddd65829984930c79d442b9788a8b1030128b4e7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314403",
+        "skinSlug": "Sounds-that-Wake-Her",
+        "skinNameEn": "Sounds that Wake Her",
+        "skinNameZh": "醒时声",
+        "skinDescription": "与它告别吧，那迷路时一再跌宕的呜咽回声。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314403/v3a7_314403_fly.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314403_fly",
+            "entryFile": "v3a7_314403_fly.model3.json",
+            "texturesKept": 21,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 12,
+              "Mood": 12,
+              "Talk": 3
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314403_fly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314403/room/314403_fly_room.skel",
+                "localAtlas": "models/spine-chibi/314403/room/314403_fly.atlas",
+                "skelFile": "314403_fly_room.skel",
+                "atlasFile": "314403_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314403/fight/314403_fly_fight.skel",
+                "localAtlas": "models/spine-chibi/314403/fight/314403_fly.atlas",
+                "skelFile": "314403_fly_fight.skel",
+                "atlasFile": "314403_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Coppelia-Sounds-that-Wake-Her-314403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Coppelia-Sounds-that-Wake-Her-314403.zip",
+            "bytes": 9021637,
+            "sha256": "747b4f6b7764eb91641cc18eca7bdc233c7afe1cb2462b81b1603c37c47bcfc8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Coppelia-Sounds-that-Wake-Her-314403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Coppelia-Sounds-that-Wake-Her-314403.zip",
+            "bytes": 890562,
+            "sha256": "6c0e278fa9099466623beaf319292850afeaab6186f7fd2bba0dd10d8043e35a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Coppelia-Sounds-that-Wake-Her.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Coppelia-Sounds-that-Wake-Her.zip",
+            "bytes": 969476,
+            "sha256": "43ba67be26c11a01a7801e9a8472d694f4904263c897605f9dacd93718fec94b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Coppelia-Sounds-that-Wake-Her.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Coppelia-Sounds-that-Wake-Her.zip",
+            "bytes": 1310236,
+            "sha256": "f9ebabcb4f5e11ef735b6a2af3e5ecb4ae69e3e06d4480330d59ca6acc2d64e3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314404",
+        "skinSlug": "A-World-Through-the-Porthole",
+        "skinNameEn": "A World Through the Porthole",
+        "skinNameZh": "窗外新世界",
+        "skinDescription": "在此，陆上的疆域不再拘束你我。在此，波浪的和声无尽，永不止息。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314404.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314404/v4a1_314404_fly.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_314404_fly",
+            "entryFile": "v4a1_314404_fly.model3.json",
+            "texturesKept": 25,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 14,
+              "Talk": 3
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_314404_fly",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314404/room/314404_fly_room.skel",
+                "localAtlas": "models/spine-chibi/314404/room/314404_fly.atlas",
+                "skelFile": "314404_fly_room.skel",
+                "atlasFile": "314404_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314404/fight/314404_fly_fight.skel",
+                "localAtlas": "models/spine-chibi/314404/fight/314404_fly.atlas",
+                "skelFile": "314404_fly_fight.skel",
+                "atlasFile": "314404_fly.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Coppelia-A-World-Through-the-Porthole-314404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Coppelia-A-World-Through-the-Porthole-314404.zip",
+            "bytes": 9931872,
+            "sha256": "128dc2855cf0d7c24420073246f9f02e20b7af427bea671e6732c14ea168e80b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Coppelia-A-World-Through-the-Porthole-314404.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Coppelia-A-World-Through-the-Porthole-314404.zip",
+            "bytes": 1347222,
+            "sha256": "07d6452f2505c9ed927643a83bc868f04cb5c84a401d347e6affb7d3ead0120b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

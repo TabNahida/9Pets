@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3088",
+    "slug": "Semmelweis",
+    "nameEn": "Semmelweis",
+    "nameZh": "塞梅尔维斯",
+    "birthday": "8/19",
+    "thumb": "assets/thumbs/char-3088.webp",
+    "skins": [
+      {
+        "skinId": "308801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "在纷繁中，她总能找到那一条路。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308801/v1a9_308801_smews.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_308801_smews",
+            "entryFile": "v1a9_308801_smews.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308801_smews",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308801/room/308801_smews_room.skel",
+                "localAtlas": "models/spine-chibi/308801/room/308801_smews.atlas",
+                "skelFile": "308801_smews_room.skel",
+                "atlasFile": "308801_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308801/fight/308801_smews_fight.skel",
+                "localAtlas": "models/spine-chibi/308801/fight/308801_smews.atlas",
+                "skelFile": "308801_smews_fight.skel",
+                "atlasFile": "308801_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Semmelweis-Default-308801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Semmelweis-Default-308801.zip",
+            "bytes": 7047819,
+            "sha256": "153abcf575525f02e95fca3b026a83e5023836a2d3a66b64ff542385be61ce07"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Semmelweis-Default-308801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Semmelweis-Default-308801.zip",
+            "bytes": 861664,
+            "sha256": "66eaa3bf8ee1e5713eb59a839a8b94672bd283f6d14681194fdbf789b1b5e7e0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Semmelweis-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Semmelweis-Default.zip",
+            "bytes": 871177,
+            "sha256": "8768b1b6043f0772bdbfd3cf7e6ae61689a49de97e228b1d8565826f56e7bf0e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Semmelweis-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Semmelweis-Default.zip",
+            "bytes": 1015879,
+            "sha256": "c6cdf30799a84fa2c6d7e806f81c8c25db195923f0026e0ed1d52fc96cd3265e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308802",
+        "skinSlug": "The-Mirror",
+        "skinNameEn": "The Mirror",
+        "skinNameZh": "镜",
+        "skinDescription": "形影的束缚已然挣脱，此处空无一物。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308802/v1a9_308802_smews.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_308802_smews",
+            "entryFile": "v1a9_308802_smews.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308802_smews",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308802/room/308802_smews_room.skel",
+                "localAtlas": "models/spine-chibi/308802/room/308802_smews.atlas",
+                "skelFile": "308802_smews_room.skel",
+                "atlasFile": "308802_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308802/fight/308802_smews_fight.skel",
+                "localAtlas": "models/spine-chibi/308802/fight/308802_smews.atlas",
+                "skelFile": "308802_smews_fight.skel",
+                "atlasFile": "308802_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Semmelweis-The-Mirror-308802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Semmelweis-The-Mirror-308802.zip",
+            "bytes": 6002742,
+            "sha256": "677a96c2fa93832abfaca5c9c4c0907d3ae3e3934380c5af4943f379815dad3e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Semmelweis-The-Mirror-308802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Semmelweis-The-Mirror-308802.zip",
+            "bytes": 674554,
+            "sha256": "50c712f3381058c1fae59c9d4cd8cf818bb4863952637ac2b1b30678148bc48f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Semmelweis-The-Mirror.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Semmelweis-The-Mirror.zip",
+            "bytes": 944869,
+            "sha256": "c39421d10aa9884d57734d437f6ca2cb8da5681adfa38666a1723cee920897fd"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Semmelweis-The-Mirror.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Semmelweis-The-Mirror.zip",
+            "bytes": 1181544,
+            "sha256": "3cb9abf9f37d509fe648dd5f0f7cd86bbaf1a9879c8aaa2ca8cdd95277646691"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308803",
+        "skinSlug": "A-Knock-on-the-Door",
+        "skinNameEn": "A Knock on the Door",
+        "skinNameZh": "叩门礼仪",
+        "skinDescription": "胜利秘诀：保持稳定，无论手指、弓弦或心。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308803/v2a3_308803_smews.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_308803_smews",
+            "entryFile": "v2a3_308803_smews.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 9
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_308803_smews",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308803/room/308803_smews_room.skel",
+                "localAtlas": "models/spine-chibi/308803/room/308803_smews.atlas",
+                "skelFile": "308803_smews_room.skel",
+                "atlasFile": "308803_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308803/fight/308803_smews_fight.skel",
+                "localAtlas": "models/spine-chibi/308803/fight/308803_smews.atlas",
+                "skelFile": "308803_smews_fight.skel",
+                "atlasFile": "308803_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Semmelweis-A-Knock-on-the-Door-308803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Semmelweis-A-Knock-on-the-Door-308803.zip",
+            "bytes": 7724598,
+            "sha256": "0a2cc7ef12fde97930d3b8361c4a54bac2ab742972b4e71d7a97809926bbfe1a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Semmelweis-A-Knock-on-the-Door-308803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Semmelweis-A-Knock-on-the-Door-308803.zip",
+            "bytes": 981157,
+            "sha256": "5d06022819544e66e74b75a4fd14da7c1c574430a6ef6ae695b9973670fecc27"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Semmelweis-A-Knock-on-the-Door.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Semmelweis-A-Knock-on-the-Door.zip",
+            "bytes": 957163,
+            "sha256": "ce35de8bbd24f2c720ae47ffb1da8bfed2016fd9a63b188e982dbb8b59de3842"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Semmelweis-A-Knock-on-the-Door.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Semmelweis-A-Knock-on-the-Door.zip",
+            "bytes": 1140735,
+            "sha256": "e22f6f695dcb159eeda0c98da548908d7931f97f9b86ed493da75f68a6d47556"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308804",
+        "skinSlug": "The-Wax-and-Wane-of-the-Heart",
+        "skinNameEn": "The Wax and Wane of the Heart",
+        "skinNameZh": "心之盈亏",
+        "skinDescription": "向万变的月，展露不变的信念。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308804.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308804/v3a0_308804_smews.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_308804_smews",
+            "entryFile": "v3a0_308804_smews.model3.json",
+            "texturesKept": 40,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 9
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_308804_smews",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308804/room/308804_smews_room.skel",
+                "localAtlas": "models/spine-chibi/308804/room/308804_smews.atlas",
+                "skelFile": "308804_smews_room.skel",
+                "atlasFile": "308804_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308804/fight/308804_smews_fight.skel",
+                "localAtlas": "models/spine-chibi/308804/fight/308804_smews.atlas",
+                "skelFile": "308804_smews_fight.skel",
+                "atlasFile": "308804_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Semmelweis-The-Wax-and-Wane-of-the-Heart-308804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Semmelweis-The-Wax-and-Wane-of-the-Heart-308804.zip",
+            "bytes": 10718116,
+            "sha256": "15795f4d92b98c2204dd4630a62b8afaa89993f773e7b66539dc48477f9a56a7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Semmelweis-The-Wax-and-Wane-of-the-Heart-308804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Semmelweis-The-Wax-and-Wane-of-the-Heart-308804.zip",
+            "bytes": 1306281,
+            "sha256": "3e3f9186c488da30575a2b95bd2ced1db1f75fd244fe59e00cbf2001c5c354e7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Semmelweis-The-Wax-and-Wane-of-the-Heart.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Semmelweis-The-Wax-and-Wane-of-the-Heart.zip",
+            "bytes": 1006117,
+            "sha256": "f6f63ace458450280e29eca882f6e43e3162b362fe578d539bcbe83f91871113"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Semmelweis-The-Wax-and-Wane-of-the-Heart.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Semmelweis-The-Wax-and-Wane-of-the-Heart.zip",
+            "bytes": 1400466,
+            "sha256": "413a884af60d7532ab0a25765226767325ecd635d780806b51a08f5352a5465d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "30880001",
+        "skinSlug": "Portrait-of-the-Past",
+        "skinNameEn": "Portrait of the Past",
+        "skinNameZh": "塞梅尔维斯的往日",
+        "skinDescription": "一段旅途中的过往，她的人生由此分隔日夜。然而路程的行进，恰恰在晦明交替、夜以继昼中完成。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-30880001.webp",
+        "models": {
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308801_smews",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/30880001/room/308801_smews_room.skel",
+                "localAtlas": "models/spine-chibi/30880001/room/308801_smews.atlas",
+                "skelFile": "308801_smews_room.skel",
+                "atlasFile": "308801_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/30880001/fight/308801_smews_fight.skel",
+                "localAtlas": "models/spine-chibi/30880001/fight/308801_smews.atlas",
+                "skelFile": "308801_smews_fight.skel",
+                "atlasFile": "308801_smews.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Semmelweis-Portrait-of-the-Past-30880001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Semmelweis-Portrait-of-the-Past-30880001.zip",
+            "bytes": 861916,
+            "sha256": "5b036e17464b1557409f8a6f5fc3d68be1edd55adb6d972116db24dbfa262ac5"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "none",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

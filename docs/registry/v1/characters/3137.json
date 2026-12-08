@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3137",
+    "slug": "Cheng-Heguang",
+    "nameEn": "Cheng Heguang",
+    "nameZh": "程和光",
+    "birthday": "7/3",
+    "thumb": "assets/thumbs/char-3137.webp",
+    "skins": [
+      {
+        "skinId": "313701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "燕雀之姿，鸿鹄之志。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313701/v3a4_313701_chg.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_313701_chg",
+            "entryFile": "v3a4_313701_chg.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_313701_chg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313701/room/313701_chg_room.skel",
+                "localAtlas": "models/spine-chibi/313701/room/313701_chg.atlas",
+                "skelFile": "313701_chg_room.skel",
+                "atlasFile": "313701_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313701/fight/313701_chg_fight.skel",
+                "localAtlas": "models/spine-chibi/313701/fight/313701_chg.atlas",
+                "skelFile": "313701_chg_fight.skel",
+                "atlasFile": "313701_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cheng-Heguang-Default-313701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cheng-Heguang-Default-313701.zip",
+            "bytes": 6482623,
+            "sha256": "4736e569913cc0006e3deaf835fb5f19e99f6bd57b92ce690c32c950b825bffb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cheng-Heguang-Default-313701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cheng-Heguang-Default-313701.zip",
+            "bytes": 2006811,
+            "sha256": "6a75862ddb2e3acbc5ff55f56ae15e1a16b2ae4c8ebd4145a84fd58e3dadbe10"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cheng-Heguang-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cheng-Heguang-Default.zip",
+            "bytes": 1083855,
+            "sha256": "62da86b9ff84278c51a819a045607e5a1ee9dd6bca0fb5b018b08beecbff8dd7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cheng-Heguang-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cheng-Heguang-Default.zip",
+            "bytes": 1230686,
+            "sha256": "9913221211fc320ab5bb034111f95de816805b756d51712bb4d54bc5e53e55ce"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313702",
+        "skinSlug": "Breaking-Free-from-a-Burning-Cage",
+        "skinNameEn": "Breaking Free from a Burning Cage",
+        "skinNameZh": "檐外鹭",
+        "skinDescription": "他要借焚笼的光，看一看外面的天。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313702/v3a4_313702_chg.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_313702_chg",
+            "entryFile": "v3a4_313702_chg.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 15,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 35,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_313702_chg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313702/room/313702_chg_room.skel",
+                "localAtlas": "models/spine-chibi/313702/room/313702_chg.atlas",
+                "skelFile": "313702_chg_room.skel",
+                "atlasFile": "313702_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313702/fight/313702_chg_fight.skel",
+                "localAtlas": "models/spine-chibi/313702/fight/313702_chg.atlas",
+                "skelFile": "313702_chg_fight.skel",
+                "atlasFile": "313702_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage-313702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage-313702.zip",
+            "bytes": 8127125,
+            "sha256": "51473d5e18f54eb7bfedad13e54cdd41f1b366032ae17178a3d857aee4df7b70"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage-313702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage-313702.zip",
+            "bytes": 2210629,
+            "sha256": "eb0f9e568513f74de5394c1f482df63e32e331f8d0142d33618211ffe2dbda3f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage.zip",
+            "bytes": 1237915,
+            "sha256": "6331fccbb53b2adfb0135507d2ca6fc057bf402dbccae6db1818079f9c6a3c1c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cheng-Heguang-Breaking-Free-from-a-Burning-Cage.zip",
+            "bytes": 1374951,
+            "sha256": "edbf0ae5a1cbb4a58f02a5af183de7f5c664aa8db2aabc2e5b492c861d74d287"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=35",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313703",
+        "skinSlug": "The-Third-Second",
+        "skinNameEn": "The Third Second",
+        "skinNameZh": "第三秒",
+        "skinDescription": "第一秒街灯爆破，第二秒霓虹叫嚣，他在第三秒赶到。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313703/v4a1_313703_chg.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_313703_chg",
+            "entryFile": "v4a1_313703_chg.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_313703_chg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313703/room/313703_chg_room.skel",
+                "localAtlas": "models/spine-chibi/313703/room/313703_chg.atlas",
+                "skelFile": "313703_chg_room.skel",
+                "atlasFile": "313703_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313703/fight/313703_chg_fight.skel",
+                "localAtlas": "models/spine-chibi/313703/fight/313703_chg.atlas",
+                "skelFile": "313703_chg_fight.skel",
+                "atlasFile": "313703_chg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cheng-Heguang-The-Third-Second-313703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cheng-Heguang-The-Third-Second-313703.zip",
+            "bytes": 7137626,
+            "sha256": "bdba2132fbd21c9670be14fc9106b7b45db133a3c9fe7b4603ce66d6b1097012"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cheng-Heguang-The-Third-Second-313703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cheng-Heguang-The-Third-Second-313703.zip",
+            "bytes": 1601471,
+            "sha256": "008766444136843a6b4bc4b70b6630b64915a7f0f272cd7f9f98c5c7b3c719c0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

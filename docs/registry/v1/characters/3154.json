@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3154",
+    "slug": "Silverwing-Eagle",
+    "nameEn": "Silverwing Eagle",
+    "nameZh": "银装小春雀儿",
+    "birthday": "7/21",
+    "thumb": "assets/thumbs/char-3154.webp",
+    "skins": [
+      {
+        "skinId": "315401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一二三，列队，立正！采集数据！",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315401/v3a7_315401_spxcqe.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_315401_spxcqe",
+            "entryFile": "v3a7_315401_spxcqe.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_315401_yzxcqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315401/room/315401_yzxcqe_room.skel",
+                "localAtlas": "models/spine-chibi/315401/room/315401_yzxcqe.atlas",
+                "skelFile": "315401_yzxcqe_room.skel",
+                "atlasFile": "315401_yzxcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315401/fight/315401_yzxcqe_fight.skel",
+                "localAtlas": "models/spine-chibi/315401/fight/315401_yzxcqe.atlas",
+                "skelFile": "315401_yzxcqe_fight.skel",
+                "atlasFile": "315401_yzxcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Silverwing-Eagle-Default-315401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Silverwing-Eagle-Default-315401.zip",
+            "bytes": 6078839,
+            "sha256": "7b5ea8696caf9aea972a6060e669364190aeb802ce23e8759da4eb758b18979b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Silverwing-Eagle-Default-315401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Silverwing-Eagle-Default-315401.zip",
+            "bytes": 783616,
+            "sha256": "5678813b78a839606a7a30b0cae3d6772d0c06ecbbd83991f1f3cf2626bf3208"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Silverwing-Eagle-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Silverwing-Eagle-Default.zip",
+            "bytes": 1379108,
+            "sha256": "f3875da79019d0e391baddbbffce4fdecb23b756e0faca5e082a26a9ea64df3a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Silverwing-Eagle-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Silverwing-Eagle-Default.zip",
+            "bytes": 1355716,
+            "sha256": "00eaa3953bb217cd18923bce5d4a4a7e67cc9cee799f34436fe0e88fc4d4507c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315402",
+        "skinSlug": "Becoming-a-Scientist-Scientifically",
+        "skinNameEn": "Becoming a Scientist, Scientifically",
+        "skinNameZh": "科学地成为科学家",
+        "skinDescription": "小小观测者，小小变量。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315402/v3a7_315402_spxcqe.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_315402_spxcqe",
+            "entryFile": "v3a7_315402_spxcqe.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_315402_yzxcqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315402/room/315402_yzxcqe_room.skel",
+                "localAtlas": "models/spine-chibi/315402/room/315402_yzxcqe.atlas",
+                "skelFile": "315402_yzxcqe_room.skel",
+                "atlasFile": "315402_yzxcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315402/fight/315402_yzxcqe_fight.skel",
+                "localAtlas": "models/spine-chibi/315402/fight/315402_yzxcqe.atlas",
+                "skelFile": "315402_yzxcqe_fight.skel",
+                "atlasFile": "315402_yzxcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Silverwing-Eagle-Becoming-a-Scientist-Scientifically-315402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Silverwing-Eagle-Becoming-a-Scientist-Scientifically-315402.zip",
+            "bytes": 6195157,
+            "sha256": "2e6cd80d98f4fe567184b8c54d97a361ae1a1873fc10a61ce52184a985c5dd17"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Silverwing-Eagle-Becoming-a-Scientist-Scientifically-315402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Silverwing-Eagle-Becoming-a-Scientist-Scientifically-315402.zip",
+            "bytes": 780631,
+            "sha256": "d8560233e6ed24d5842479e191fe6f44d1faae0172789dadbc2f656990786f1c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Silverwing-Eagle-Becoming-a-Scientist-Scientifically.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Silverwing-Eagle-Becoming-a-Scientist-Scientifically.zip",
+            "bytes": 1401739,
+            "sha256": "703b966e5c20c17f42eca97f147114f2fce058c332221b30233587b308fe4ca8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Silverwing-Eagle-Becoming-a-Scientist-Scientifically.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Silverwing-Eagle-Becoming-a-Scientist-Scientifically.zip",
+            "bytes": 1333198,
+            "sha256": "daa5503f62155a4b94fd817b9e900d252be1f4620dae9a1bb939075096ee01a6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3023",
+    "slug": "Sonetto",
+    "nameEn": "Sonetto",
+    "nameZh": "十四行诗",
+    "birthday": "1/10",
+    "thumb": "assets/thumbs/char-3023.webp",
+    "skins": [
+      {
+        "skinId": "302301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她扶正了墙壁上的画框，将其认作为一扇窗。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302301/302301_shisihangshi.model3.json",
+            "upstreamDir": "live2d/roles/302301_shisihangshi",
+            "entryFile": "302301_shisihangshi.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302301/standing/302301_shisihangshi_p.skel",
+            "localAtlas": "models/spine-standing/302301/standing/302301_shisihangshi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302301_shisihangshi_p",
+            "skelFile": "302301_shisihangshi_p.skel",
+            "atlasFile": "302301_shisihangshi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302301_shisihangshi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302301/room/302301_shisihangshi_room.skel",
+                "localAtlas": "models/spine-chibi/302301/room/302301_shisihangshi.atlas",
+                "skelFile": "302301_shisihangshi_room.skel",
+                "atlasFile": "302301_shisihangshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302301/fight/302301_shisihangshi_fight.skel",
+                "localAtlas": "models/spine-chibi/302301/fight/302301_shisihangshi.atlas",
+                "skelFile": "302301_shisihangshi_fight.skel",
+                "atlasFile": "302301_shisihangshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sonetto-Default-302301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sonetto-Default-302301.zip",
+            "bytes": 3943525,
+            "sha256": "9f68e0721b5d45406420ca25e2399445c37b105ade70f2dd65afe1ad1d85ce24"
+          },
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sonetto-Default-302301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sonetto-Default-302301.zip",
+            "bytes": 1497503,
+            "sha256": "61a3f2f3bfb0067e4315a53600f67cbec864a4299179824c9ab0704279206413"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sonetto-Default-302301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sonetto-Default-302301.zip",
+            "bytes": 730693,
+            "sha256": "ed5eb7d235d682e2bfccdb879a829ac124fb6338b9a5ed1e80cc36a88150d9fb"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sonetto-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sonetto-Default.zip",
+            "bytes": 804203,
+            "sha256": "82da87324d5e9047d0db1d4a73f09997cdbafcc93c4ae779b9830ef6537fe4ed"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sonetto-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sonetto-Default.zip",
+            "bytes": 1162212,
+            "sha256": "25c1493587066d56ff0ef09da2719812a67abb2db87da8ecc21ca2f15d11f029"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302303",
+        "skinSlug": "Parade-Anthem",
+        "skinNameEn": "Parade Anthem",
+        "skinNameZh": "巡礼颂",
+        "skinDescription": "一片新的天空。一段新奇的旅行。一场完美的表演。一段怦然心动的开端。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302303/302303_shisihangshipifu.model3.json",
+            "upstreamDir": "live2d/roles/302303_shisihangshipifu",
+            "entryFile": "302303_shisihangshipifu.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 8,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302303_shisihangshi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302303/room/302303_shisihangshi_room.skel",
+                "localAtlas": "models/spine-chibi/302303/room/302303_shisihangshi.atlas",
+                "skelFile": "302303_shisihangshi_room.skel",
+                "atlasFile": "302303_shisihangshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302303/fight/302303_shisihangshi_fight.skel",
+                "localAtlas": "models/spine-chibi/302303/fight/302303_shisihangshi.atlas",
+                "skelFile": "302303_shisihangshi_fight.skel",
+                "atlasFile": "302303_shisihangshi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sonetto-Parade-Anthem-302303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sonetto-Parade-Anthem-302303.zip",
+            "bytes": 5470042,
+            "sha256": "954048a80f0bbff89102d84d9c7a39f48487021ddf904dbf241721cd3a119f53"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sonetto-Parade-Anthem-302303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sonetto-Parade-Anthem-302303.zip",
+            "bytes": 775424,
+            "sha256": "13d27dac83cbcfaaab72820c45b6b20ec773eb5c536b50d28ff9a6561b7b9255"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sonetto-Parade-Anthem.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sonetto-Parade-Anthem.zip",
+            "bytes": 867650,
+            "sha256": "2972e8145efafa65d39a3b16a01cd68234921b3ecfe804139257682f64077ac2"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sonetto-Parade-Anthem.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sonetto-Parade-Anthem.zip",
+            "bytes": 1125358,
+            "sha256": "152820cdd7add75efc86a0280ca4645387bee57ca940739d24bd1f01b8735e02"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302304",
+        "skinSlug": "Emotion-in-Tranquility",
+        "skinNameEn": "Emotion in Tranquility",
+        "skinNameZh": "重叠的词句",
+        "skinDescription": "它已成为记忆中的一隅。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302304.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302304/v1a9_302304_sshs.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_302304_sshs",
+            "entryFile": "v1a9_302304_sshs.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_302304_sshs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302304/room/302304_sshs_room.skel",
+                "localAtlas": "models/spine-chibi/302304/room/302304_sshs.atlas",
+                "skelFile": "302304_sshs_room.skel",
+                "atlasFile": "302304_sshs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302304/fight/302304_sshs_fight.skel",
+                "localAtlas": "models/spine-chibi/302304/fight/302304_sshs.atlas",
+                "skelFile": "302304_sshs_fight.skel",
+                "atlasFile": "302304_sshs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sonetto-Emotion-in-Tranquility-302304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sonetto-Emotion-in-Tranquility-302304.zip",
+            "bytes": 5057432,
+            "sha256": "582226fcda757c543bee1ec3bb0aa32056241d651ea016767c37a5d0fe7b2be0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sonetto-Emotion-in-Tranquility-302304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sonetto-Emotion-in-Tranquility-302304.zip",
+            "bytes": 1026944,
+            "sha256": "9860b2afc16b5968acf6a70fe5ad33ddb7fbbc17f1bbcd29c58728d018f53875"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sonetto-Emotion-in-Tranquility.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sonetto-Emotion-in-Tranquility.zip",
+            "bytes": 967142,
+            "sha256": "76d2c8342b87804719c54cfb0d1f630ed0b836a3c368e9cfc240fe27a90c8b10"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sonetto-Emotion-in-Tranquility.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sonetto-Emotion-in-Tranquility.zip",
+            "bytes": 1331711,
+            "sha256": "642b7f1f7f8acdcb1fd097545c2f31f251f4bc3f41f063b65aad3dd6f71d13a2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302306",
+        "skinSlug": "In-Praise-of-Poetry",
+        "skinNameEn": "In Praise of Poetry",
+        "skinNameZh": "诗的礼赞",
+        "skinDescription": "当记忆被编织成诗，她便成为其中最美妙的一段。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302306.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302306/v3a8_302306_sshs.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_302306_sshs",
+            "entryFile": "v3a8_302306_sshs.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_302306_sshs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302306/room/302306_sshs_room.skel",
+                "localAtlas": "models/spine-chibi/302306/room/302306_sshs.atlas",
+                "skelFile": "302306_sshs_room.skel",
+                "atlasFile": "302306_sshs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302306/fight/302306_sshs_fight.skel",
+                "localAtlas": "models/spine-chibi/302306/fight/302306_sshs.atlas",
+                "skelFile": "302306_sshs_fight.skel",
+                "atlasFile": "302306_sshs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sonetto-In-Praise-of-Poetry-302306.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sonetto-In-Praise-of-Poetry-302306.zip",
+            "bytes": 6740937,
+            "sha256": "c7d828f5611a1dbb21b23f0b348b5525ef559e0756892f3d8b8cf2c4dfa159a7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sonetto-In-Praise-of-Poetry-302306.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sonetto-In-Praise-of-Poetry-302306.zip",
+            "bytes": 1054532,
+            "sha256": "99716b70acf0f04b70913eff8dd0124b837b784b2e086a5c32818fb84187d4aa"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sonetto-In-Praise-of-Poetry.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sonetto-In-Praise-of-Poetry.zip",
+            "bytes": 1117213,
+            "sha256": "65473f21d4f0ab956cdf0c7d9698cf349b746a24b4a97164f0ea3ef30b05d731"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sonetto-In-Praise-of-Poetry.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sonetto-In-Praise-of-Poetry.zip",
+            "bytes": 1499226,
+            "sha256": "f380081d5a1039fd83c11f059ef817123542d7fda29328dc8427c828967c8c7e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

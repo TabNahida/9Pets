@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3096",
+    "slug": "Pioneer",
+    "nameEn": "Pioneer",
+    "nameZh": "先驱者",
+    "birthday": "7/9",
+    "thumb": "assets/thumbs/char-3096.webp",
+    "skins": [
+      {
+        "skinId": "309601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "曾于橱窗中旁观，正于街巷中行走。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/309601/standing/309601_xqz_p.skel",
+            "localAtlas": "models/spine-standing/309601/standing/309601_xqz_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a0_309601_xqz_p",
+            "skelFile": "309601_xqz_p.skel",
+            "atlasFile": "309601_xqz_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_309601_xqz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309601/room/309601_xqz_room.skel",
+                "localAtlas": "models/spine-chibi/309601/room/309601_xqz.atlas",
+                "skelFile": "309601_xqz_room.skel",
+                "atlasFile": "309601_xqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309601/fight/309601_xqz_fight.skel",
+                "localAtlas": "models/spine-chibi/309601/fight/309601_xqz.atlas",
+                "skelFile": "309601_xqz_fight.skel",
+                "atlasFile": "309601_xqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Pioneer-Default-309601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Pioneer-Default-309601.zip",
+            "bytes": 1993187,
+            "sha256": "1fef3d3275188abb8539a5bb98225d4c25c3c8d7d46547ec7d79d7ae79b56237"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pioneer-Default-309601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pioneer-Default-309601.zip",
+            "bytes": 627305,
+            "sha256": "0e3ed96aea08a761631b803ab2d09cf80846fdafdce7fa4aa40d1030607fc27f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pioneer-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pioneer-Default.zip",
+            "bytes": 1003176,
+            "sha256": "0804ca9fd742c194e91715fc474f47fe3720eb829332eb8064621272e8610907"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pioneer-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pioneer-Default.zip",
+            "bytes": 572191,
+            "sha256": "bb483116049f3221660b479b352eee0b5a1f30c30b3712dfe8c2bb91fc130f0f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309602",
+        "skinSlug": "Idol-Fascinations",
+        "skinNameEn": "Idol Fascinations",
+        "skinNameZh": "肌肤矫饰物",
+        "skinDescription": "颠覆样貌、矫饰灵魂的技艺。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/309602/standing/309602_xqz_p.skel",
+            "localAtlas": "models/spine-standing/309602/standing/309602_xqz_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a2_309602_xqz_p",
+            "skelFile": "309602_xqz_p.skel",
+            "atlasFile": "309602_xqz_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_309602_xqz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309602/room/309602_xqz_room.skel",
+                "localAtlas": "models/spine-chibi/309602/room/309602_xqz.atlas",
+                "skelFile": "309602_xqz_room.skel",
+                "atlasFile": "309602_xqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309602/fight/309602_xqz_fight.skel",
+                "localAtlas": "models/spine-chibi/309602/fight/309602_xqz.atlas",
+                "skelFile": "309602_xqz_fight.skel",
+                "atlasFile": "309602_xqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Pioneer-Idol-Fascinations-309602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Pioneer-Idol-Fascinations-309602.zip",
+            "bytes": 2784891,
+            "sha256": "6ec90d8bcbdf92b88441fe45fffbb2366974e74668a3b3e8e8f49b54495bfe95"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pioneer-Idol-Fascinations-309602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pioneer-Idol-Fascinations-309602.zip",
+            "bytes": 613022,
+            "sha256": "90da36449a714c4052a32924d359ca90402b838c7ebd60a437497aeb6c80c498"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pioneer-Idol-Fascinations.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pioneer-Idol-Fascinations.zip",
+            "bytes": 453427,
+            "sha256": "7992c95ad1bf4c5732cef4d4df02fb9b4ce5fc715446efac824ebdbc6ce68065"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

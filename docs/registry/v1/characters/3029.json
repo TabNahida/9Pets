@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3029",
+    "slug": "Schneider",
+    "nameEn": "Schneider",
+    "nameZh": "斯奈德",
+    "birthday": "10/22",
+    "thumb": "assets/thumbs/char-3029.webp",
+    "skins": [
+      {
+        "skinId": "302901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一颗小小的炸弹，带着浓烈的柑橘香气。迅捷，滚烫而飘忽不定。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302901.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302901/standing/302901_sinaide_p.skel",
+            "localAtlas": "models/spine-standing/302901/standing/302901_sinaide_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302901_sinaide_p",
+            "skelFile": "302901_sinaide_p.skel",
+            "atlasFile": "302901_sinaide_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302901_sinaide",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302901/room/302901_sinaide_room.skel",
+                "localAtlas": "models/spine-chibi/302901/room/302901_sinaide.atlas",
+                "skelFile": "302901_sinaide_room.skel",
+                "atlasFile": "302901_sinaide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302901/fight/302901_sinaide_fight.skel",
+                "localAtlas": "models/spine-chibi/302901/fight/302901_sinaide.atlas",
+                "skelFile": "302901_sinaide_fight.skel",
+                "atlasFile": "302901_sinaide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Schneider-Default-302901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Schneider-Default-302901.zip",
+            "bytes": 2656005,
+            "sha256": "fcef6c880af4006db6ade5aa6f7e41090b4da38af3f39311605a6891e402d589"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Schneider-Default-302901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Schneider-Default-302901.zip",
+            "bytes": 616139,
+            "sha256": "c10e2b551f11f2e7e3dcc44678f4a145c6b3e2ec8786efd6b640dbbdd43033ff"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302902",
+        "skinSlug": "Skin-302902",
+        "skinNameEn": "进阶皮肤",
+        "skinNameZh": "进阶皮肤",
+        "skinDescription": "",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302902.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302902/standing/302901_sinaide_p.skel",
+            "localAtlas": "models/spine-standing/302902/standing/302901_sinaide_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302901_sinaide_p",
+            "skelFile": "302901_sinaide_p.skel",
+            "atlasFile": "302901_sinaide_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302901_sinaide",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302902/room/302901_sinaide_room.skel",
+                "localAtlas": "models/spine-chibi/302902/room/302901_sinaide.atlas",
+                "skelFile": "302901_sinaide_room.skel",
+                "atlasFile": "302901_sinaide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302902/fight/302901_sinaide_fight.skel",
+                "localAtlas": "models/spine-chibi/302902/fight/302901_sinaide.atlas",
+                "skelFile": "302901_sinaide_fight.skel",
+                "atlasFile": "302901_sinaide.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Schneider-Skin-302902-302902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Schneider-Skin-302902-302902.zip",
+            "bytes": 2656045,
+            "sha256": "1b9ff63d736b91765f400eb942d54efb993ac8d08c03a495fbcb1fb519df38f6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Schneider-Skin-302902-302902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Schneider-Skin-302902-302902.zip",
+            "bytes": 616199,
+            "sha256": "782cf111855bb25240e2c47bcd622a96f22c7c934019d5501843eb31f8927446"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

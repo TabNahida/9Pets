@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3151",
+    "slug": "NORA",
+    "nameEn": "NORA",
+    "nameZh": "诺拉",
+    "birthday": "4/22",
+    "thumb": "assets/thumbs/char-3151.webp",
+    "skins": [
+      {
+        "skinId": "315101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "杀戮与爱，都能让人头晕目眩。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315101.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/315101/standing/315101_nl_p.skel",
+            "localAtlas": "models/spine-standing/315101/standing/315101_nl_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/s02_315101_nl_p",
+            "skelFile": "315101_nl_p.skel",
+            "atlasFile": "315101_nl_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_315101_nl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315101/room/315101_nl_room.skel",
+                "localAtlas": "models/spine-chibi/315101/room/315101_nl.atlas",
+                "skelFile": "315101_nl_room.skel",
+                "atlasFile": "315101_nl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315101/fight/315101_nl_fight.skel",
+                "localAtlas": "models/spine-chibi/315101/fight/315101_nl.atlas",
+                "skelFile": "315101_nl_fight.skel",
+                "atlasFile": "315101_nl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-NORA-Default-315101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-NORA-Default-315101.zip",
+            "bytes": 1472460,
+            "sha256": "be892e8d18c959b1ad0c532247bfdda3576f0dc0592c582ec04f125a29df32e6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-NORA-Default-315101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-NORA-Default-315101.zip",
+            "bytes": 1248829,
+            "sha256": "5f0abf7c14263e8592e1468d1752e68461c59b4895fd489ca26a0f65fb1b2dc0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315102",
+        "skinSlug": "Nest-of-Love",
+        "skinNameEn": "Nest of Love",
+        "skinNameZh": "缱绻的心巢",
+        "skinDescription": "她为她所心爱的，吟唱摇篮曲。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315102.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/315102/standing/315102_nl_p.skel",
+            "localAtlas": "models/spine-standing/315102/standing/315102_nl_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/s02_315102_nl_p",
+            "skelFile": "315102_nl_p.skel",
+            "atlasFile": "315102_nl_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_315102_nl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315102/room/315102_nl_room.skel",
+                "localAtlas": "models/spine-chibi/315102/room/315102_nl.atlas",
+                "skelFile": "315102_nl_room.skel",
+                "atlasFile": "315102_nl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315102/fight/315102_nl_fight.skel",
+                "localAtlas": "models/spine-chibi/315102/fight/315102_nl.atlas",
+                "skelFile": "315102_nl_fight.skel",
+                "atlasFile": "315102_nl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-NORA-Nest-of-Love-315102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-NORA-Nest-of-Love-315102.zip",
+            "bytes": 1891931,
+            "sha256": "611ccbcd3e56a128defa1ab7f139817862efc6b0bc284f885a8d6366e6ac7ddf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-NORA-Nest-of-Love-315102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-NORA-Nest-of-Love-315102.zip",
+            "bytes": 1367109,
+            "sha256": "bf57dd7bf85b3b91c00a37a3362c4e18fbc8ce103205bd9b45c9e3c8a91cbb81"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

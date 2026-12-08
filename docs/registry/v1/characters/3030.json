@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3030",
+    "slug": "La-Source",
+    "nameEn": "La Source",
+    "nameZh": "拉拉泉",
+    "birthday": "1/29",
+    "thumb": "assets/thumbs/char-3030.webp",
+    "skins": [
+      {
+        "skinId": "303001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "森林的传闻并不总是美好的。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303001.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303001/standing/303001_lalaquan_p.skel",
+            "localAtlas": "models/spine-standing/303001/standing/303001_lalaquan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303001_lalaquan_p",
+            "skelFile": "303001_lalaquan_p.skel",
+            "atlasFile": "303001_lalaquan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303001_lalaquan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303001/room/303001_lalaquan_room.skel",
+                "localAtlas": "models/spine-chibi/303001/room/303001_lalaquan.atlas",
+                "skelFile": "303001_lalaquan_room.skel",
+                "atlasFile": "303001_lalaquan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303001/fight/303001_lalaquan_fight.skel",
+                "localAtlas": "models/spine-chibi/303001/fight/303001_lalaquan.atlas",
+                "skelFile": "303001_lalaquan_fight.skel",
+                "atlasFile": "303001_lalaquan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-La-Source-Default-303001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-La-Source-Default-303001.zip",
+            "bytes": 1278384,
+            "sha256": "0bcef52646e4a79dfcb8092bc9722c291dabdeb41bb95acd7384be55305a01ec"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-La-Source-Default-303001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-La-Source-Default-303001.zip",
+            "bytes": 556229,
+            "sha256": "1536e36c1056afcfdf0aa8eff50297dce62c8825cce68dff09d3ae6942e074ed"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-La-Source-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-La-Source-Default.zip",
+            "bytes": 1148485,
+            "sha256": "c1d66b614e18a14ded176fbd81740a2adaa8623707777873356f5d69fd03b3a3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-La-Source-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-La-Source-Default.zip",
+            "bytes": 1036405,
+            "sha256": "a8e2cb40a2af7867810dfbc24b65ae4a9758f90e2e312bf90d2fc217ea114f28"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303002",
+        "skinSlug": "Antinomies",
+        "skinNameEn": "Antinomies",
+        "skinNameZh": "二律背反",
+        "skinDescription": "数学是一座永远可以探究的巨大城堡。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303002.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303002/standing/303002_lalaquan_p.skel",
+            "localAtlas": "models/spine-standing/303002/standing/303002_lalaquan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a4_303002_lalaquan_p",
+            "skelFile": "303002_lalaquan_p.skel",
+            "atlasFile": "303002_lalaquan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_303003_lalaquan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303002/room/303003_lalaquan_room.skel",
+                "localAtlas": "models/spine-chibi/303002/room/303003_lalaquan.atlas",
+                "skelFile": "303003_lalaquan_room.skel",
+                "atlasFile": "303003_lalaquan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303002/fight/303003_lalaquan_fight.skel",
+                "localAtlas": "models/spine-chibi/303002/fight/303003_lalaquan.atlas",
+                "skelFile": "303003_lalaquan_fight.skel",
+                "atlasFile": "303003_lalaquan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-La-Source-Antinomies-303002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-La-Source-Antinomies-303002.zip",
+            "bytes": 1933359,
+            "sha256": "2d2f14b9c4c4b8083dbc6c998bc7dabb18f1b67a39073417ef536dd6746e6b5d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-La-Source-Antinomies-303002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-La-Source-Antinomies-303002.zip",
+            "bytes": 534465,
+            "sha256": "e7a2fab0d5f10dee618f616803bbc09548eefb901aefc545491e4c7658afcfaf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-La-Source-Antinomies.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-La-Source-Antinomies.zip",
+            "bytes": 1223081,
+            "sha256": "3ca83599a698c36d6c0adf2027ea50ecf58bf0c60d9b3157a17753659bcf7bd1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

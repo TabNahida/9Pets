@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3070",
+    "slug": "Black-Dwarf",
+    "nameEn": "Black Dwarf",
+    "nameZh": "伽菈波那",
+    "birthday": "7/15",
+    "thumb": "assets/thumbs/char-3070.webp",
+    "skins": [
+      {
+        "skinId": "307001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "格格不入。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307001/307001_jialabona.model3.json",
+            "upstreamDir": "live2d/roles/307001_jialabona",
+            "entryFile": "307001_jialabona.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 10,
+              "Talk": 4
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307001_jialabona",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307001/room/307001_jialabona_room.skel",
+                "localAtlas": "models/spine-chibi/307001/room/307001_jialabona.atlas",
+                "skelFile": "307001_jialabona_room.skel",
+                "atlasFile": "307001_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307001/fight/307001_jialabona_fight.skel",
+                "localAtlas": "models/spine-chibi/307001/fight/307001_jialabona.atlas",
+                "skelFile": "307001_jialabona_fight.skel",
+                "atlasFile": "307001_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Black-Dwarf-Default-307001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Black-Dwarf-Default-307001.zip",
+            "bytes": 4843182,
+            "sha256": "6e711ddf7e6a557ace2e7abb426f433b57f120d51e42f498c6abc0fe0e436a28"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Black-Dwarf-Default-307001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Default-307001.zip",
+            "bytes": 962544,
+            "sha256": "bed303effd314b71f60741854de74126695d6ab8330d533b65aafbb358ec268d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307002",
+        "skinSlug": "The-Star-Reader",
+        "skinNameEn": "The Star Reader",
+        "skinNameZh": "仰望者",
+        "skinDescription": "人与群星并无不同。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307002/307002_jialabona.model3.json",
+            "upstreamDir": "live2d/roles/307002_jialabona",
+            "entryFile": "307002_jialabona.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 4
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307002_jialabona",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307002/room/307002_jialabona_room.skel",
+                "localAtlas": "models/spine-chibi/307002/room/307002_jialabona.atlas",
+                "skelFile": "307002_jialabona_room.skel",
+                "atlasFile": "307002_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307002/fight/307002_jialabona_fight.skel",
+                "localAtlas": "models/spine-chibi/307002/fight/307002_jialabona.atlas",
+                "skelFile": "307002_jialabona_fight.skel",
+                "atlasFile": "307002_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Black-Dwarf-The-Star-Reader-307002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Black-Dwarf-The-Star-Reader-307002.zip",
+            "bytes": 5756113,
+            "sha256": "386c43f01e5cfa974036a392d8d095364df8486ac58b01ada69a727efe108470"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Black-Dwarf-The-Star-Reader-307002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-The-Star-Reader-307002.zip",
+            "bytes": 1040348,
+            "sha256": "f052255eba1cd56e8d1a2db237de060adb4e45fd4e516f94acde9a615058ad51"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307003",
+        "skinSlug": "Swing-Rise-Suspend",
+        "skinNameEn": "Swing, Rise, Suspend",
+        "skinNameZh": "勾手，起跳，悬停",
+        "skinDescription": "如行星闪烁迸发那一刻。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307003/v2a0_307003_jialabona.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_307003_jialabona",
+            "entryFile": "v2a0_307003_jialabona.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_307003_jialabona",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307003/room/307003_jialabona_room.skel",
+                "localAtlas": "models/spine-chibi/307003/room/307003_jialabona.atlas",
+                "skelFile": "307003_jialabona_room.skel",
+                "atlasFile": "307003_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307003/fight/307003_jialabona_fight.skel",
+                "localAtlas": "models/spine-chibi/307003/fight/307003_jialabona.atlas",
+                "skelFile": "307003_jialabona_fight.skel",
+                "atlasFile": "307003_jialabona.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Black-Dwarf-Swing-Rise-Suspend-307003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Black-Dwarf-Swing-Rise-Suspend-307003.zip",
+            "bytes": 2835441,
+            "sha256": "c63219603f057014122d52fdac03ee1e29cda4a101a78a5d5c4c2fbde4dfbbc5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Black-Dwarf-Swing-Rise-Suspend-307003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Swing-Rise-Suspend-307003.zip",
+            "bytes": 1037158,
+            "sha256": "5199c551906e1aa4765e1660cdd025b1aa4b597515307aa6d1bef29b4ac2f65a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307004",
+        "skinSlug": "Till-the-Sun-Falls",
+        "skinNameEn": "Till the Sun Falls",
+        "skinNameZh": "太阳何时瞑目",
+        "skinDescription": "如月之易变，如日之易坠。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307004.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307004/v3a2_307004_glbn.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_307004_glbn",
+            "entryFile": "v3a2_307004_glbn.model3.json",
+            "texturesKept": 27,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_307004_jlbn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307004/room/307004_jlbn_room.skel",
+                "localAtlas": "models/spine-chibi/307004/room/307004_jlbn.atlas",
+                "skelFile": "307004_jlbn_room.skel",
+                "atlasFile": "307004_jlbn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307004/fight/307004_jlbn_fight.skel",
+                "localAtlas": "models/spine-chibi/307004/fight/307004_jlbn.atlas",
+                "skelFile": "307004_jlbn_fight.skel",
+                "atlasFile": "307004_jlbn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Black-Dwarf-Till-the-Sun-Falls-307004.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Black-Dwarf-Till-the-Sun-Falls-307004.zip",
+            "bytes": 7098036,
+            "sha256": "f783a12d51174ff1f84c47db93cd2868fa187661fd482b977510839c0d540851"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Black-Dwarf-Till-the-Sun-Falls-307004.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Till-the-Sun-Falls-307004.zip",
+            "bytes": 1009814,
+            "sha256": "2e7fcda0a1b1fd687febdfc74eed3d60029d516bbd578f10a97b9252c84e9276"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

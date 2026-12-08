@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3158",
+    "slug": "Drake",
+    "nameEn": "Drake",
+    "nameZh": "德雷克",
+    "birthday": "4/18",
+    "thumb": "assets/thumbs/char-3158.webp",
+    "skins": [
+      {
+        "skinId": "315801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "自我蒙尘者。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315801/v4a0_315801_dlk.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_315801_dlk",
+            "entryFile": "v4a0_315801_dlk.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_315801_dlk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315801/room/315801_dlk_room.skel",
+                "localAtlas": "models/spine-chibi/315801/room/315801_dlk.atlas",
+                "skelFile": "315801_dlk_room.skel",
+                "atlasFile": "315801_dlk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315801/fight/315801_dlk_fight.skel",
+                "localAtlas": "models/spine-chibi/315801/fight/315801_dlk.atlas",
+                "skelFile": "315801_dlk_fight.skel",
+                "atlasFile": "315801_dlk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Drake-Default-315801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Drake-Default-315801.zip",
+            "bytes": 9804475,
+            "sha256": "a70f72e11367dea2d43be6fcc1364633bec7f5ff0551624de61bf903ace7006b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Drake-Default-315801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Drake-Default-315801.zip",
+            "bytes": 1844393,
+            "sha256": "3669ddbac1488d5e7212ea542db0ae878e6d396f16a02e775ce0ea3fcc8f3a20"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315802",
+        "skinSlug": "Idylls-of-the-Knight",
+        "skinNameEn": "Idylls of the Knight",
+        "skinNameZh": "骑士的叙事诗",
+        "skinDescription": "谨以此献给他的过去——荆棘、火焰与通向“我”的门径。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315802/v4a0_315802_dlk.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_315802_dlk",
+            "entryFile": "v4a0_315802_dlk.model3.json",
+            "texturesKept": 18,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 8,
+              "Mood": 2,
+              "Talk": 11
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 11
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_315802_dlk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315802/room/315802_dlk_room.skel",
+                "localAtlas": "models/spine-chibi/315802/room/315802_dlk.atlas",
+                "skelFile": "315802_dlk_room.skel",
+                "atlasFile": "315802_dlk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315802/fight/315802_dlk_fight.skel",
+                "localAtlas": "models/spine-chibi/315802/fight/315802_dlk.atlas",
+                "skelFile": "315802_dlk_fight.skel",
+                "atlasFile": "315802_dlk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Drake-Idylls-of-the-Knight-315802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Drake-Idylls-of-the-Knight-315802.zip",
+            "bytes": 10175410,
+            "sha256": "5a52dadcefd38fed221d492efaee4580ce241c900a8e2b99d99024c38f63a736"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Drake-Idylls-of-the-Knight-315802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Drake-Idylls-of-the-Knight-315802.zip",
+            "bytes": 1923501,
+            "sha256": "0bac9d87a06f81186795ff84998a492d054b2168ded73c52f89c477e8d9245bd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=11"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

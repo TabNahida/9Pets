@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3027",
+    "slug": "Ms-Radio",
+    "nameEn": "Ms. Radio",
+    "nameZh": "无线电小姐",
+    "birthday": "4/1",
+    "thumb": "assets/thumbs/char-3027.webp",
+    "skins": [
+      {
+        "skinId": "302701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "每个姑娘都有属于她的那朵花儿。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302701.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302701/standing/302701_wuxiandianxiaojie_p.skel",
+            "localAtlas": "models/spine-standing/302701/standing/302701_wuxiandianxiaojie_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302701_wuxiandianxiaojie_p",
+            "skelFile": "302701_wuxiandianxiaojie_p.skel",
+            "atlasFile": "302701_wuxiandianxiaojie_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302701_wuxiandianxiaojie",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302701/room/302701_wuxiandianxiaojie_room.skel",
+                "localAtlas": "models/spine-chibi/302701/room/302701_wuxiandianxiaojie.atlas",
+                "skelFile": "302701_wuxiandianxiaojie_room.skel",
+                "atlasFile": "302701_wuxiandianxiaojie.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302701/fight/302701_wuxiandianxiaojie_fight.skel",
+                "localAtlas": "models/spine-chibi/302701/fight/302701_wuxiandianxiaojie.atlas",
+                "skelFile": "302701_wuxiandianxiaojie_fight.skel",
+                "atlasFile": "302701_wuxiandianxiaojie.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ms-Radio-Default-302701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ms-Radio-Default-302701.zip",
+            "bytes": 466506,
+            "sha256": "b76f52856ee0618aa77cb5a5ed3bcee9059980c8b2b67f31186de5381fa7fa57"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Radio-Default-302701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Radio-Default-302701.zip",
+            "bytes": 147372,
+            "sha256": "0957b566156b1a077c853201f928a3718a9e1caffd316cfb2a74d623711d55d6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Radio-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Radio-Default.zip",
+            "bytes": 1554393,
+            "sha256": "2078b66fef219f0bea3d215abb2b31b90675222f062e74d687494d68ca0dfa09"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Radio-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Radio-Default.zip",
+            "bytes": 1063702,
+            "sha256": "33b3f4d9c7156bec088684413c622a6e940bf645bddd4626f20de4f16ff013f9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302702",
+        "skinSlug": "Lifeline-of-the-Battlefield",
+        "skinNameEn": "Lifeline of the Battlefield",
+        "skinNameZh": "战地生命线",
+        "skinDescription": "今日的早晨从一则振奋人心的战时新闻开始。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302702.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302702/standing/302702_wxdxj_p.skel",
+            "localAtlas": "models/spine-standing/302702/standing/302702_wxdxj_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a0_302702_wxdxj_p",
+            "skelFile": "302702_wxdxj_p.skel",
+            "atlasFile": "302702_wxdxj_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_302702_wxdxj",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302702/room/302702_wxdxj_room.skel",
+                "localAtlas": "models/spine-chibi/302702/room/302702_wxdxj.atlas",
+                "skelFile": "302702_wxdxj_room.skel",
+                "atlasFile": "302702_wxdxj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302702/fight/302702_wxdxj_fight.skel",
+                "localAtlas": "models/spine-chibi/302702/fight/302702_wxdxj.atlas",
+                "skelFile": "302702_wxdxj_fight.skel",
+                "atlasFile": "302702_wxdxj.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Ms-Radio-Lifeline-of-the-Battlefield-302702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Ms-Radio-Lifeline-of-the-Battlefield-302702.zip",
+            "bytes": 475252,
+            "sha256": "181d4702bf882720928dd53cbd2b536ad1631b2ab77c84a078737c7cc1f6afe9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Radio-Lifeline-of-the-Battlefield-302702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Radio-Lifeline-of-the-Battlefield-302702.zip",
+            "bytes": 200469,
+            "sha256": "23323b08b2c4ded4838b3caa71979413469ebdd9d8a87f7876063788ac4759b0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Radio-Lifeline-of-the-Battlefield.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Radio-Lifeline-of-the-Battlefield.zip",
+            "bytes": 1346244,
+            "sha256": "a63e8f0f419541a7a4cb78dbd733f3e21409aea8cd57f6b0b6c7db4aa89fff84"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

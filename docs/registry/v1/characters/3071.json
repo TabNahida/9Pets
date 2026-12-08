@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3071",
+    "slug": "Kanjira",
+    "nameEn": "Kanjira",
+    "nameZh": "坎吉拉",
+    "birthday": "4/8",
+    "thumb": "assets/thumbs/char-3071.webp",
+    "skins": [
+      {
+        "skinId": "307101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "生存是件精巧的活计，她很擅长。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307101/307101_kanjila.model3.json",
+            "upstreamDir": "live2d/roles/307101_kanjila",
+            "entryFile": "307101_kanjila.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307101_kanjila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307101/room/307101_kanjila_room.skel",
+                "localAtlas": "models/spine-chibi/307101/room/307101_kanjila.atlas",
+                "skelFile": "307101_kanjila_room.skel",
+                "atlasFile": "307101_kanjila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307101/fight/307101_kanjila_fight.skel",
+                "localAtlas": "models/spine-chibi/307101/fight/307101_kanjila.atlas",
+                "skelFile": "307101_kanjila_fight.skel",
+                "atlasFile": "307101_kanjila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kanjira-Default-307101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kanjira-Default-307101.zip",
+            "bytes": 4898723,
+            "sha256": "bd9c295402233a1491fc4711db1281418c26fefaa1ef8f621f10d16b4ee82ed4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kanjira-Default-307101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kanjira-Default-307101.zip",
+            "bytes": 672991,
+            "sha256": "18582d80deded3889376831ad012115e3a80a1a10f0cfbdd0c3675d888f9fa63"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kanjira-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kanjira-Default.zip",
+            "bytes": 1024135,
+            "sha256": "bf517f0077eb8325a315c8f4950970a85cef2713dd17ba85c2c7bda70646a0a7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kanjira-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kanjira-Default.zip",
+            "bytes": 1287394,
+            "sha256": "6fc03bb9d6dbd6515a78af0624f04795683d08ffa041dac3ba109712f1d536c0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307102",
+        "skinSlug": "Tambourine",
+        "skinNameEn": "Tambourine",
+        "skinNameZh": "小铃鼓",
+        "skinDescription": "鼓点总会有的，随时都可以起舞。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307102/307102_kanjila.model3.json",
+            "upstreamDir": "live2d/roles/307102_kanjila",
+            "entryFile": "307102_kanjila.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_307102_kanjila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307102/room/307102_kanjila_room.skel",
+                "localAtlas": "models/spine-chibi/307102/room/307102_kanjila.atlas",
+                "skelFile": "307102_kanjila_room.skel",
+                "atlasFile": "307102_kanjila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307102/fight/307102_kanjila_fight.skel",
+                "localAtlas": "models/spine-chibi/307102/fight/307102_kanjila.atlas",
+                "skelFile": "307102_kanjila_fight.skel",
+                "atlasFile": "307102_kanjila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kanjira-Tambourine-307102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kanjira-Tambourine-307102.zip",
+            "bytes": 4848049,
+            "sha256": "1bbb1694bc3a732c6fa587e32f01c0dcd37418424f861f8b0b27b33d54180ee5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kanjira-Tambourine-307102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kanjira-Tambourine-307102.zip",
+            "bytes": 917712,
+            "sha256": "be9056be64fe139886d465b66761a770e567468b57cd995dce4dde8d5780666b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kanjira-Tambourine.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kanjira-Tambourine.zip",
+            "bytes": 1467609,
+            "sha256": "8015a6830f0b2ce19e1e7e87ca32111a9efc8d9fe62aa01db45128e2a1dac263"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kanjira-Tambourine.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kanjira-Tambourine.zip",
+            "bytes": 1449689,
+            "sha256": "586c31384c42d4227c5845a1d82dc159d5414db2173b4ddd0a86b4a6f97eaa1c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307103",
+        "skinSlug": "The-Night-Visitor",
+        "skinNameEn": "The Night Visitor",
+        "skinNameZh": "午夜来客",
+        "skinDescription": "她擅长发现黑夜中的微小亮光。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307103/v2a0_307103_kjl.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_307103_kjl",
+            "entryFile": "v2a0_307103_kjl.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_307103_kjl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307103/room/307103_kjl_room.skel",
+                "localAtlas": "models/spine-chibi/307103/room/307103_kjl.atlas",
+                "skelFile": "307103_kjl_room.skel",
+                "atlasFile": "307103_kjl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307103/fight/307103_kjl_fight.skel",
+                "localAtlas": "models/spine-chibi/307103/fight/307103_kjl.atlas",
+                "skelFile": "307103_kjl_fight.skel",
+                "atlasFile": "307103_kjl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kanjira-The-Night-Visitor-307103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kanjira-The-Night-Visitor-307103.zip",
+            "bytes": 3673075,
+            "sha256": "fe260565a85ee2e2b3bb56be28ca305ac4e66c3ce6d37c10215795dea81f32ae"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kanjira-The-Night-Visitor-307103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kanjira-The-Night-Visitor-307103.zip",
+            "bytes": 860331,
+            "sha256": "abe35ad09dd839b6f4fb20ebd9f584bd02c51d8675689a9527e065c529fabaa0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kanjira-The-Night-Visitor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kanjira-The-Night-Visitor.zip",
+            "bytes": 1024487,
+            "sha256": "c09930a85c46d26086a1ed73ddf1637c2d2f7a85ceb5c954ac3ad1aebd07ac52"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kanjira-The-Night-Visitor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kanjira-The-Night-Visitor.zip",
+            "bytes": 1087932,
+            "sha256": "135178a47c10decbf2b06dfffba04b2da129d523832e0ada2fa2741e3ee4e3a6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

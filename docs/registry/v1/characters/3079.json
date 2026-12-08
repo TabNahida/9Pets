@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3079",
+    "slug": "Six",
+    "nameEn": "Six",
+    "nameZh": "6",
+    "birthday": "2/13",
+    "thumb": "assets/thumbs/char-3079.webp",
+    "skins": [
+      {
+        "skinId": "307901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "尽职的领袖。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307901/v1a4_307901_6.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_307901_6",
+            "entryFile": "v1a4_307901_6.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_307901_6",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307901/room/307901_6_room.skel",
+                "localAtlas": "models/spine-chibi/307901/room/307901_6.atlas",
+                "skelFile": "307901_6_room.skel",
+                "atlasFile": "307901_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307901/fight/307901_6_fight.skel",
+                "localAtlas": "models/spine-chibi/307901/fight/307901_6.atlas",
+                "skelFile": "307901_6_fight.skel",
+                "atlasFile": "307901_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Six-Default-307901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Six-Default-307901.zip",
+            "bytes": 5355112,
+            "sha256": "f87d58040b7258d4ddc2f5b7714fecf967e4ee29f156412bbd825de515fefa1a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Six-Default-307901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-Default-307901.zip",
+            "bytes": 972540,
+            "sha256": "9a7f4e39421b54044c34bf5ad772026e54298fb66e607c23a03cfa1249e72fcf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307902",
+        "skinSlug": "The-Perfect-Number",
+        "skinNameEn": "The Perfect Number",
+        "skinNameZh": "完备者",
+        "skinDescription": "孤独的领袖。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307902/v1a4_307902_6.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_307902_6",
+            "entryFile": "v1a4_307902_6.model3.json",
+            "texturesKept": 15,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_307902_6",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307902/room/307902_6_room.skel",
+                "localAtlas": "models/spine-chibi/307902/room/307902_6.atlas",
+                "skelFile": "307902_6_room.skel",
+                "atlasFile": "307902_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307902/fight/307902_6_fight.skel",
+                "localAtlas": "models/spine-chibi/307902/fight/307902_6.atlas",
+                "skelFile": "307902_6_fight.skel",
+                "atlasFile": "307902_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Six-The-Perfect-Number-307902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Six-The-Perfect-Number-307902.zip",
+            "bytes": 5169217,
+            "sha256": "765cc875a418bb4bd834ce9f8601ef3076d47193ab745940bf708b7785c81d1e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Six-The-Perfect-Number-307902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-The-Perfect-Number-307902.zip",
+            "bytes": 1149245,
+            "sha256": "992b84a703c1525b2a70676dd355984c55409209070dc7f1badc18fbb2d119ed"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307903",
+        "skinSlug": "Time-and-Location",
+        "skinNameEn": "Time and Location",
+        "skinNameZh": "何时何地",
+        "skinDescription": "历经八场阴谋，失去远方归所，他登至台前。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307903/v2a0_307903_6.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_307903_6",
+            "entryFile": "v2a0_307903_6.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 6,
+              "Talk": 9
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_307903_6",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307903/room/307903_6_room.skel",
+                "localAtlas": "models/spine-chibi/307903/room/307903_6.atlas",
+                "skelFile": "307903_6_room.skel",
+                "atlasFile": "307903_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307903/fight/307903_6_fight.skel",
+                "localAtlas": "models/spine-chibi/307903/fight/307903_6.atlas",
+                "skelFile": "307903_6_fight.skel",
+                "atlasFile": "307903_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Six-Time-and-Location-307903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Six-Time-and-Location-307903.zip",
+            "bytes": 3796205,
+            "sha256": "54857c37b3a0bd3521848d6cd818e9e7e76a69dae4150d69746f3af2869d6a6f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Six-Time-and-Location-307903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-Time-and-Location-307903.zip",
+            "bytes": 951540,
+            "sha256": "a196e63e334e5412fdeeedab0cb716d36b81a14f353083a13675c3aa742e7178"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307904",
+        "skinSlug": "By-the-Razed-Polis",
+        "skinNameEn": "By the Razed Polis",
+        "skinNameZh": "于火中得见",
+        "skinDescription": "历史是巨大的废墟。昔日既成的一切，如今已只余烬土。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307904.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307904/v2a7_307904_6.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_307904_6",
+            "entryFile": "v2a7_307904_6.model3.json",
+            "texturesKept": 33,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_307904_6",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307904/room/307904_6_room.skel",
+                "localAtlas": "models/spine-chibi/307904/room/307904_6.atlas",
+                "skelFile": "307904_6_room.skel",
+                "atlasFile": "307904_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307904/fight/307904_6_fight.skel",
+                "localAtlas": "models/spine-chibi/307904/fight/307904_6.atlas",
+                "skelFile": "307904_6_fight.skel",
+                "atlasFile": "307904_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Six-By-the-Razed-Polis-307904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Six-By-the-Razed-Polis-307904.zip",
+            "bytes": 7806460,
+            "sha256": "e5cf257bd2ce45b0b275a838399f0ee86ed49cd2a25721b617e9b09de9e454ac"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Six-By-the-Razed-Polis-307904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-By-the-Razed-Polis-307904.zip",
+            "bytes": 1920430,
+            "sha256": "3afbfa73c3205d486a34705e5c73295ab944e9bdba6f5b4c41a9a787d158a8fe"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307905",
+        "skinSlug": "A-Hymn-to-Seclusion",
+        "skinNameEn": "A Hymn to Seclusion",
+        "skinNameZh": "孤独赞美诗",
+        "skinDescription": "孤独是一汪池塘，你的心即是泉眼。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307905.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307905/v3a4_307905_6.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_307905_6",
+            "entryFile": "v3a4_307905_6.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 11,
+              "Mood": 7,
+              "Talk": 9
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_307905_6",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307905/room/307905_6_room.skel",
+                "localAtlas": "models/spine-chibi/307905/room/307905_6.atlas",
+                "skelFile": "307905_6_room.skel",
+                "atlasFile": "307905_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307905/fight/307905_6_fight.skel",
+                "localAtlas": "models/spine-chibi/307905/fight/307905_6.atlas",
+                "skelFile": "307905_6_fight.skel",
+                "atlasFile": "307905_6.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Six-A-Hymn-to-Seclusion-307905.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Six-A-Hymn-to-Seclusion-307905.zip",
+            "bytes": 7188089,
+            "sha256": "862c25451813a6995f46a53d1bf5feb6b3473a1406ec6f964608205a75fead29"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Six-A-Hymn-to-Seclusion-307905.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-A-Hymn-to-Seclusion-307905.zip",
+            "bytes": 717076,
+            "sha256": "afba15982f89a863b7091b4fa0161d5ed92c4e26bde33c7b87b3577f5e2bbcf7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

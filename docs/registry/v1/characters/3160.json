@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3160",
+    "slug": "Evelyn",
+    "nameEn": "Evelyn",
+    "nameZh": "伊芙琳",
+    "birthday": "1/7",
+    "thumb": "assets/thumbs/char-3160.webp",
+    "skins": [
+      {
+        "skinId": "316001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "偶尔大吼大跳，经常吃“糖”健脑。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-316001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/316001/v4a1_316001_yfl.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_316001_yfl",
+            "entryFile": "v4a1_316001_yfl.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 14,
+              "Talk": 12
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_316001_yfl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316001/room/316001_yfl_room.skel",
+                "localAtlas": "models/spine-chibi/316001/room/316001_yfl.atlas",
+                "skelFile": "316001_yfl_room.skel",
+                "atlasFile": "316001_yfl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316001/fight/316001_yfl_fight.skel",
+                "localAtlas": "models/spine-chibi/316001/fight/316001_yfl.atlas",
+                "skelFile": "316001_yfl_fight.skel",
+                "atlasFile": "316001_yfl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Evelyn-Default-316001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Evelyn-Default-316001.zip",
+            "bytes": 7688790,
+            "sha256": "33007a6329b30f17843032bfafb339a5b2c6c12915e4b34aaf6bdc0cb41a18f8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Evelyn-Default-316001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Evelyn-Default-316001.zip",
+            "bytes": 3060131,
+            "sha256": "4f7fac571d679d21aa88ef9327b0354cc06ccb73b6376349d313d630a84e5e63"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "316002",
+        "skinSlug": "Mad-as-a-Riddle",
+        "skinNameEn": "Mad as a Riddle",
+        "skinNameZh": "疯谜题",
+        "skinDescription": "至于十字街之外的正义，听说她一个人全包了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-316002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/316002/v4a1_316002_yfl.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_316002_yfl",
+            "entryFile": "v4a1_316002_yfl.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 16,
+              "Talk": 13
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_316002_yfl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316002/room/316002_yfl_room.skel",
+                "localAtlas": "models/spine-chibi/316002/room/316002_yfl.atlas",
+                "skelFile": "316002_yfl_room.skel",
+                "atlasFile": "316002_yfl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316002/fight/316002_yfl_fight.skel",
+                "localAtlas": "models/spine-chibi/316002/fight/316002_yfl.atlas",
+                "skelFile": "316002_yfl_fight.skel",
+                "atlasFile": "316002_yfl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Evelyn-Mad-as-a-Riddle-316002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Evelyn-Mad-as-a-Riddle-316002.zip",
+            "bytes": 9816903,
+            "sha256": "2c07a8d2fa5578debaab9c4dd7045f231e9a9e14ac0ad152b939058e1dc850e5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Evelyn-Mad-as-a-Riddle-316002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Evelyn-Mad-as-a-Riddle-316002.zip",
+            "bytes": 2938934,
+            "sha256": "afed602f4417ed794d5fb7685a3d3a8606b72b19cdafef2d58f26eabe3fd18be"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

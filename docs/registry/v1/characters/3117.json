@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3117",
+    "slug": "Kiperina",
+    "nameEn": "Kiperina",
+    "nameZh": "库珀花环",
+    "birthday": "4/19",
+    "thumb": "assets/thumbs/char-3117.webp",
+    "skins": [
+      {
+        "skinId": "311701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "冰冷的金属，高远的天穹。盛放着她所珍视之物。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311701/v2a7_311701_kphh.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311701_kphh",
+            "entryFile": "v2a7_311701_kphh.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311701_kphh",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311701/room/311701_kphh_room.skel",
+                "localAtlas": "models/spine-chibi/311701/room/311701_kphh.atlas",
+                "skelFile": "311701_kphh_room.skel",
+                "atlasFile": "311701_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311701/fight/311701_kphh_fight.skel",
+                "localAtlas": "models/spine-chibi/311701/fight/311701_kphh.atlas",
+                "skelFile": "311701_kphh_fight.skel",
+                "atlasFile": "311701_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kiperina-Default-311701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kiperina-Default-311701.zip",
+            "bytes": 3830321,
+            "sha256": "63502f1595a074f1cb249adfe69519612597302d1a3c8b694252288c6353d205"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kiperina-Default-311701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-Default-311701.zip",
+            "bytes": 1609606,
+            "sha256": "15691a7d2d6e88bc3f2e3a8d7e2895a736b49d95378a3277a1844f07786f7a00"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kiperina-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kiperina-Default.zip",
+            "bytes": 769099,
+            "sha256": "81c2a28338687ed0dbdfc253e74f764db88e1fa4f3b35791e41c1e814c4d1acf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kiperina-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kiperina-Default.zip",
+            "bytes": 1249571,
+            "sha256": "b09d15acf8577637aee27374f04aedc67649cb29cd702d7a09171bf1a0b8f486"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311702",
+        "skinSlug": "A-Box-of-Marbles",
+        "skinNameEn": "A Box of Marbles",
+        "skinNameZh": "弹珠匣",
+        "skinDescription": "绒布上的玻璃珠，打着转的星群。注视着无可失去之物。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311702/v2a7_311702_kphh.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_311702_kphh",
+            "entryFile": "v2a7_311702_kphh.model3.json",
+            "texturesKept": 47,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_311702_kphh",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311702/room/311702_kphh_room.skel",
+                "localAtlas": "models/spine-chibi/311702/room/311702_kphh.atlas",
+                "skelFile": "311702_kphh_room.skel",
+                "atlasFile": "311702_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311702/fight/311702_kphh_fight.skel",
+                "localAtlas": "models/spine-chibi/311702/fight/311702_kphh.atlas",
+                "skelFile": "311702_kphh_fight.skel",
+                "atlasFile": "311702_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kiperina-A-Box-of-Marbles-311702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kiperina-A-Box-of-Marbles-311702.zip",
+            "bytes": 5033660,
+            "sha256": "318d428757086803e6101215fd5516948058efbb19e5388c118a746316705b0e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kiperina-A-Box-of-Marbles-311702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-A-Box-of-Marbles-311702.zip",
+            "bytes": 2064997,
+            "sha256": "d10c20040bbb42fab296b6d3982542d46d766b8d80d6a3cc7dc44aedfb13805a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kiperina-A-Box-of-Marbles.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kiperina-A-Box-of-Marbles.zip",
+            "bytes": 706916,
+            "sha256": "afde0d3305a83d42e07ba5c883cbc38878a96e7fb4e29a2abfe20f313a103239"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kiperina-A-Box-of-Marbles.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kiperina-A-Box-of-Marbles.zip",
+            "bytes": 1065879,
+            "sha256": "4af6be66490c93ad0df0b11aacb0e6685aaee6af5f1b949f60da6efc5966c882"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311703",
+        "skinSlug": "The-Universe-in-the-Rook-s-Shell",
+        "skinNameEn": "The Universe in the Rook's Shell",
+        "skinNameZh": "宇宙之壳",
+        "skinDescription": "失重于旧日的废墟，下落即是奔向明日。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311703/v2a8_311703_kphh.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_311703_kphh",
+            "entryFile": "v2a8_311703_kphh.model3.json",
+            "texturesKept": 56,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 4,
+              "Talk": 11
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_311703_kphh",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311703/room/311703_kphh_room.skel",
+                "localAtlas": "models/spine-chibi/311703/room/311703_kphh.atlas",
+                "skelFile": "311703_kphh_room.skel",
+                "atlasFile": "311703_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311703/fight/311703_kphh_fight.skel",
+                "localAtlas": "models/spine-chibi/311703/fight/311703_kphh.atlas",
+                "skelFile": "311703_kphh_fight.skel",
+                "atlasFile": "311703_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kiperina-The-Universe-in-the-Rook-s-Shell-311703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kiperina-The-Universe-in-the-Rook-s-Shell-311703.zip",
+            "bytes": 7012190,
+            "sha256": "fedc48216cfc08f5bb26d218493548ed07cc5da4f697b262488016a32ec3e015"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kiperina-The-Universe-in-the-Rook-s-Shell-311703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-The-Universe-in-the-Rook-s-Shell-311703.zip",
+            "bytes": 1763704,
+            "sha256": "094d65cecf6ba2f6ad5344cba4506aa0b42b5b4435ccdfcc6371e0177bdb5a3c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kiperina-The-Universe-in-the-Rook-s-Shell.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kiperina-The-Universe-in-the-Rook-s-Shell.zip",
+            "bytes": 898615,
+            "sha256": "c77d86d0c99c79ef170a6a67e6f98fbe9722a218ca825d44c2a42fd96a10022f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kiperina-The-Universe-in-the-Rook-s-Shell.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kiperina-The-Universe-in-the-Rook-s-Shell.zip",
+            "bytes": 1319663,
+            "sha256": "5a1b8105ff9e54aa6c7b0c98317b4eaf04f65f960237be4866e3631ca2d32ab7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311704",
+        "skinSlug": "A-Utopia-in-Painted-Glass",
+        "skinNameEn": "A Utopia in Painted Glass",
+        "skinNameZh": "玻璃乌托邦",
+        "skinDescription": "幼小的理想安放在一汪蓝颜料中。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311704/v3a5_311704_kphh.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_311704_kphh",
+            "entryFile": "v3a5_311704_kphh.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 13,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_311704_kphh",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311704/room/311704_kphh_room.skel",
+                "localAtlas": "models/spine-chibi/311704/room/311704_kphh.atlas",
+                "skelFile": "311704_kphh_room.skel",
+                "atlasFile": "311704_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311704/fight/311704_kphh_fight.skel",
+                "localAtlas": "models/spine-chibi/311704/fight/311704_kphh.atlas",
+                "skelFile": "311704_kphh_fight.skel",
+                "atlasFile": "311704_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kiperina-A-Utopia-in-Painted-Glass-311704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kiperina-A-Utopia-in-Painted-Glass-311704.zip",
+            "bytes": 7558950,
+            "sha256": "ea5752597a5901e43b031ca4591c06565493c60a95f071a1651e84ed18045e39"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kiperina-A-Utopia-in-Painted-Glass-311704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-A-Utopia-in-Painted-Glass-311704.zip",
+            "bytes": 1366339,
+            "sha256": "b66babb49a977c38ed5aa0adb647b266d43ed42a7ca1f73372ceea1592b91b33"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kiperina-A-Utopia-in-Painted-Glass.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kiperina-A-Utopia-in-Painted-Glass.zip",
+            "bytes": 1028140,
+            "sha256": "1f107193b392861d55eea8c6626c24d166ff346490c7e9227e6da014593480bc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kiperina-A-Utopia-in-Painted-Glass.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kiperina-A-Utopia-in-Painted-Glass.zip",
+            "bytes": 1369245,
+            "sha256": "feb5d3f30757db6c1f14b784abff67f947596c60d9c14bb0d15e148193c4f194"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311705",
+        "skinSlug": "Star-Shepherdess",
+        "skinNameEn": "Star Shepherdess",
+        "skinNameZh": "牧于晚星",
+        "skinDescription": "小小的牧人啊，你前行时，我们皆是星群。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311705.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311705/v4a0_311705_kphh.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_311705_kphh",
+            "entryFile": "v4a0_311705_kphh.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_311705_kphh",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311705/room/311705_kphh_room.skel",
+                "localAtlas": "models/spine-chibi/311705/room/311705_kphh.atlas",
+                "skelFile": "311705_kphh_room.skel",
+                "atlasFile": "311705_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311705/fight/311705_kphh_fight.skel",
+                "localAtlas": "models/spine-chibi/311705/fight/311705_kphh.atlas",
+                "skelFile": "311705_kphh_fight.skel",
+                "atlasFile": "311705_kphh.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kiperina-Star-Shepherdess-311705.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kiperina-Star-Shepherdess-311705.zip",
+            "bytes": 7163274,
+            "sha256": "4f461311ac2aabc6556991659d65f26eb3c7c003eb5eb04e716b7727f7f15a23"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kiperina-Star-Shepherdess-311705.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-Star-Shepherdess-311705.zip",
+            "bytes": 1832496,
+            "sha256": "db545ed3f45e314a8711147a73b220b918d6237c874b2291acbd6c63ca392dcb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

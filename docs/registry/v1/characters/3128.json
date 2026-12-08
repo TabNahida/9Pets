@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3128",
+    "slug": "Charon",
+    "nameEn": "Charon",
+    "nameZh": "卡戎",
+    "birthday": "6/27",
+    "thumb": "assets/thumbs/char-3128.webp",
+    "skins": [
+      {
+        "skinId": "312801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "硝石、花朵，与合金震鸣。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312801/v3a0_312801_kr.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_312801_kr",
+            "entryFile": "v3a0_312801_kr.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 8,
+              "Talk": 1
+            },
+            "motionsTotal": 13,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_312801_kr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312801/room/312801_kr_room.skel",
+                "localAtlas": "models/spine-chibi/312801/room/312801_kr.atlas",
+                "skelFile": "312801_kr_room.skel",
+                "atlasFile": "312801_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312801/fight/312801_kr_fight.skel",
+                "localAtlas": "models/spine-chibi/312801/fight/312801_kr.atlas",
+                "skelFile": "312801_kr_fight.skel",
+                "atlasFile": "312801_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Charon-Default-312801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Charon-Default-312801.zip",
+            "bytes": 6238294,
+            "sha256": "107a83663c707547b6a686051d2df4b460ed73a0833515630c14040e2fe5bb11"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charon-Default-312801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charon-Default-312801.zip",
+            "bytes": 1311514,
+            "sha256": "411189462bc60e69a19b66d72d82e4e61c6514a2eb52056443ff881d01dd7beb"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charon-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charon-Default.zip",
+            "bytes": 1148709,
+            "sha256": "db9409b8892afd9b8ce614faa92e2362700ba300c495939d672eb280a63b2dab"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charon-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charon-Default.zip",
+            "bytes": 1192619,
+            "sha256": "0d26e16b954714e1b035e9327d85d10ac61bb8e916abf2b64c84f7ae065489bc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=13",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312802",
+        "skinSlug": "Wailing-Silence",
+        "skinNameEn": "Wailing Silence",
+        "skinNameZh": "沉默与悲鸣",
+        "skinDescription": "生的阴影、死的记忆，于冥河中独行。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312802/v3a0_312802_kr.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_312802_kr",
+            "entryFile": "v3a0_312802_kr.model3.json",
+            "texturesKept": 38,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Talk": 1
+            },
+            "motionsTotal": 10,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_312802_kr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312802/room/312802_kr_room.skel",
+                "localAtlas": "models/spine-chibi/312802/room/312802_kr.atlas",
+                "skelFile": "312802_kr_room.skel",
+                "atlasFile": "312802_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312802/fight/312802_kr_fight.skel",
+                "localAtlas": "models/spine-chibi/312802/fight/312802_kr.atlas",
+                "skelFile": "312802_kr_fight.skel",
+                "atlasFile": "312802_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Charon-Wailing-Silence-312802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Charon-Wailing-Silence-312802.zip",
+            "bytes": 6626795,
+            "sha256": "5e751f3a02b032e1853c450f7562c8765e6ba529f97bcc156cee4a2961a67db5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charon-Wailing-Silence-312802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charon-Wailing-Silence-312802.zip",
+            "bytes": 1276451,
+            "sha256": "6139192411a879b3f9390656ecda16793ca98c9a51438be68728c14e5691f138"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charon-Wailing-Silence.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charon-Wailing-Silence.zip",
+            "bytes": 1257828,
+            "sha256": "8a9a7b1ab93a4dcddc6ca8d77d8579fdcac0ec350f92933b2c015f7644032518"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charon-Wailing-Silence.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charon-Wailing-Silence.zip",
+            "bytes": 1105668,
+            "sha256": "8fdfd0dd28ac6ddb0025eeb1087494b6db940f1031b566bf4590e6a9192cbe3f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=10",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312803",
+        "skinSlug": "Gift-of-the-Dead",
+        "skinNameEn": "Gift of the Dead",
+        "skinNameZh": "亡者的恩赐",
+        "skinDescription": "北风拂过幽冥的死地，而他以羽翼为缰绳。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312803/v3a7_312803_kr.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_312803_kr",
+            "entryFile": "v3a7_312803_kr.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 9,
+              "Talk": 1
+            },
+            "motionsTotal": 14,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_312803_kr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312803/room/312803_kr_room.skel",
+                "localAtlas": "models/spine-chibi/312803/room/312803_kr.atlas",
+                "skelFile": "312803_kr_room.skel",
+                "atlasFile": "312803_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312803/fight/312803_kr_fight.skel",
+                "localAtlas": "models/spine-chibi/312803/fight/312803_kr.atlas",
+                "skelFile": "312803_kr_fight.skel",
+                "atlasFile": "312803_kr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Charon-Gift-of-the-Dead-312803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Charon-Gift-of-the-Dead-312803.zip",
+            "bytes": 6484118,
+            "sha256": "52f463fe7c39852c1ae393526ee83a504bc35e10867667c0d201a82ee08fb75d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charon-Gift-of-the-Dead-312803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charon-Gift-of-the-Dead-312803.zip",
+            "bytes": 1405468,
+            "sha256": "fd87766bd193b3edc1e9742d20a0a518929807132340feb4e93dabd53b18cc3d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charon-Gift-of-the-Dead.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charon-Gift-of-the-Dead.zip",
+            "bytes": 1453832,
+            "sha256": "f89b50180db0cc15895473bfe2d3799a398578e0fe89c28c620f2d831bc2fe5f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charon-Gift-of-the-Dead.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charon-Gift-of-the-Dead.zip",
+            "bytes": 1228168,
+            "sha256": "8d90b8a1c4712a7f99f3a4ced7c155323f6860774ee515749c78a09ccad1779b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=14",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

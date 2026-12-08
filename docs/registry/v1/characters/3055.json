@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3055",
+    "slug": "Sputnik",
+    "nameEn": "Sputnik",
+    "nameZh": "斯普特尼克",
+    "birthday": "10/4",
+    "thumb": "assets/thumbs/char-3055.webp",
+    "skins": [
+      {
+        "skinId": "305501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "已陨落者，正在等待重返的时刻。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305501/standing/305501_siputenike_p.skel",
+            "localAtlas": "models/spine-standing/305501/standing/305501_siputenike_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305501_siputenike_p",
+            "skelFile": "305501_siputenike_p.skel",
+            "atlasFile": "305501_siputenike_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305501_siputenike",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305501/room/305501_siputenike_room.skel",
+                "localAtlas": "models/spine-chibi/305501/room/305501_siputenike.atlas",
+                "skelFile": "305501_siputenike_room.skel",
+                "atlasFile": "305501_siputenike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305501/fight/305501_siputenike_fight.skel",
+                "localAtlas": "models/spine-chibi/305501/fight/305501_siputenike.atlas",
+                "skelFile": "305501_siputenike_fight.skel",
+                "atlasFile": "305501_siputenike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sputnik-Default-305501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sputnik-Default-305501.zip",
+            "bytes": 1590737,
+            "sha256": "bc88cf3612d5d7641acd1d5770c402f87bbe80d328511bda6b1bf94cfb8e9e76"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sputnik-Default-305501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sputnik-Default-305501.zip",
+            "bytes": 122825,
+            "sha256": "438d6748764d20ae338a619bbe33d72d2a10d45a0d35cd1f2c5798156bc9a19c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sputnik-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sputnik-Default.zip",
+            "bytes": 860023,
+            "sha256": "58a410f8b7f92bf9ca936338c2e6703e92a108534a253300c680fa527b6523b0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sputnik-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sputnik-Default.zip",
+            "bytes": 435218,
+            "sha256": "c7af0de6b984b95b40375d2db2b2a7956d6945f25f7198ddc1edf5ea828ebf37"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305502",
+        "skinSlug": "Eek-Eek",
+        "skinNameEn": "Eek, Eek!",
+        "skinNameZh": "吱，吱吱？！",
+        "skinDescription": "啪唦啪唦——吱吱，吱？——啪唦啪唦——吱！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305502.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305502/standing/305502_sptnk_p.skel",
+            "localAtlas": "models/spine-standing/305502/standing/305502_sptnk_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a0_305502_sptnk_p",
+            "skelFile": "305502_sptnk_p.skel",
+            "atlasFile": "305502_sptnk_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_305502_sptnk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305502/room/305502_sptnk_room.skel",
+                "localAtlas": "models/spine-chibi/305502/room/305502_sptnk.atlas",
+                "skelFile": "305502_sptnk_room.skel",
+                "atlasFile": "305502_sptnk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305502/fight/305502_sptnk_fight.skel",
+                "localAtlas": "models/spine-chibi/305502/fight/305502_sptnk.atlas",
+                "skelFile": "305502_sptnk_fight.skel",
+                "atlasFile": "305502_sptnk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sputnik-Eek-Eek-305502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sputnik-Eek-Eek-305502.zip",
+            "bytes": 1786287,
+            "sha256": "7dddb78f599d0d7905eea6aa6cb298b0c122428af4ed26a2d390e489a0cf6c82"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sputnik-Eek-Eek-305502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sputnik-Eek-Eek-305502.zip",
+            "bytes": 355062,
+            "sha256": "68549e79332856c5b05cf297ffb08f1bdcab0aad71a976f56e8fe1a52b9fb9c4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sputnik-Eek-Eek.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sputnik-Eek-Eek.zip",
+            "bytes": 960126,
+            "sha256": "9fd203937e8b0709c07bd19d222ba3341eea7b65f2d1353c63a4e61a42a269c6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

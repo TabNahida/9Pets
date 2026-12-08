@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3098",
+    "slug": "Tuesday",
+    "nameEn": "Tuesday",
+    "nameZh": "蓝手帕",
+    "birthday": "10/30",
+    "thumb": "assets/thumbs/char-3098.webp",
+    "skins": [
+      {
+        "skinId": "309801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "您好，是的，旅馆欢迎您……下一位。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309801/v2a1_309801_lsp.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309801_lsp",
+            "entryFile": "v2a1_309801_lsp.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309801_lsp",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309801/room/309801_lsp_room.skel",
+                "localAtlas": "models/spine-chibi/309801/room/309801_lsp.atlas",
+                "skelFile": "309801_lsp_room.skel",
+                "atlasFile": "309801_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309801/fight/309801_lsp_fight.skel",
+                "localAtlas": "models/spine-chibi/309801/fight/309801_lsp.atlas",
+                "skelFile": "309801_lsp_fight.skel",
+                "atlasFile": "309801_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tuesday-Default-309801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tuesday-Default-309801.zip",
+            "bytes": 6060704,
+            "sha256": "e92c4ce30eec9c19b13e5181e0212dbc20faaf968343777bd746a7bdcb89a0d9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tuesday-Default-309801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tuesday-Default-309801.zip",
+            "bytes": 486302,
+            "sha256": "d9f7876df82a07eb792ca6d1202fbbf30a52e095c37fcb6bdfaf1c73faacebc9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tuesday-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tuesday-Default.zip",
+            "bytes": 740873,
+            "sha256": "4827d729b5ad91733da377ff12284cc0f1171ca1169ff526df011dfd987c1bc8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tuesday-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tuesday-Default.zip",
+            "bytes": 960075,
+            "sha256": "2c124d6516e674ff993dee97bc98affcd8d79c68332cddfa6cea1ad47a0b3f49"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309802",
+        "skinSlug": "Miss-Horror",
+        "skinNameEn": "Miss Horror",
+        "skinNameZh": "恐惧女主人",
+        "skinDescription": "嘘，嘘，她与它都在此等候。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309802/v2a1_309802_lsp.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309802_lsp",
+            "entryFile": "v2a1_309802_lsp.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 2,
+              "Talk": 9
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309802_lsp",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309802/room/309802_lsp_room.skel",
+                "localAtlas": "models/spine-chibi/309802/room/309802_lsp.atlas",
+                "skelFile": "309802_lsp_room.skel",
+                "atlasFile": "309802_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309802/fight/309802_lsp_fight.skel",
+                "localAtlas": "models/spine-chibi/309802/fight/309802_lsp.atlas",
+                "skelFile": "309802_lsp_fight.skel",
+                "atlasFile": "309802_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tuesday-Miss-Horror-309802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tuesday-Miss-Horror-309802.zip",
+            "bytes": 6737347,
+            "sha256": "f8b026602451a1650092b2fa5bed640328345a7a1d45e10c7503f403dff0cb77"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tuesday-Miss-Horror-309802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tuesday-Miss-Horror-309802.zip",
+            "bytes": 858778,
+            "sha256": "613b50989dad4db384af720cd9f4df30231ab4ae25efee752273810899c5224c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tuesday-Miss-Horror.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tuesday-Miss-Horror.zip",
+            "bytes": 793269,
+            "sha256": "9a64408ea1384c8e17cebf6f3be3dd49ec5620aac2b47a999eefbe95238a249a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tuesday-Miss-Horror.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tuesday-Miss-Horror.zip",
+            "bytes": 1097809,
+            "sha256": "a91b4d565fab703c193baa2142df8da77f10e2473bbda2d0f747287b3cfe3789"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309803",
+        "skinSlug": "Story-of-the-Jade-Vase",
+        "skinNameEn": "Story of the Jade Vase",
+        "skinNameZh": "玉瓶宝鉴",
+        "skinDescription": "红粉皆为虚妄，皮囊之下，竟为何物？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309803/v2a5_309803_lsp.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_309803_lsp",
+            "entryFile": "v2a5_309803_lsp.model3.json",
+            "texturesKept": 18,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 7,
+              "Mood": 2,
+              "Talk": 13
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_309803_lsp",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309803/room/309803_lsp_room.skel",
+                "localAtlas": "models/spine-chibi/309803/room/309803_lsp.atlas",
+                "skelFile": "309803_lsp_room.skel",
+                "atlasFile": "309803_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309803/fight/309803_lsp_fight.skel",
+                "localAtlas": "models/spine-chibi/309803/fight/309803_lsp.atlas",
+                "skelFile": "309803_lsp_fight.skel",
+                "atlasFile": "309803_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tuesday-Story-of-the-Jade-Vase-309803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tuesday-Story-of-the-Jade-Vase-309803.zip",
+            "bytes": 6539349,
+            "sha256": "a33bf305e8690ce131dbd104cb4f2510da275b9c98f2901db8b0ac0aa3307aad"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tuesday-Story-of-the-Jade-Vase-309803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tuesday-Story-of-the-Jade-Vase-309803.zip",
+            "bytes": 1290606,
+            "sha256": "c2fd6c2d73f168f4a7fe09705da15aa7bc4ad232067d484b68e6404a33bf5378"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tuesday-Story-of-the-Jade-Vase.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tuesday-Story-of-the-Jade-Vase.zip",
+            "bytes": 1347009,
+            "sha256": "6c9fee9f078a2df0a9ffcfedc6e3a5cf155150a460d27e10e34b88db048d7317"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tuesday-Story-of-the-Jade-Vase.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tuesday-Story-of-the-Jade-Vase.zip",
+            "bytes": 1341817,
+            "sha256": "6e0130555b562a772803be194b18ad127aa94f0f6a9dee583eb87e805f45bccd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309804",
+        "skinSlug": "Cold-Cradle",
+        "skinNameEn": "Cold Cradle",
+        "skinNameZh": "冷襁褓",
+        "skinDescription": "在隐秘处，母亲哼着歌谣，抚平一颗心脏被穿透后的恓惶。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309804.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309804/v3a5_309804_lsp.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_309804_lsp",
+            "entryFile": "v3a5_309804_lsp.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 2,
+              "Talk": 14
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_309804_lsp",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309804/room/309804_lsp_room.skel",
+                "localAtlas": "models/spine-chibi/309804/room/309804_lsp.atlas",
+                "skelFile": "309804_lsp_room.skel",
+                "atlasFile": "309804_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309804/fight/309804_lsp_fight.skel",
+                "localAtlas": "models/spine-chibi/309804/fight/309804_lsp.atlas",
+                "skelFile": "309804_lsp_fight.skel",
+                "atlasFile": "309804_lsp.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tuesday-Cold-Cradle-309804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tuesday-Cold-Cradle-309804.zip",
+            "bytes": 7557199,
+            "sha256": "44594375a2b761fc98ec8faa451b21062445ab0be4fcaa6a6a5174008e21f927"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tuesday-Cold-Cradle-309804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tuesday-Cold-Cradle-309804.zip",
+            "bytes": 848975,
+            "sha256": "3dea274cfe972c1d0289aa19d9b89fa4c8bb7e4d426c4f87105f5a597aa8d940"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tuesday-Cold-Cradle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tuesday-Cold-Cradle.zip",
+            "bytes": 1000251,
+            "sha256": "da66e6638f220da73b14a71c0a8e921dbddd16a745d9e024cdb36fd3af991476"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tuesday-Cold-Cradle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tuesday-Cold-Cradle.zip",
+            "bytes": 1375243,
+            "sha256": "b528baaaaa76cc5149e779fc665a0fe24dcc7cc5b52d3ac12c838170907e7f47"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

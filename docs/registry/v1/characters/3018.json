@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3018",
+    "slug": "Oliver-Fog",
+    "nameEn": "Oliver Fog",
+    "nameZh": "雾行者",
+    "birthday": "12/26",
+    "thumb": "assets/thumbs/char-3018.webp",
+    "skins": [
+      {
+        "skinId": "301801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "浓雾之中，那柄乌木伞永远是他最忠实的伙伴。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301801.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301801/standing/301801_wuxingzhe_p.skel",
+            "localAtlas": "models/spine-standing/301801/standing/301801_wuxingzhe_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301801_wuxingzhe_p",
+            "skelFile": "301801_wuxingzhe_p.skel",
+            "atlasFile": "301801_wuxingzhe_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301801_wuxingzhe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301801/room/301801_wuxingzhe_room.skel",
+                "localAtlas": "models/spine-chibi/301801/room/301801_wuxingzhe.atlas",
+                "skelFile": "301801_wuxingzhe_room.skel",
+                "atlasFile": "301801_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301801/fight/301801_wuxingzhe_fight.skel",
+                "localAtlas": "models/spine-chibi/301801/fight/301801_wuxingzhe.atlas",
+                "skelFile": "301801_wuxingzhe_fight.skel",
+                "atlasFile": "301801_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Oliver-Fog-Default-301801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Oliver-Fog-Default-301801.zip",
+            "bytes": 1388494,
+            "sha256": "ed15b5ea4cfd9fc5c2aa7e1980f4330c5f64a9daeaba1e09fc0288dfaab9a019"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Oliver-Fog-Default-301801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Oliver-Fog-Default-301801.zip",
+            "bytes": 751884,
+            "sha256": "c9e560a60b02a029fdcb4d7be0a56f6299ad0c3b14a692cb5092e9b509b97428"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Oliver-Fog-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Oliver-Fog-Default.zip",
+            "bytes": 922390,
+            "sha256": "0fb8a354ef3e420b3c3faf2e076841880796c77e92521e315e22e1b0ae607198"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Oliver-Fog-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Oliver-Fog-Default.zip",
+            "bytes": 981315,
+            "sha256": "28e37f665fddcc348baaf50f5aaaf5aa21c2acb3c0f7ab70e2cec3d3f9410cdb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301802",
+        "skinSlug": "When-the-Bell-Rings",
+        "skinNameEn": "When the Bell Rings",
+        "skinNameZh": "钟声响起",
+        "skinDescription": "怀表的指针指向了正确的刻度，该下班了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301802.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301802/standing/301802_wuxingzhe_p.skel",
+            "localAtlas": "models/spine-standing/301802/standing/301802_wuxingzhe_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301802_wuxingzhe_p",
+            "skelFile": "301802_wuxingzhe_p.skel",
+            "atlasFile": "301802_wuxingzhe_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301802_wuxingzhe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301802/room/301802_wuxingzhe_room.skel",
+                "localAtlas": "models/spine-chibi/301802/room/301802_wuxingzhe.atlas",
+                "skelFile": "301802_wuxingzhe_room.skel",
+                "atlasFile": "301802_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301802/fight/301802_wuxingzhe_fight.skel",
+                "localAtlas": "models/spine-chibi/301802/fight/301802_wuxingzhe.atlas",
+                "skelFile": "301802_wuxingzhe_fight.skel",
+                "atlasFile": "301802_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Oliver-Fog-When-the-Bell-Rings-301802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Oliver-Fog-When-the-Bell-Rings-301802.zip",
+            "bytes": 1719301,
+            "sha256": "b1a14163a51a31bf5e5667592ddb2c63e643142254407d61c5b260aa4e478718"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Oliver-Fog-When-the-Bell-Rings-301802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Oliver-Fog-When-the-Bell-Rings-301802.zip",
+            "bytes": 707364,
+            "sha256": "d54f33f98bae5737baa35f34e4b5c752b23f3f1620abb9333df62f10775a0b6c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Oliver-Fog-When-the-Bell-Rings.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Oliver-Fog-When-the-Bell-Rings.zip",
+            "bytes": 985659,
+            "sha256": "da0e310f815ab5e4422b8995b7725dceba1ab5bb5ae0fa12d8986b0064e86d34"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301803",
+        "skinSlug": "See-You-at-the-Workers-Club",
+        "skinNameEn": "See You at the Workers' Club",
+        "skinNameZh": "在俱乐部见",
+        "skinDescription": "必要的休憩，在必要的时间。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301803.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301803/standing/301803_wuxingzhe_p.skel",
+            "localAtlas": "models/spine-standing/301803/standing/301803_wuxingzhe_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a8_301803_wuxingzhe_p",
+            "skelFile": "301803_wuxingzhe_p.skel",
+            "atlasFile": "301803_wuxingzhe_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_301803_wuxingzhe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301803/room/301803_wuxingzhe_room.skel",
+                "localAtlas": "models/spine-chibi/301803/room/301803_wuxingzhe.atlas",
+                "skelFile": "301803_wuxingzhe_room.skel",
+                "atlasFile": "301803_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301803/fight/301803_wuxingzhe_fight.skel",
+                "localAtlas": "models/spine-chibi/301803/fight/301803_wuxingzhe.atlas",
+                "skelFile": "301803_wuxingzhe_fight.skel",
+                "atlasFile": "301803_wuxingzhe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Oliver-Fog-See-You-at-the-Workers-Club-301803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Oliver-Fog-See-You-at-the-Workers-Club-301803.zip",
+            "bytes": 1385450,
+            "sha256": "7bb710c56b62d00371c5c73a8a9f18149dfd1d6a42932f3e6482c79f107b3500"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Oliver-Fog-See-You-at-the-Workers-Club-301803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Oliver-Fog-See-You-at-the-Workers-Club-301803.zip",
+            "bytes": 662242,
+            "sha256": "97bc4223a3393ce3ef7c659c6491f38c1378c2f9b0349b72a55efb304e8bc223"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Oliver-Fog-See-You-at-the-Workers-Club.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Oliver-Fog-See-You-at-the-Workers-Club.zip",
+            "bytes": 1151748,
+            "sha256": "67b33e8df4966e29a88f9fdcb182d9e125f0dab1ced48f64a4a96c45d5c144eb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -2,3 +2,12 @@
 .tmp/
 __pycache__/
 assets/rendered-frames/
+assets/source-cache/
+dist/
+release-assets/
+debug.log
+plan.md
+
+
+
+

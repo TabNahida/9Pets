@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3059",
+    "slug": "Door",
+    "nameEn": "Door",
+    "nameZh": "门",
+    "birthday": "8/2",
+    "thumb": "assets/thumbs/char-3059.webp",
+    "skins": [
+      {
+        "skinId": "305901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "它通往你。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305901.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305901/standing/305901_door_p.skel",
+            "localAtlas": "models/spine-standing/305901/standing/305901_door_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305901_door_p",
+            "skelFile": "305901_door_p.skel",
+            "atlasFile": "305901_door_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305901_door",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305901/room/305901_door_room.skel",
+                "localAtlas": "models/spine-chibi/305901/room/305901_door.atlas",
+                "skelFile": "305901_door_room.skel",
+                "atlasFile": "305901_door.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305901/fight/305901_door_fight.skel",
+                "localAtlas": "models/spine-chibi/305901/fight/305901_door.atlas",
+                "skelFile": "305901_door_fight.skel",
+                "atlasFile": "305901_door.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Door-Default-305901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Door-Default-305901.zip",
+            "bytes": 497606,
+            "sha256": "12a8df49b252bc90ebbfab1da131ba61cd2f2b551d73dce12dbe164952b54adf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Door-Default-305901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Door-Default-305901.zip",
+            "bytes": 218378,
+            "sha256": "45a03ad7142cc88ef90aa029e3e3e19850572eb61fbbf0c95794dccfa3d83ade"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Door-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Door-Default.zip",
+            "bytes": 1179448,
+            "sha256": "ac5dc2f946cb789bdd615d035195424896b0633df3cd8643b0d752bcaddf555f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Door-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Door-Default.zip",
+            "bytes": 505823,
+            "sha256": "f23e4a36ef227e566709c47858cd361d67c239972daa19a2048737199f5372f3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305903",
+        "skinSlug": "Reflection-of-the-Self",
+        "skinNameEn": "Reflection of the Self",
+        "skinNameZh": "自我之鉴",
+        "skinDescription": "镜面是一扇蓝眼睛，注视自我的片片碎裂——在这濒临猩红的夜晚。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305903.webp",
+        "models": {
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_305903_m",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305903/room/305903_m_room.skel",
+                "localAtlas": "models/spine-chibi/305903/room/305903_m.atlas",
+                "skelFile": "305903_m_room.skel",
+                "atlasFile": "305903_m.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305903/fight/305903_m_fight.skel",
+                "localAtlas": "models/spine-chibi/305903/fight/305903_m.atlas",
+                "skelFile": "305903_m_fight.skel",
+                "atlasFile": "305903_m.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Door-Reflection-of-the-Self-305903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Door-Reflection-of-the-Self-305903.zip",
+            "bytes": 375417,
+            "sha256": "76e9774d14e5a930fe2df55c149a515a1e576d535cb0351294a8215cff2a7f8f"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "none",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

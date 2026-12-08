@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3146",
+    "slug": "Rhiannon",
+    "nameEn": "Rhiannon",
+    "nameZh": "小瑞安侬",
+    "birthday": "3/1",
+    "thumb": "assets/thumbs/char-3146.webp",
+    "skins": [
+      {
+        "skinId": "314601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她托举雏鸟，同时锻炼自我。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314601/v3a7_314601_xran.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314601_xran",
+            "entryFile": "v3a7_314601_xran.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 4,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 8,
+              "Talk": 6
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314601_xran",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314601/room/314601_xran_room.skel",
+                "localAtlas": "models/spine-chibi/314601/room/314601_xran.atlas",
+                "skelFile": "314601_xran_room.skel",
+                "atlasFile": "314601_xran.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314601/fight/314601_xran_fight.skel",
+                "localAtlas": "models/spine-chibi/314601/fight/314601_xran.atlas",
+                "skelFile": "314601_xran_fight.skel",
+                "atlasFile": "314601_xran.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rhiannon-Default-314601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rhiannon-Default-314601.zip",
+            "bytes": 12123860,
+            "sha256": "108f342c2fc447e9f828c11d1d243af9d48f7f9a4dc23e2422c3db174727f2ac"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rhiannon-Default-314601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rhiannon-Default-314601.zip",
+            "bytes": 2517946,
+            "sha256": "0a461043f26a6ffbffddb6bb06a4b10312b584e2694445132c321532872178aa"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rhiannon-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rhiannon-Default.zip",
+            "bytes": 1125438,
+            "sha256": "620d5ae9e5e0bd18cdf3b24d4ac05240822abdc7caf514d93742f5a72d93aebf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rhiannon-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rhiannon-Default.zip",
+            "bytes": 1343189,
+            "sha256": "14e3919e5d0fa39c7df25b5e0b8ee3fb63573d3d3fdda5784f4d8f2be14060d0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=4",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314602",
+        "skinSlug": "The-Migration-of-Her-Heart",
+        "skinNameEn": "The Migration of Her Heart",
+        "skinNameZh": "心灵迁徙",
+        "skinDescription": "需以一场伟大旅途纪念丰满的羽翼。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314602/v3a7_314602_xran.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314602_xran",
+            "entryFile": "v3a7_314602_xran.model3.json",
+            "texturesKept": 26,
+            "bloomReplaced": 4,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 16,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 38,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314602_xran",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314602/room/314602_xran_room.skel",
+                "localAtlas": "models/spine-chibi/314602/room/314602_xran.atlas",
+                "skelFile": "314602_xran_room.skel",
+                "atlasFile": "314602_xran.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314602/fight/314602_xran_fight.skel",
+                "localAtlas": "models/spine-chibi/314602/fight/314602_xran.atlas",
+                "skelFile": "314602_xran_fight.skel",
+                "atlasFile": "314602_xran.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rhiannon-The-Migration-of-Her-Heart-314602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rhiannon-The-Migration-of-Her-Heart-314602.zip",
+            "bytes": 17502303,
+            "sha256": "9feeb8059bf117f66a4fc35d6677d76f55c7108a21a25ecc82cd48416e028525"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rhiannon-The-Migration-of-Her-Heart-314602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rhiannon-The-Migration-of-Her-Heart-314602.zip",
+            "bytes": 2346517,
+            "sha256": "3399e732333687dcbd20042aceb97a521c73f6014c844c31e6bf198356f0aa71"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rhiannon-The-Migration-of-Her-Heart.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rhiannon-The-Migration-of-Her-Heart.zip",
+            "bytes": 1019562,
+            "sha256": "d90dd39f7a09a0230d887300354fc7eac9305689468fa75ad7eff96e377c97a1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rhiannon-The-Migration-of-Her-Heart.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rhiannon-The-Migration-of-Her-Heart.zip",
+            "bytes": 1394717,
+            "sha256": "283bee20afb05b0be68041464d0a09166a093d42ffc41f5dc073f64628fef09f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=4",
+            "live2d:motions_repaired=38",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

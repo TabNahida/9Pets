@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3143",
+    "slug": "Enigma",
+    "nameEn": "Enigma",
+    "nameZh": "哑谜",
+    "birthday": "10/16",
+    "thumb": "assets/thumbs/char-3143.webp",
+    "skins": [
+      {
+        "skinId": "314301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "世界先于理性崩塌，而后疑问将至。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314301/v3a6_314301_yami.model3.json",
+            "upstreamDir": "live2d/roles/v3a6_314301_yami",
+            "entryFile": "v3a6_314301_yami.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a6_314301_ym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314301/room/314301_ym_room.skel",
+                "localAtlas": "models/spine-chibi/314301/room/314301_ym.atlas",
+                "skelFile": "314301_ym_room.skel",
+                "atlasFile": "314301_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314301/fight/314301_ym_fight.skel",
+                "localAtlas": "models/spine-chibi/314301/fight/314301_ym.atlas",
+                "skelFile": "314301_ym_fight.skel",
+                "atlasFile": "314301_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Enigma-Default-314301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Enigma-Default-314301.zip",
+            "bytes": 4151192,
+            "sha256": "19e731cdb1788a709880e0f0b6c2f9ea908b7895f79b7bd2f52d1a55aa3a484c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Enigma-Default-314301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Enigma-Default-314301.zip",
+            "bytes": 1035607,
+            "sha256": "66a77630a89a196e0b0eac707e56bc29c68ab7662e225859bd041a76f2f88458"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Enigma-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Enigma-Default.zip",
+            "bytes": 840733,
+            "sha256": "f11e22f5adfc908f3d15743d8748fb69a79c1075b8fc5600fbe5002424b2cbd2"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Enigma-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Enigma-Default.zip",
+            "bytes": 1073621,
+            "sha256": "e54161888394a92d8921baac064896532e1932ee97cb9fe75c1d34718b2b43bf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314302",
+        "skinSlug": "Cloze-Testing",
+        "skinNameEn": "Cloze Testing",
+        "skinNameZh": "填空题",
+        "skinDescription": "执着于一个“明天”的答案。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314302/v3a6_314302_yami.model3.json",
+            "upstreamDir": "live2d/roles/v3a6_314302_yami",
+            "entryFile": "v3a6_314302_yami.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a6_314302_ym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314302/room/314302_ym_room.skel",
+                "localAtlas": "models/spine-chibi/314302/room/314302_ym.atlas",
+                "skelFile": "314302_ym_room.skel",
+                "atlasFile": "314302_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314302/fight/314302_ym_fight.skel",
+                "localAtlas": "models/spine-chibi/314302/fight/314302_ym.atlas",
+                "skelFile": "314302_ym_fight.skel",
+                "atlasFile": "314302_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Enigma-Cloze-Testing-314302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Enigma-Cloze-Testing-314302.zip",
+            "bytes": 5225495,
+            "sha256": "6e5debb1254108e6e7e071dadeaaa4bf36b79d02cae23065bad0b2c2403b8bcf"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Enigma-Cloze-Testing-314302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Enigma-Cloze-Testing-314302.zip",
+            "bytes": 1205490,
+            "sha256": "332c613270406df7998725d15b43507d3854586f07f71dc4d7fb8d43bd98e4ca"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Enigma-Cloze-Testing.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Enigma-Cloze-Testing.zip",
+            "bytes": 914065,
+            "sha256": "0e0b1f9709aa753a21fa7e509a3c23a2a5111a48d8e86befba1428a1a7e5ca59"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Enigma-Cloze-Testing.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Enigma-Cloze-Testing.zip",
+            "bytes": 1195498,
+            "sha256": "0287808f271955d43635f93a4a8b1b344662680e4b285876a082e4cfde41295a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314303",
+        "skinSlug": "To-Fathom-the-Depths",
+        "skinNameEn": "To Fathom the Depths",
+        "skinNameZh": "泅与问",
+        "skinDescription": "光线在海中褪色。思维的边界上，唯余浩渺的蓝。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314303/v3a9_314303_ym.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_314303_ym",
+            "entryFile": "v3a9_314303_ym.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_314303_ym",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314303/room/314303_ym_room.skel",
+                "localAtlas": "models/spine-chibi/314303/room/314303_ym.atlas",
+                "skelFile": "314303_ym_room.skel",
+                "atlasFile": "314303_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314303/fight/314303_ym_fight.skel",
+                "localAtlas": "models/spine-chibi/314303/fight/314303_ym.atlas",
+                "skelFile": "314303_ym_fight.skel",
+                "atlasFile": "314303_ym.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Enigma-To-Fathom-the-Depths-314303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Enigma-To-Fathom-the-Depths-314303.zip",
+            "bytes": 8372779,
+            "sha256": "36a12386f449353b03f6304b31ecbc1f656a06e005cf7233ff60759f7d1f02b2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Enigma-To-Fathom-the-Depths-314303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Enigma-To-Fathom-the-Depths-314303.zip",
+            "bytes": 1798807,
+            "sha256": "5bbd6a53b3b513c36af9db4cfa4514df86978bc21079fec6e606292a94591ab3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

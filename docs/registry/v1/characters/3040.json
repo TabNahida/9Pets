@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3040",
+    "slug": "Twins-Sleep",
+    "nameEn": "Twins Sleep",
+    "nameZh": "丽莎&路易斯",
+    "birthday": "4/27",
+    "thumb": "assets/thumbs/char-3040.webp",
+    "skins": [
+      {
+        "skinId": "304001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她不再害怕孤单了，她们会一直彼此陪伴。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304001.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304001/standing/304001_lisha&luyisi_p.skel",
+            "localAtlas": "models/spine-standing/304001/standing/304001_lisha&luyisi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304001_lisha&luyisi_p",
+            "skelFile": "304001_lisha&luyisi_p.skel",
+            "atlasFile": "304001_lisha&luyisi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304001_lisha&luyisi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304001/room/304001_lisha&luyisi_room.skel",
+                "localAtlas": "models/spine-chibi/304001/room/304001_lisha&luyisi.atlas",
+                "skelFile": "304001_lisha&luyisi_room.skel",
+                "atlasFile": "304001_lisha&luyisi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304001/fight/304001_lisha&luyisi_fight.skel",
+                "localAtlas": "models/spine-chibi/304001/fight/304001_lisha&luyisi.atlas",
+                "skelFile": "304001_lisha&luyisi_fight.skel",
+                "atlasFile": "304001_lisha&luyisi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Twins-Sleep-Default-304001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Twins-Sleep-Default-304001.zip",
+            "bytes": 1134205,
+            "sha256": "bb0db851fa4c189497cb0f1ed26ee06811b900b6762a3a2995d465aec94a60e3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Twins-Sleep-Default-304001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Twins-Sleep-Default-304001.zip",
+            "bytes": 618057,
+            "sha256": "0c778ac6632fa3d75276e381b8c873c9d424fea110fff240ec54a2aa1022b565"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Twins-Sleep-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Twins-Sleep-Default.zip",
+            "bytes": 2021736,
+            "sha256": "2b0e3b5b359f8c1ba9337d2fd927863de0e0017a3378521773d2687e8f0c81f5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Twins-Sleep-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Twins-Sleep-Default.zip",
+            "bytes": 1241318,
+            "sha256": "b77830ba4be470d4825a81e25576b7bc2c1f13ba29fbf49b37c7689532d44fa4"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304002",
+        "skinSlug": "The-Pawn-s-Promotional-Waltz",
+        "skinNameEn": "The Pawn's Promotional Waltz",
+        "skinNameZh": "升变华尔兹",
+        "skinDescription": "一顶王冠不能均分，所以我们摘下了第二顶。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304002.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304002/standing/304002_lisha&luyisi_p.skel",
+            "localAtlas": "models/spine-standing/304002/standing/304002_lisha&luyisi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a8_304002_lisha&luyisi_p",
+            "skelFile": "304002_lisha&luyisi_p.skel",
+            "atlasFile": "304002_lisha&luyisi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_304002_lisha&luyisi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304002/room/304002_lisha&luyisi_room.skel",
+                "localAtlas": "models/spine-chibi/304002/room/304002_lisha&luyisi.atlas",
+                "skelFile": "304002_lisha&luyisi_room.skel",
+                "atlasFile": "304002_lisha&luyisi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304002/fight/304002_lisha&luyisi_fight.skel",
+                "localAtlas": "models/spine-chibi/304002/fight/304002_lisha&luyisi.atlas",
+                "skelFile": "304002_lisha&luyisi_fight.skel",
+                "atlasFile": "304002_lisha&luyisi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Twins-Sleep-The-Pawn-s-Promotional-Waltz-304002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Twins-Sleep-The-Pawn-s-Promotional-Waltz-304002.zip",
+            "bytes": 1325584,
+            "sha256": "8df2cf212d2162d0c571ea399cd67280c482356e0115e6b425628ea29402a97a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Twins-Sleep-The-Pawn-s-Promotional-Waltz-304002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Twins-Sleep-The-Pawn-s-Promotional-Waltz-304002.zip",
+            "bytes": 752560,
+            "sha256": "caa324c56aa32434ba5edfdd1c37aca32270f47cfacc66d55c3405519a0207df"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Twins-Sleep-The-Pawn-s-Promotional-Waltz.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Twins-Sleep-The-Pawn-s-Promotional-Waltz.zip",
+            "bytes": 1346796,
+            "sha256": "9cd9eaa44178a1543fb790c93a230e51e1ceb40e462a11b0a4942b176c7e7598"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

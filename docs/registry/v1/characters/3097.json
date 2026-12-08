@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3097",
+    "slug": "Argus",
+    "nameEn": "Argus",
+    "nameZh": "阿尔古斯",
+    "birthday": "12/11",
+    "thumb": "assets/thumbs/char-3097.webp",
+    "skins": [
+      {
+        "skinId": "309701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "追猎，追猎，自荒郊，至黎明。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309701/v2a1_309701_aegs.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309701_aegs",
+            "entryFile": "v2a1_309701_aegs.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309701_aegs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309701/room/309701_aegs_room.skel",
+                "localAtlas": "models/spine-chibi/309701/room/309701_aegs.atlas",
+                "skelFile": "309701_aegs_room.skel",
+                "atlasFile": "309701_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309701/fight/309701_aegs_fight.skel",
+                "localAtlas": "models/spine-chibi/309701/fight/309701_aegs.atlas",
+                "skelFile": "309701_aegs_fight.skel",
+                "atlasFile": "309701_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Argus-Default-309701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Argus-Default-309701.zip",
+            "bytes": 4215065,
+            "sha256": "a3dcfe32688bcb3fc7f7cbf01ed29ee18062606504ba95aec2137aeed84a2c09"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Argus-Default-309701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Argus-Default-309701.zip",
+            "bytes": 1032100,
+            "sha256": "a33628809fd9f9d3b73533dedcaf6aab4cc69cf0221be3a01fde8857d27c633c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Argus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Argus-Default.zip",
+            "bytes": 1108118,
+            "sha256": "aac229adff4acc6c42d8ffe4fa6c423d861b0edaf65c988b9309b230ddf9c43c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Argus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Argus-Default.zip",
+            "bytes": 1019210,
+            "sha256": "b7d0bde6efb9fbc8007b3a787674aad8e8d296eb8c757f808b83857662ca82a6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309702",
+        "skinSlug": "All-Seeing-Light",
+        "skinNameEn": "All Seeing Light",
+        "skinNameZh": "百眼燃烧",
+        "skinDescription": "最盲目与最明亮的。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309702/v2a1_309702_aegs.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309702_aegs",
+            "entryFile": "v2a1_309702_aegs.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309702_aegs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309702/room/309702_aegs_room.skel",
+                "localAtlas": "models/spine-chibi/309702/room/309702_aegs.atlas",
+                "skelFile": "309702_aegs_room.skel",
+                "atlasFile": "309702_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309702/fight/309702_aegs_fight.skel",
+                "localAtlas": "models/spine-chibi/309702/fight/309702_aegs.atlas",
+                "skelFile": "309702_aegs_fight.skel",
+                "atlasFile": "309702_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Argus-All-Seeing-Light-309702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Argus-All-Seeing-Light-309702.zip",
+            "bytes": 6902379,
+            "sha256": "6acee574dae609f5187eb2f0e3b919af6c06355fecc52e2f64e91d85e78489f3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Argus-All-Seeing-Light-309702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Argus-All-Seeing-Light-309702.zip",
+            "bytes": 1364719,
+            "sha256": "62d577a5667e4991e6f57394d58668f64d946c18b8c0cbcf02c0b5d155f2fd92"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Argus-All-Seeing-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Argus-All-Seeing-Light.zip",
+            "bytes": 1047239,
+            "sha256": "946447e55d0e472ddd676f2463e7916c5ab053dc4e9e52dd4aa0139760a30442"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Argus-All-Seeing-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Argus-All-Seeing-Light.zip",
+            "bytes": 1282885,
+            "sha256": "44727ac94240a9a0640b5f16a3eac2b2fec87b78f9cc8a62c4c576ef18810452"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309703",
+        "skinSlug": "Starbound-Bounty-Hunter",
+        "skinNameEn": "Starbound Bounty Hunter",
+        "skinNameZh": "星间追猎秀",
+        "skinDescription": "追猎的子弹一息不停，直至光年外的遥远星带。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309703/v2a7_309703_aegs.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_309703_aegs",
+            "entryFile": "v2a7_309703_aegs.model3.json",
+            "texturesKept": 34,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 7,
+              "Mood": 8,
+              "Talk": 9
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_309703_aegs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309703/room/309703_aegs_room.skel",
+                "localAtlas": "models/spine-chibi/309703/room/309703_aegs.atlas",
+                "skelFile": "309703_aegs_room.skel",
+                "atlasFile": "309703_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309703/fight/309703_aegs_fight.skel",
+                "localAtlas": "models/spine-chibi/309703/fight/309703_aegs.atlas",
+                "skelFile": "309703_aegs_fight.skel",
+                "atlasFile": "309703_aegs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Argus-Starbound-Bounty-Hunter-309703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Argus-Starbound-Bounty-Hunter-309703.zip",
+            "bytes": 8024699,
+            "sha256": "f093d27594115f25ded429584b8da46a1784728ffbc1287c2da449b50b6a0e9b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Argus-Starbound-Bounty-Hunter-309703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Argus-Starbound-Bounty-Hunter-309703.zip",
+            "bytes": 1008409,
+            "sha256": "8af34150b5138ff0af2764cc08565151bd973c8a77e91e34941021e64e8fe06d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Argus-Starbound-Bounty-Hunter.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Argus-Starbound-Bounty-Hunter.zip",
+            "bytes": 1097245,
+            "sha256": "ce80327955b02810f5db7bd3aa0910daad588a39611f43c1921a537d6baa982d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Argus-Starbound-Bounty-Hunter.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Argus-Starbound-Bounty-Hunter.zip",
+            "bytes": 1203292,
+            "sha256": "7e52a31c38e01200c3db998fda934d42b1330c20fac3158b37f544887304fe29"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

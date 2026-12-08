@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3136",
+    "slug": "Lady-by-the-Lake",
+    "nameEn": "Lady by the Lake",
+    "nameZh": "《湖边的女人》",
+    "birthday": "4/7",
+    "thumb": "assets/thumbs/char-3136.webp",
+    "skins": [
+      {
+        "skinId": "313601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她仅想有一个并不孤寂的房间。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/313601/standing/313601_hbdnr_p.skel",
+            "localAtlas": "models/spine-standing/313601/standing/313601_hbdnr_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a5_313601_hbdnr_p",
+            "skelFile": "313601_hbdnr_p.skel",
+            "atlasFile": "313601_hbdnr_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_313601_hbdnr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313601/room/313601_hbdnr_room.skel",
+                "localAtlas": "models/spine-chibi/313601/room/313601_hbdnr.atlas",
+                "skelFile": "313601_hbdnr_room.skel",
+                "atlasFile": "313601_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313601/fight/313601_hbdnr_fight.skel",
+                "localAtlas": "models/spine-chibi/313601/fight/313601_hbdnr.atlas",
+                "skelFile": "313601_hbdnr_fight.skel",
+                "atlasFile": "313601_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Lady-by-the-Lake-Default-313601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Lady-by-the-Lake-Default-313601.zip",
+            "bytes": 1638545,
+            "sha256": "fb64a015a0882cf7999a4f8d3e3abee27b9d4767acaf0bd2b088349b4a77fb85"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lady-by-the-Lake-Default-313601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-Default-313601.zip",
+            "bytes": 567809,
+            "sha256": "69b6f0764ead3136c6c547cbc135c70348ae148ad72e5ef1f94dfc158de66647"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313602",
+        "skinSlug": "Memories-of-Spring",
+        "skinNameEn": "Memories of Spring",
+        "skinNameZh": "一个春日的记忆",
+        "skinDescription": "当湖仅仅是湖，当她仅需做她自己。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/313602/standing/313602_hbdnr_p.skel",
+            "localAtlas": "models/spine-standing/313602/standing/313602_hbdnr_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a5_313602_hbdnr_p",
+            "skelFile": "313602_hbdnr_p.skel",
+            "atlasFile": "313602_hbdnr_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_313602_hbdnr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313602/room/313602_hbdnr_room.skel",
+                "localAtlas": "models/spine-chibi/313602/room/313602_hbdnr.atlas",
+                "skelFile": "313602_hbdnr_room.skel",
+                "atlasFile": "313602_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313602/fight/313602_hbdnr_fight.skel",
+                "localAtlas": "models/spine-chibi/313602/fight/313602_hbdnr.atlas",
+                "skelFile": "313602_hbdnr_fight.skel",
+                "atlasFile": "313602_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Lady-by-the-Lake-Memories-of-Spring-313602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Lady-by-the-Lake-Memories-of-Spring-313602.zip",
+            "bytes": 1539510,
+            "sha256": "10397f210005725540c8cb55a97f6c1dae2b39ce4ea0a907b8b4ee3c53f5220f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lady-by-the-Lake-Memories-of-Spring-313602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-Memories-of-Spring-313602.zip",
+            "bytes": 553774,
+            "sha256": "946bb6742bdf33cfa39789db97b37d32cc32528d4af21d71cdb21cbe0fe18d5e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

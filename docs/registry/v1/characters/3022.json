@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3022",
+    "slug": "Dikke",
+    "nameEn": "Dikke",
+    "nameZh": "帕米埃",
+    "birthday": "10/10",
+    "thumb": "assets/thumbs/char-3022.webp",
+    "skins": [
+      {
+        "skinId": "302201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "公理之下，正义不朽。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302201/302201_pamiai.model3.json",
+            "upstreamDir": "live2d/roles/302201_pamiai",
+            "entryFile": "302201_pamiai.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 1,
+            "missingReplaced": 2,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302201_pamiai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302201/room/302201_pamiai_room.skel",
+                "localAtlas": "models/spine-chibi/302201/room/302201_pamiai.atlas",
+                "skelFile": "302201_pamiai_room.skel",
+                "atlasFile": "302201_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302201/fight/302201_pamiai_fight.skel",
+                "localAtlas": "models/spine-chibi/302201/fight/302201_pamiai.atlas",
+                "skelFile": "302201_pamiai_fight.skel",
+                "atlasFile": "302201_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Dikke-Default-302201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Dikke-Default-302201.zip",
+            "bytes": 1824444,
+            "sha256": "e7314bff39ab90194e5b135368d5c0df77603f06e078cbda675eaad46a1358eb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Dikke-Default-302201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Dikke-Default-302201.zip",
+            "bytes": 608898,
+            "sha256": "bb6e772ed708192c7675f5fe7c2e9289ff77858daa78813c86f0fe9bcb9cfe4f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Dikke-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Dikke-Default.zip",
+            "bytes": 1026449,
+            "sha256": "93f1813b0c0a843c65398911f5954f9827c325b30dc1184e1fd50e03a2dc17e9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Dikke-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Dikke-Default.zip",
+            "bytes": 829370,
+            "sha256": "b8a3a4947f46320fa76dbca3a50ea8c73344279c8087148b5d388e78f48e5f5e"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:missing_tex_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_004_gt.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_045_wx.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302202",
+        "skinSlug": "Sword-of-Hammurabi",
+        "skinNameEn": "Sword of Hammurabi",
+        "skinNameZh": "汉谟拉比之剑",
+        "skinDescription": "其心澄如明镜，其剑斩尽不公。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302202/302202_pamiai.model3.json",
+            "upstreamDir": "live2d/roles/302202_pamiai",
+            "entryFile": "302202_pamiai.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 2,
+            "missingReplaced": 3,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302202_pamiai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302202/room/302202_pamiai_room.skel",
+                "localAtlas": "models/spine-chibi/302202/room/302202_pamiai.atlas",
+                "skelFile": "302202_pamiai_room.skel",
+                "atlasFile": "302202_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302202/fight/302202_pamiai_fight.skel",
+                "localAtlas": "models/spine-chibi/302202/fight/302202_pamiai.atlas",
+                "skelFile": "302202_pamiai_fight.skel",
+                "atlasFile": "302202_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Dikke-Sword-of-Hammurabi-302202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Dikke-Sword-of-Hammurabi-302202.zip",
+            "bytes": 4903512,
+            "sha256": "d31a2ed058c2f16d4386b6bcdf7d8aecf002943b0053ec7f159abc629bd3c147"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Dikke-Sword-of-Hammurabi-302202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Dikke-Sword-of-Hammurabi-302202.zip",
+            "bytes": 872734,
+            "sha256": "dd43c93bae8480beac4897807cf70daf6b660b61e03a8d795cf11362931d81cc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Dikke-Sword-of-Hammurabi.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Dikke-Sword-of-Hammurabi.zip",
+            "bytes": 1163327,
+            "sha256": "afe2e4827074b7aa50e0ffe9a08c5c9b28a2ad2c432c634138e2b3cfd6e34664"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Dikke-Sword-of-Hammurabi.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Dikke-Sword-of-Hammurabi.zip",
+            "bytes": 793082,
+            "sha256": "8c3dd2afc961f30492f61507aec5b417af867c03ca92d9087e858af6244b0214"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=3",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/mask_002_gl16.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_001_xz.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_045_wx.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302203",
+        "skinSlug": "The-Pointy-End-Up",
+        "skinNameEn": "The Pointy End Up",
+        "skinNameZh": "枪尖向上",
+        "skinDescription": "笃定，如一次判决。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302203/v1a5_302203_pamiai.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_302203_pamiai",
+            "entryFile": "v1a5_302203_pamiai.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 1,
+            "missingReplaced": 3,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_302203_pamiai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302203/room/302203_pamiai_room.skel",
+                "localAtlas": "models/spine-chibi/302203/room/302203_pamiai.atlas",
+                "skelFile": "302203_pamiai_room.skel",
+                "atlasFile": "302203_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302203/fight/302203_pamiai_fight.skel",
+                "localAtlas": "models/spine-chibi/302203/fight/302203_pamiai.atlas",
+                "skelFile": "302203_pamiai_fight.skel",
+                "atlasFile": "302203_pamiai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Dikke-The-Pointy-End-Up-302203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Dikke-The-Pointy-End-Up-302203.zip",
+            "bytes": 2372578,
+            "sha256": "8be16fb9de16277bbc679a6a44fc0203aa650eec6b37be95f063ddea97f8ae32"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Dikke-The-Pointy-End-Up-302203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Dikke-The-Pointy-End-Up-302203.zip",
+            "bytes": 848791,
+            "sha256": "e180a18f02d450df4ddf1d4652376df3df259ab7f4fd18f1d93d59ce2ed7915f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Dikke-The-Pointy-End-Up.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Dikke-The-Pointy-End-Up.zip",
+            "bytes": 716266,
+            "sha256": "bcb893a7c25d628b72520f507106b0827bb11c746efe03677d755b6cb05fea31"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Dikke-The-Pointy-End-Up.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Dikke-The-Pointy-End-Up.zip",
+            "bytes": 690536,
+            "sha256": "fee07a60acd9ef84aded5fc5e0551ece2194bd4ec6661a9131fcf4989f75215c"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:missing_tex_replaced=3",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/mask_002_gl16.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_004_gt.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_045_wx.png"
+          ],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

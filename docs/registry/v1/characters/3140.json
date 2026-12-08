@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3140",
+    "slug": "Cornerstone",
+    "nameEn": "Cornerstone",
+    "nameZh": "奠基石",
+    "birthday": "2/9",
+    "thumb": "assets/thumbs/char-3140.webp",
+    "skins": [
+      {
+        "skinId": "314001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "透过石英窥探这并不规整的世界。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314001/v3a8_314001_djs.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_314001_djs",
+            "entryFile": "v3a8_314001_djs.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 12,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_314001_djs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314001/room/314001_djs_room.skel",
+                "localAtlas": "models/spine-chibi/314001/room/314001_djs.atlas",
+                "skelFile": "314001_djs_room.skel",
+                "atlasFile": "314001_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314001/fight/314001_djs_fight.skel",
+                "localAtlas": "models/spine-chibi/314001/fight/314001_djs.atlas",
+                "skelFile": "314001_djs_fight.skel",
+                "atlasFile": "314001_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cornerstone-Default-314001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cornerstone-Default-314001.zip",
+            "bytes": 5735920,
+            "sha256": "fc74e3d4a3d078af5fd6f70e1df0f7267767eb5067e18b7f018182abdb5b0248"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cornerstone-Default-314001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-Default-314001.zip",
+            "bytes": 1484634,
+            "sha256": "fa728c0ecf9e1d7e7041b38d8ce2006f7b1dc05f8b4e15286cdaffb431893d88"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314002",
+        "skinSlug": "Grounded-in-Imagination",
+        "skinNameEn": "Grounded in Imagination",
+        "skinNameZh": "基桩嵌于构想",
+        "skinDescription": "建筑师的构想是不可见的空中楼阁，好在她知晓何为脚踏实地。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314002/v3a8_314002_djs.model3.json",
+            "upstreamDir": "live2d/roles/v3a8_314002_djs",
+            "entryFile": "v3a8_314002_djs.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 13,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_314002_djs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314002/room/314002_djs_room.skel",
+                "localAtlas": "models/spine-chibi/314002/room/314002_djs.atlas",
+                "skelFile": "314002_djs_room.skel",
+                "atlasFile": "314002_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314002/fight/314002_djs_fight.skel",
+                "localAtlas": "models/spine-chibi/314002/fight/314002_djs.atlas",
+                "skelFile": "314002_djs_fight.skel",
+                "atlasFile": "314002_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cornerstone-Grounded-in-Imagination-314002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cornerstone-Grounded-in-Imagination-314002.zip",
+            "bytes": 6999145,
+            "sha256": "8bdb1513eef557b083479e0520526537c376c6a5787e89ce4ed10ac33e0e2ad6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cornerstone-Grounded-in-Imagination-314002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-Grounded-in-Imagination-314002.zip",
+            "bytes": 1446705,
+            "sha256": "58277b092c0f66df652a78642a90f9803de5bd36ace2ade81625493f4f5daee6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314003",
+        "skinSlug": "The-Cabinet-of-Vivification",
+        "skinNameEn": "The Cabinet of Vivification",
+        "skinNameZh": "生命之屋",
+        "skinDescription": "“你是说，我的建筑师在模型里加入了一点……灵魂？”",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314003/v4a0_314003_djs.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_314003_djs",
+            "entryFile": "v4a0_314003_djs.model3.json",
+            "texturesKept": 27,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 14,
+              "Mood": 6,
+              "Talk": 9
+            },
+            "motionsTotal": 35,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_314003_djs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314003/room/314003_djs_room.skel",
+                "localAtlas": "models/spine-chibi/314003/room/314003_djs.atlas",
+                "skelFile": "314003_djs_room.skel",
+                "atlasFile": "314003_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314003/fight/314003_djs_fight.skel",
+                "localAtlas": "models/spine-chibi/314003/fight/314003_djs.atlas",
+                "skelFile": "314003_djs_fight.skel",
+                "atlasFile": "314003_djs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Cornerstone-The-Cabinet-of-Vivification-314003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Cornerstone-The-Cabinet-of-Vivification-314003.zip",
+            "bytes": 9006612,
+            "sha256": "3677b696dc610485ebcf5a6eeece6fc4a2497cae7312108dd5b7786390ae9ba0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Cornerstone-The-Cabinet-of-Vivification-314003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-The-Cabinet-of-Vivification-314003.zip",
+            "bytes": 1594572,
+            "sha256": "4e3bcbbbed794aaabf7c7518516e0c4d35077ed52435d294820d97d10df81be3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

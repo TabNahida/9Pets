@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3013",
+    "slug": "char-3013",
+    "nameEn": "Зима",
+    "nameZh": "冬",
+    "birthday": "4/28",
+    "thumb": "assets/thumbs/char-3013.webp",
+    "skins": [
+      {
+        "skinId": "301301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他并不爱说话。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301301.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301301/standing/301301_dong_p.skel",
+            "localAtlas": "models/spine-standing/301301/standing/301301_dong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301301_dong_p",
+            "skelFile": "301301_dong_p.skel",
+            "atlasFile": "301301_dong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301301_dong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301301/room/301301_dong_room.skel",
+                "localAtlas": "models/spine-chibi/301301/room/301301_dong.atlas",
+                "skelFile": "301301_dong_room.skel",
+                "atlasFile": "301301_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301301/fight/301301_dong_fight.skel",
+                "localAtlas": "models/spine-chibi/301301/fight/301301_dong.atlas",
+                "skelFile": "301301_dong_fight.skel",
+                "atlasFile": "301301_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-char-3013-Default-301301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-char-3013-Default-301301.zip",
+            "bytes": 2248439,
+            "sha256": "0438fdc4ed5ce2ec7a1ec8f5f4e9fa7eaf4bc72dfa88c5c67d01f909186d04a2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3013-Default-301301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-Default-301301.zip",
+            "bytes": 593537,
+            "sha256": "9736a47dd5b93d9563e53c3b3a2012ef337f928692367ce6248deae0749f6be7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301302",
+        "skinSlug": "The-Loner",
+        "skinNameEn": "The Loner",
+        "skinNameZh": "无人问津",
+        "skinDescription": "他们无话不谈。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301302.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301302/standing/301302_dong_p.skel",
+            "localAtlas": "models/spine-standing/301302/standing/301302_dong_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301302_dong_p",
+            "skelFile": "301302_dong_p.skel",
+            "atlasFile": "301302_dong_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301302_dong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301302/room/301302_dong_room.skel",
+                "localAtlas": "models/spine-chibi/301302/room/301302_dong.atlas",
+                "skelFile": "301302_dong_room.skel",
+                "atlasFile": "301302_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301302/fight/301302_dong_fight.skel",
+                "localAtlas": "models/spine-chibi/301302/fight/301302_dong.atlas",
+                "skelFile": "301302_dong_fight.skel",
+                "atlasFile": "301302_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-char-3013-The-Loner-301302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-char-3013-The-Loner-301302.zip",
+            "bytes": 2567459,
+            "sha256": "233c22ea3178355799836ec5197723f96dc525fb951857b866ca7ffd005ee42c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3013-The-Loner-301302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-The-Loner-301302.zip",
+            "bytes": 666493,
+            "sha256": "476c2f4803b37351b8da229d446f42dbca09aaeb7b59dd8cb5c70613dc4fd4ae"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301303",
+        "skinSlug": "A-Day-in-the-Mountain",
+        "skinNameEn": "A Day in the Mountain",
+        "skinNameZh": "山中一日",
+        "skinDescription": "此处有一首诗。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301303.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301303/standing/301303_d_p.skel",
+            "localAtlas": "models/spine-standing/301303/standing/301303_d_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a6_301303_d_p",
+            "skelFile": "301303_d_p.skel",
+            "atlasFile": "301303_d_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_301303_dong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301303/room/301303_dong_room.skel",
+                "localAtlas": "models/spine-chibi/301303/room/301303_dong.atlas",
+                "skelFile": "301303_dong_room.skel",
+                "atlasFile": "301303_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301303/fight/301303_dong_fight.skel",
+                "localAtlas": "models/spine-chibi/301303/fight/301303_dong.atlas",
+                "skelFile": "301303_dong_fight.skel",
+                "atlasFile": "301303_dong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-char-3013-A-Day-in-the-Mountain-301303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-char-3013-A-Day-in-the-Mountain-301303.zip",
+            "bytes": 2202924,
+            "sha256": "d0d80e7eef719e6e4d7f66876d30ebdf1164e4c41e1b91f85c502f1bab40d4c7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3013-A-Day-in-the-Mountain-301303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-A-Day-in-the-Mountain-301303.zip",
+            "bytes": 874739,
+            "sha256": "d5a952764ce5c8a6c7353db71e13e5e1be2decf9a715f5562351df27bbd68fea"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

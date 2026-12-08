@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3108",
+    "slug": "Barcarola",
+    "nameEn": "Barcarola",
+    "nameZh": "芭卡洛儿",
+    "birthday": "11/13",
+    "thumb": "assets/thumbs/char-3108.webp",
+    "skins": [
+      {
+        "skinId": "310801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "循着海风，乐章被吹向远方。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310801/v2a4_310801_bkle.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_310801_bkle",
+            "entryFile": "v2a4_310801_bkle.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_310801_bkle",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310801/room/310801_bkle_room.skel",
+                "localAtlas": "models/spine-chibi/310801/room/310801_bkle.atlas",
+                "skelFile": "310801_bkle_room.skel",
+                "atlasFile": "310801_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310801/fight/310801_bkle_fight.skel",
+                "localAtlas": "models/spine-chibi/310801/fight/310801_bkle.atlas",
+                "skelFile": "310801_bkle_fight.skel",
+                "atlasFile": "310801_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Barcarola-Default-310801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Barcarola-Default-310801.zip",
+            "bytes": 4103675,
+            "sha256": "ec04d31a13d23a1f6a2aeef26aaecc6ce9d6dabcf591add63f6d258d4cf03c3d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Barcarola-Default-310801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Barcarola-Default-310801.zip",
+            "bytes": 1047013,
+            "sha256": "00bcf7f0e93fb094c6a9cf93c055d3b43f2c71cf25e8a1999f592108c7211e55"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Barcarola-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Barcarola-Default.zip",
+            "bytes": 1492703,
+            "sha256": "bce6b78c4d5e8ab6a837e61b48f5d72fa8eb239538eb6c92b6aedc64859d87f8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Barcarola-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Barcarola-Default.zip",
+            "bytes": 1840933,
+            "sha256": "6ee5e617cb654b7ed79ac90bf9f66181210acc68e9971893fe75decb21122603"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310802",
+        "skinSlug": "As-the-Sea-Breeze-Leads",
+        "skinNameEn": "As the Sea Breeze Leads",
+        "skinNameZh": "海风领奏",
+        "skinDescription": "从今以后，自由独奏。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310802/v2a4_310802_bkle.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_310802_bkle",
+            "entryFile": "v2a4_310802_bkle.model3.json",
+            "texturesKept": 18,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_310802_bkle",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310802/room/310802_bkle_room.skel",
+                "localAtlas": "models/spine-chibi/310802/room/310802_bkle.atlas",
+                "skelFile": "310802_bkle_room.skel",
+                "atlasFile": "310802_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310802/fight/310802_bkle_fight.skel",
+                "localAtlas": "models/spine-chibi/310802/fight/310802_bkle.atlas",
+                "skelFile": "310802_bkle_fight.skel",
+                "atlasFile": "310802_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Barcarola-As-the-Sea-Breeze-Leads-310802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Barcarola-As-the-Sea-Breeze-Leads-310802.zip",
+            "bytes": 6028535,
+            "sha256": "f2e0928ecb708c2961ac47a7c7f6338fc4b766b7d4056f156873d3fd6b90d40e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Barcarola-As-the-Sea-Breeze-Leads-310802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Barcarola-As-the-Sea-Breeze-Leads-310802.zip",
+            "bytes": 1221252,
+            "sha256": "5d8351768b175d03a0d4414d35f2911642aa5ba1883f20a0950f7af20f9beeac"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Barcarola-As-the-Sea-Breeze-Leads.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Barcarola-As-the-Sea-Breeze-Leads.zip",
+            "bytes": 1219136,
+            "sha256": "cd4b0103058e9d91517bc2526e84316daae6251599bea24ffe57bd1e4ce4a782"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Barcarola-As-the-Sea-Breeze-Leads.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Barcarola-As-the-Sea-Breeze-Leads.zip",
+            "bytes": 1937957,
+            "sha256": "a236627ebe1ab5d30beb7a5f39ce8ca3065484979bf952efed30d60055a24603"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310803",
+        "skinSlug": "Asteroid-Allegro",
+        "skinNameEn": "Asteroid Allegro",
+        "skinNameZh": "飞越行星带",
+        "skinDescription": "当乐音不再受重力束缚。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310803/v2a7_310803_bkle.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_310803_bkle",
+            "entryFile": "v2a7_310803_bkle.model3.json",
+            "texturesKept": 37,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 4,
+              "Talk": 11
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_310803_bkle",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310803/room/310803_bkle_room.skel",
+                "localAtlas": "models/spine-chibi/310803/room/310803_bkle.atlas",
+                "skelFile": "310803_bkle_room.skel",
+                "atlasFile": "310803_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310803/fight/310803_bkle_fight.skel",
+                "localAtlas": "models/spine-chibi/310803/fight/310803_bkle.atlas",
+                "skelFile": "310803_bkle_fight.skel",
+                "atlasFile": "310803_bkle.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Barcarola-Asteroid-Allegro-310803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Barcarola-Asteroid-Allegro-310803.zip",
+            "bytes": 7511754,
+            "sha256": "6ff13ff80dd8d99a3ee9247e31da8a6898c0dc46475d8490b7ca867e30fd3b3c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Barcarola-Asteroid-Allegro-310803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Barcarola-Asteroid-Allegro-310803.zip",
+            "bytes": 1241834,
+            "sha256": "9e8b39fa8aafe4f17bdbee68f1c79d0ccfa6a91994a4b14c5e9a1d8526f3529c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Barcarola-Asteroid-Allegro.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Barcarola-Asteroid-Allegro.zip",
+            "bytes": 1205913,
+            "sha256": "c42ca50416d1f1df71270b2f0e6ba38469071496990ea61d8a33b8f82917b268"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Barcarola-Asteroid-Allegro.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Barcarola-Asteroid-Allegro.zip",
+            "bytes": 1925449,
+            "sha256": "2cb33d41b0abde44f54b8dda80b85db0ccf36a4824b096030590cf56f13d9f29"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

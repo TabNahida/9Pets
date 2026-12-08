@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3159",
+    "slug": "Perchta",
+    "nameEn": "Perchta",
+    "nameZh": "佩施塔",
+    "birthday": "12/7",
+    "thumb": "assets/thumbs/char-3159.webp",
+    "skins": [
+      {
+        "skinId": "315901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "自一场噩梦中逃离，如今以复仇之名带来噩梦。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-315901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315901/v4a1_315901_pst.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_315901_pst",
+            "entryFile": "v4a1_315901_pst.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 7,
+              "Special": 1,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_315901_pst",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315901/room/315901_pst_room.skel",
+                "localAtlas": "models/spine-chibi/315901/room/315901_pst.atlas",
+                "skelFile": "315901_pst_room.skel",
+                "atlasFile": "315901_pst.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315901/fight/315901_pst_fight.skel",
+                "localAtlas": "models/spine-chibi/315901/fight/315901_pst.atlas",
+                "skelFile": "315901_pst_fight.skel",
+                "atlasFile": "315901_pst.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Perchta-Default-315901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Perchta-Default-315901.zip",
+            "bytes": 7960502,
+            "sha256": "b79a97efa89a6325f029793cba7da7c3209c3131c01aa7b43444c46e69efd46b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Perchta-Default-315901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Perchta-Default-315901.zip",
+            "bytes": 1675953,
+            "sha256": "e3a96ec8bf2bd3ca60b45a5ab3100ed8f3d8c51fc7dd9a8fccf3700d42096646"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "315902",
+        "skinSlug": "Once-Upon-a-Runaway",
+        "skinNameEn": "Once Upon a Runaway",
+        "skinNameZh": "童话出逃日",
+        "skinDescription": "有鲜血，有猎刀，有看得见与看不见的友人相伴。她不再畏惧。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-315902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/315902/v4a1_315902_pst.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_315902_pst",
+            "entryFile": "v4a1_315902_pst.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 7,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_315902_pst",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315902/room/315902_pst_room.skel",
+                "localAtlas": "models/spine-chibi/315902/room/315902_pst.atlas",
+                "skelFile": "315902_pst_room.skel",
+                "atlasFile": "315902_pst.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315902/fight/315902_pst_fight.skel",
+                "localAtlas": "models/spine-chibi/315902/fight/315902_pst.atlas",
+                "skelFile": "315902_pst_fight.skel",
+                "atlasFile": "315902_pst.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Perchta-Once-Upon-a-Runaway-315902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Perchta-Once-Upon-a-Runaway-315902.zip",
+            "bytes": 9096148,
+            "sha256": "a42afbee1c05ccd7d8d2279863a9e4f444d6cc4ff2d9c3c12324171972e539ea"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Perchta-Once-Upon-a-Runaway-315902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Perchta-Once-Upon-a-Runaway-315902.zip",
+            "bytes": 1773573,
+            "sha256": "73ac41ce685747ffee68d43a5e0a467aaa40ae9ce0bbe0b7a948ece40d69ceeb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

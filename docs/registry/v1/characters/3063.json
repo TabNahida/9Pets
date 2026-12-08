@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3063",
+    "slug": "Pickles",
+    "nameEn": "Pickles",
+    "nameZh": "皮克勒斯",
+    "birthday": "10/27",
+    "thumb": "assets/thumbs/char-3063.webp",
+    "skins": [
+      {
+        "skinId": "306301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他有许多拥趸与爱，但他更需要一间安静的书房。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306301/306301_pikelesi.model3.json",
+            "upstreamDir": "live2d/roles/306301_pikelesi",
+            "entryFile": "306301_pikelesi.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 6,
+              "Special": 29,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 54,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306301_pikelesi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306301/room/306301_pikelesi_room.skel",
+                "localAtlas": "models/spine-chibi/306301/room/306301_pikelesi.atlas",
+                "skelFile": "306301_pikelesi_room.skel",
+                "atlasFile": "306301_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306301/fight/306301_pikelesi_fight.skel",
+                "localAtlas": "models/spine-chibi/306301/fight/306301_pikelesi.atlas",
+                "skelFile": "306301_pikelesi_fight.skel",
+                "atlasFile": "306301_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Pickles-Default-306301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Pickles-Default-306301.zip",
+            "bytes": 6396908,
+            "sha256": "f6424c4e0ecb6a652b2cf9d00516605f443dc5316a08c93eadb626c690da1bfd"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pickles-Default-306301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pickles-Default-306301.zip",
+            "bytes": 2601369,
+            "sha256": "64cde67853c7a605436c9f6ab2d7dc2a67acf93ac2aff73cca5a1086c6a0656c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pickles-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pickles-Default.zip",
+            "bytes": 753347,
+            "sha256": "85dee99597f1c3d88d704407c93d6a362c6cec7576008c36fbab19aa53c2cdc3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pickles-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pickles-Default.zip",
+            "bytes": 998807,
+            "sha256": "7f28ee1cd0f6bfae975805e078c475bd3092312e34876f7480b161577514c722"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=54",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306302",
+        "skinSlug": "An-Indigo-Fluff",
+        "skinNameEn": "An Indigo Fluff",
+        "skinNameZh": "靛色毛茸茸",
+        "skinDescription": "聚光灯下诞生大明星。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306302/306302_pikelesi.model3.json",
+            "upstreamDir": "live2d/roles/306302_pikelesi",
+            "entryFile": "306302_pikelesi.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 24,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 48,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306302_pikelesi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306302/room/306302_pikelesi_room.skel",
+                "localAtlas": "models/spine-chibi/306302/room/306302_pikelesi.atlas",
+                "skelFile": "306302_pikelesi_room.skel",
+                "atlasFile": "306302_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306302/fight/306302_pikelesi_fight.skel",
+                "localAtlas": "models/spine-chibi/306302/fight/306302_pikelesi.atlas",
+                "skelFile": "306302_pikelesi_fight.skel",
+                "atlasFile": "306302_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Pickles-An-Indigo-Fluff-306302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Pickles-An-Indigo-Fluff-306302.zip",
+            "bytes": 7531310,
+            "sha256": "17fdc5a695cbcd369f485b55209f536ae1d8f7bf69c1fa632ab523dcadd67c71"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pickles-An-Indigo-Fluff-306302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pickles-An-Indigo-Fluff-306302.zip",
+            "bytes": 2614073,
+            "sha256": "606dbe77290943077d8dda7f76970ebfcb51ba10e7419158b78281284c85db75"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pickles-An-Indigo-Fluff.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pickles-An-Indigo-Fluff.zip",
+            "bytes": 1223133,
+            "sha256": "d6c6a9ec2a9c2721179f23a13e84193a7d13f528488c00ca2f49ddb25cc942fa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pickles-An-Indigo-Fluff.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pickles-An-Indigo-Fluff.zip",
+            "bytes": 880827,
+            "sha256": "938f08209d486bf991aba0402525dc4473ee8bbea80b7b53de02dab358bed6db"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=48",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306303",
+        "skinSlug": "The-Young-Dog-and-The-Sea",
+        "skinNameEn": "The Young Dog and The Sea",
+        "skinNameZh": "狗狗与海",
+        "skinDescription": "一只沙滩上的边牧犬，一次认知论的思想实验。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306303/306303_pikelesi.model3.json",
+            "upstreamDir": "live2d/roles/306303_pikelesi",
+            "entryFile": "306303_pikelesi.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 6,
+              "Special": 27,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 51,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_306303_pikelesi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306303/room/306303_pikelesi_room.skel",
+                "localAtlas": "models/spine-chibi/306303/room/306303_pikelesi.atlas",
+                "skelFile": "306303_pikelesi_room.skel",
+                "atlasFile": "306303_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306303/fight/306303_pikelesi_fight.skel",
+                "localAtlas": "models/spine-chibi/306303/fight/306303_pikelesi.atlas",
+                "skelFile": "306303_pikelesi_fight.skel",
+                "atlasFile": "306303_pikelesi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Pickles-The-Young-Dog-and-The-Sea-306303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Pickles-The-Young-Dog-and-The-Sea-306303.zip",
+            "bytes": 9085413,
+            "sha256": "e69de999dfa6725a79a0b12fd7fbab23a8708e9266b10ce7fd452684baa75e85"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Pickles-The-Young-Dog-and-The-Sea-306303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pickles-The-Young-Dog-and-The-Sea-306303.zip",
+            "bytes": 2983140,
+            "sha256": "8cefbfb81222425aa6aaef7e663bb911eb93b505b1c8df351f7c450060a011f5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pickles-The-Young-Dog-and-The-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pickles-The-Young-Dog-and-The-Sea.zip",
+            "bytes": 1185071,
+            "sha256": "6564279c5584f5da6d3c7671dfd4c258dd75c30553a8531614bd4c878c292d1a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Pickles-The-Young-Dog-and-The-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Pickles-The-Young-Dog-and-The-Sea.zip",
+            "bytes": 1023836,
+            "sha256": "8e072bcce4bfc4c613a39a8982b497fae15777dcb97c3e0b52b1c34245173fa9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=51",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

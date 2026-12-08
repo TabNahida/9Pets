@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3009",
+    "slug": "Sotheby",
+    "nameEn": "Sotheby",
+    "nameZh": "苏芙比",
+    "birthday": "4/15",
+    "thumb": "assets/thumbs/char-3009.webp",
+    "skins": [
+      {
+        "skinId": "300901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "在这一侧的世界中，美好的神秘一直会等待着她。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300901.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300901/standing/300901_sufubi_p.skel",
+            "localAtlas": "models/spine-standing/300901/standing/300901_sufubi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300901_sufubi_p",
+            "skelFile": "300901_sufubi_p.skel",
+            "atlasFile": "300901_sufubi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300901_sufubi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300901/room/300901_sufubi_room.skel",
+                "localAtlas": "models/spine-chibi/300901/room/300901_sufubi.atlas",
+                "skelFile": "300901_sufubi_room.skel",
+                "atlasFile": "300901_sufubi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300901/fight/300901_sufubi_fight.skel",
+                "localAtlas": "models/spine-chibi/300901/fight/300901_sufubi.atlas",
+                "skelFile": "300901_sufubi_fight.skel",
+                "atlasFile": "300901_sufubi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sotheby-Default-300901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sotheby-Default-300901.zip",
+            "bytes": 2387565,
+            "sha256": "9bcd2b1e07adaeb4049da98cc0a183b33e1acfe2bfe2ab9e4469c57a6f04b187"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sotheby-Default-300901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sotheby-Default-300901.zip",
+            "bytes": 2459652,
+            "sha256": "a2df8ef2475005f4807f4226539d20c86bd9a4a17ec1c9c34f94e82560396799"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sotheby-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sotheby-Default.zip",
+            "bytes": 1435654,
+            "sha256": "7a08fb6153b527820b6a5ab91c60c79c1997553132be491a1e6a614987eb896f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sotheby-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sotheby-Default.zip",
+            "bytes": 1796231,
+            "sha256": "3b194fa3911a65b8d4e8078276800416216dcb4d349f08d94e563e5095a22b85"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300902",
+        "skinSlug": "World-on-the-Other-Side",
+        "skinNameEn": "World on the Other Side",
+        "skinNameZh": "另一侧的世界",
+        "skinDescription": "在另外一侧的世界里，又会有什么样的不可思议在等待着她呢？",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300902/300902_sufubi.model3.json",
+            "upstreamDir": "live2d/roles/300902_sufubi",
+            "entryFile": "300902_sufubi.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300902_sufubi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300902/room/300902_sufubi_room.skel",
+                "localAtlas": "models/spine-chibi/300902/room/300902_sufubi.atlas",
+                "skelFile": "300902_sufubi_room.skel",
+                "atlasFile": "300902_sufubi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300902/fight/300902_sufubi_fight.skel",
+                "localAtlas": "models/spine-chibi/300902/fight/300902_sufubi.atlas",
+                "skelFile": "300902_sufubi_fight.skel",
+                "atlasFile": "300902_sufubi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sotheby-World-on-the-Other-Side-300902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sotheby-World-on-the-Other-Side-300902.zip",
+            "bytes": 2865150,
+            "sha256": "95fda721a7a42c79630672a4ac8f970948e794b4651b1492e65128ba37b624bb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sotheby-World-on-the-Other-Side-300902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sotheby-World-on-the-Other-Side-300902.zip",
+            "bytes": 2213660,
+            "sha256": "7db5c2e0b7116de96f2e1d740693060a0bab21319e6b852cb396c59370ee4b70"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sotheby-World-on-the-Other-Side.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sotheby-World-on-the-Other-Side.zip",
+            "bytes": 1103996,
+            "sha256": "1102919a4b5914cb968d41e41e7bd5980a3b759f1ab6ebed23c044ce3af0b661"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sotheby-World-on-the-Other-Side.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sotheby-World-on-the-Other-Side.zip",
+            "bytes": 1088708,
+            "sha256": "cdc9db6665fe4260eb4fdec67afb30d1b60c50b6f00b5e454addac6a337aab3c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300903",
+        "skinSlug": "Suspiriorum",
+        "skinNameEn": "Suspiriorum",
+        "skinNameZh": "帷幔深处",
+        "skinDescription": "一位完美的女主角，母亲最好的女儿。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300903/300903_sufubi.model3.json",
+            "upstreamDir": "live2d/roles/300903_sufubi",
+            "entryFile": "300903_sufubi.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 9
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300903_sfb",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300903/room/300903_sfb_room.skel",
+                "localAtlas": "models/spine-chibi/300903/room/300903_sfb.atlas",
+                "skelFile": "300903_sfb_room.skel",
+                "atlasFile": "300903_sfb.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300903/fight/300903_sfb_fight.skel",
+                "localAtlas": "models/spine-chibi/300903/fight/300903_sfb.atlas",
+                "skelFile": "300903_sfb_fight.skel",
+                "atlasFile": "300903_sfb.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sotheby-Suspiriorum-300903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sotheby-Suspiriorum-300903.zip",
+            "bytes": 3903460,
+            "sha256": "b696b9996944c82aea71e4cc4434273131596e2e74e4654cc500a6ea9a7ca17b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sotheby-Suspiriorum-300903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sotheby-Suspiriorum-300903.zip",
+            "bytes": 2833243,
+            "sha256": "3e6ecc10a08c7c1d0db402cfa564b64f2cc3b3a82431b38ca05242573be9e8dc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sotheby-Suspiriorum.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sotheby-Suspiriorum.zip",
+            "bytes": 896121,
+            "sha256": "e53469cf297f677c371b6a9b77db5c0f968def36bec2e9b7d9a371bab43fd97b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sotheby-Suspiriorum.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sotheby-Suspiriorum.zip",
+            "bytes": 1385900,
+            "sha256": "e92caf3384e545ea8492ed6a5de54c8aa5d96fbaa46ab8ff4cb5f826c942bdef"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300904",
+        "skinSlug": "The-Red-Thread-of-Fate",
+        "skinNameEn": "The Red Thread of Fate",
+        "skinNameZh": "红线缘",
+        "skinDescription": "千千结，连理枝，他年相逢应相识。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300904.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/300904/v2a5_300904_sfb.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_300904_sfb",
+            "entryFile": "v2a5_300904_sfb.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 12,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_300904_sfb",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300904/room/300904_sfb_room.skel",
+                "localAtlas": "models/spine-chibi/300904/room/300904_sfb.atlas",
+                "skelFile": "300904_sfb_room.skel",
+                "atlasFile": "300904_sfb.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300904/fight/300904_sfb_fight.skel",
+                "localAtlas": "models/spine-chibi/300904/fight/300904_sfb.atlas",
+                "skelFile": "300904_sfb_fight.skel",
+                "atlasFile": "300904_sfb.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Sotheby-The-Red-Thread-of-Fate-300904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Sotheby-The-Red-Thread-of-Fate-300904.zip",
+            "bytes": 5622859,
+            "sha256": "22ef23f74664ba1cd7c0c48ce2255df47ff1f5e4d8f0ddabb671acbe9e7ddffc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sotheby-The-Red-Thread-of-Fate-300904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sotheby-The-Red-Thread-of-Fate-300904.zip",
+            "bytes": 2496589,
+            "sha256": "ce16a615ca972e20dee684bd0c5d38da8a8aeff920f470a96c0f1c6ac7c8d88d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sotheby-The-Red-Thread-of-Fate.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sotheby-The-Red-Thread-of-Fate.zip",
+            "bytes": 1445094,
+            "sha256": "b908c14f6c64a0ea4fab5527e0c4aa7f9d072d191baca5aa5688d6b5a222d0ab"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sotheby-The-Red-Thread-of-Fate.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sotheby-The-Red-Thread-of-Fate.zip",
+            "bytes": 1627588,
+            "sha256": "86a1a86b677066b8a5a164774bdf4abc01d5782f85ad14c1eae72fb31de12429"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

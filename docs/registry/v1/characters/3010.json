@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3010",
+    "slug": "X",
+    "nameEn": "X",
+    "nameZh": "X",
+    "birthday": "5/30",
+    "thumb": "assets/thumbs/char-3010.webp",
+    "skins": [
+      {
+        "skinId": "301001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "最值得怀疑的，其实并非他身上的那些“小玩意”。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/301001/301001_x.model3.json",
+            "upstreamDir": "live2d/roles/301001_x",
+            "entryFile": "301001_x.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 10,
+              "Talk": 2
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301001/standing/301001_x_p.skel",
+            "localAtlas": "models/spine-standing/301001/standing/301001_x_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301001_x_p",
+            "skelFile": "301001_x_p.skel",
+            "atlasFile": "301001_x_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301001_x",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301001/room/301001_x_room.skel",
+                "localAtlas": "models/spine-chibi/301001/room/301001_x.atlas",
+                "skelFile": "301001_x_room.skel",
+                "atlasFile": "301001_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301001/fight/301001_x_fight.skel",
+                "localAtlas": "models/spine-chibi/301001/fight/301001_x.atlas",
+                "skelFile": "301001_x_fight.skel",
+                "atlasFile": "301001_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-X-Default-301001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-X-Default-301001.zip",
+            "bytes": 5294094,
+            "sha256": "df4743157f85c64967e9385b515be6f5c3ee322167ed3b9a667ed4d4506a0562"
+          },
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-X-Default-301001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-X-Default-301001.zip",
+            "bytes": 2304986,
+            "sha256": "00c9bf7e9db90e5be83ab97c7f6dd8259f7bdf31bacd44acb3f07d2717350848"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-X-Default-301001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-X-Default-301001.zip",
+            "bytes": 985969,
+            "sha256": "4ebb965c2a47f0b833a787aa5ceeaedef26b2474f5a6765a68641f4e1dd8bfdf"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-X-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-X-Default.zip",
+            "bytes": 980864,
+            "sha256": "6ec6e563a35e9708a749af32ac7ae507d6c6437dd5ac131e2b0a5dccdf9bb0f7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-X-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-X-Default.zip",
+            "bytes": 945666,
+            "sha256": "27aecac263b3f6de26cd560324cf8b16ac3ca28662b0153b49f8c6361939ddaa"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301002",
+        "skinSlug": "Genius-of-Useless-Inventions",
+        "skinNameEn": "Genius of Useless Inventions",
+        "skinNameZh": "“无用”的天才",
+        "skinDescription": "它们是最常见之物，至少本该如此。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/301002/301002_x.model3.json",
+            "upstreamDir": "live2d/roles/301002_x",
+            "entryFile": "301002_x.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301002_x",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301002/room/301002_x_room.skel",
+                "localAtlas": "models/spine-chibi/301002/room/301002_x.atlas",
+                "skelFile": "301002_x_room.skel",
+                "atlasFile": "301002_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301002/fight/301002_x_fight.skel",
+                "localAtlas": "models/spine-chibi/301002/fight/301002_x.atlas",
+                "skelFile": "301002_x_fight.skel",
+                "atlasFile": "301002_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-X-Genius-of-Useless-Inventions-301002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-X-Genius-of-Useless-Inventions-301002.zip",
+            "bytes": 6902640,
+            "sha256": "d696e99ecb00f10eac74fabee2246a02c79775e805b62e9317ab0a27dd8c0d98"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-X-Genius-of-Useless-Inventions-301002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-X-Genius-of-Useless-Inventions-301002.zip",
+            "bytes": 1074372,
+            "sha256": "e7e2e64e6afee30c451b585e30c0ea6d34ce55fcaa4aa87b4cc9bbeca2068bd9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-X-Genius-of-Useless-Inventions.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-X-Genius-of-Useless-Inventions.zip",
+            "bytes": 1005343,
+            "sha256": "1e6fcf8b4279fcfa95f9f980824587694b62efb4d94d24d0a93cbc0698f72525"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-X-Genius-of-Useless-Inventions.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-X-Genius-of-Useless-Inventions.zip",
+            "bytes": 1031031,
+            "sha256": "88b921c62206d1ac9a134cbe0680a10920cd4c5f6f8636d5ccb16f442fb450bd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301003",
+        "skinSlug": "Silent-Breath",
+        "skinNameEn": "Silent Breath",
+        "skinNameZh": "沉默的呼吸",
+        "skinDescription": "现在，你终于知道为什么电话一直打不通了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/301003/301003_x.model3.json",
+            "upstreamDir": "live2d/roles/301003_x",
+            "entryFile": "301003_x.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301003_x",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301003/room/301003_x_room.skel",
+                "localAtlas": "models/spine-chibi/301003/room/301003_x.atlas",
+                "skelFile": "301003_x_room.skel",
+                "atlasFile": "301003_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301003/fight/301003_x_fight.skel",
+                "localAtlas": "models/spine-chibi/301003/fight/301003_x.atlas",
+                "skelFile": "301003_x_fight.skel",
+                "atlasFile": "301003_x.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-X-Silent-Breath-301003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-X-Silent-Breath-301003.zip",
+            "bytes": 9909112,
+            "sha256": "a066e00b06902f1d73b63cd2e259b356027e2f3403f87317ad075d0d46d51aab"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-X-Silent-Breath-301003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-X-Silent-Breath-301003.zip",
+            "bytes": 1452539,
+            "sha256": "99c080244fd50303ceb5c4fc46a584c73d2b2e0d4c6d9fe83bfde0d745382227"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-X-Silent-Breath.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-X-Silent-Breath.zip",
+            "bytes": 890035,
+            "sha256": "dc3fff16d0e305896b6cc239c0ce895baa18efedf432c35c2f24b588055398af"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-X-Silent-Breath.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-X-Silent-Breath.zip",
+            "bytes": 1061258,
+            "sha256": "e5b932cddfdbd8703f93a4be6dcbe88ee2a9183ee9d5048df26255efe5d353af"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

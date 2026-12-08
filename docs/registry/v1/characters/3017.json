@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3017",
+    "slug": "Charlie",
+    "nameEn": "Charlie",
+    "nameZh": "夏利",
+    "birthday": "4/23",
+    "thumb": "assets/thumbs/char-3017.webp",
+    "skins": [
+      {
+        "skinId": "301701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "华服掩盖的，不只有怯懦。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301701.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301701/standing/301701_xiali_p.skel",
+            "localAtlas": "models/spine-standing/301701/standing/301701_xiali_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301701_xiali_p",
+            "skelFile": "301701_xiali_p.skel",
+            "atlasFile": "301701_xiali_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301701_xiali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301701/room/301701_xiali_room.skel",
+                "localAtlas": "models/spine-chibi/301701/room/301701_xiali.atlas",
+                "skelFile": "301701_xiali_room.skel",
+                "atlasFile": "301701_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301701/fight/301701_xiali_fight.skel",
+                "localAtlas": "models/spine-chibi/301701/fight/301701_xiali.atlas",
+                "skelFile": "301701_xiali_fight.skel",
+                "atlasFile": "301701_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Charlie-Default-301701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Charlie-Default-301701.zip",
+            "bytes": 1994572,
+            "sha256": "65b8a7d68e59249c0dc005198f09df42407f1298a953dd3d4251151020ad368a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charlie-Default-301701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charlie-Default-301701.zip",
+            "bytes": 809193,
+            "sha256": "702ec7ccf4df9a31bff7dd103d126606451b6275a9ddf79a9d47e50a5ae54e0e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charlie-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charlie-Default.zip",
+            "bytes": 1534438,
+            "sha256": "2040f3e299aebac8bed59bea4ce269fb8bee3987dda290d2a235524f0b2e54f4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charlie-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charlie-Default.zip",
+            "bytes": 1499681,
+            "sha256": "73afa02c3c73f8d93d0d6e76d1d9187d843a85f751061ff12225fb6e4a856f9b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301702",
+        "skinSlug": "The-Tyrant-in-Illusion",
+        "skinNameEn": "The Tyrant in Illusion",
+        "skinNameZh": "幻影中的国王",
+        "skinDescription": "她站上了舞台——属于她的王国。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301702.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301702/standing/301702_xiali_p.skel",
+            "localAtlas": "models/spine-standing/301702/standing/301702_xiali_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301702_xiali_p",
+            "skelFile": "301702_xiali_p.skel",
+            "atlasFile": "301702_xiali_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301702_xiali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301702/room/301702_xiali_room.skel",
+                "localAtlas": "models/spine-chibi/301702/room/301702_xiali.atlas",
+                "skelFile": "301702_xiali_room.skel",
+                "atlasFile": "301702_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301702/fight/301702_xiali_fight.skel",
+                "localAtlas": "models/spine-chibi/301702/fight/301702_xiali.atlas",
+                "skelFile": "301702_xiali_fight.skel",
+                "atlasFile": "301702_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Charlie-The-Tyrant-in-Illusion-301702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Charlie-The-Tyrant-in-Illusion-301702.zip",
+            "bytes": 2743900,
+            "sha256": "96f183ea18765ef088e02d64a945098218ddcea9b21c9154b676677bdc4707fc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charlie-The-Tyrant-in-Illusion-301702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charlie-The-Tyrant-in-Illusion-301702.zip",
+            "bytes": 957078,
+            "sha256": "13a97ce947c39998876f982d6756ba7b2d4a76f157414ae68f2f0335ad39802a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charlie-The-Tyrant-in-Illusion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charlie-The-Tyrant-in-Illusion.zip",
+            "bytes": 1584516,
+            "sha256": "8f7c16fd3ed7174b3c777f1784bbac833873421ffb1ea2991366d612b0d20dab"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301703",
+        "skinSlug": "Through-Mirrors-and-Curtains",
+        "skinNameEn": "Through Mirrors and Curtains",
+        "skinNameZh": "镜中幕间",
+        "skinDescription": "一人两面，如镜如影。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301703.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301703/standing/301703_xiali_p.skel",
+            "localAtlas": "models/spine-standing/301703/standing/301703_xiali_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301703_xiali_p",
+            "skelFile": "301703_xiali_p.skel",
+            "atlasFile": "301703_xiali_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301703_xiali",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301703/room/301703_xiali_room.skel",
+                "localAtlas": "models/spine-chibi/301703/room/301703_xiali.atlas",
+                "skelFile": "301703_xiali_room.skel",
+                "atlasFile": "301703_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301703/fight/301703_xiali_fight.skel",
+                "localAtlas": "models/spine-chibi/301703/fight/301703_xiali.atlas",
+                "skelFile": "301703_xiali_fight.skel",
+                "atlasFile": "301703_xiali.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Charlie-Through-Mirrors-and-Curtains-301703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Charlie-Through-Mirrors-and-Curtains-301703.zip",
+            "bytes": 2517166,
+            "sha256": "08c13c297d54f44765653d94a0b0449248de7f8c36ca6e02a18068de00641c57"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Charlie-Through-Mirrors-and-Curtains-301703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charlie-Through-Mirrors-and-Curtains-301703.zip",
+            "bytes": 968872,
+            "sha256": "1c62947f53de63663a8a08f9f630f9f64114e6f0c92e50b6030780af18d3b7c5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Charlie-Through-Mirrors-and-Curtains.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Charlie-Through-Mirrors-and-Curtains.zip",
+            "bytes": 1597239,
+            "sha256": "4320e618a431b6cf9d784534c4cfd90825ea030f23a1dd4a8c8ed9345c841168"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

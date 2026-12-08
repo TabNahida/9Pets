@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3100",
+    "slug": "Anjo-Nala",
+    "nameEn": "Anjo Nala",
+    "nameZh": "天使娜娜",
+    "birthday": "4/5",
+    "thumb": "assets/thumbs/char-3100.webp",
+    "skins": [
+      {
+        "skinId": "310001",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "此为恩典的颂歌，为你的，为她的。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310001.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310001/v2a2_310001_anjonala.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310001_anjonala",
+            "entryFile": "v2a2_310001_anjonala.model3.json",
+            "texturesKept": 22,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 18,
+              "Mood": 12,
+              "Talk": 2
+            },
+            "motionsTotal": 37,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310001_tsnn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310001/room/310001_tsnn_room.skel",
+                "localAtlas": "models/spine-chibi/310001/room/310001_tsnn.atlas",
+                "skelFile": "310001_tsnn_room.skel",
+                "atlasFile": "310001_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310001/fight/310001_tsnn_fight.skel",
+                "localAtlas": "models/spine-chibi/310001/fight/310001_tsnn.atlas",
+                "skelFile": "310001_tsnn_fight.skel",
+                "atlasFile": "310001_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Anjo-Nala-Default-310001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Anjo-Nala-Default-310001.zip",
+            "bytes": 6404865,
+            "sha256": "b1bcda6d8f625d16abf423485dfd99543e2e8e6f1cf0ddc8d7e365f3253a0266"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Anjo-Nala-Default-310001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Anjo-Nala-Default-310001.zip",
+            "bytes": 1595721,
+            "sha256": "c91b1d121a3ab9fa1a99488f027bc67a13ce4394fdc734ae3621472f0494fa1a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Anjo-Nala-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Anjo-Nala-Default.zip",
+            "bytes": 1070667,
+            "sha256": "0af4f279d3cd90ac55193d6e5f4d0424ac9e28317fa0cfa2556edbcba453c36a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Anjo-Nala-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Anjo-Nala-Default.zip",
+            "bytes": 1119127,
+            "sha256": "ec69c46a58d6e1a5b7f8ae0a24846b62c3aa1fb6668a7d3ae5afca1d1bc06ab0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=37",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310002",
+        "skinSlug": "Carefree-Days",
+        "skinNameEn": "Carefree Days",
+        "skinNameZh": "无忧年代",
+        "skinDescription": "惬意、慵懒、幸福。曾经的，过去的，不再复来的美好瞬间。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310002.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310002/v2a2_310002_anjonala.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310002_anjonala",
+            "entryFile": "v2a2_310002_anjonala.model3.json",
+            "texturesKept": 27,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 19,
+              "Mood": 12,
+              "Talk": 2
+            },
+            "motionsTotal": 38,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310002_tsnn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310002/room/310002_tsnn_room.skel",
+                "localAtlas": "models/spine-chibi/310002/room/310002_tsnn.atlas",
+                "skelFile": "310002_tsnn_room.skel",
+                "atlasFile": "310002_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310002/fight/310002_tsnn_fight.skel",
+                "localAtlas": "models/spine-chibi/310002/fight/310002_tsnn.atlas",
+                "skelFile": "310002_tsnn_fight.skel",
+                "atlasFile": "310002_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Anjo-Nala-Carefree-Days-310002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Anjo-Nala-Carefree-Days-310002.zip",
+            "bytes": 7188263,
+            "sha256": "8602b0a7a62a0e17a6659d24d9094d643e7a0391d588b7c93c76b9abef40cf92"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Anjo-Nala-Carefree-Days-310002.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Anjo-Nala-Carefree-Days-310002.zip",
+            "bytes": 1704380,
+            "sha256": "ac32b1bc73c3668086f909366767431804496c2695fbb32dbd370a6b5f036c8d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Anjo-Nala-Carefree-Days.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Anjo-Nala-Carefree-Days.zip",
+            "bytes": 1224203,
+            "sha256": "9033d70003b1fff6c069c3d8d1aef14652d245a2abd83cdaaf89b625cde8b437"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Anjo-Nala-Carefree-Days.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Anjo-Nala-Carefree-Days.zip",
+            "bytes": 1083276,
+            "sha256": "242cca2f6eca8ae0329e792f2d012a31eaea3bf6f4d09c8c55a8492c03d3d9c6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=38",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310003",
+        "skinSlug": "Forbidden-Fruit",
+        "skinNameEn": "Forbidden Fruit",
+        "skinNameZh": "恶之果",
+        "skinDescription": "他们将要审判一枚果实，因着他们自己的罪。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310003.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310003/v3a2_310003_tsnn.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_310003_tsnn",
+            "entryFile": "v3a2_310003_tsnn.model3.json",
+            "texturesKept": 96,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 14,
+              "Mood": 12,
+              "Talk": 8
+            },
+            "motionsTotal": 38,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_310003_tsnn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310003/room/310003_tsnn_room.skel",
+                "localAtlas": "models/spine-chibi/310003/room/310003_tsnn.atlas",
+                "skelFile": "310003_tsnn_room.skel",
+                "atlasFile": "310003_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310003/fight/310003_tsnn_fight.skel",
+                "localAtlas": "models/spine-chibi/310003/fight/310003_tsnn.atlas",
+                "skelFile": "310003_tsnn_fight.skel",
+                "atlasFile": "310003_tsnn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Anjo-Nala-Forbidden-Fruit-310003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Anjo-Nala-Forbidden-Fruit-310003.zip",
+            "bytes": 11619987,
+            "sha256": "7a348c3ad5e0c72bcda3d4e34d4365eb48c8c66a303115142258a3a9d615954d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Anjo-Nala-Forbidden-Fruit-310003.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Anjo-Nala-Forbidden-Fruit-310003.zip",
+            "bytes": 2007621,
+            "sha256": "0eaf16a4e6223f0d280f2139b820328ec891e4efda37a5f6b9c5f51a45082409"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Anjo-Nala-Forbidden-Fruit.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Anjo-Nala-Forbidden-Fruit.zip",
+            "bytes": 1168979,
+            "sha256": "13dca7389e44c6ce07d42455ed863141bbd030e9511f1ac266cb867cbbb609ce"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Anjo-Nala-Forbidden-Fruit.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Anjo-Nala-Forbidden-Fruit.zip",
+            "bytes": 1309648,
+            "sha256": "4d3ed1f67d6a77348979df9f3cc8630b63b9bf2c4beca927935cb184261b0799"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=38",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

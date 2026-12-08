@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3062",
+    "slug": "Melania",
+    "nameEn": "Melania",
+    "nameZh": "梅兰妮",
+    "birthday": "3/20",
+    "thumb": "assets/thumbs/char-3062.webp",
+    "skins": [
+      {
+        "skinId": "306201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "万全准备、多重方案、演算预设，除此之外，还有……",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306201/306201_meilanni.model3.json",
+            "upstreamDir": "live2d/roles/306201_meilanni",
+            "entryFile": "306201_meilanni.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306201_meilanni",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306201/room/306201_meilanni_room.skel",
+                "localAtlas": "models/spine-chibi/306201/room/306201_meilanni.atlas",
+                "skelFile": "306201_meilanni_room.skel",
+                "atlasFile": "306201_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306201/fight/306201_meilanni_fight.skel",
+                "localAtlas": "models/spine-chibi/306201/fight/306201_meilanni.atlas",
+                "skelFile": "306201_meilanni_fight.skel",
+                "atlasFile": "306201_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Melania-Default-306201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Melania-Default-306201.zip",
+            "bytes": 5581407,
+            "sha256": "b56cfe13bf19cae6bc4089b2b4c4096c5053e34fc9d956db86939a4d04e5f0c7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Melania-Default-306201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Melania-Default-306201.zip",
+            "bytes": 1833029,
+            "sha256": "653c309fa8ab856119eba8ee3a0bf118b1751a9c5f66583fff5dacf12f439057"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Melania-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Melania-Default.zip",
+            "bytes": 947285,
+            "sha256": "1e5e25f715a5aeb05a42c20c19090d67f23d07170b645f7e1acfad7b7a221fee"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Melania-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Melania-Default.zip",
+            "bytes": 799247,
+            "sha256": "92b209979377367301000f1329112fb9edf9db8e1c4f33cdee68a6d63b280e31"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306202",
+        "skinSlug": "The-Ramirez-Style",
+        "skinNameEn": "The Ramirez Style",
+        "skinNameZh": "拉米雷斯风格",
+        "skinDescription": "“超越所有小偷的想象力。”",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306202/306202_meilanni.model3.json",
+            "upstreamDir": "live2d/roles/306202_meilanni",
+            "entryFile": "306202_meilanni.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306202_meilanni",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306202/room/306202_meilanni_room.skel",
+                "localAtlas": "models/spine-chibi/306202/room/306202_meilanni.atlas",
+                "skelFile": "306202_meilanni_room.skel",
+                "atlasFile": "306202_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306202/fight/306202_meilanni_fight.skel",
+                "localAtlas": "models/spine-chibi/306202/fight/306202_meilanni.atlas",
+                "skelFile": "306202_meilanni_fight.skel",
+                "atlasFile": "306202_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Melania-The-Ramirez-Style-306202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Melania-The-Ramirez-Style-306202.zip",
+            "bytes": 4263102,
+            "sha256": "332e520525eef0d4f6d58a5fd3412b6aa143996edbd143759689cfc9b6005bec"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Melania-The-Ramirez-Style-306202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Melania-The-Ramirez-Style-306202.zip",
+            "bytes": 1813150,
+            "sha256": "326f33e35bfdc179884d8deea83341216e6eb80d69c8fde8e6a589ef82647b37"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Melania-The-Ramirez-Style.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Melania-The-Ramirez-Style.zip",
+            "bytes": 1049216,
+            "sha256": "89e29cb976c9627fac43d7ac5e760a38aba8a063038e49e596cb3a8673b5f634"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Melania-The-Ramirez-Style.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Melania-The-Ramirez-Style.zip",
+            "bytes": 889233,
+            "sha256": "05b0985de93836e1f373c9e0468dac53955ea70827d7ee5e175487e0ac0890e0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306203",
+        "skinSlug": "A-Peaceful-Night",
+        "skinNameEn": "A Peaceful Night",
+        "skinNameZh": "夜晚如此祥和",
+        "skinDescription": "爱人啊，那只是一点小小的花招儿。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306203/v1a7_306203_meilanni.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_306203_meilanni",
+            "entryFile": "v1a7_306203_meilanni.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_306203_meilanni",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306203/room/306203_meilanni_room.skel",
+                "localAtlas": "models/spine-chibi/306203/room/306203_meilanni.atlas",
+                "skelFile": "306203_meilanni_room.skel",
+                "atlasFile": "306203_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306203/fight/306203_meilanni_fight.skel",
+                "localAtlas": "models/spine-chibi/306203/fight/306203_meilanni.atlas",
+                "skelFile": "306203_meilanni_fight.skel",
+                "atlasFile": "306203_meilanni.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Melania-A-Peaceful-Night-306203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Melania-A-Peaceful-Night-306203.zip",
+            "bytes": 5143387,
+            "sha256": "98d847a7a161a9a95935adc2d189fbcfa2507d4a2a9ef4f1ce85650758a069a9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Melania-A-Peaceful-Night-306203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Melania-A-Peaceful-Night-306203.zip",
+            "bytes": 2292715,
+            "sha256": "383362d6c532718d9c3576e5d6d4041106c89b559d3c57fed7c890c2b87a49cc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Melania-A-Peaceful-Night.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Melania-A-Peaceful-Night.zip",
+            "bytes": 1400626,
+            "sha256": "485f0a871bd86962f75b4e980252fe9823445d3ba49b03be7bfff20ade92b0d7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Melania-A-Peaceful-Night.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Melania-A-Peaceful-Night.zip",
+            "bytes": 1431648,
+            "sha256": "824bcc98796490b1d50622ff441284d10c061000394e90f6549c72949b5bbe4b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306204",
+        "skinSlug": "Red-and-White",
+        "skinNameEn": "Red and White",
+        "skinNameZh": "红与白",
+        "skinDescription": "玫瑰的诡计，百合的把戏，一点无伤大雅的玩笑。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306204.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306204/v2a6_306204_meilanni.model3.json",
+            "upstreamDir": "live2d/roles/v2a6_306204_meilanni",
+            "entryFile": "v2a6_306204_meilanni.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 7
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_306204_mln",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306204/room/306204_mln_room.skel",
+                "localAtlas": "models/spine-chibi/306204/room/306204_mln.atlas",
+                "skelFile": "306204_mln_room.skel",
+                "atlasFile": "306204_mln.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306204/fight/306204_mln_fight.skel",
+                "localAtlas": "models/spine-chibi/306204/fight/306204_mln.atlas",
+                "skelFile": "306204_mln_fight.skel",
+                "atlasFile": "306204_mln.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Melania-Red-and-White-306204.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Melania-Red-and-White-306204.zip",
+            "bytes": 4500739,
+            "sha256": "4a415535ca80cf6918caf1b22719a8aaf0e70f2826004410dc96d2021e7a3eff"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Melania-Red-and-White-306204.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Melania-Red-and-White-306204.zip",
+            "bytes": 2183111,
+            "sha256": "91f85ff0de6845ddc5d70c7b0953dc4afe5cb460bd02ff0554ea599a06035e34"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Melania-Red-and-White.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Melania-Red-and-White.zip",
+            "bytes": 1265064,
+            "sha256": "88f725c12e2701226f9f78e6349d9391fb3bbc9d14089429a92ab5f40be5936d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Melania-Red-and-White.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Melania-Red-and-White.zip",
+            "bytes": 936965,
+            "sha256": "b8f140998300686f831223144017349cbfc4850554ac5770c03816af026555fe"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

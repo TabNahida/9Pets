@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3094",
+    "slug": "Joe",
+    "nameEn": "Joe",
+    "nameZh": "J",
+    "birthday": "4/18",
+    "thumb": "assets/thumbs/char-3094.webp",
+    "skins": [
+      {
+        "skinId": "309401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "海特街交通拥堵的罪魁祸首——他真是有成串儿的好伙计、老朋友。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309401/v2a0_309401_j.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_309401_j",
+            "entryFile": "v2a0_309401_j.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_309401_j",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309401/room/309401_j_room.skel",
+                "localAtlas": "models/spine-chibi/309401/room/309401_j.atlas",
+                "skelFile": "309401_j_room.skel",
+                "atlasFile": "309401_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309401/fight/309401_j_fight.skel",
+                "localAtlas": "models/spine-chibi/309401/fight/309401_j.atlas",
+                "skelFile": "309401_j_fight.skel",
+                "atlasFile": "309401_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Joe-Default-309401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Joe-Default-309401.zip",
+            "bytes": 4634361,
+            "sha256": "c834302d252079776ff46ac9ffab504274fb783d957c437d6b74720bf640e0b0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Joe-Default-309401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-Default-309401.zip",
+            "bytes": 2107792,
+            "sha256": "ce7bfd130e7b2c8b1f6ff74a9e70a69bc2d00e7a5a9948e8a02895a5ea09cca5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309402",
+        "skinSlug": "Top-Speed-Rider",
+        "skinNameEn": "Top Speed Rider",
+        "skinNameZh": "极速前线",
+        "skinDescription": "别设徒劳的阻碍，摩托可没有倒车功能！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309402/v2a0_309402_j.model3.json",
+            "upstreamDir": "live2d/roles/v2a0_309402_j",
+            "entryFile": "v2a0_309402_j.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a0_309402_j",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309402/room/309402_j_room.skel",
+                "localAtlas": "models/spine-chibi/309402/room/309402_j.atlas",
+                "skelFile": "309402_j_room.skel",
+                "atlasFile": "309402_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309402/fight/309402_j_fight.skel",
+                "localAtlas": "models/spine-chibi/309402/fight/309402_j.atlas",
+                "skelFile": "309402_j_fight.skel",
+                "atlasFile": "309402_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Joe-Top-Speed-Rider-309402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Joe-Top-Speed-Rider-309402.zip",
+            "bytes": 5971007,
+            "sha256": "d263551e2ce45a1c01d5667fb40ba6d154221ac6e6483f4b93cf1640265e703a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Joe-Top-Speed-Rider-309402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-Top-Speed-Rider-309402.zip",
+            "bytes": 2232577,
+            "sha256": "5e9e8959578b0544b555a38da4b9cb34dfc02f2d9051dd0f93c38829d7a5e2e4"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309403",
+        "skinSlug": "The-Lone-Wolf-s-Howl",
+        "skinNameEn": "The Lone Wolf's Howl",
+        "skinNameZh": "野嗥",
+        "skinDescription": "旧日的夙愿已成泡影，孤独的理想仍然轰鸣。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309403/v3a0_309403_j.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_309403_j",
+            "entryFile": "v3a0_309403_j.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_309403_j",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309403/room/309403_j_room.skel",
+                "localAtlas": "models/spine-chibi/309403/room/309403_j.atlas",
+                "skelFile": "309403_j_room.skel",
+                "atlasFile": "309403_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309403/fight/309403_j_fight.skel",
+                "localAtlas": "models/spine-chibi/309403/fight/309403_j.atlas",
+                "skelFile": "309403_j_fight.skel",
+                "atlasFile": "309403_j.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Joe-The-Lone-Wolf-s-Howl-309403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Joe-The-Lone-Wolf-s-Howl-309403.zip",
+            "bytes": 7287734,
+            "sha256": "baa623b76daba2fd0851db343974cda274dbb11a1303d5af8261da2a0f2069d0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Joe-The-Lone-Wolf-s-Howl-309403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-The-Lone-Wolf-s-Howl-309403.zip",
+            "bytes": 3509261,
+            "sha256": "c7ecbc01b5ecb6a44eed98aa1d921c21f096d15084ae4d260a518a78e3ea0931"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

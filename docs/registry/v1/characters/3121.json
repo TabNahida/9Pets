@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3121",
+    "slug": "Moldir",
+    "nameEn": "Moldir",
+    "nameZh": "莫莉德尔",
+    "birthday": "9/13",
+    "thumb": "assets/thumbs/char-3121.webp",
+    "skins": [
+      {
+        "skinId": "312101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她有过疑问，但为了大多数人的选择，她保持了缄默。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312101/v2a8_312101_mlde.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_312101_mlde",
+            "entryFile": "v2a8_312101_mlde.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 10,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_312101_mlde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312101/room/312101_mlde_room.skel",
+                "localAtlas": "models/spine-chibi/312101/room/312101_mlde.atlas",
+                "skelFile": "312101_mlde_room.skel",
+                "atlasFile": "312101_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312101/fight/312101_mlde_fight.skel",
+                "localAtlas": "models/spine-chibi/312101/fight/312101_mlde.atlas",
+                "skelFile": "312101_mlde_fight.skel",
+                "atlasFile": "312101_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Moldir-Default-312101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Moldir-Default-312101.zip",
+            "bytes": 5679891,
+            "sha256": "99ea9096acd658d1dc43ca74714a4ec52792da5ef2ff43f5964b0527eaf9ae3a"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Moldir-Default-312101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Moldir-Default-312101.zip",
+            "bytes": 1519850,
+            "sha256": "6cd7bdbec4ba6b79a454e97d7dcbd636ac7fc1eb49aa5c56803739b6bd60557d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Moldir-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Moldir-Default.zip",
+            "bytes": 918130,
+            "sha256": "904dadff76f5851814244f54364cbc03b56a10f5fcbbee9be06e664314c0fcdc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Moldir-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Moldir-Default.zip",
+            "bytes": 913925,
+            "sha256": "4d67461dfde546c2849d864959f4a97a5e977a36695da9a40241a4ec74d68aef"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312102",
+        "skinSlug": "Things-Never-Forgotten",
+        "skinNameEn": "Things Never Forgotten",
+        "skinNameZh": "永不遗忘的",
+        "skinDescription": "再无回头路，此刻唯有前进。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312102/v2a8_312102_mlde.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_312102_mlde",
+            "entryFile": "v2a8_312102_mlde.model3.json",
+            "texturesKept": 24,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 16,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_312102_mlde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312102/room/312102_mlde_room.skel",
+                "localAtlas": "models/spine-chibi/312102/room/312102_mlde.atlas",
+                "skelFile": "312102_mlde_room.skel",
+                "atlasFile": "312102_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312102/fight/312102_mlde_fight.skel",
+                "localAtlas": "models/spine-chibi/312102/fight/312102_mlde.atlas",
+                "skelFile": "312102_mlde_fight.skel",
+                "atlasFile": "312102_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Moldir-Things-Never-Forgotten-312102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Moldir-Things-Never-Forgotten-312102.zip",
+            "bytes": 7303890,
+            "sha256": "8a88783bc72fb5765353d62d4d85c76f0e5c622eb835862d41b3f806cf95baa1"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Moldir-Things-Never-Forgotten-312102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Moldir-Things-Never-Forgotten-312102.zip",
+            "bytes": 1701584,
+            "sha256": "e4bb61c4b54777af2b3967214330612f9803698a430dc59b2d9b3d34d2888ec6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Moldir-Things-Never-Forgotten.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Moldir-Things-Never-Forgotten.zip",
+            "bytes": 968509,
+            "sha256": "32ea48e17cecca94692679ba0ecab227cc2b56def612f2066a5cca9ce3a06f75"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Moldir-Things-Never-Forgotten.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Moldir-Things-Never-Forgotten.zip",
+            "bytes": 999780,
+            "sha256": "dd88531634ea7ea2eea86afef2a95692fe382ef9bd68f1b70130f74003c7032f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312103",
+        "skinSlug": "Idyll-of-the-Luberon",
+        "skinNameEn": "Idyll of the Luberon",
+        "skinNameZh": "石头城挽歌",
+        "skinDescription": "眼下这片刻的宁静，或许是她长久以来的梦想。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312103/v3a3_312103_mlde.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_312103_mlde",
+            "entryFile": "v3a3_312103_mlde.model3.json",
+            "texturesKept": 24,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_312103_mlde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312103/room/312103_mlde_room.skel",
+                "localAtlas": "models/spine-chibi/312103/room/312103_mlde.atlas",
+                "skelFile": "312103_mlde_room.skel",
+                "atlasFile": "312103_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312103/fight/312103_mlde_fight.skel",
+                "localAtlas": "models/spine-chibi/312103/fight/312103_mlde.atlas",
+                "skelFile": "312103_mlde_fight.skel",
+                "atlasFile": "312103_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Moldir-Idyll-of-the-Luberon-312103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Moldir-Idyll-of-the-Luberon-312103.zip",
+            "bytes": 6440924,
+            "sha256": "04610252fca657c1012a2ef5e6bc3057c89d92f525e3c8c42e7a26f3b1cc3d2d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Moldir-Idyll-of-the-Luberon-312103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Moldir-Idyll-of-the-Luberon-312103.zip",
+            "bytes": 1262498,
+            "sha256": "50b2c6776800f52b44799871ecea5bad392012d5bc7be2290f57084d343c41d1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Moldir-Idyll-of-the-Luberon.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Moldir-Idyll-of-the-Luberon.zip",
+            "bytes": 1143541,
+            "sha256": "93355ae58fb668e16362d49ff961a669457b93a1823dc237db34f902e408f214"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Moldir-Idyll-of-the-Luberon.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Moldir-Idyll-of-the-Luberon.zip",
+            "bytes": 1353182,
+            "sha256": "b5ac3429e03ea6e18b198722ad2ef2161f92b4b3025fca930b438547acb1ee18"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312104",
+        "skinSlug": "Repose-Amidst-the-Roses",
+        "skinNameEn": "Repose Amidst the Roses",
+        "skinNameZh": "玫瑰午睡时",
+        "skinDescription": "将床单与芬芳一同折起，于褶皱里保留一点夏天。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312104.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312104/v3a9_312104_mlde.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_312104_mlde",
+            "entryFile": "v3a9_312104_mlde.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_312104_mlde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312104/room/312104_mlde_room.skel",
+                "localAtlas": "models/spine-chibi/312104/room/312104_mlde.atlas",
+                "skelFile": "312104_mlde_room.skel",
+                "atlasFile": "312104_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312104/fight/312104_mlde_fight.skel",
+                "localAtlas": "models/spine-chibi/312104/fight/312104_mlde.atlas",
+                "skelFile": "312104_mlde_fight.skel",
+                "atlasFile": "312104_mlde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Moldir-Repose-Amidst-the-Roses-312104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Moldir-Repose-Amidst-the-Roses-312104.zip",
+            "bytes": 9215157,
+            "sha256": "6c02c7eff114c09ff47146699080417bdee6d26cd1c2f786be89e5b122acd21f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Moldir-Repose-Amidst-the-Roses-312104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Moldir-Repose-Amidst-the-Roses-312104.zip",
+            "bytes": 2655267,
+            "sha256": "a97eeb4ab73c6673516d65a8f08311a1fe1c93d493299c37704d2de1f348d298"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

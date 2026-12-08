@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3028",
+    "slug": "APPLe",
+    "nameEn": "APPLe",
+    "nameZh": "APPLe",
+    "birthday": "1/4",
+    "thumb": "assets/thumbs/char-3028.webp",
+    "skins": [
+      {
+        "skinId": "302801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一颗苹果，一颗飘浮的苹果。一颗飘浮而充满智慧的苹果。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302801.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302801/standing/302801_apple_p.skel",
+            "localAtlas": "models/spine-standing/302801/standing/302801_apple_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302801_apple_p",
+            "skelFile": "302801_apple_p.skel",
+            "atlasFile": "302801_apple_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302801_apple",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302801/room/302801_apple_room.skel",
+                "localAtlas": "models/spine-chibi/302801/room/302801_apple.atlas",
+                "skelFile": "302801_apple_room.skel",
+                "atlasFile": "302801_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302801/fight/302801_apple_fight.skel",
+                "localAtlas": "models/spine-chibi/302801/fight/302801_apple.atlas",
+                "skelFile": "302801_apple_fight.skel",
+                "atlasFile": "302801_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-APPLe-Default-302801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-APPLe-Default-302801.zip",
+            "bytes": 343489,
+            "sha256": "8d77720749a13244d1a431b3744c792eb175b859b1fcbdfa4a054bc4d0949be3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-APPLe-Default-302801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-APPLe-Default-302801.zip",
+            "bytes": 180462,
+            "sha256": "1ccbd5120e21d8450a80842ce6b8de643515530407b229a037de386f2c57dca8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-APPLe-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-APPLe-Default.zip",
+            "bytes": 1350375,
+            "sha256": "2443ff0e12ffea4809c60ea6540e214bdc52b3e1fcee4e93e671ad941e86c421"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-APPLe-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-APPLe-Default.zip",
+            "bytes": 302348,
+            "sha256": "62e95364072095f51233a569ec6f1cf6dd82648adb6aaa0b675b84a8179f9b9c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302802",
+        "skinSlug": "Erudite-and-Juicy",
+        "skinNameEn": "Erudite and Juicy",
+        "skinNameZh": "博学而多汁",
+        "skinDescription": "他博学，睿智，富有香气——与内涵。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302802.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302802/standing/302802_apple_p.skel",
+            "localAtlas": "models/spine-standing/302802/standing/302802_apple_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302802_apple_p",
+            "skelFile": "302802_apple_p.skel",
+            "atlasFile": "302802_apple_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302802_apple",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302802/room/302802_apple_room.skel",
+                "localAtlas": "models/spine-chibi/302802/room/302802_apple.atlas",
+                "skelFile": "302802_apple_room.skel",
+                "atlasFile": "302802_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302802/fight/302802_apple_fight.skel",
+                "localAtlas": "models/spine-chibi/302802/fight/302802_apple.atlas",
+                "skelFile": "302802_apple_fight.skel",
+                "atlasFile": "302802_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-APPLe-Erudite-and-Juicy-302802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-APPLe-Erudite-and-Juicy-302802.zip",
+            "bytes": 469442,
+            "sha256": "fe38565c1e0ebe166a1651a55a930db65c45586253f0c406a07b36f7121ddf8c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-APPLe-Erudite-and-Juicy-302802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-APPLe-Erudite-and-Juicy-302802.zip",
+            "bytes": 195692,
+            "sha256": "c8c6911fde6dedafb396eca92e84b2a8c21c4b6a5a87486aa05669cd9198ffa7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-APPLe-Erudite-and-Juicy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-APPLe-Erudite-and-Juicy.zip",
+            "bytes": 331969,
+            "sha256": "839b6f674491862d71cc6245104d3ba188b7afa4d03eb8984db5d82c17323fbd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302803",
+        "skinSlug": "Echoing-to-Woodstock",
+        "skinNameEn": "Echoing to Woodstock",
+        "skinNameZh": "胡士托的回声",
+        "skinDescription": "绅士的躁动，富含维生素C的靡靡之音。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302803.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302803/standing/302803_apple_p.skel",
+            "localAtlas": "models/spine-standing/302803/standing/302803_apple_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/302803_apple_p",
+            "skelFile": "302803_apple_p.skel",
+            "atlasFile": "302803_apple_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/302803_apple",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302803/room/302803_apple_room.skel",
+                "localAtlas": "models/spine-chibi/302803/room/302803_apple.atlas",
+                "skelFile": "302803_apple_room.skel",
+                "atlasFile": "302803_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302803/fight/302803_apple_fight.skel",
+                "localAtlas": "models/spine-chibi/302803/fight/302803_apple.atlas",
+                "skelFile": "302803_apple_fight.skel",
+                "atlasFile": "302803_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-APPLe-Echoing-to-Woodstock-302803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-APPLe-Echoing-to-Woodstock-302803.zip",
+            "bytes": 449796,
+            "sha256": "8cb892e56033efb077a855e8ce98c7058cc04b0b854907934c888fa000523945"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-APPLe-Echoing-to-Woodstock-302803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-APPLe-Echoing-to-Woodstock-302803.zip",
+            "bytes": 357723,
+            "sha256": "5232f5f438ffada9fdad2dfda52aec52ebfae5f5e9e8857856b34398c31ab16f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-APPLe-Echoing-to-Woodstock.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-APPLe-Echoing-to-Woodstock.zip",
+            "bytes": 478470,
+            "sha256": "2d260e8050b56fe7064747a450294d8f22aa1a6b8af3eb70b2f17218df7601dd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302804",
+        "skinSlug": "The-Fruit-of-Wisdom",
+        "skinNameEn": "The Fruit of Wisdom",
+        "skinNameZh": "智慧尽头",
+        "skinDescription": "果实啊，你是万千问题的答案。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302804.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302804/standing/302804_apple_p.skel",
+            "localAtlas": "models/spine-standing/302804/standing/302804_apple_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/s01_302804_apple_p",
+            "skelFile": "302804_apple_p.skel",
+            "atlasFile": "302804_apple_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_302804_apple",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302804/room/302804_apple_room.skel",
+                "localAtlas": "models/spine-chibi/302804/room/302804_apple.atlas",
+                "skelFile": "302804_apple_room.skel",
+                "atlasFile": "302804_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302804/fight/302804_apple_fight.skel",
+                "localAtlas": "models/spine-chibi/302804/fight/302804_apple.atlas",
+                "skelFile": "302804_apple_fight.skel",
+                "atlasFile": "302804_apple.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-APPLe-The-Fruit-of-Wisdom-302804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-APPLe-The-Fruit-of-Wisdom-302804.zip",
+            "bytes": 679621,
+            "sha256": "1821040674360dde30bd42ec08208d8f2a8d4896ef500321954e953a0f7858b3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-APPLe-The-Fruit-of-Wisdom-302804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-APPLe-The-Fruit-of-Wisdom-302804.zip",
+            "bytes": 430172,
+            "sha256": "02436720cfe1c28d63948a9ecaec53d95b3cc7b69354c4306615b198df143912"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-APPLe-The-Fruit-of-Wisdom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-APPLe-The-Fruit-of-Wisdom.zip",
+            "bytes": 564427,
+            "sha256": "6af0aa899c2a65be68078c9beed29cffa902babff62f18f167e1e3a23204d990"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

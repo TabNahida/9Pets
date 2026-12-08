@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3039",
+    "slug": "An-an-Lee",
+    "nameEn": "An-an Lee",
+    "nameZh": "泥鯭的士",
+    "birthday": "7/27",
+    "thumb": "assets/thumbs/char-3039.webp",
+    "skins": [
+      {
+        "skinId": "303901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "本次捉鬼行动将成为她的杰作。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303901/303901_nimengdishi.model3.json",
+            "upstreamDir": "live2d/roles/303901_nimengdishi",
+            "entryFile": "303901_nimengdishi.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303901_nimengdishi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303901/room/303901_nimengdishi_room.skel",
+                "localAtlas": "models/spine-chibi/303901/room/303901_nimengdishi.atlas",
+                "skelFile": "303901_nimengdishi_room.skel",
+                "atlasFile": "303901_nimengdishi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303901/fight/303901_nimengdishi_fight.skel",
+                "localAtlas": "models/spine-chibi/303901/fight/303901_nimengdishi.atlas",
+                "skelFile": "303901_nimengdishi_fight.skel",
+                "atlasFile": "303901_nimengdishi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-An-an-Lee-Default-303901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-An-an-Lee-Default-303901.zip",
+            "bytes": 3696298,
+            "sha256": "8165d17858f75a75a9ac0a3d32dfd53878d14f25b341753d838f07ddf45b2bb5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-An-an-Lee-Default-303901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-An-an-Lee-Default-303901.zip",
+            "bytes": 987293,
+            "sha256": "0b5f9cd18efba277875398c810d448d426349885a374ec366220213cb44c5e35"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-An-an-Lee-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-An-an-Lee-Default.zip",
+            "bytes": 1241454,
+            "sha256": "62170705cb730b1b1a9e3c065433cffae1dd0477aef74ec4454f5e54cd967612"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-An-an-Lee-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-An-an-Lee-Default.zip",
+            "bytes": 1035370,
+            "sha256": "9fa1684ba985ca3ad0f7ae591dac7a3160e018d62685f1f6c6ba237c674b3c45"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303902",
+        "skinSlug": "Ghost-Predator-of-HK",
+        "skinNameEn": "Ghost Predator of HK",
+        "skinNameZh": "HK鬼见愁",
+        "skinDescription": "迷途知返，方为上上良策。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303902/303902_nimengdishi.model3.json",
+            "upstreamDir": "live2d/roles/303902_nimengdishi",
+            "entryFile": "303902_nimengdishi.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303902_nimengdishi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303902/room/303902_nimengdishi_room.skel",
+                "localAtlas": "models/spine-chibi/303902/room/303902_nimengdishi.atlas",
+                "skelFile": "303902_nimengdishi_room.skel",
+                "atlasFile": "303902_nimengdishi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303902/fight/303902_nimengdishi_fight.skel",
+                "localAtlas": "models/spine-chibi/303902/fight/303902_nimengdishi.atlas",
+                "skelFile": "303902_nimengdishi_fight.skel",
+                "atlasFile": "303902_nimengdishi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-An-an-Lee-Ghost-Predator-of-HK-303902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-An-an-Lee-Ghost-Predator-of-HK-303902.zip",
+            "bytes": 4953959,
+            "sha256": "533c8b8ed5ee5c0017b2b8165cbf7c80e2b6820aca54537d6020d51b60c61744"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-An-an-Lee-Ghost-Predator-of-HK-303902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-An-an-Lee-Ghost-Predator-of-HK-303902.zip",
+            "bytes": 1127230,
+            "sha256": "c02e939cca6058c1907989e7b54e19f259a17183d9aea5d1e8185ccf2391f389"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-An-an-Lee-Ghost-Predator-of-HK.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-An-an-Lee-Ghost-Predator-of-HK.zip",
+            "bytes": 1252056,
+            "sha256": "bf4e210b3052f60d4d19b46943c8139124b40e060bf7a53db056e3e52c501d18"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-An-an-Lee-Ghost-Predator-of-HK.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-An-an-Lee-Ghost-Predator-of-HK.zip",
+            "bytes": 1181164,
+            "sha256": "8a1a87d2e0fa74483c3dadc9d907cf329304f5916edd5e6a7771aa51184834ff"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303903",
+        "skinSlug": "Between-Clouds-and-Pine-Trees",
+        "skinNameEn": "Between Clouds and Pine Trees",
+        "skinNameZh": "松云之间",
+        "skinDescription": "无锋之剑？恰到好处。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303903/v1a6_303903_nmds.model3.json",
+            "upstreamDir": "live2d/roles/v1a6_303903_nmds",
+            "entryFile": "v1a6_303903_nmds.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 6,
+              "Talk": 11
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a6_303903_nmds",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303903/room/303903_nmds_room.skel",
+                "localAtlas": "models/spine-chibi/303903/room/303903_nmds.atlas",
+                "skelFile": "303903_nmds_room.skel",
+                "atlasFile": "303903_nmds.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303903/fight/303903_nmds_fight.skel",
+                "localAtlas": "models/spine-chibi/303903/fight/303903_nmds.atlas",
+                "skelFile": "303903_nmds_fight.skel",
+                "atlasFile": "303903_nmds.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-An-an-Lee-Between-Clouds-and-Pine-Trees-303903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-An-an-Lee-Between-Clouds-and-Pine-Trees-303903.zip",
+            "bytes": 6388674,
+            "sha256": "50c79fb0478680d00f19ef63ee884db7e3fbe0b0b10a4b902258300ab23ce3a7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-An-an-Lee-Between-Clouds-and-Pine-Trees-303903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-An-an-Lee-Between-Clouds-and-Pine-Trees-303903.zip",
+            "bytes": 1058898,
+            "sha256": "01459072efd4bb6945ced173d75dced31764f65238caabf6168af6fa04310017"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-An-an-Lee-Between-Clouds-and-Pine-Trees.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-An-an-Lee-Between-Clouds-and-Pine-Trees.zip",
+            "bytes": 1524134,
+            "sha256": "d9948de7b08367b2e0d2ea784e8c52eb07e8a57f113b203fcee56e2d808c302b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-An-an-Lee-Between-Clouds-and-Pine-Trees.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-An-an-Lee-Between-Clouds-and-Pine-Trees.zip",
+            "bytes": 916896,
+            "sha256": "cfe1e0c7cd54b678ff43d3985abf5dd83cf9394d1e4fc5a70d8f3ae97f2e6d02"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303904",
+        "skinSlug": "Symbiotic-Lee-ly",
+        "skinNameEn": "Symbiotic Lee-ly",
+        "skinNameZh": "共生花",
+        "skinDescription": "一株聚合的成果？应该说，是与之共度时光的家人！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303904.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303904/s02_303904_nmds.model3.json",
+            "upstreamDir": "live2d/roles/s02_303904_nmds",
+            "entryFile": "s02_303904_nmds.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_303904_nmds",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303904/room/303904_nmds_room.skel",
+                "localAtlas": "models/spine-chibi/303904/room/303904_nmds.atlas",
+                "skelFile": "303904_nmds_room.skel",
+                "atlasFile": "303904_nmds.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303904/fight/303904_nmds_fight.skel",
+                "localAtlas": "models/spine-chibi/303904/fight/303904_nmds.atlas",
+                "skelFile": "303904_nmds_fight.skel",
+                "atlasFile": "303904_nmds.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-An-an-Lee-Symbiotic-Lee-ly-303904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-An-an-Lee-Symbiotic-Lee-ly-303904.zip",
+            "bytes": 9106014,
+            "sha256": "e5dcfd7556a6bf53f7a758fe78951a512a58c7243ba0edd83a82059dd93c0ec0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-An-an-Lee-Symbiotic-Lee-ly-303904.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-An-an-Lee-Symbiotic-Lee-ly-303904.zip",
+            "bytes": 1082755,
+            "sha256": "694b99c0660b3979334a4ce0be65a93c9b5b333c9447cadb17b43a073c48ce6b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

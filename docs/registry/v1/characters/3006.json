@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3006",
+    "slug": "Eagle",
+    "nameEn": "Eagle",
+    "nameZh": "小春雀儿",
+    "birthday": "7/21",
+    "thumb": "assets/thumbs/char-3006.webp",
+    "skins": [
+      {
+        "skinId": "300601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她是另一种标准。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-300601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300601/standing/300601_xiaochunqueer_p.skel",
+            "localAtlas": "models/spine-standing/300601/standing/300601_xiaochunqueer_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300601_xiaochunqueer_p",
+            "skelFile": "300601_xiaochunqueer_p.skel",
+            "atlasFile": "300601_xiaochunqueer_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300601_xiaochunqueer",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300601/room/300601_xiaochunqueer_room.skel",
+                "localAtlas": "models/spine-chibi/300601/room/300601_xiaochunqueer.atlas",
+                "skelFile": "300601_xiaochunqueer_room.skel",
+                "atlasFile": "300601_xiaochunqueer.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300601/fight/300601_xiaochunqueer_fight.skel",
+                "localAtlas": "models/spine-chibi/300601/fight/300601_xiaochunqueer.atlas",
+                "skelFile": "300601_xiaochunqueer_fight.skel",
+                "atlasFile": "300601_xiaochunqueer.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Eagle-Default-300601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Eagle-Default-300601.zip",
+            "bytes": 1845992,
+            "sha256": "352294675229cee8675f57e1176a7ea44e8d005ee49fa09aa418077196ec0b47"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eagle-Default-300601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eagle-Default-300601.zip",
+            "bytes": 372595,
+            "sha256": "ec30f12173b655bba7a03f9f47d4ea8fd127f639a39f4bc7f22be349f9cb23d8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eagle-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eagle-Default.zip",
+            "bytes": 910089,
+            "sha256": "06c1bf5ce1276c49fb27bc3bf07b5c4621f093b986c96c2c19e882c7cceee7f3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eagle-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eagle-Default.zip",
+            "bytes": 1138500,
+            "sha256": "068ff3c1fb3586edddbd0099048cccc37a26f988ae634c599e5165d15c1989e8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300602",
+        "skinSlug": "The-Other-Path",
+        "skinNameEn": "The Other Path",
+        "skinNameZh": "另一条路",
+        "skinDescription": "小雀终将成为雄鹰。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300602/standing/300602_xiaochunqueer_p.skel",
+            "localAtlas": "models/spine-standing/300602/standing/300602_xiaochunqueer_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300602_xiaochunqueer_p",
+            "skelFile": "300602_xiaochunqueer_p.skel",
+            "atlasFile": "300602_xiaochunqueer_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300602_xiaochunqueer",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300602/room/300602_xiaochunqueer_room.skel",
+                "localAtlas": "models/spine-chibi/300602/room/300602_xiaochunqueer.atlas",
+                "skelFile": "300602_xiaochunqueer_room.skel",
+                "atlasFile": "300602_xiaochunqueer.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300602/fight/300602_xiaochunqueer_fight.skel",
+                "localAtlas": "models/spine-chibi/300602/fight/300602_xiaochunqueer.atlas",
+                "skelFile": "300602_xiaochunqueer_fight.skel",
+                "atlasFile": "300602_xiaochunqueer.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Eagle-The-Other-Path-300602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Eagle-The-Other-Path-300602.zip",
+            "bytes": 1827559,
+            "sha256": "885e622bc3d7d7e30429098bc98bc6e3c8bd8d37b9f771ca02c0dda71fc35fab"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eagle-The-Other-Path-300602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eagle-The-Other-Path-300602.zip",
+            "bytes": 472788,
+            "sha256": "fbc8d97599e44c6d76fff5da3e2c5e2fce70d0ee580b806b1406a57b4fa0b570"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eagle-The-Other-Path.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eagle-The-Other-Path.zip",
+            "bytes": 1218731,
+            "sha256": "6a092ad56233f1d4944c5c91721465c9d2c5075f0bb699810d2b2b6a815ffa45"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300603",
+        "skinSlug": "Redrum",
+        "skinNameEn": "Redrum",
+        "skinNameZh": "第六感",
+        "skinDescription": "只工作，不玩闹，聪明雀儿也……",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300603.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300603/standing/300603_xcqe_p.skel",
+            "localAtlas": "models/spine-standing/300603/standing/300603_xcqe_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/300603_xcqe_p",
+            "skelFile": "300603_xcqe_p.skel",
+            "atlasFile": "300603_xcqe_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/300603_xcqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300603/room/300603_xcqe_room.skel",
+                "localAtlas": "models/spine-chibi/300603/room/300603_xcqe.atlas",
+                "skelFile": "300603_xcqe_room.skel",
+                "atlasFile": "300603_xcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300603/fight/300603_xcqe_fight.skel",
+                "localAtlas": "models/spine-chibi/300603/fight/300603_xcqe.atlas",
+                "skelFile": "300603_xcqe_fight.skel",
+                "atlasFile": "300603_xcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Eagle-Redrum-300603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Eagle-Redrum-300603.zip",
+            "bytes": 2052915,
+            "sha256": "cd3d032206b1be06144a0fd4ad7a79bc3f418f09d8c0abc7b54c5823b78fcd2f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eagle-Redrum-300603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eagle-Redrum-300603.zip",
+            "bytes": 418389,
+            "sha256": "e66648b416572cb82b6b61c98ec7fd0f9b9f07e16ed5138a585eb381e86103ed"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eagle-Redrum.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eagle-Redrum.zip",
+            "bytes": 1317507,
+            "sha256": "740cf67219e533092c6880960f1042818d83ad0945e7834231b729ddb0408889"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "300604",
+        "skinSlug": "Weekend-Excursion",
+        "skinNameEn": "Weekend Excursion",
+        "skinNameZh": "周末探险小队",
+        "skinDescription": "搭棚、扎营、煎鸡蛋，童子军受到的训练当然包括它们。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-300604.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/300604/standing/300604_xcqe_p.skel",
+            "localAtlas": "models/spine-standing/300604/standing/300604_xcqe_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a9_300604_xcqe_p",
+            "skelFile": "300604_xcqe_p.skel",
+            "atlasFile": "300604_xcqe_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_300604_xcqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/300604/room/300604_xcqe_room.skel",
+                "localAtlas": "models/spine-chibi/300604/room/300604_xcqe.atlas",
+                "skelFile": "300604_xcqe_room.skel",
+                "atlasFile": "300604_xcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/300604/fight/300604_xcqe_fight.skel",
+                "localAtlas": "models/spine-chibi/300604/fight/300604_xcqe.atlas",
+                "skelFile": "300604_xcqe_fight.skel",
+                "atlasFile": "300604_xcqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Eagle-Weekend-Excursion-300604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Eagle-Weekend-Excursion-300604.zip",
+            "bytes": 1124732,
+            "sha256": "02464ec12e25253dac65546774e2222ba2532f36d08066470841691be9ae28d4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Eagle-Weekend-Excursion-300604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eagle-Weekend-Excursion-300604.zip",
+            "bytes": 429370,
+            "sha256": "f5d524bb7ef4f4c01e2815d881ca24a0de7b8583198b9731bdbd8a003212d18d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Eagle-Weekend-Excursion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Eagle-Weekend-Excursion.zip",
+            "bytes": 1356535,
+            "sha256": "69888308f17f890981fe99c174480e512c015a094fec6301aedb8590da54892b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

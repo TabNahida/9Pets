@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3086",
+    "slug": "Lucy",
+    "nameEn": "Lucy",
+    "nameZh": "露西",
+    "birthday": "12/30",
+    "thumb": "assets/thumbs/char-3086.webp",
+    "skins": [
+      {
+        "skinId": "308601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "为效率，为明日。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-308601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308601/v1a4_308601_luxi.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_308601_luxi",
+            "entryFile": "v1a4_308601_luxi.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 1,
+              "TapBody": 4,
+              "Special": 1
+            },
+            "motionsTotal": 6,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308601_luxi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308601/room/308601_luxi_room.skel",
+                "localAtlas": "models/spine-chibi/308601/room/308601_luxi.atlas",
+                "skelFile": "308601_luxi_room.skel",
+                "atlasFile": "308601_luxi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308601/fight/308601_luxi_fight.skel",
+                "localAtlas": "models/spine-chibi/308601/fight/308601_luxi.atlas",
+                "skelFile": "308601_luxi_fight.skel",
+                "atlasFile": "308601_luxi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lucy-Default-308601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lucy-Default-308601.zip",
+            "bytes": 5334087,
+            "sha256": "4d0c1eaf3d2dbb7acb74c17d2dce8059fe49ad23e77f71f8d3f09b1aa9cec211"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lucy-Default-308601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lucy-Default-308601.zip",
+            "bytes": 2195896,
+            "sha256": "8168e9d74cb73190178802871e0e1f8813c70652e6b78d0071fda77886f8cf24"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lucy-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lucy-Default.zip",
+            "bytes": 1292331,
+            "sha256": "45a51947f3562ebd29918ad3160df8ff09bf82eaeadd5dd536e4826226ab2c2d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lucy-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lucy-Default.zip",
+            "bytes": 1216944,
+            "sha256": "cc44c92de101d5c85ec1af5a48d386c5dab7b1b1b3bf1d783527e6af44d29f38"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=6",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308602",
+        "skinSlug": "A-Robot-Is-Born",
+        "skinNameEn": "A Robot Is Born",
+        "skinNameZh": "一个机器人的诞生",
+        "skinDescription": "这是一条没有终点的道路。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308602/v1a9_308602_luxi.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_308602_luxi",
+            "entryFile": "v1a9_308602_luxi.model3.json",
+            "texturesKept": 47,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 16,
+              "Special": 24,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 54,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_308602_luxi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308602/room/308602_luxi_room.skel",
+                "localAtlas": "models/spine-chibi/308602/room/308602_luxi.atlas",
+                "skelFile": "308602_luxi_room.skel",
+                "atlasFile": "308602_luxi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308602/fight/308602_luxi_fight.skel",
+                "localAtlas": "models/spine-chibi/308602/fight/308602_luxi.atlas",
+                "skelFile": "308602_luxi_fight.skel",
+                "atlasFile": "308602_luxi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lucy-A-Robot-Is-Born-308602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lucy-A-Robot-Is-Born-308602.zip",
+            "bytes": 8270461,
+            "sha256": "ac06ba7e00191cc11416140ecbba82842194b18045cb277ae018975dad9d2721"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lucy-A-Robot-Is-Born-308602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lucy-A-Robot-Is-Born-308602.zip",
+            "bytes": 2093210,
+            "sha256": "c26c3baefde8904c47c2df455b5580d1bc92315fc47423e8c625a13454c34155"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lucy-A-Robot-Is-Born.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lucy-A-Robot-Is-Born.zip",
+            "bytes": 751360,
+            "sha256": "51445448c6e00e29c9d15f4d721729bfe0a385d84448d0c8209b302022d7b390"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lucy-A-Robot-Is-Born.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lucy-A-Robot-Is-Born.zip",
+            "bytes": 877211,
+            "sha256": "2c06bb8cd8f19035404a2302444f936e19b97cb4490df811caff3b5497bb0a69"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=54",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "308603",
+        "skinSlug": "The-Queen-s-Game",
+        "skinNameEn": "The Queen's Game",
+        "skinNameZh": "生如行棋",
+        "skinDescription": "我愿为先驱。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-308603.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/308603/v2a8_308603_lx.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_308603_lx",
+            "entryFile": "v2a8_308603_lx.model3.json",
+            "texturesKept": 57,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 16,
+              "Special": 25,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 56,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_308603_lx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/308603/room/308603_lx_room.skel",
+                "localAtlas": "models/spine-chibi/308603/room/308603_lx.atlas",
+                "skelFile": "308603_lx_room.skel",
+                "atlasFile": "308603_lx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/308603/fight/308603_lx_fight.skel",
+                "localAtlas": "models/spine-chibi/308603/fight/308603_lx.atlas",
+                "skelFile": "308603_lx_fight.skel",
+                "atlasFile": "308603_lx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Lucy-The-Queen-s-Game-308603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Lucy-The-Queen-s-Game-308603.zip",
+            "bytes": 8828391,
+            "sha256": "0fd811e161638632356b92a0b6b97d29de209fe4bd0d0e8c3da5027a5205ff79"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lucy-The-Queen-s-Game-308603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lucy-The-Queen-s-Game-308603.zip",
+            "bytes": 1292729,
+            "sha256": "54d6f38a6e32b007411fb58410841882e5a23025a03d95959a3d786e2c06067b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lucy-The-Queen-s-Game.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lucy-The-Queen-s-Game.zip",
+            "bytes": 1196012,
+            "sha256": "73d345ffabced311a048f17d60ef9471e153c46d1beac5ac6405d046b1f2ac9e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lucy-The-Queen-s-Game.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lucy-The-Queen-s-Game.zip",
+            "bytes": 1015713,
+            "sha256": "562980bd9284b5192187e979d0e46f9e3f66158c8c18239ed71968ffdfd8677e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=56",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

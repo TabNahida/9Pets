@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3048",
+    "slug": "Voyager",
+    "nameEn": "Voyager",
+    "nameZh": "远旅",
+    "birthday": "11/12",
+    "thumb": "assets/thumbs/char-3048.webp",
+    "skins": [
+      {
+        "skinId": "304801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一个小姑娘。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304801/304801_yuanlv.model3.json",
+            "upstreamDir": "live2d/roles/304801_yuanlv",
+            "entryFile": "304801_yuanlv.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 35,
+              "Mood": 10,
+              "Talk": 18
+            },
+            "motionsTotal": 67,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304801_yuanlv",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304801/room/304801_yuanlv_room.skel",
+                "localAtlas": "models/spine-chibi/304801/room/304801_yuanlv.atlas",
+                "skelFile": "304801_yuanlv_room.skel",
+                "atlasFile": "304801_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304801/fight/304801_yuanlv_fight.skel",
+                "localAtlas": "models/spine-chibi/304801/fight/304801_yuanlv.atlas",
+                "skelFile": "304801_yuanlv_fight.skel",
+                "atlasFile": "304801_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Voyager-Default-304801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Voyager-Default-304801.zip",
+            "bytes": 8850807,
+            "sha256": "e163722eba37f5f3b4ee5132c6598acc667f67ba51c41ac6691c7dec9a9b7b69"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Voyager-Default-304801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-Default-304801.zip",
+            "bytes": 1289835,
+            "sha256": "149a7caf348d22caa5197ac15ee481d5fd08d305a2bcc61d5ccb19fb989df545"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Voyager-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Voyager-Default.zip",
+            "bytes": 852872,
+            "sha256": "3287fc24ba1a191a374c187fe9262b946d27cfa9d225fb5e546f7ff1a74c3c8a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Voyager-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Voyager-Default.zip",
+            "bytes": 1251447,
+            "sha256": "84035ef41ffa68c7b24aec1b3baddc87c339647de1ef7d45d9af3e5eee692545"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=67",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304802",
+        "skinSlug": "A-Wordless-Letter",
+        "skinNameEn": "A Wordless Letter",
+        "skinNameZh": "少言的信",
+        "skinDescription": "一枚会唱歌的小星星。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304802/304802_yuanlv.model3.json",
+            "upstreamDir": "live2d/roles/304802_yuanlv",
+            "entryFile": "304802_yuanlv.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 35,
+              "Mood": 10,
+              "Talk": 18
+            },
+            "motionsTotal": 67,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304802_yuanlv",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304802/room/304802_yuanlv_room.skel",
+                "localAtlas": "models/spine-chibi/304802/room/304802_yuanlv.atlas",
+                "skelFile": "304802_yuanlv_room.skel",
+                "atlasFile": "304802_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304802/fight/304802_yuanlv_fight.skel",
+                "localAtlas": "models/spine-chibi/304802/fight/304802_yuanlv.atlas",
+                "skelFile": "304802_yuanlv_fight.skel",
+                "atlasFile": "304802_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Voyager-A-Wordless-Letter-304802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Voyager-A-Wordless-Letter-304802.zip",
+            "bytes": 7749413,
+            "sha256": "eadd24d5b50a166718b778228556262ac91ec0cef3cce6dd09b19ce0d9c98837"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Voyager-A-Wordless-Letter-304802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-A-Wordless-Letter-304802.zip",
+            "bytes": 1342215,
+            "sha256": "0fd7c1e79ff399e1404b7f9da268864a51d8d96cdc72428d348a8a5f8f03d8d4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Voyager-A-Wordless-Letter.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Voyager-A-Wordless-Letter.zip",
+            "bytes": 995648,
+            "sha256": "0e26e1f3f4e8a48551b055716771341cd2eaf1af56142a46cea191b5e85bb7da"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Voyager-A-Wordless-Letter.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Voyager-A-Wordless-Letter.zip",
+            "bytes": 1387325,
+            "sha256": "632022371eef97977beaaaaab3a94cf88b150012f8982061d436e039ac362be2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=67",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304803",
+        "skinSlug": "New-Journey",
+        "skinNameEn": "New Journey",
+        "skinNameZh": "再一次上路",
+        "skinDescription": "“最后，我去往我知道或不知道的地方，与我的声音一起。”",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304803.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304803/v1a9_304803_yuanlv.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_304803_yuanlv",
+            "entryFile": "v1a9_304803_yuanlv.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 35,
+              "Mood": 10,
+              "Talk": 19
+            },
+            "motionsTotal": 68,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_304803_yuanlv",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304803/room/304803_yuanlv_room.skel",
+                "localAtlas": "models/spine-chibi/304803/room/304803_yuanlv.atlas",
+                "skelFile": "304803_yuanlv_room.skel",
+                "atlasFile": "304803_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304803/fight/304803_yuanlv_fight.skel",
+                "localAtlas": "models/spine-chibi/304803/fight/304803_yuanlv.atlas",
+                "skelFile": "304803_yuanlv_fight.skel",
+                "atlasFile": "304803_yuanlv.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Voyager-New-Journey-304803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Voyager-New-Journey-304803.zip",
+            "bytes": 8390790,
+            "sha256": "dfed56bdb366a73c24bc476835b92eb4f7d94ae434a927f20b2965b52f772f00"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Voyager-New-Journey-304803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-New-Journey-304803.zip",
+            "bytes": 1471867,
+            "sha256": "2ca9cd2140b84f6121e18719835e32fafc6dac824b74cb68c5d2693948241baa"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Voyager-New-Journey.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Voyager-New-Journey.zip",
+            "bytes": 991993,
+            "sha256": "47c7bbe5e4498b57a2f0f80e21fb8c12b7fa2ac74ed208fac98ccac2fb206738"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Voyager-New-Journey.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Voyager-New-Journey.zip",
+            "bytes": 1386304,
+            "sha256": "defb8b980b8670c57f8688e2d8e05b047281a283b7a8371bf5b356c553d1fe5d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=68",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304804",
+        "skinSlug": "Choir-of-the-Stars",
+        "skinNameEn": "Choir of the Stars",
+        "skinNameZh": "群星齐唱时",
+        "skinDescription": "她将领奏，而后千万颗星子齐唱——宇宙的一百亿个名字。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304804.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304804/v2a7_304804_yl.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_304804_yl",
+            "entryFile": "v2a7_304804_yl.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 36,
+              "Mood": 10,
+              "Talk": 21
+            },
+            "motionsTotal": 71,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_304804_yl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304804/room/304804_yl_room.skel",
+                "localAtlas": "models/spine-chibi/304804/room/304804_yl.atlas",
+                "skelFile": "304804_yl_room.skel",
+                "atlasFile": "304804_yl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304804/fight/304804_yl_fight.skel",
+                "localAtlas": "models/spine-chibi/304804/fight/304804_yl.atlas",
+                "skelFile": "304804_yl_fight.skel",
+                "atlasFile": "304804_yl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Voyager-Choir-of-the-Stars-304804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Voyager-Choir-of-the-Stars-304804.zip",
+            "bytes": 9099896,
+            "sha256": "0d1515c3b0a1760fdf2e3e4967fa8bae8e4d8246049e7c6588a1f72bb25a3c7f"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Voyager-Choir-of-the-Stars-304804.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-Choir-of-the-Stars-304804.zip",
+            "bytes": 1504745,
+            "sha256": "80421ba57bcf832a37917c337f8406ef4e96ff26cdd4c5a3676e9a308283f41c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Voyager-Choir-of-the-Stars.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Voyager-Choir-of-the-Stars.zip",
+            "bytes": 792681,
+            "sha256": "a0592d33691a698bfc749092a661756a72384ea7cfd9de6b3dc1c5fe25f7ebb1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Voyager-Choir-of-the-Stars.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Voyager-Choir-of-the-Stars.zip",
+            "bytes": 1282616,
+            "sha256": "ccaee21eacaae4a7bf591f1053c0802a01f8b72ca7b3602cb88d53e0b46af5d9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=71",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304805",
+        "skinSlug": "With-the-Surge-of-the-Cosmic-Tide",
+        "skinNameEn": "With the Surge of the Cosmic Tide",
+        "skinNameZh": "当宇宙潮涌",
+        "skinDescription": "亿万颗星星下行于深海，宇宙却无意深眠。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304805.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304805/v4a0_304805_yl.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_304805_yl",
+            "entryFile": "v4a0_304805_yl.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "Special": 22,
+              "Mood": 8,
+              "Talk": 20
+            },
+            "motionsTotal": 52,
+            "expressionsTotal": 13
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_304805_yl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304805/room/304805_yl_room.skel",
+                "localAtlas": "models/spine-chibi/304805/room/304805_yl.atlas",
+                "skelFile": "304805_yl_room.skel",
+                "atlasFile": "304805_yl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304805/fight/304805_yl_fight.skel",
+                "localAtlas": "models/spine-chibi/304805/fight/304805_yl.atlas",
+                "skelFile": "304805_yl_fight.skel",
+                "atlasFile": "304805_yl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Voyager-With-the-Surge-of-the-Cosmic-Tide-304805.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Voyager-With-the-Surge-of-the-Cosmic-Tide-304805.zip",
+            "bytes": 10086897,
+            "sha256": "8a0373cf980fa6c3aa97aa2066e7d513fa64ca8222628414143b403ed77e220d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Voyager-With-the-Surge-of-the-Cosmic-Tide-304805.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-With-the-Surge-of-the-Cosmic-Tide-304805.zip",
+            "bytes": 838751,
+            "sha256": "59e10973e0ddd0eb5af9d6d0975666eddf7d4b73c646589a7c7115e65517e4fd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=13"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

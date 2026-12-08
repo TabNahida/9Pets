@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3147",
+    "slug": "Ms-Stranger",
+    "nameEn": "Ms. Stranger",
+    "nameZh": "无名者",
+    "birthday": "4/13",
+    "thumb": "assets/thumbs/char-3147.webp",
+    "skins": [
+      {
+        "skinId": "314701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "关上灯，静听，黑暗中，追求光的破碎声。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-314701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314701/v3a7_314701_wmz.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314701_wmz",
+            "entryFile": "v3a7_314701_wmz.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 8,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314701_wmz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314701/room/314701_wmz_room.skel",
+                "localAtlas": "models/spine-chibi/314701/room/314701_wmz.atlas",
+                "skelFile": "314701_wmz_room.skel",
+                "atlasFile": "314701_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314701/fight/314701_wmz_fight.skel",
+                "localAtlas": "models/spine-chibi/314701/fight/314701_wmz.atlas",
+                "skelFile": "314701_wmz_fight.skel",
+                "atlasFile": "314701_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-Stranger-Default-314701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-Stranger-Default-314701.zip",
+            "bytes": 5657332,
+            "sha256": "cd9232d9044e9a92bd181e317f58f7c528fe66164378d82fe7bc51f4c5eefb1b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Stranger-Default-314701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Stranger-Default-314701.zip",
+            "bytes": 911118,
+            "sha256": "bc4c5b6740b70e7f3fd1aea2e4a03e02c40c0f3718f2ed35b06c584aabc7893f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Stranger-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Stranger-Default.zip",
+            "bytes": 898553,
+            "sha256": "0c5e35e432ea636f8116ba0e16ef6e2863c4a5b43958bdd008633494f71fa69d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Stranger-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Stranger-Default.zip",
+            "bytes": 1061975,
+            "sha256": "e34fcaeb542c7f17424e91b5b0e2f1b1044586277e584a5ecf5dcff0bf8d8342"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314702",
+        "skinSlug": "Down-a-Dark-Path",
+        "skinNameEn": "Down a Dark Path",
+        "skinNameZh": "无尽且唯一的路",
+        "skinDescription": "仍在向死而行。但仅此一次，得以独享。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314702/v3a7_314702_wmz.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_314702_wmz",
+            "entryFile": "v3a7_314702_wmz.model3.json",
+            "texturesKept": 16,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_314702_wmz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314702/room/314702_wmz_room.skel",
+                "localAtlas": "models/spine-chibi/314702/room/314702_wmz.atlas",
+                "skelFile": "314702_wmz_room.skel",
+                "atlasFile": "314702_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314702/fight/314702_wmz_fight.skel",
+                "localAtlas": "models/spine-chibi/314702/fight/314702_wmz.atlas",
+                "skelFile": "314702_wmz_fight.skel",
+                "atlasFile": "314702_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-Stranger-Down-a-Dark-Path-314702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-Stranger-Down-a-Dark-Path-314702.zip",
+            "bytes": 8792850,
+            "sha256": "fd38330185cd6ba561435f8588c258c085d203343fbe0bd4b8f49f7942c1d320"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Stranger-Down-a-Dark-Path-314702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Stranger-Down-a-Dark-Path-314702.zip",
+            "bytes": 940148,
+            "sha256": "d82c623e82f8e1a2421f6347f39106a562749fcbda3d1986f3e486db8cc6de56"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Stranger-Down-a-Dark-Path.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Stranger-Down-a-Dark-Path.zip",
+            "bytes": 919024,
+            "sha256": "302662d429a022e1571c3ce63214b13462eed50a673743be74e71657b5e53c40"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Stranger-Down-a-Dark-Path.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Stranger-Down-a-Dark-Path.zip",
+            "bytes": 1245444,
+            "sha256": "45c239350eebc1ea5f3336d8e29014d7666ae092d21edc077c548eba764d0e32"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "314704",
+        "skinSlug": "Waltz-of-the-Depths",
+        "skinNameEn": "Waltz of the Depths",
+        "skinNameZh": "沉影探戈",
+        "skinDescription": "秘密在目光中流转——如此翩然。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-314704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/314704/v3a9_314704_wmz.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_314704_wmz",
+            "entryFile": "v3a9_314704_wmz.model3.json",
+            "texturesKept": 15,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_314704_wmz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314704/room/314704_wmz_room.skel",
+                "localAtlas": "models/spine-chibi/314704/room/314704_wmz.atlas",
+                "skelFile": "314704_wmz_room.skel",
+                "atlasFile": "314704_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314704/fight/314704_wmz_fight.skel",
+                "localAtlas": "models/spine-chibi/314704/fight/314704_wmz.atlas",
+                "skelFile": "314704_wmz_fight.skel",
+                "atlasFile": "314704_wmz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ms-Stranger-Waltz-of-the-Depths-314704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ms-Stranger-Waltz-of-the-Depths-314704.zip",
+            "bytes": 11111050,
+            "sha256": "c4cb6fa4f99045a002323dcae53d680f908b61359b1e6d9be9f9615bd693af94"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ms-Stranger-Waltz-of-the-Depths-314704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Stranger-Waltz-of-the-Depths-314704.zip",
+            "bytes": 1329378,
+            "sha256": "27c54122477ef72cad1f9da1178944cefb826972621e493bdbf8d37aafd8d17c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

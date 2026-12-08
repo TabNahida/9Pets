@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3065",
+    "slug": "Marcus",
+    "nameEn": "Marcus",
+    "nameZh": "马库斯",
+    "birthday": "1/12",
+    "thumb": "assets/thumbs/char-3065.webp",
+    "skins": [
+      {
+        "skinId": "306501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "这一页？还是下一页？",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306501/v1a7_306501_makusi.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_306501_makusi",
+            "entryFile": "v1a7_306501_makusi.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 1,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_306501_makusi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306501/room/306501_makusi_room.skel",
+                "localAtlas": "models/spine-chibi/306501/room/306501_makusi.atlas",
+                "skelFile": "306501_makusi_room.skel",
+                "atlasFile": "306501_makusi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306501/fight/306501_makusi_fight.skel",
+                "localAtlas": "models/spine-chibi/306501/fight/306501_makusi.atlas",
+                "skelFile": "306501_makusi_fight.skel",
+                "atlasFile": "306501_makusi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marcus-Default-306501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marcus-Default-306501.zip",
+            "bytes": 3404955,
+            "sha256": "8d166f426d565c5cbac6c457261e6bdcbb8fca5b9fb33f6e7391e567ef2511f2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marcus-Default-306501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marcus-Default-306501.zip",
+            "bytes": 1558744,
+            "sha256": "ae1477dd77aab7c5a9f2d3b6ec216bb2ca287fd0920ecc2392242db1403c4c7d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marcus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marcus-Default.zip",
+            "bytes": 1043755,
+            "sha256": "f8d44134653ef867b28db2b885a5f37f9ff1103b3b9cfa4d0c9d6d73f8e6299f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marcus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marcus-Default.zip",
+            "bytes": 718167,
+            "sha256": "3971db6fb81736e3d2791f3972388fa67d238929baba21dc4edf93a0b6a5b7b2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306502",
+        "skinSlug": "A-Returning-Wind",
+        "skinNameEn": "A Returning Wind",
+        "skinNameZh": "风儿吹回那日",
+        "skinDescription": "最后的犹豫，戛然而止的那页。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306502/v1a7_306502_makusi.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_306502_makusi",
+            "entryFile": "v1a7_306502_makusi.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 2,
+              "Mood": 6,
+              "Talk": 5
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_306502_makusi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306502/room/306502_makusi_room.skel",
+                "localAtlas": "models/spine-chibi/306502/room/306502_makusi.atlas",
+                "skelFile": "306502_makusi_room.skel",
+                "atlasFile": "306502_makusi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306502/fight/306502_makusi_fight.skel",
+                "localAtlas": "models/spine-chibi/306502/fight/306502_makusi.atlas",
+                "skelFile": "306502_makusi_fight.skel",
+                "atlasFile": "306502_makusi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marcus-A-Returning-Wind-306502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marcus-A-Returning-Wind-306502.zip",
+            "bytes": 4972298,
+            "sha256": "a85ba34387fa92b4cddc7a86da9aa01d2de53398200842200bdc1cac2b649ea2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marcus-A-Returning-Wind-306502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marcus-A-Returning-Wind-306502.zip",
+            "bytes": 1590573,
+            "sha256": "150b6b2f9b8ad6eeb466fe341b26bdb4a6ca2077d23c861025239c8cbc500458"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marcus-A-Returning-Wind.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marcus-A-Returning-Wind.zip",
+            "bytes": 1057383,
+            "sha256": "91cd87e0a4a8b24dc7abace87e563eba85642e3606e5995fde333b21ce5dce75"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marcus-A-Returning-Wind.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marcus-A-Returning-Wind.zip",
+            "bytes": 729500,
+            "sha256": "00c23b991ffc79563711c62f23d7207cac682a57a62671339342ccb426aef1fd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306503",
+        "skinSlug": "On-the-White-Sand",
+        "skinNameEn": "On the White Sand",
+        "skinNameZh": "白沙与风",
+        "skinDescription": "仅余海风拂过书页的声音。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306503/v2a2_306503_mks.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_306503_mks",
+            "entryFile": "v2a2_306503_mks.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_306503_mks",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306503/room/306503_mks_room.skel",
+                "localAtlas": "models/spine-chibi/306503/room/306503_mks.atlas",
+                "skelFile": "306503_mks_room.skel",
+                "atlasFile": "306503_mks.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306503/fight/306503_mks_fight.skel",
+                "localAtlas": "models/spine-chibi/306503/fight/306503_mks.atlas",
+                "skelFile": "306503_mks_fight.skel",
+                "atlasFile": "306503_mks.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marcus-On-the-White-Sand-306503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marcus-On-the-White-Sand-306503.zip",
+            "bytes": 5232676,
+            "sha256": "724ad0b93de6dee7ee4446cc1341b6e7c14c08b84d266cf05d66ea19fa478d47"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marcus-On-the-White-Sand-306503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marcus-On-the-White-Sand-306503.zip",
+            "bytes": 1454156,
+            "sha256": "0a7b9050997c12ec0b6a7bece2a56575bef8d862cb4c8b3454e57a066e1e41c0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marcus-On-the-White-Sand.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marcus-On-the-White-Sand.zip",
+            "bytes": 1274671,
+            "sha256": "83f1e94cdd4faf6b3d4e65e090b433cf90b481d1cb1333895b1f2d63e375370d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marcus-On-the-White-Sand.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marcus-On-the-White-Sand.zip",
+            "bytes": 1425809,
+            "sha256": "bc5c8c3267e09f447adf6a76dc0d17f7e6ac579ccc2877df12a19d380e915cbe"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306504",
+        "skinSlug": "To-the-Gates-of-the-Underworld",
+        "skinNameEn": "To the Gates of the Underworld",
+        "skinNameZh": "致冥府的门扉",
+        "skinDescription": "诗歌记得，记得一切。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306504.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306504/s01_306504_makusi.model3.json",
+            "upstreamDir": "live2d/roles/s01_306504_makusi",
+            "entryFile": "s01_306504_makusi.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 7,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_306504_mks",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306504/room/306504_mks_room.skel",
+                "localAtlas": "models/spine-chibi/306504/room/306504_mks.atlas",
+                "skelFile": "306504_mks_room.skel",
+                "atlasFile": "306504_mks.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306504/fight/306504_mks_fight.skel",
+                "localAtlas": "models/spine-chibi/306504/fight/306504_mks.atlas",
+                "skelFile": "306504_mks_fight.skel",
+                "atlasFile": "306504_mks.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marcus-To-the-Gates-of-the-Underworld-306504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marcus-To-the-Gates-of-the-Underworld-306504.zip",
+            "bytes": 8196136,
+            "sha256": "f17a70757df9a655865cadb404b635d1f5a6bf7db20659c0b76745fc7c1304e2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marcus-To-the-Gates-of-the-Underworld-306504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marcus-To-the-Gates-of-the-Underworld-306504.zip",
+            "bytes": 1890445,
+            "sha256": "75fb3eaef34aa3ef8847ee0f4f3a359fae2163a6190b39330c7e50b2ed0583ba"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marcus-To-the-Gates-of-the-Underworld.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marcus-To-the-Gates-of-the-Underworld.zip",
+            "bytes": 1802895,
+            "sha256": "280cab735252c3fc8b04b5dc58432fd597fa26403064bc695bfd92ff7bc0fa36"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marcus-To-the-Gates-of-the-Underworld.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marcus-To-the-Gates-of-the-Underworld.zip",
+            "bytes": 1653294,
+            "sha256": "eb27d06ad18801dbe8b49d9c3a47d9b78b6d439719f655c20e8a443516a5f4c8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

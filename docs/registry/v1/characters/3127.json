@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3127",
+    "slug": "Marsha",
+    "nameEn": "Marsha",
+    "nameZh": "玛尔纱",
+    "birthday": "4/10",
+    "thumb": "assets/thumbs/char-3127.webp",
+    "skins": [
+      {
+        "skinId": "312701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "以趟火之姿，拭尽荣光之上的蒙尘。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312701/v3a3_312701_mes.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_312701_mes",
+            "entryFile": "v3a3_312701_mes.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_312701_mes",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312701/room/312701_mes_room.skel",
+                "localAtlas": "models/spine-chibi/312701/room/312701_mes.atlas",
+                "skelFile": "312701_mes_room.skel",
+                "atlasFile": "312701_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312701/fight/312701_mes_fight.skel",
+                "localAtlas": "models/spine-chibi/312701/fight/312701_mes.atlas",
+                "skelFile": "312701_mes_fight.skel",
+                "atlasFile": "312701_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marsha-Default-312701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marsha-Default-312701.zip",
+            "bytes": 5219400,
+            "sha256": "2521b2ec163d917ee38106c6ce3cc78b83ffef456e7a013dcb6f2a5944b62f67"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marsha-Default-312701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marsha-Default-312701.zip",
+            "bytes": 1386951,
+            "sha256": "c44c04c35574fc11f991c7c3f3434f707234118b4e710ad9039fa483273b3947"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marsha-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marsha-Default.zip",
+            "bytes": 1066179,
+            "sha256": "c2420e3b944820a1e73c9a6308866174c168379f7448a2d49dcb255e9743da2a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marsha-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marsha-Default.zip",
+            "bytes": 1119692,
+            "sha256": "b92fad04a0518e00f05be970dd202181dcc929cc0aa279e6d551ca11985f9aa7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312702",
+        "skinSlug": "And-This-I-Swear",
+        "skinNameEn": "And This I Swear",
+        "skinNameZh": "我曾如此宣誓——",
+        "skinDescription": "以舍身之举，诠释古老宣言的真意。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312702/v3a3_312702_mes.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_312702_mes",
+            "entryFile": "v3a3_312702_mes.model3.json",
+            "texturesKept": 58,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 8,
+              "Mood": 10,
+              "Talk": 4
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_312702_mes",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312702/room/312702_mes_room.skel",
+                "localAtlas": "models/spine-chibi/312702/room/312702_mes.atlas",
+                "skelFile": "312702_mes_room.skel",
+                "atlasFile": "312702_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312702/fight/312702_mes_fight.skel",
+                "localAtlas": "models/spine-chibi/312702/fight/312702_mes.atlas",
+                "skelFile": "312702_mes_fight.skel",
+                "atlasFile": "312702_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marsha-And-This-I-Swear-312702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marsha-And-This-I-Swear-312702.zip",
+            "bytes": 8419401,
+            "sha256": "ac9d5da43f06840a3d0d2d723e23b6cfd8e3128ad30a5a0727da3c883ddb8c35"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marsha-And-This-I-Swear-312702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marsha-And-This-I-Swear-312702.zip",
+            "bytes": 1475717,
+            "sha256": "d359237f26770247d970780d496dfc8f6f06fd27dbf7fef5c2b5702687935c1e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marsha-And-This-I-Swear.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marsha-And-This-I-Swear.zip",
+            "bytes": 1097229,
+            "sha256": "74457d5ce0e4f7f20c45cee4b25991a35866284320e25243319db39763e8e14e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marsha-And-This-I-Swear.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marsha-And-This-I-Swear.zip",
+            "bytes": 1189877,
+            "sha256": "56b990fd2b5aaebfcc4dfafb91fe92bfb77c2a36f0edb94169e3ce810674ab68"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312703",
+        "skinSlug": "The-Ever-Burning-Embrace",
+        "skinNameEn": "The Ever-Burning Embrace",
+        "skinNameZh": "不熄的怀抱",
+        "skinDescription": "以一缕光的易逝，对抗黑暗的永恒。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312703/v3a6_312703_mes.model3.json",
+            "upstreamDir": "live2d/roles/v3a6_312703_mes",
+            "entryFile": "v3a6_312703_mes.model3.json",
+            "texturesKept": 19,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a6_312703_mes",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312703/room/312703_mes_room.skel",
+                "localAtlas": "models/spine-chibi/312703/room/312703_mes.atlas",
+                "skelFile": "312703_mes_room.skel",
+                "atlasFile": "312703_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312703/fight/312703_mes_fight.skel",
+                "localAtlas": "models/spine-chibi/312703/fight/312703_mes.atlas",
+                "skelFile": "312703_mes_fight.skel",
+                "atlasFile": "312703_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marsha-The-Ever-Burning-Embrace-312703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marsha-The-Ever-Burning-Embrace-312703.zip",
+            "bytes": 9083173,
+            "sha256": "cfa1b9c05ea38877b02be7536d8250a113d5c776c2e2dbd315ff3a7b0290f167"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marsha-The-Ever-Burning-Embrace-312703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marsha-The-Ever-Burning-Embrace-312703.zip",
+            "bytes": 951253,
+            "sha256": "7636eecf4f9bcf565b8e6cbe301fdf0997fb5feeb615fb25fe7b6ca930eec7d3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marsha-The-Ever-Burning-Embrace.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marsha-The-Ever-Burning-Embrace.zip",
+            "bytes": 1326240,
+            "sha256": "eb2db6338fe482044a81a3df665027c36ae14b8345d8cc540eeb6b73c35d47bf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marsha-The-Ever-Burning-Embrace.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marsha-The-Ever-Burning-Embrace.zip",
+            "bytes": 1429202,
+            "sha256": "e609d3fa29b70d0514b4ffaac479f691deec014b8635b06cb262ce03b474b294"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312704",
+        "skinSlug": "Solace-for-the-Lost",
+        "skinNameEn": "Solace for the Lost",
+        "skinNameZh": "告慰尘与惘",
+        "skinDescription": "她如约道晚安，向叹息、哀恸与迷惘作别。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312704/v4a1_312704_mes.model3.json",
+            "upstreamDir": "live2d/roles/v4a1_312704_mes",
+            "entryFile": "v4a1_312704_mes.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 9,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a1_312704_mes",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312704/room/312704_mes_room.skel",
+                "localAtlas": "models/spine-chibi/312704/room/312704_mes.atlas",
+                "skelFile": "312704_mes_room.skel",
+                "atlasFile": "312704_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312704/fight/312704_mes_fight.skel",
+                "localAtlas": "models/spine-chibi/312704/fight/312704_mes.atlas",
+                "skelFile": "312704_mes_fight.skel",
+                "atlasFile": "312704_mes.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Marsha-Solace-for-the-Lost-312704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Marsha-Solace-for-the-Lost-312704.zip",
+            "bytes": 12829324,
+            "sha256": "cc3f7e1e499124466218ca286baed2b599372c41cd28dbb65d3e2dab61a0e66e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Marsha-Solace-for-the-Lost-312704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marsha-Solace-for-the-Lost-312704.zip",
+            "bytes": 1474222,
+            "sha256": "027fbb6dde619f28c75de3dbe0577206b95c340eea81016a58b04b55f76f0033"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

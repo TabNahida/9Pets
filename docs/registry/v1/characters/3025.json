@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3025",
+    "slug": "Regulus",
+    "nameEn": "Regulus",
+    "nameZh": "星锑",
+    "birthday": "8/15",
+    "thumb": "assets/thumbs/char-3025.webp",
+    "skins": [
+      {
+        "skinId": "302501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "胡椒博士与黑胶唱片都是她的最爱。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-302501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302501/standing/500501_xingti2hao_p.skel",
+            "localAtlas": "models/spine-standing/302501/standing/500501_xingti2hao_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/500501_xingti2hao_p",
+            "skelFile": "500501_xingti2hao_p.skel",
+            "atlasFile": "500501_xingti2hao_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/500501_xingti2hao",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302501/room/500501_xingti2hao_room.skel",
+                "localAtlas": "models/spine-chibi/302501/room/500501_xingti2hao.atlas",
+                "skelFile": "500501_xingti2hao_room.skel",
+                "atlasFile": "500501_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302501/fight/500501_xingti2hao_fight.skel",
+                "localAtlas": "models/spine-chibi/302501/fight/500501_xingti2hao.atlas",
+                "skelFile": "500501_xingti2hao_fight.skel",
+                "atlasFile": "500501_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Regulus-Default-302501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Regulus-Default-302501.zip",
+            "bytes": 1444989,
+            "sha256": "3a0a5104a40fbacbc09b5354a93eb09e0aec1b8f116506009d373ae288216c15"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Regulus-Default-302501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-Default-302501.zip",
+            "bytes": 1459913,
+            "sha256": "e06ee041f9f815c60d9e4b3acb018663daf6ca9aeb9b0fdff77f15a17874171d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Regulus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Regulus-Default.zip",
+            "bytes": 1153788,
+            "sha256": "8a2a1fdaf1f755a07f57974185f7cc63f1c1ca3fa387f558270af8e403577e25"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Regulus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Regulus-Default.zip",
+            "bytes": 1009821,
+            "sha256": "1f3d26d224974611cfa4cf4b061bb19c2f5563d0c81f205e67b44e59151fc372"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302502",
+        "skinSlug": "A-Flaring-Star",
+        "skinNameEn": "A Flaring Star",
+        "skinNameZh": "灼热闪耀之星",
+        "skinDescription": "好摇滚、酷座驾与棒朋友，她与她热爱的一切。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302502.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302502/standing/500502_xingti2hao_p.skel",
+            "localAtlas": "models/spine-standing/302502/standing/500502_xingti2hao_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/500502_xingti2hao_p",
+            "skelFile": "500502_xingti2hao_p.skel",
+            "atlasFile": "500502_xingti2hao_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/500502_xingti2hao",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302502/room/500502_xingti2hao_room.skel",
+                "localAtlas": "models/spine-chibi/302502/room/500502_xingti2hao.atlas",
+                "skelFile": "500502_xingti2hao_room.skel",
+                "atlasFile": "500502_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302502/fight/500502_xingti2hao_fight.skel",
+                "localAtlas": "models/spine-chibi/302502/fight/500502_xingti2hao.atlas",
+                "skelFile": "500502_xingti2hao_fight.skel",
+                "atlasFile": "500502_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Regulus-A-Flaring-Star-302502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Regulus-A-Flaring-Star-302502.zip",
+            "bytes": 1732663,
+            "sha256": "3c6d463348f1f331480fc4cd8deff7c0325b507b74e9df81b6b95619d219aa22"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Regulus-A-Flaring-Star-302502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-A-Flaring-Star-302502.zip",
+            "bytes": 1604727,
+            "sha256": "07f357e2d85f02f60a4e674ea6e93c3b05501f739a4821b300856dc454e7d19a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Regulus-A-Flaring-Star.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Regulus-A-Flaring-Star.zip",
+            "bytes": 1075395,
+            "sha256": "89e5089201f0c9b9769be84b4bd1212463aad7e473080a7493a33f765455dc21"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302503",
+        "skinSlug": "The-Fierce-Fan",
+        "skinNameEn": "The Fierce Fan",
+        "skinNameZh": "狂热分子",
+        "skinDescription": "为光辉的胜利，为心爱的球队——欢呼吧！伦敦！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302503.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/302503/standing/500503_xingti2hao_p.skel",
+            "localAtlas": "models/spine-standing/302503/standing/500503_xingti2hao_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/500503_xingti2hao_p",
+            "skelFile": "500503_xingti2hao_p.skel",
+            "atlasFile": "500503_xingti2hao_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/500503_xingti2hao",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302503/room/500503_xingti2hao_room.skel",
+                "localAtlas": "models/spine-chibi/302503/room/500503_xingti2hao.atlas",
+                "skelFile": "500503_xingti2hao_room.skel",
+                "atlasFile": "500503_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302503/fight/500503_xingti2hao_fight.skel",
+                "localAtlas": "models/spine-chibi/302503/fight/500503_xingti2hao.atlas",
+                "skelFile": "500503_xingti2hao_fight.skel",
+                "atlasFile": "500503_xingti2hao.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Regulus-The-Fierce-Fan-302503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Regulus-The-Fierce-Fan-302503.zip",
+            "bytes": 2468995,
+            "sha256": "4b4e7eb78414b83324e8817b4056f967d17a4e0e0e21c79683bbc05ff43e6a0b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Regulus-The-Fierce-Fan-302503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-The-Fierce-Fan-302503.zip",
+            "bytes": 1570070,
+            "sha256": "26a16bdd09d5392c3519ca0aca1d763588051dfaae349bf502e7d5d53bf8b37a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Regulus-The-Fierce-Fan.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Regulus-The-Fierce-Fan.zip",
+            "bytes": 1130065,
+            "sha256": "1f366722161ec6bc56b90b682dbcf45d30ca0bc0e25723e924f41dc8df79c083"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302504",
+        "skinSlug": "Take-Off-To-the-Future",
+        "skinNameEn": "Take Off! To the Future",
+        "skinNameZh": "启航！向明日",
+        "skinDescription": "HELLO——！欢迎回到海盗电台！！！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302504.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302504/v1a9_302504_xingti.model3.json",
+            "upstreamDir": "live2d/roles/v1a9_302504_xingti",
+            "entryFile": "v1a9_302504_xingti.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 10,
+              "Mood": 9,
+              "Talk": 7
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a9_302504_xt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302504/room/302504_xt_room.skel",
+                "localAtlas": "models/spine-chibi/302504/room/302504_xt.atlas",
+                "skelFile": "302504_xt_room.skel",
+                "atlasFile": "302504_xt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302504/fight/302504_xt_fight.skel",
+                "localAtlas": "models/spine-chibi/302504/fight/302504_xt.atlas",
+                "skelFile": "302504_xt_fight.skel",
+                "atlasFile": "302504_xt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Regulus-Take-Off-To-the-Future-302504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Regulus-Take-Off-To-the-Future-302504.zip",
+            "bytes": 10075565,
+            "sha256": "3f671ee15bcb59f50f060efe44156b36a3069492b903f755ca135f81714327b2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Regulus-Take-Off-To-the-Future-302504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-Take-Off-To-the-Future-302504.zip",
+            "bytes": 1368908,
+            "sha256": "1ab075d3f0d4325ef23f99e82449b101646fb35f54a21355662aebe173934cb3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Regulus-Take-Off-To-the-Future.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Regulus-Take-Off-To-the-Future.zip",
+            "bytes": 857129,
+            "sha256": "6003dca3fa60f8191412dbee2b05083a2115bc09f2796a96c5e869051f41a655"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Regulus-Take-Off-To-the-Future.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Regulus-Take-Off-To-the-Future.zip",
+            "bytes": 1145787,
+            "sha256": "ba97398065b6035de1c30f708f8676e21c001cdf4beb66f39afa2d34e53f63e7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "302507",
+        "skinSlug": "The-Greatest-Chord",
+        "skinNameEn": "The Greatest Chord",
+        "skinNameZh": "最强音",
+        "skinDescription": "指尖弹响我的第二心跳——此曲以灵魂领衔。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-302507.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/302507/v4a0_302507_xtyg.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_302507_xtyg",
+            "entryFile": "v4a0_302507_xtyg.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_302507_xtyg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/302507/room/302507_xtyg_room.skel",
+                "localAtlas": "models/spine-chibi/302507/room/302507_xtyg.atlas",
+                "skelFile": "302507_xtyg_room.skel",
+                "atlasFile": "302507_xtyg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/302507/fight/302507_xtyg_fight.skel",
+                "localAtlas": "models/spine-chibi/302507/fight/302507_xtyg.atlas",
+                "skelFile": "302507_xtyg_fight.skel",
+                "atlasFile": "302507_xtyg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Regulus-The-Greatest-Chord-302507.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Regulus-The-Greatest-Chord-302507.zip",
+            "bytes": 10944051,
+            "sha256": "39ffc26c84475c2ecf31c0a38d53f1b7fe336e2d3b00c5a088cc99e9c9451b14"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Regulus-The-Greatest-Chord-302507.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-The-Greatest-Chord-302507.zip",
+            "bytes": 1714049,
+            "sha256": "19b72d1a2ddcf089426bcf9e6ce427039bdee06a4620c0d1d77391e449fa4e03"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

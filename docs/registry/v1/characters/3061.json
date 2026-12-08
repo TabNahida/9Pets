@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3061",
+    "slug": "Horropedia",
+    "nameEn": "Horropedia",
+    "nameZh": "恐怖通",
+    "birthday": "1/3",
+    "thumb": "assets/thumbs/char-3061.webp",
+    "skins": [
+      {
+        "skinId": "306101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "可怖可惊百事通。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306101/306101_kongbutong.model3.json",
+            "upstreamDir": "live2d/roles/306101_kongbutong",
+            "entryFile": "306101_kongbutong.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 2,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306101_kongbutong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306101/room/306101_kongbutong_room.skel",
+                "localAtlas": "models/spine-chibi/306101/room/306101_kongbutong.atlas",
+                "skelFile": "306101_kongbutong_room.skel",
+                "atlasFile": "306101_kongbutong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306101/fight/306101_kongbutong_fight.skel",
+                "localAtlas": "models/spine-chibi/306101/fight/306101_kongbutong.atlas",
+                "skelFile": "306101_kongbutong_fight.skel",
+                "atlasFile": "306101_kongbutong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Horropedia-Default-306101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Horropedia-Default-306101.zip",
+            "bytes": 3608268,
+            "sha256": "aed0361efe39e189b45a1c37d817254b7ca84740f32aebe8a739f9026be094ad"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Horropedia-Default-306101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Horropedia-Default-306101.zip",
+            "bytes": 509894,
+            "sha256": "d3b697ef27ea96cfa273ea41ea8a6d3e9ed6f34741cf91586c0d67742e2b5c5d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Horropedia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Horropedia-Default.zip",
+            "bytes": 630012,
+            "sha256": "2d322c96b0f3f2ee1afe38f71be8c6771b1e8fa12e1a9164c995e6fc762129af"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Horropedia-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Horropedia-Default.zip",
+            "bytes": 997130,
+            "sha256": "65d1a8c5ebc28980a19d3cfe1a963846cf036a05e4099e26bdea692581e6b05a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306102",
+        "skinSlug": "Scarysm",
+        "skinNameEn": "Scarysm",
+        "skinNameZh": "惊叫主义",
+        "skinDescription": "被单之下的小怪物，恒长坚固的心之护卫。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306102/306102_kongbutong.model3.json",
+            "upstreamDir": "live2d/roles/306102_kongbutong",
+            "entryFile": "306102_kongbutong.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306102_kongbutong",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306102/room/306102_kongbutong_room.skel",
+                "localAtlas": "models/spine-chibi/306102/room/306102_kongbutong.atlas",
+                "skelFile": "306102_kongbutong_room.skel",
+                "atlasFile": "306102_kongbutong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306102/fight/306102_kongbutong_fight.skel",
+                "localAtlas": "models/spine-chibi/306102/fight/306102_kongbutong.atlas",
+                "skelFile": "306102_kongbutong_fight.skel",
+                "atlasFile": "306102_kongbutong.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Horropedia-Scarysm-306102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Horropedia-Scarysm-306102.zip",
+            "bytes": 3969046,
+            "sha256": "046d7f0b5dabe2fe6f5737409f191c22ad19e68f18fffe54762894c82fe8fd1e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Horropedia-Scarysm-306102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Horropedia-Scarysm-306102.zip",
+            "bytes": 617224,
+            "sha256": "0d86e08270806eec32bc746054abe9d4c9ca2defaa12611edd8cc4164677a78d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Horropedia-Scarysm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Horropedia-Scarysm.zip",
+            "bytes": 673292,
+            "sha256": "f3e2d3a0bc9faae6874029c562803741df680f001c56b822979b99219cd8109b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Horropedia-Scarysm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Horropedia-Scarysm.zip",
+            "bytes": 1054780,
+            "sha256": "5c0a3f73cf365b92741e7a82df925a745d26b5de66b78eb72080aa19834b9433"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306103",
+        "skinSlug": "A-Daoist-s-Madness",
+        "skinNameEn": "A Daoist's Madness",
+        "skinNameZh": "疯道人",
+        "skinDescription": "昼理阳间事，夜游酆都城。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306103/v3a4_306103_kbt.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_306103_kbt",
+            "entryFile": "v3a4_306103_kbt.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_306103_kbt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306103/room/306103_kbt_room.skel",
+                "localAtlas": "models/spine-chibi/306103/room/306103_kbt.atlas",
+                "skelFile": "306103_kbt_room.skel",
+                "atlasFile": "306103_kbt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306103/fight/306103_kbt_fight.skel",
+                "localAtlas": "models/spine-chibi/306103/fight/306103_kbt.atlas",
+                "skelFile": "306103_kbt_fight.skel",
+                "atlasFile": "306103_kbt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Horropedia-A-Daoist-s-Madness-306103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Horropedia-A-Daoist-s-Madness-306103.zip",
+            "bytes": 4293748,
+            "sha256": "92aaa1dc235698973118504eb0963d31957bfe12e4ab8dccf985a06e7e8e30fb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Horropedia-A-Daoist-s-Madness-306103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Horropedia-A-Daoist-s-Madness-306103.zip",
+            "bytes": 888085,
+            "sha256": "aaad14167a6d0ebb5e31df7676f9f3d19337d182451a9be1a4eeee5db9703302"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Horropedia-A-Daoist-s-Madness.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Horropedia-A-Daoist-s-Madness.zip",
+            "bytes": 1107836,
+            "sha256": "5eabee2107d3c1ab5e82b2bc8f73cc8d3c59a0a792562eb6f38c6e61415b8c2a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Horropedia-A-Daoist-s-Madness.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Horropedia-A-Daoist-s-Madness.zip",
+            "bytes": 1242604,
+            "sha256": "1015751f28905dfc65f10dc4a03f97fc5ef6744d7db2757ffd9910855cdbfa4c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

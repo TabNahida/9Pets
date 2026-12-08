@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3112",
+    "slug": "Loggerhead",
+    "nameEn": "Loggerhead",
+    "nameZh": "空脑袋",
+    "birthday": "6/1",
+    "thumb": "assets/thumbs/char-3112.webp",
+    "skins": [
+      {
+        "skinId": "311201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她放映过万千条历史。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311201/v2a5_311201_knd.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311201_knd",
+            "entryFile": "v2a5_311201_knd.model3.json",
+            "texturesKept": 3,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 24,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311201_knd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311201/room/311201_knd_room.skel",
+                "localAtlas": "models/spine-chibi/311201/room/311201_knd.atlas",
+                "skelFile": "311201_knd_room.skel",
+                "atlasFile": "311201_knd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311201/fight/311201_knd_fight.skel",
+                "localAtlas": "models/spine-chibi/311201/fight/311201_knd.atlas",
+                "skelFile": "311201_knd_fight.skel",
+                "atlasFile": "311201_knd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Loggerhead-Default-311201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Loggerhead-Default-311201.zip",
+            "bytes": 5888893,
+            "sha256": "01af1733b03a173d4dad2ab4b0e3e7a8e4579af4830ec72390886ab21c21ffc9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Loggerhead-Default-311201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Loggerhead-Default-311201.zip",
+            "bytes": 781677,
+            "sha256": "468b96f8aa39e62813b3ba37813fac5f64c08cb0c05ddab6f3a0bb666053766a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Loggerhead-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Loggerhead-Default.zip",
+            "bytes": 1034841,
+            "sha256": "5b13e2cec74011f3222b5b4d27a4a44556106e01f2de74cc5221b84e995b3b4d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Loggerhead-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Loggerhead-Default.zip",
+            "bytes": 1278532,
+            "sha256": "a6f1af914d2326dec4cec4993ff43d59a89cbcac41bb3fa9a0a4880d718d8a00"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=24",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311202",
+        "skinSlug": "A-Moment-of-Leisure",
+        "skinNameEn": "A Moment of Leisure",
+        "skinNameZh": "偷闲日",
+        "skinDescription": "可她更喜爱，亲眼见证鸟儿的雀跃。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311202/v2a5_311202_knd.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_311202_knd",
+            "entryFile": "v2a5_311202_knd.model3.json",
+            "texturesKept": 17,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 6,
+              "Mood": 7,
+              "Talk": 7
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 1
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_311202_knd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311202/room/311202_knd_room.skel",
+                "localAtlas": "models/spine-chibi/311202/room/311202_knd.atlas",
+                "skelFile": "311202_knd_room.skel",
+                "atlasFile": "311202_knd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311202/fight/311202_knd_fight.skel",
+                "localAtlas": "models/spine-chibi/311202/fight/311202_knd.atlas",
+                "skelFile": "311202_knd_fight.skel",
+                "atlasFile": "311202_knd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Loggerhead-A-Moment-of-Leisure-311202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Loggerhead-A-Moment-of-Leisure-311202.zip",
+            "bytes": 7533723,
+            "sha256": "1926f8488952b11ad80fc39eed69ccadb121bc64d6d316aa88909980a6d1c2ba"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Loggerhead-A-Moment-of-Leisure-311202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Loggerhead-A-Moment-of-Leisure-311202.zip",
+            "bytes": 844470,
+            "sha256": "2fb2569ea3127c268b0fee306afd353f2795a8ea6b9ad805cb860c7eeaee6b9f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Loggerhead-A-Moment-of-Leisure.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Loggerhead-A-Moment-of-Leisure.zip",
+            "bytes": 987176,
+            "sha256": "a067661c1b24dec5f2db45416a32bb822c090f0c0e418133016907b172ef4cd5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Loggerhead-A-Moment-of-Leisure.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Loggerhead-A-Moment-of-Leisure.zip",
+            "bytes": 1248106,
+            "sha256": "a85b880451a8626920a5069557a9d8c270f36f54d890deeee67b89afae0dea8e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=1"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

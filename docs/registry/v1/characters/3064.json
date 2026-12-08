@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3064",
+    "slug": "Diggers",
+    "nameEn": "Diggers",
+    "nameZh": "挖掘艺术",
+    "birthday": "2/15",
+    "thumb": "assets/thumbs/char-3064.webp",
+    "skins": [
+      {
+        "skinId": "306401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "前卫艺术的伙伴，缪斯肥皂泡般的亲卫。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306401/306401_wajueyishu.model3.json",
+            "upstreamDir": "live2d/roles/306401_wajueyishu",
+            "entryFile": "306401_wajueyishu.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306401_wajueyishu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306401/room/306401_wajueyishu_room.skel",
+                "localAtlas": "models/spine-chibi/306401/room/306401_wajueyishu.atlas",
+                "skelFile": "306401_wajueyishu_room.skel",
+                "atlasFile": "306401_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306401/fight/306401_wajueyishu_fight.skel",
+                "localAtlas": "models/spine-chibi/306401/fight/306401_wajueyishu.atlas",
+                "skelFile": "306401_wajueyishu_fight.skel",
+                "atlasFile": "306401_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Diggers-Default-306401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Diggers-Default-306401.zip",
+            "bytes": 3810592,
+            "sha256": "b1846c46a0cc2e491513b740a0b1a1ef733e119f7199ee4782d5f1aacba32a03"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Diggers-Default-306401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Diggers-Default-306401.zip",
+            "bytes": 578840,
+            "sha256": "b120fd63206d5876adeede9a92c3a1f5cdefd41956a8b25720da5d5858e77b69"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Diggers-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Diggers-Default.zip",
+            "bytes": 935480,
+            "sha256": "2b5d5c0e93ec79ecc6b67bca41fd29bb5664bfbaa1e39758ae645dd419d5835e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Diggers-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Diggers-Default.zip",
+            "bytes": 926115,
+            "sha256": "8358789febcb6f9fc4733333dccf9f6bafa478934696c00ff8a85f2c634824f9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306402",
+        "skinSlug": "The-Digger-of-Art",
+        "skinNameEn": "The Digger of Art",
+        "skinNameZh": "艺术挖掘者",
+        "skinDescription": "爱与和平，爱与和平。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306402/306402_wajueyishu.model3.json",
+            "upstreamDir": "live2d/roles/306402_wajueyishu",
+            "entryFile": "306402_wajueyishu.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 10,
+              "Mood": 8,
+              "Talk": 5
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/306402_wajueyishu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306402/room/306402_wajueyishu_room.skel",
+                "localAtlas": "models/spine-chibi/306402/room/306402_wajueyishu.atlas",
+                "skelFile": "306402_wajueyishu_room.skel",
+                "atlasFile": "306402_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306402/fight/306402_wajueyishu_fight.skel",
+                "localAtlas": "models/spine-chibi/306402/fight/306402_wajueyishu.atlas",
+                "skelFile": "306402_wajueyishu_fight.skel",
+                "atlasFile": "306402_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Diggers-The-Digger-of-Art-306402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Diggers-The-Digger-of-Art-306402.zip",
+            "bytes": 3914577,
+            "sha256": "96c4156fc71563c15aa360fbabd97454a4d77233eba034dde03193a62218ef41"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Diggers-The-Digger-of-Art-306402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Diggers-The-Digger-of-Art-306402.zip",
+            "bytes": 665303,
+            "sha256": "663576d8196f103b167295095cfab03621f73604556092bb03112bffffac86ab"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Diggers-The-Digger-of-Art.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Diggers-The-Digger-of-Art.zip",
+            "bytes": 1081238,
+            "sha256": "aa8c303c5ce9184268674e6518c6ea32047238cde385737f8cb3ccb69b20aa55"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Diggers-The-Digger-of-Art.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Diggers-The-Digger-of-Art.zip",
+            "bytes": 1026659,
+            "sha256": "4113d82b45e2640298fe07b1479da684e8b1bc821d260737765fb52ceb7390a5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306403",
+        "skinSlug": "Another-Assumption",
+        "skinNameEn": "Another Assumption",
+        "skinNameZh": "第三种假设",
+        "skinDescription": "反对暴力，反对仇恨，反对早起，反对数学。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306403/v1a4_306403_wajueyishu.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_306403_wajueyishu",
+            "entryFile": "v1a4_306403_wajueyishu.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 35,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_306403_wajueyishu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306403/room/306403_wajueyishu_room.skel",
+                "localAtlas": "models/spine-chibi/306403/room/306403_wajueyishu.atlas",
+                "skelFile": "306403_wajueyishu_room.skel",
+                "atlasFile": "306403_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306403/fight/306403_wajueyishu_fight.skel",
+                "localAtlas": "models/spine-chibi/306403/fight/306403_wajueyishu.atlas",
+                "skelFile": "306403_wajueyishu_fight.skel",
+                "atlasFile": "306403_wajueyishu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Diggers-Another-Assumption-306403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Diggers-Another-Assumption-306403.zip",
+            "bytes": 4873823,
+            "sha256": "7c7463cce58991e498deba666d9740c31eab1fdd5d818cc19b412d620a35fe81"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Diggers-Another-Assumption-306403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Diggers-Another-Assumption-306403.zip",
+            "bytes": 534421,
+            "sha256": "744341b74f1909d6737daf8c64217007331833bad038d74f9215658e6f45a744"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Diggers-Another-Assumption.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Diggers-Another-Assumption.zip",
+            "bytes": 972758,
+            "sha256": "344feac21095d167bf7a7c920cc3dc52e589a5a8efc0e556745cf00a2ce7a167"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Diggers-Another-Assumption.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Diggers-Another-Assumption.zip",
+            "bytes": 857333,
+            "sha256": "df2d06a06cb2a480339d33f407d1db01ce3abcb23c11b540e4f27c118eb9c7e2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=35",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

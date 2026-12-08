@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3109",
+    "slug": "Fatutu",
+    "nameEn": "Fatutu",
+    "nameZh": "图图石子",
+    "birthday": "9/28",
+    "thumb": "assets/thumbs/char-3109.webp",
+    "skins": [
+      {
+        "skinId": "310901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "贝壳如此光洁，受她珍惜爱护。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310901/v2a4_310901_ttsz.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_310901_ttsz",
+            "entryFile": "v2a4_310901_ttsz.model3.json",
+            "texturesKept": 8,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 10,
+              "Talk": 4
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_310901_ttsz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310901/room/310901_ttsz_room.skel",
+                "localAtlas": "models/spine-chibi/310901/room/310901_ttsz.atlas",
+                "skelFile": "310901_ttsz_room.skel",
+                "atlasFile": "310901_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310901/fight/310901_ttsz_fight.skel",
+                "localAtlas": "models/spine-chibi/310901/fight/310901_ttsz.atlas",
+                "skelFile": "310901_ttsz_fight.skel",
+                "atlasFile": "310901_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Fatutu-Default-310901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Fatutu-Default-310901.zip",
+            "bytes": 7748705,
+            "sha256": "c476efc8760d65224bf3ec4977c4e265de2e0f66d1705fc7487b461e6b0bcbd7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Fatutu-Default-310901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Fatutu-Default-310901.zip",
+            "bytes": 707605,
+            "sha256": "b7b11d8bc1e269bf97a3c54dc45a01bb44c05d0ee590cb9332b3d9bbd88a541a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Fatutu-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Fatutu-Default.zip",
+            "bytes": 1441867,
+            "sha256": "5368c28e6dda60c71dcf9ccd4060b347cf12fdcb9da3a097ea142275135f15b4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Fatutu-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Fatutu-Default.zip",
+            "bytes": 1515380,
+            "sha256": "757919baf83b5c1e2739b0985d29e3e09ca316fee6b19663d52761811a2166a2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310902",
+        "skinSlug": "Fading-Ripples",
+        "skinNameEn": "Fading Ripples",
+        "skinNameZh": "消逝的涟漪",
+        "skinDescription": "那贝壳的缺角，是难以填补的伤心处。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310902/v2a4_310902_ttsz.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_310902_ttsz",
+            "entryFile": "v2a4_310902_ttsz.model3.json",
+            "texturesKept": 36,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 11,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_310902_ttsz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310902/room/310902_ttsz_room.skel",
+                "localAtlas": "models/spine-chibi/310902/room/310902_ttsz.atlas",
+                "skelFile": "310902_ttsz_room.skel",
+                "atlasFile": "310902_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310902/fight/310902_ttsz_fight.skel",
+                "localAtlas": "models/spine-chibi/310902/fight/310902_ttsz.atlas",
+                "skelFile": "310902_ttsz_fight.skel",
+                "atlasFile": "310902_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Fatutu-Fading-Ripples-310902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Fatutu-Fading-Ripples-310902.zip",
+            "bytes": 10078432,
+            "sha256": "138ff4a7a6913b141b70061dcb9c18f55f5b7a63a9f4f523c02e341921aa97d2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Fatutu-Fading-Ripples-310902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Fatutu-Fading-Ripples-310902.zip",
+            "bytes": 882203,
+            "sha256": "c84dbeee757970107bf9dbf947433cd98633b7c4aab086f9cd959a9f1991e8b0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Fatutu-Fading-Ripples.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Fatutu-Fading-Ripples.zip",
+            "bytes": 1559202,
+            "sha256": "0d06b3fa6248658fbde22f65b7d541d7e66c0af4f3f93baf398256b134838366"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Fatutu-Fading-Ripples.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Fatutu-Fading-Ripples.zip",
+            "bytes": 1450198,
+            "sha256": "ae559570d2b52e15e11e1e55be2e612dd966bfb92fc7c6097957bcb343971e17"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310903",
+        "skinSlug": "Casa-of-the-Curved-Lines",
+        "skinNameEn": "Casa of the Curved Lines",
+        "skinNameZh": "曲线的居所",
+        "skinDescription": "直线属于凡人，而曲线属于创造者。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310903.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310903/v2a7_310903_ttsz.model3.json",
+            "upstreamDir": "live2d/roles/v2a7_310903_ttsz",
+            "entryFile": "v2a7_310903_ttsz.model3.json",
+            "texturesKept": 43,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 13,
+              "Mood": 10,
+              "Talk": 8
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 11
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a7_310903_ttsz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310903/room/310903_ttsz_room.skel",
+                "localAtlas": "models/spine-chibi/310903/room/310903_ttsz.atlas",
+                "skelFile": "310903_ttsz_room.skel",
+                "atlasFile": "310903_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310903/fight/310903_ttsz_fight.skel",
+                "localAtlas": "models/spine-chibi/310903/fight/310903_ttsz.atlas",
+                "skelFile": "310903_ttsz_fight.skel",
+                "atlasFile": "310903_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Fatutu-Casa-of-the-Curved-Lines-310903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Fatutu-Casa-of-the-Curved-Lines-310903.zip",
+            "bytes": 9617300,
+            "sha256": "5c63e25bcc58d02ca5a54d2e8ddb1a69e94f031b770f025395a7a959a299e7f6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Fatutu-Casa-of-the-Curved-Lines-310903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Fatutu-Casa-of-the-Curved-Lines-310903.zip",
+            "bytes": 880497,
+            "sha256": "ac2ac15ba66a32fb1b3b76c0a7e9054c5f381f2455b6e58467ee801cf964de33"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Fatutu-Casa-of-the-Curved-Lines.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Fatutu-Casa-of-the-Curved-Lines.zip",
+            "bytes": 1689336,
+            "sha256": "02a5a3cf10ffe87b1a116bfb0dabb2c1ef03331bd34774d50df8de2c010c344e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Fatutu-Casa-of-the-Curved-Lines.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Fatutu-Casa-of-the-Curved-Lines.zip",
+            "bytes": 1741802,
+            "sha256": "cc06cc20d9ed084419a8f35582956a13990b6cc65d111303d451bc4b345df0df"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=36",
+            "live2d:expressions_registered=11"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310905",
+        "skinSlug": "Fragments-of-An-Old-Dream",
+        "skinNameEn": "Fragments of An Old Dream",
+        "skinNameZh": "故梦罅隙间",
+        "skinDescription": "所有那些久久跋涉的碎片，终有归途。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310905.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310905/v3a7_310905_ttsz.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_310905_ttsz",
+            "entryFile": "v3a7_310905_ttsz.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 10,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_310905_ttsz",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310905/room/310905_ttsz_room.skel",
+                "localAtlas": "models/spine-chibi/310905/room/310905_ttsz.atlas",
+                "skelFile": "310905_ttsz_room.skel",
+                "atlasFile": "310905_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310905/fight/310905_ttsz_fight.skel",
+                "localAtlas": "models/spine-chibi/310905/fight/310905_ttsz.atlas",
+                "skelFile": "310905_ttsz_fight.skel",
+                "atlasFile": "310905_ttsz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Fatutu-Fragments-of-An-Old-Dream-310905.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Fatutu-Fragments-of-An-Old-Dream-310905.zip",
+            "bytes": 6840801,
+            "sha256": "4a0d1e17feb415a78fd934f005d6cbf7c2b9e25d0d6eefc8caf1a6c12bb9c315"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Fatutu-Fragments-of-An-Old-Dream-310905.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Fatutu-Fragments-of-An-Old-Dream-310905.zip",
+            "bytes": 980632,
+            "sha256": "2d9e6159dff57aa9b0f074a89677c5abe8ce17e1ef6d5e176e258671cc3a3d23"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Fatutu-Fragments-of-An-Old-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Fatutu-Fragments-of-An-Old-Dream.zip",
+            "bytes": 1568413,
+            "sha256": "a10e5e588199c02e93d3b443bac0784ef12591282541649a2008edb26640ddcb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Fatutu-Fragments-of-An-Old-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Fatutu-Fragments-of-An-Old-Dream.zip",
+            "bytes": 1896521,
+            "sha256": "1b6ddf1c650ddc6ddc66be504c6d00379e979267657da47c19bfb6a83ec512b5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

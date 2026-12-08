@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3124",
+    "slug": "Kassandra",
+    "nameEn": "Kassandra",
+    "nameZh": "卡珊德拉",
+    "birthday": "8/7",
+    "thumb": "assets/thumbs/char-3124.webp",
+    "skins": [
+      {
+        "skinId": "312401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "典型的，亦非典型的斯巴达人。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-312401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312401/s01_312401_ksdl.model3.json",
+            "upstreamDir": "live2d/roles/s01_312401_ksdl",
+            "entryFile": "s01_312401_ksdl.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312401_ksdl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312401/room/312401_ksdl_room.skel",
+                "localAtlas": "models/spine-chibi/312401/room/312401_ksdl.atlas",
+                "skelFile": "312401_ksdl_room.skel",
+                "atlasFile": "312401_ksdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312401/fight/312401_ksdl_fight.skel",
+                "localAtlas": "models/spine-chibi/312401/fight/312401_ksdl.atlas",
+                "skelFile": "312401_ksdl_fight.skel",
+                "atlasFile": "312401_ksdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kassandra-Default-312401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kassandra-Default-312401.zip",
+            "bytes": 9294725,
+            "sha256": "eecacc61e6b5f0e12cf9c7e72470ecbc65d3619246b785bb5b0f08e08db423bc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kassandra-Default-312401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kassandra-Default-312401.zip",
+            "bytes": 1654599,
+            "sha256": "57e246c7744bf7f596390843823009c4904e440554bb862add084c4953eb3ede"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kassandra-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kassandra-Default.zip",
+            "bytes": 1142863,
+            "sha256": "608cb91abdd4dd04440d4502e1b167247bbd87ded0222ccbedfb6cf057cf3184"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kassandra-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kassandra-Default.zip",
+            "bytes": 852731,
+            "sha256": "907ce040507cf516b62b37cf354d4ba4f4852cf1e9c56ab2e3fcc432bdd9957b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "312402",
+        "skinSlug": "Radiant-in-Blue",
+        "skinNameEn": "Radiant in Blue",
+        "skinNameZh": "湛蓝而闪耀",
+        "skinDescription": "曙光照临之时，雅典娜赐予她荣光。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-312402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/312402/s01_312402_ksdl.model3.json",
+            "upstreamDir": "live2d/roles/s01_312402_ksdl",
+            "entryFile": "s01_312402_ksdl.model3.json",
+            "texturesKept": 23,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s01_312402_ksdl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312402/room/312402_ksdl_room.skel",
+                "localAtlas": "models/spine-chibi/312402/room/312402_ksdl.atlas",
+                "skelFile": "312402_ksdl_room.skel",
+                "atlasFile": "312402_ksdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312402/fight/312402_ksdl_fight.skel",
+                "localAtlas": "models/spine-chibi/312402/fight/312402_ksdl.atlas",
+                "skelFile": "312402_ksdl_fight.skel",
+                "atlasFile": "312402_ksdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Kassandra-Radiant-in-Blue-312402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Kassandra-Radiant-in-Blue-312402.zip",
+            "bytes": 8890691,
+            "sha256": "076d8ae1405ae5a3b69790d516a1ac8aa1902c0c91b9202e44601fd14e8513b2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Kassandra-Radiant-in-Blue-312402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kassandra-Radiant-in-Blue-312402.zip",
+            "bytes": 1569463,
+            "sha256": "c8fa382581a1dd5f1c8fe7bbb0d7e69797d9983347448484cad97b409690e3f9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kassandra-Radiant-in-Blue.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kassandra-Radiant-in-Blue.zip",
+            "bytes": 1192927,
+            "sha256": "b341b3e2997c88a0fc4c2fab0b25f2676effbbb8e3e6117cb51c87f2bbc816aa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kassandra-Radiant-in-Blue.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kassandra-Radiant-in-Blue.zip",
+            "bytes": 851460,
+            "sha256": "2e9bcdfcb2f6694696ff5d5941d8f2b752c4196e987f09b946fe562cc76a4704"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

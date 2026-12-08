@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3078",
+    "slug": "char-3078",
+    "nameEn": "Авксивий",
+    "nameZh": "阿夫西维",
+    "birthday": "8/7",
+    "thumb": "assets/thumbs/char-3078.webp",
+    "skins": [
+      {
+        "skinId": "307801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "温暖的，永远会升起的，把世界变得不一样的。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307801.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307801/v1a8_307801_afuxiwei.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_307801_afuxiwei",
+            "entryFile": "v1a8_307801_afuxiwei.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 4,
+              "Special": 7,
+              "Mood": 8,
+              "Talk": 4
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_307801_afuxiwei",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307801/room/307801_afuxiwei_room.skel",
+                "localAtlas": "models/spine-chibi/307801/room/307801_afuxiwei.atlas",
+                "skelFile": "307801_afuxiwei_room.skel",
+                "atlasFile": "307801_afuxiwei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307801/fight/307801_afuxiwei_fight.skel",
+                "localAtlas": "models/spine-chibi/307801/fight/307801_afuxiwei.atlas",
+                "skelFile": "307801_afuxiwei_fight.skel",
+                "atlasFile": "307801_afuxiwei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3078-Default-307801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3078-Default-307801.zip",
+            "bytes": 3292914,
+            "sha256": "20226a64b463d5b0b1d0b940bed666a0c317f0bc190de51d74e69fc5529624ba"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3078-Default-307801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3078-Default-307801.zip",
+            "bytes": 1563739,
+            "sha256": "44fed7efaa4241f46cd721bc4d2f5b31612013fbe6daee9706de074fd5f4f214"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307802",
+        "skinSlug": "His-Own-Corner-on-the-Square",
+        "skinNameEn": "His Own Corner on the Square",
+        "skinNameZh": "广场的小小天地",
+        "skinDescription": "瞧呀，是谁在观察呢？听呀，是谁在倾诉呢？噢，是我，是你。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307802.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307802/v1a8_307802_afuxiwei.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_307802_afuxiwei",
+            "entryFile": "v1a8_307802_afuxiwei.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 4
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_307802_afuxiwei",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307802/room/307802_afuxiwei_room.skel",
+                "localAtlas": "models/spine-chibi/307802/room/307802_afuxiwei.atlas",
+                "skelFile": "307802_afuxiwei_room.skel",
+                "atlasFile": "307802_afuxiwei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307802/fight/307802_afuxiwei_fight.skel",
+                "localAtlas": "models/spine-chibi/307802/fight/307802_afuxiwei.atlas",
+                "skelFile": "307802_afuxiwei_fight.skel",
+                "atlasFile": "307802_afuxiwei.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-char-3078-His-Own-Corner-on-the-Square-307802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-char-3078-His-Own-Corner-on-the-Square-307802.zip",
+            "bytes": 3466615,
+            "sha256": "a1da6c34818dddef199dbe4ea83c48bd31f094db5f670d5af39ba013abba5d4b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-char-3078-His-Own-Corner-on-the-Square-307802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3078-His-Own-Corner-on-the-Square-307802.zip",
+            "bytes": 1567060,
+            "sha256": "55b3824cfc023aef26f51dc757344b0ebcf1a5ed6f0a5eda2551a2e06b81029d"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

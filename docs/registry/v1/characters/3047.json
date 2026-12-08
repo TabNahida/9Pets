@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3047",
+    "slug": "Medicine-Pocket",
+    "nameEn": "Medicine Pocket",
+    "nameZh": "兔毛手袋",
+    "birthday": "11/24",
+    "thumb": "assets/thumbs/char-3047.webp",
+    "skins": [
+      {
+        "skinId": "304701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "精巧饰品的毁灭者，永远行动着的实践家。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304701/304701_tumaoshoudai.model3.json",
+            "upstreamDir": "live2d/roles/304701_tumaoshoudai",
+            "entryFile": "304701_tumaoshoudai.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304701_tumaoshoudai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304701/room/304701_tumaoshoudai_room.skel",
+                "localAtlas": "models/spine-chibi/304701/room/304701_tumaoshoudai.atlas",
+                "skelFile": "304701_tumaoshoudai_room.skel",
+                "atlasFile": "304701_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304701/fight/304701_tumaoshoudai_fight.skel",
+                "localAtlas": "models/spine-chibi/304701/fight/304701_tumaoshoudai.atlas",
+                "skelFile": "304701_tumaoshoudai_fight.skel",
+                "atlasFile": "304701_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Medicine-Pocket-Default-304701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Medicine-Pocket-Default-304701.zip",
+            "bytes": 4731521,
+            "sha256": "d6f40f494b5c8e0cc9e24a3e2fd81bbf213481c140080b2e7ce4eb1d0f5d1be6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Medicine-Pocket-Default-304701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Medicine-Pocket-Default-304701.zip",
+            "bytes": 1144788,
+            "sha256": "208b2cfb0ecf2e71bedfdc720b6e342d7d24c436c01ac00e8bc7fbee190499e9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Medicine-Pocket-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Medicine-Pocket-Default.zip",
+            "bytes": 732046,
+            "sha256": "6c892f725e7e8c85f05728d7ce5c99fd6f6c7971c2cefc04f2a0290b4761d97b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Medicine-Pocket-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Medicine-Pocket-Default.zip",
+            "bytes": 1071576,
+            "sha256": "7572e8ac4db332a1625386888f5daa1a0127314eb72024d46deec657e2691aa3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304702",
+        "skinSlug": "Beware-of-Dog",
+        "skinNameEn": "Beware of Dog",
+        "skinNameZh": "内有恶犬",
+        "skinDescription": "对，没错，我说，你记。这就是你的作用。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304702/304702_tumaoshoudai.model3.json",
+            "upstreamDir": "live2d/roles/304702_tumaoshoudai",
+            "entryFile": "304702_tumaoshoudai.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 6,
+              "Talk": 6
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304702_tumaoshoudai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304702/room/304702_tumaoshoudai_room.skel",
+                "localAtlas": "models/spine-chibi/304702/room/304702_tumaoshoudai.atlas",
+                "skelFile": "304702_tumaoshoudai_room.skel",
+                "atlasFile": "304702_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304702/fight/304702_tumaoshoudai_fight.skel",
+                "localAtlas": "models/spine-chibi/304702/fight/304702_tumaoshoudai.atlas",
+                "skelFile": "304702_tumaoshoudai_fight.skel",
+                "atlasFile": "304702_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Medicine-Pocket-Beware-of-Dog-304702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Medicine-Pocket-Beware-of-Dog-304702.zip",
+            "bytes": 4944552,
+            "sha256": "c53e036b6cfc8cbcbb97175d691ade579445e97da563747b299e0a7ec831fde9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Medicine-Pocket-Beware-of-Dog-304702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Medicine-Pocket-Beware-of-Dog-304702.zip",
+            "bytes": 1190232,
+            "sha256": "134fc1d9190147fa0c12fa352e156f466bf4ab8ae1342970e98504619319df90"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Medicine-Pocket-Beware-of-Dog.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Medicine-Pocket-Beware-of-Dog.zip",
+            "bytes": 759104,
+            "sha256": "0c3dd38f54a445fe3a5b1ccee4c55055339512040a4a245264c397d5de23b1c6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Medicine-Pocket-Beware-of-Dog.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Medicine-Pocket-Beware-of-Dog.zip",
+            "bytes": 1086709,
+            "sha256": "381c51e52087562c9593f3d4c12cf7f2d9826238e15a258b4c815352d9288ab9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304703",
+        "skinSlug": "The-Cosmos-Photographer",
+        "skinNameEn": "The Cosmos Photographer",
+        "skinNameZh": "宇宙写真者",
+        "skinDescription": "上前来，到你了！预备领受沉甸甸的勋章吧。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304703/v1a8_304703_tumaoshoudai.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_304703_tumaoshoudai",
+            "entryFile": "v1a8_304703_tumaoshoudai.model3.json",
+            "texturesKept": 6,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_304703_tumaoshoudai",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304703/room/304703_tumaoshoudai_room.skel",
+                "localAtlas": "models/spine-chibi/304703/room/304703_tumaoshoudai.atlas",
+                "skelFile": "304703_tumaoshoudai_room.skel",
+                "atlasFile": "304703_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304703/fight/304703_tumaoshoudai_fight.skel",
+                "localAtlas": "models/spine-chibi/304703/fight/304703_tumaoshoudai.atlas",
+                "skelFile": "304703_tumaoshoudai_fight.skel",
+                "atlasFile": "304703_tumaoshoudai.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Medicine-Pocket-The-Cosmos-Photographer-304703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Medicine-Pocket-The-Cosmos-Photographer-304703.zip",
+            "bytes": 6333294,
+            "sha256": "cfe67eb35a87ba1538ba310b623979210a792d4ad2ad3fde40d6cd8ffd574cea"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Medicine-Pocket-The-Cosmos-Photographer-304703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Medicine-Pocket-The-Cosmos-Photographer-304703.zip",
+            "bytes": 946023,
+            "sha256": "4995705bde06d15ab3d3af1a596f2e038ff98cd5cdca6f3ee831839c7eb57754"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Medicine-Pocket-The-Cosmos-Photographer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Medicine-Pocket-The-Cosmos-Photographer.zip",
+            "bytes": 690133,
+            "sha256": "64f4453868ed4266c61cf43b6bce2890e368a2a2b77c59c02805c07fde72cd8c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Medicine-Pocket-The-Cosmos-Photographer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Medicine-Pocket-The-Cosmos-Photographer.zip",
+            "bytes": 992191,
+            "sha256": "770e4f53583394aee55632d7f998253df1c28f64aae1e1c1aed2a6e7195e6deb"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304704",
+        "skinSlug": "Forever-Is-Too-Short",
+        "skinNameEn": "Forever Is Too Short",
+        "skinNameZh": "永生苦短",
+        "skinDescription": "那些曾经轻轻舔舐我们的，为我们换来了永生的配方。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304704/v3a3_304704_tmsd.model3.json",
+            "upstreamDir": "live2d/roles/v3a3_304704_tmsd",
+            "entryFile": "v3a3_304704_tmsd.model3.json",
+            "texturesKept": 23,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 6,
+              "Talk": 10
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a3_304704_tmsd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304704/room/304704_tmsd_room.skel",
+                "localAtlas": "models/spine-chibi/304704/room/304704_tmsd.atlas",
+                "skelFile": "304704_tmsd_room.skel",
+                "atlasFile": "304704_tmsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304704/fight/304704_tmsd_fight.skel",
+                "localAtlas": "models/spine-chibi/304704/fight/304704_tmsd.atlas",
+                "skelFile": "304704_tmsd_fight.skel",
+                "atlasFile": "304704_tmsd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Medicine-Pocket-Forever-Is-Too-Short-304704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Medicine-Pocket-Forever-Is-Too-Short-304704.zip",
+            "bytes": 8493601,
+            "sha256": "601cde733d068f3cf010545e5586743cb56884d78b338813a4fec197de963d31"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Medicine-Pocket-Forever-Is-Too-Short-304704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Medicine-Pocket-Forever-Is-Too-Short-304704.zip",
+            "bytes": 1511359,
+            "sha256": "7f54e262f746f5346ad777106b3a0c55f6218978a8094d6ed9cb126abe6922ae"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Medicine-Pocket-Forever-Is-Too-Short.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Medicine-Pocket-Forever-Is-Too-Short.zip",
+            "bytes": 1107761,
+            "sha256": "d0b91b597ee214860243aaf07fc5733a5b4488467c22dc96bcf016790846778e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Medicine-Pocket-Forever-Is-Too-Short.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Medicine-Pocket-Forever-Is-Too-Short.zip",
+            "bytes": 1071914,
+            "sha256": "fc4a0dc08c9c035adeb221c0bb12c825a61575a15b29620d4283bdc8bed31809"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

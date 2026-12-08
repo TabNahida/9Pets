@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3041",
+    "slug": "Matilda-Bouanich",
+    "nameEn": "Matilda Bouanich",
+    "nameZh": "玛蒂尔达",
+    "birthday": "6/22",
+    "thumb": "assets/thumbs/char-3041.webp",
+    "skins": [
+      {
+        "skinId": "304101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "属于布翁尼小姐的故事才刚刚开始。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304101.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304101/304101_madierda.model3.json",
+            "upstreamDir": "live2d/roles/304101_madierda",
+            "entryFile": "304101_madierda.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 12,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304101_madierda",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304101/room/304101_madierda_room.skel",
+                "localAtlas": "models/spine-chibi/304101/room/304101_madierda.atlas",
+                "skelFile": "304101_madierda_room.skel",
+                "atlasFile": "304101_madierda.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304101/fight/304101_madierda_fight.skel",
+                "localAtlas": "models/spine-chibi/304101/fight/304101_madierda.atlas",
+                "skelFile": "304101_madierda_fight.skel",
+                "atlasFile": "304101_madierda.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Matilda-Bouanich-Default-304101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Matilda-Bouanich-Default-304101.zip",
+            "bytes": 5352674,
+            "sha256": "84fe810fb0e54fcc8598047330e28accbe8b42d72bbae56a46558ec9cba75245"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Matilda-Bouanich-Default-304101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-Default-304101.zip",
+            "bytes": 594530,
+            "sha256": "56a5564a7792ad5f39e6e279568aa201c1dde32fa6f9adf358f540349ea489e8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304102",
+        "skinSlug": "Eleve-Hyperdouee",
+        "skinNameEn": "Élève Hyperdouée",
+        "skinNameZh": "首席淑女",
+        "skinDescription": "亭亭玉立于世界顶端，伟大的、伟大伟大伟大的第一名。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304102.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304102/304102_madierda.model3.json",
+            "upstreamDir": "live2d/roles/304102_madierda",
+            "entryFile": "304102_madierda.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 15,
+              "Mood": 6,
+              "Talk": 7
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304102_madierda",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304102/room/304102_madierda_room.skel",
+                "localAtlas": "models/spine-chibi/304102/room/304102_madierda.atlas",
+                "skelFile": "304102_madierda_room.skel",
+                "atlasFile": "304102_madierda.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304102/fight/304102_madierda_fight.skel",
+                "localAtlas": "models/spine-chibi/304102/fight/304102_madierda.atlas",
+                "skelFile": "304102_madierda_fight.skel",
+                "atlasFile": "304102_madierda.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Matilda-Bouanich-Eleve-Hyperdouee-304102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Matilda-Bouanich-Eleve-Hyperdouee-304102.zip",
+            "bytes": 5317200,
+            "sha256": "53cdb2780d0012a7f8a9056d75a56aee30f09a6b4e9b7cc7bfc9602936ceec9b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Matilda-Bouanich-Eleve-Hyperdouee-304102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-Eleve-Hyperdouee-304102.zip",
+            "bytes": 523044,
+            "sha256": "2c4f12c029282cd8020e792eff18e39b4858bbe7fa06836f2b37964150879936"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304103",
+        "skinSlug": "The-Genius-s-Holiday",
+        "skinNameEn": "The Genius's Holiday",
+        "skinNameZh": "天才假日",
+        "skinDescription": "你最该领略的风景就在这里。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304103.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304103/304103_madierda.model3.json",
+            "upstreamDir": "live2d/roles/304103_madierda",
+            "entryFile": "304103_madierda.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 11,
+              "Mood": 10,
+              "Talk": 9
+            },
+            "motionsTotal": 35,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_304103_mded",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304103/room/304103_mded_room.skel",
+                "localAtlas": "models/spine-chibi/304103/room/304103_mded.atlas",
+                "skelFile": "304103_mded_room.skel",
+                "atlasFile": "304103_mded.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304103/fight/304103_mded_fight.skel",
+                "localAtlas": "models/spine-chibi/304103/fight/304103_mded.atlas",
+                "skelFile": "304103_mded_fight.skel",
+                "atlasFile": "304103_mded.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Matilda-Bouanich-The-Genius-s-Holiday-304103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Matilda-Bouanich-The-Genius-s-Holiday-304103.zip",
+            "bytes": 5999530,
+            "sha256": "f349c99cb56a21a2f72d9398627d36e7859f1c01ae837545d3eb6142c1ca3cdd"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Matilda-Bouanich-The-Genius-s-Holiday-304103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-The-Genius-s-Holiday-304103.zip",
+            "bytes": 713574,
+            "sha256": "1d6b97d5b99e01d853a72510778b3d84082897dc30c0130d912e51cbe0485e68"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=35",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304104",
+        "skinSlug": "The-Great-Taste-Investigator",
+        "skinNameEn": "The Great Taste Investigator",
+        "skinNameZh": "尝鲜调查员",
+        "skinDescription": "炉窑热情，烤盘滋滋作响——调查报告新鲜出炉，亟待处理！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304104.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/304104/v1a8_304104_mded.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_304104_mded",
+            "entryFile": "v1a8_304104_mded.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 8,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_304104_mded",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304104/room/304104_mded_room.skel",
+                "localAtlas": "models/spine-chibi/304104/room/304104_mded.atlas",
+                "skelFile": "304104_mded_room.skel",
+                "atlasFile": "304104_mded.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304104/fight/304104_mded_fight.skel",
+                "localAtlas": "models/spine-chibi/304104/fight/304104_mded.atlas",
+                "skelFile": "304104_mded_fight.skel",
+                "atlasFile": "304104_mded.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Matilda-Bouanich-The-Great-Taste-Investigator-304104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Matilda-Bouanich-The-Great-Taste-Investigator-304104.zip",
+            "bytes": 5867183,
+            "sha256": "7087cdfd301f82b989e37226971c382856b835faeb1ae48dd1b2b7859524238c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Matilda-Bouanich-The-Great-Taste-Investigator-304104.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-The-Great-Taste-Investigator-304104.zip",
+            "bytes": 603721,
+            "sha256": "a6cac8723850ebcf6bdd7c6385f8e03f01d81fe3419341c06ce997e37a5cd49a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

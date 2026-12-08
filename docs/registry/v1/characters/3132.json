@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3132",
+    "slug": "Corvus",
+    "nameEn": "Corvus",
+    "nameZh": "告死鸟",
+    "birthday": "8/2",
+    "thumb": "assets/thumbs/char-3132.webp",
+    "skins": [
+      {
+        "skinId": "313201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "足音与秒针声从不停歇。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313201.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313201/v3a1_313201_gsn.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_313201_gsn",
+            "entryFile": "v3a1_313201_gsn.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 14,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 32,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_313201_gsn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313201/room/313201_gsn_room.skel",
+                "localAtlas": "models/spine-chibi/313201/room/313201_gsn.atlas",
+                "skelFile": "313201_gsn_room.skel",
+                "atlasFile": "313201_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313201/fight/313201_gsn_fight.skel",
+                "localAtlas": "models/spine-chibi/313201/fight/313201_gsn.atlas",
+                "skelFile": "313201_gsn_fight.skel",
+                "atlasFile": "313201_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Corvus-Default-313201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Corvus-Default-313201.zip",
+            "bytes": 4639480,
+            "sha256": "ada6106272416c888b939b6f969f096d4ddd21e5571679be1896e2bfccb8ff19"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Corvus-Default-313201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Corvus-Default-313201.zip",
+            "bytes": 1741329,
+            "sha256": "33d6be5af1995a49668853a5ff982547a4dfa496a4a218d7faa049694d58c880"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Corvus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Corvus-Default.zip",
+            "bytes": 1242724,
+            "sha256": "6382cf6e6ce573c868e8443786983cd602fbb5384d8289f6a0e8637d6743b58b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Corvus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Corvus-Default.zip",
+            "bytes": 940740,
+            "sha256": "67e6a1742c20a75c149bba8e89bc4791951ba134369b1947592edeb203f95a8a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=32",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313202",
+        "skinSlug": "The-Warmth-She-Knitted",
+        "skinNameEn": "The Warmth She Knitted",
+        "skinNameZh": "编织一寸温暖",
+        "skinDescription": "一颗炽热的心，在霜雪披覆之下。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313202.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313202/v3a1_313202_gsn.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_313202_gsn",
+            "entryFile": "v3a1_313202_gsn.model3.json",
+            "texturesKept": 30,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 15,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 33,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_313202_gsn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313202/room/313202_gsn_room.skel",
+                "localAtlas": "models/spine-chibi/313202/room/313202_gsn.atlas",
+                "skelFile": "313202_gsn_room.skel",
+                "atlasFile": "313202_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313202/fight/313202_gsn_fight.skel",
+                "localAtlas": "models/spine-chibi/313202/fight/313202_gsn.atlas",
+                "skelFile": "313202_gsn_fight.skel",
+                "atlasFile": "313202_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Corvus-The-Warmth-She-Knitted-313202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Corvus-The-Warmth-She-Knitted-313202.zip",
+            "bytes": 6550010,
+            "sha256": "089f682568c4e0a6b8954a039ef20151c9bdf56bd16fada8aa059ff1bf2961aa"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Corvus-The-Warmth-She-Knitted-313202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Corvus-The-Warmth-She-Knitted-313202.zip",
+            "bytes": 1769744,
+            "sha256": "b9a1a5e21edf39bffe734851685f28c15333fbc09e568bda26a15ac8501e64ca"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Corvus-The-Warmth-She-Knitted.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Corvus-The-Warmth-She-Knitted.zip",
+            "bytes": 1155662,
+            "sha256": "47edce7c2a9e7215cd9ad9d03d95a0931d88aa43af10f5dd3bf718d0b75f879d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Corvus-The-Warmth-She-Knitted.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Corvus-The-Warmth-She-Knitted.zip",
+            "bytes": 879617,
+            "sha256": "37f9401f226fe18d5daed774d3ee0df1fd812247f239904b53af234cdbc0877e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=33",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313203",
+        "skinSlug": "Burning-Away-Tears",
+        "skinNameEn": "Burning Away Tears",
+        "skinNameZh": "将哀啼也燃尽",
+        "skinDescription": "啼哭、悲鸣、将落未落的泪、向生所伸出的手……一切已无须语言的赘述。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313203.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313203/v3a5_313203_gsn.model3.json",
+            "upstreamDir": "live2d/roles/v3a5_313203_gsn",
+            "entryFile": "v3a5_313203_gsn.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 22,
+              "Mood": 2,
+              "Talk": 13
+            },
+            "motionsTotal": 43,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a5_313203_gsn",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313203/room/313203_gsn_room.skel",
+                "localAtlas": "models/spine-chibi/313203/room/313203_gsn.atlas",
+                "skelFile": "313203_gsn_room.skel",
+                "atlasFile": "313203_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313203/fight/313203_gsn_fight.skel",
+                "localAtlas": "models/spine-chibi/313203/fight/313203_gsn.atlas",
+                "skelFile": "313203_gsn_fight.skel",
+                "atlasFile": "313203_gsn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Corvus-Burning-Away-Tears-313203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Corvus-Burning-Away-Tears-313203.zip",
+            "bytes": 7481536,
+            "sha256": "b087db406a461ee6c0c8ebb7fcdd3d253cd416013d9b8932d8ce0e7724b1fd9c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Corvus-Burning-Away-Tears-313203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Corvus-Burning-Away-Tears-313203.zip",
+            "bytes": 2012194,
+            "sha256": "ababcce05ec03b72e8c9ce94481c271ee3a6cc64ae46a011d82435bfbdb4a0f4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Corvus-Burning-Away-Tears.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Corvus-Burning-Away-Tears.zip",
+            "bytes": 967340,
+            "sha256": "a040516938a3cb911705a18bdd1de5bd05407dcd11d7de4fb6f5816b59cffcfa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Corvus-Burning-Away-Tears.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Corvus-Burning-Away-Tears.zip",
+            "bytes": 1207941,
+            "sha256": "60ab4172a4a836d69b0cde443d385737b00f6e513d201a1e5b78cdc58cac03a2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:motions_repaired=43",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

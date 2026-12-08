@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3163",
+    "slug": "Glyndwr",
+    "nameEn": "Glyndŵr",
+    "nameZh": "格林杜尔",
+    "birthday": "9/19",
+    "thumb": "assets/thumbs/char-3163.webp",
+    "skins": [
+      {
+        "skinId": "316301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "他可以成为风。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-316301.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/316301/standing/316301_glde_p.skel",
+            "localAtlas": "models/spine-standing/316301/standing/316301_glde_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v4a0_316301_glde_p",
+            "skelFile": "316301_glde_p.skel",
+            "atlasFile": "316301_glde_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_316301_glde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316301/room/316301_glde_room.skel",
+                "localAtlas": "models/spine-chibi/316301/room/316301_glde.atlas",
+                "skelFile": "316301_glde_room.skel",
+                "atlasFile": "316301_glde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316301/fight/316301_glde_fight.skel",
+                "localAtlas": "models/spine-chibi/316301/fight/316301_glde.atlas",
+                "skelFile": "316301_glde_fight.skel",
+                "atlasFile": "316301_glde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Glyndwr-Default-316301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Glyndwr-Default-316301.zip",
+            "bytes": 8689708,
+            "sha256": "f32a2af1b1553894c3d07e95da93ac2fc77771c8f018ae3d845cbdb02fcdd0c6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Glyndwr-Default-316301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Glyndwr-Default-316301.zip",
+            "bytes": 1404991,
+            "sha256": "55cd0a7f20394ac57aa5c1806c45cffa4350694f8630cb7b2d289efd3138fe52"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "316302",
+        "skinSlug": "Till-the-Wind-Ceases",
+        "skinNameEn": "Till the Wind Ceases",
+        "skinNameZh": "当风声停滞",
+        "skinDescription": "当一阵风愿意为人世停留。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-316302.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/316302/standing/316302_glde_p.skel",
+            "localAtlas": "models/spine-standing/316302/standing/316302_glde_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v4a0_316302_glde_p",
+            "skelFile": "316302_glde_p.skel",
+            "atlasFile": "316302_glde_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_316302_glde",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316302/room/316302_glde_room.skel",
+                "localAtlas": "models/spine-chibi/316302/room/316302_glde.atlas",
+                "skelFile": "316302_glde_room.skel",
+                "atlasFile": "316302_glde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316302/fight/316302_glde_fight.skel",
+                "localAtlas": "models/spine-chibi/316302/fight/316302_glde.atlas",
+                "skelFile": "316302_glde_fight.skel",
+                "atlasFile": "316302_glde.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Glyndwr-Till-the-Wind-Ceases-316302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Glyndwr-Till-the-Wind-Ceases-316302.zip",
+            "bytes": 11341576,
+            "sha256": "88315dea640f87885eb9ea35ab6289f6a6e8443182c7d2555f8db9909d51df29"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Glyndwr-Till-the-Wind-Ceases-316302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Glyndwr-Till-the-Wind-Ceases-316302.zip",
+            "bytes": 1457107,
+            "sha256": "cdd770bdac32c30e5ce8cc912e90dd86c6dfafc1526030c1f3ac9bdd14e023c1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

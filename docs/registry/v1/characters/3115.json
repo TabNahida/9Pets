@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3115",
+    "slug": "Buddy-Fairchild",
+    "nameEn": "Buddy Fairchild",
+    "nameZh": "嚼嚼松果",
+    "birthday": "5/20",
+    "thumb": "assets/thumbs/char-3115.webp",
+    "skins": [
+      {
+        "skinId": "311501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "生活的两端是松果与橡子。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-311501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311501/v2a8_311501_jjsg.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_311501_jjsg",
+            "entryFile": "v2a8_311501_jjsg.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 9,
+              "Special": 8,
+              "Mood": 6,
+              "Talk": 2
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 4
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_311501_jjsg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311501/room/311501_jjsg_room.skel",
+                "localAtlas": "models/spine-chibi/311501/room/311501_jjsg.atlas",
+                "skelFile": "311501_jjsg_room.skel",
+                "atlasFile": "311501_jjsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311501/fight/311501_jjsg_fight.skel",
+                "localAtlas": "models/spine-chibi/311501/fight/311501_jjsg.atlas",
+                "skelFile": "311501_jjsg_fight.skel",
+                "atlasFile": "311501_jjsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Buddy-Fairchild-Default-311501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Buddy-Fairchild-Default-311501.zip",
+            "bytes": 5363273,
+            "sha256": "30b36df2566456839a3d42ab12cad76af12d1aa59ae76a4a4761fa6433897af9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Buddy-Fairchild-Default-311501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Buddy-Fairchild-Default-311501.zip",
+            "bytes": 450120,
+            "sha256": "698b7acc4b68130c6041de96bf6f8289484bf82420abe84daadb772a26140be9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Buddy-Fairchild-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Buddy-Fairchild-Default.zip",
+            "bytes": 1247316,
+            "sha256": "3afdd5291b92b0c2ea288d8716f6d6d59914e870a86bf0ae5d94966dc682f5b9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Buddy-Fairchild-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Buddy-Fairchild-Default.zip",
+            "bytes": 1401277,
+            "sha256": "3210e809ec040713dd8da171fe7a491b5ee68461bedc69763500591df5712e49"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=4"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "311502",
+        "skinSlug": "A-Ceremony-Among-Friends",
+        "skinNameEn": "A Ceremony Among Friends",
+        "skinNameZh": "友情加冕",
+        "skinDescription": "责任与冒险，有时比坚果更甜美。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-311502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/311502/v2a8_311502_jjsg.model3.json",
+            "upstreamDir": "live2d/roles/v2a8_311502_jjsg",
+            "entryFile": "v2a8_311502_jjsg.model3.json",
+            "texturesKept": 10,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 9,
+              "Special": 9,
+              "Mood": 6,
+              "Talk": 2
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 4
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a8_311502_jjsg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/311502/room/311502_jjsg_room.skel",
+                "localAtlas": "models/spine-chibi/311502/room/311502_jjsg.atlas",
+                "skelFile": "311502_jjsg_room.skel",
+                "atlasFile": "311502_jjsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/311502/fight/311502_jjsg_fight.skel",
+                "localAtlas": "models/spine-chibi/311502/fight/311502_jjsg.atlas",
+                "skelFile": "311502_jjsg_fight.skel",
+                "atlasFile": "311502_jjsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Buddy-Fairchild-A-Ceremony-Among-Friends-311502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Buddy-Fairchild-A-Ceremony-Among-Friends-311502.zip",
+            "bytes": 7703751,
+            "sha256": "7735bb7942b9cf09e19c2e45f5bdcbdf3c355b02cfd0d3f80a28166597d27f44"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Buddy-Fairchild-A-Ceremony-Among-Friends-311502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Buddy-Fairchild-A-Ceremony-Among-Friends-311502.zip",
+            "bytes": 514579,
+            "sha256": "39727f2985518c3a92afc98cb3a9953b45271a7045b55acb838ccc67b01509e9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Buddy-Fairchild-A-Ceremony-Among-Friends.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Buddy-Fairchild-A-Ceremony-Among-Friends.zip",
+            "bytes": 1273010,
+            "sha256": "55eec02f0f93cb4b2ae01c12c0065a3a1b4ce0a6b8c84ddc8e9297e21b738b7f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Buddy-Fairchild-A-Ceremony-Among-Friends.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Buddy-Fairchild-A-Ceremony-Among-Friends.zip",
+            "bytes": 1477966,
+            "sha256": "59037bdecd9e21930356884b7e9aa0085328d54bf5a1909d8b4485162f56df90"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=4"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

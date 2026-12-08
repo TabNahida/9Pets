@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3074",
+    "slug": "Ezra-Theodore",
+    "nameEn": "Ezra Theodore",
+    "nameZh": "爱兹拉",
+    "birthday": "6/1",
+    "thumb": "assets/thumbs/char-3074.webp",
+    "skins": [
+      {
+        "skinId": "307401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "你理性、可靠、永远乐于伸出援手的朋友。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307401/v1a5_307401_aizila.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307401_aizila",
+            "entryFile": "v1a5_307401_aizila.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 7,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 26,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307401_aizila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307401/room/307401_aizila_room.skel",
+                "localAtlas": "models/spine-chibi/307401/room/307401_aizila.atlas",
+                "skelFile": "307401_aizila_room.skel",
+                "atlasFile": "307401_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307401/fight/307401_aizila_fight.skel",
+                "localAtlas": "models/spine-chibi/307401/fight/307401_aizila.atlas",
+                "skelFile": "307401_aizila_fight.skel",
+                "atlasFile": "307401_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ezra-Theodore-Default-307401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ezra-Theodore-Default-307401.zip",
+            "bytes": 6703994,
+            "sha256": "4deee8518b355ccb649d24fbc539619256cf0c7d3839b901deab949bd7fba75c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ezra-Theodore-Default-307401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ezra-Theodore-Default-307401.zip",
+            "bytes": 3439800,
+            "sha256": "05f850f21bba989fb84d908448f4955c68496d1316bacca8769ec13db81b0a7c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ezra-Theodore-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ezra-Theodore-Default.zip",
+            "bytes": 1017604,
+            "sha256": "c18effabf48437bb9a92d1f7f3584558b1463ef4db03697713eab7502d98aef8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ezra-Theodore-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ezra-Theodore-Default.zip",
+            "bytes": 1240668,
+            "sha256": "cb1445b8dd39cc20aa79ed693ca594a1cb8ba8a9a919d81b238bc7e5bed90268"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=26",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307402",
+        "skinSlug": "Enlightened-by-Mushrooms",
+        "skinNameEn": "Enlightened by Mushrooms",
+        "skinNameZh": "菌伞的启示",
+        "skinDescription": "他神秘、美丽、总是难以捉摸的伙伴。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307402/v1a5_307402_aizila.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_307402_aizila",
+            "entryFile": "v1a5_307402_aizila.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 1,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_307402_aizila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307402/room/307402_aizila_room.skel",
+                "localAtlas": "models/spine-chibi/307402/room/307402_aizila.atlas",
+                "skelFile": "307402_aizila_room.skel",
+                "atlasFile": "307402_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307402/fight/307402_aizila_fight.skel",
+                "localAtlas": "models/spine-chibi/307402/fight/307402_aizila.atlas",
+                "skelFile": "307402_aizila_fight.skel",
+                "atlasFile": "307402_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ezra-Theodore-Enlightened-by-Mushrooms-307402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ezra-Theodore-Enlightened-by-Mushrooms-307402.zip",
+            "bytes": 7441519,
+            "sha256": "a75fc14580479ea16ae3405c718886f659367e92b6289ec0a2fb36415d81f2a8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ezra-Theodore-Enlightened-by-Mushrooms-307402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ezra-Theodore-Enlightened-by-Mushrooms-307402.zip",
+            "bytes": 3505728,
+            "sha256": "adf9b614003f07dd9437796f3766d75887ed97b6b8ba94df9771b8ece734334d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ezra-Theodore-Enlightened-by-Mushrooms.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ezra-Theodore-Enlightened-by-Mushrooms.zip",
+            "bytes": 1032595,
+            "sha256": "c72bf681bb922861b9e086ae0952c0bb7f5ab4f2c72c03486743e14b85511e54"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ezra-Theodore-Enlightened-by-Mushrooms.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ezra-Theodore-Enlightened-by-Mushrooms.zip",
+            "bytes": 1272961,
+            "sha256": "f10997ae672a4fd83be166fb76d447d1c61f33ef096aa856f778909b23125b7c"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=1",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/noise_006_dy.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307403",
+        "skinSlug": "Yee-Haw",
+        "skinNameEn": "Yee-Haw!",
+        "skinNameZh": "噫～嗬！",
+        "skinDescription": "爱马的名字要叫西尔弗！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307403/v2a1_307403_aizila.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_307403_aizila",
+            "entryFile": "v2a1_307403_aizila.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_307403_aizila",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307403/room/307403_aizila_room.skel",
+                "localAtlas": "models/spine-chibi/307403/room/307403_aizila.atlas",
+                "skelFile": "307403_aizila_room.skel",
+                "atlasFile": "307403_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307403/fight/307403_aizila_fight.skel",
+                "localAtlas": "models/spine-chibi/307403/fight/307403_aizila.atlas",
+                "skelFile": "307403_aizila_fight.skel",
+                "atlasFile": "307403_aizila.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ezra-Theodore-Yee-Haw-307403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ezra-Theodore-Yee-Haw-307403.zip",
+            "bytes": 9152465,
+            "sha256": "3d06bb8d0caf49de2d50434024f26f0ba1c01e0c330206d4df8dad7d9367537d"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ezra-Theodore-Yee-Haw-307403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ezra-Theodore-Yee-Haw-307403.zip",
+            "bytes": 3580157,
+            "sha256": "5bec87892ba9f2bf78aadabb96cb12720adf86494f2c54608a0f21299072e697"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ezra-Theodore-Yee-Haw.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ezra-Theodore-Yee-Haw.zip",
+            "bytes": 1052208,
+            "sha256": "08abe3b920551a16d37f6b4e565773daa59e2393fb359c283ba8f61255858e9f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ezra-Theodore-Yee-Haw.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ezra-Theodore-Yee-Haw.zip",
+            "bytes": 1312626,
+            "sha256": "d1d223e7933ae6de01de9f79377ea4c847ca74c46bc8955b309e22180abce33f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

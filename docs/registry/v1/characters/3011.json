@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3011",
+    "slug": "Sweetheart",
+    "nameEn": "Sweetheart",
+    "nameZh": "玛丽莲",
+    "birthday": "6/1",
+    "thumb": "assets/thumbs/char-3011.webp",
+    "skins": [
+      {
+        "skinId": "301101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "这些香甜的夜里，香奈儿五号是她唯一的睡袍。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-301101.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301101/standing/301101_malilian_p.skel",
+            "localAtlas": "models/spine-standing/301101/standing/301101_malilian_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301101_malilian_p",
+            "skelFile": "301101_malilian_p.skel",
+            "atlasFile": "301101_malilian_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301101_malilian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301101/room/301101_malilian_room.skel",
+                "localAtlas": "models/spine-chibi/301101/room/301101_malilian.atlas",
+                "skelFile": "301101_malilian_room.skel",
+                "atlasFile": "301101_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301101/fight/301101_malilian_fight.skel",
+                "localAtlas": "models/spine-chibi/301101/fight/301101_malilian.atlas",
+                "skelFile": "301101_malilian_fight.skel",
+                "atlasFile": "301101_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sweetheart-Default-301101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sweetheart-Default-301101.zip",
+            "bytes": 1858575,
+            "sha256": "443b76a7b1f371302b07e9d043fc9246ecd89a68a593321fd08d4daae3ea515c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sweetheart-Default-301101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sweetheart-Default-301101.zip",
+            "bytes": 940231,
+            "sha256": "bb739e7fdbfcff430127d0a6709038229e46d1b71eed8332c95151fe9bf03f58"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sweetheart-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sweetheart-Default.zip",
+            "bytes": 1144730,
+            "sha256": "fc2393ac58a4fdccf0ab439083ea450cc9b74969f7329f4e764b043dac99404d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sweetheart-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sweetheart-Default.zip",
+            "bytes": 978258,
+            "sha256": "ea7a581b514775beb215f976450fa381b319bb51e1925e84066af2bfd52c43c9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301102",
+        "skinSlug": "Sweet-Nighty-Night",
+        "skinNameEn": "Sweet Nighty Night",
+        "skinNameZh": "甜蜜的晚安",
+        "skinDescription": "夜晚总是难以安眠的，忙于惊慌，忙于安抚，忙于凝视已毁灭的美丽废墟。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301102.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301102/standing/301102_malilian_p.skel",
+            "localAtlas": "models/spine-standing/301102/standing/301102_malilian_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/301102_malilian_p",
+            "skelFile": "301102_malilian_p.skel",
+            "atlasFile": "301102_malilian_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/301102_malilian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301102/room/301102_malilian_room.skel",
+                "localAtlas": "models/spine-chibi/301102/room/301102_malilian.atlas",
+                "skelFile": "301102_malilian_room.skel",
+                "atlasFile": "301102_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301102/fight/301102_malilian_fight.skel",
+                "localAtlas": "models/spine-chibi/301102/fight/301102_malilian.atlas",
+                "skelFile": "301102_malilian_fight.skel",
+                "atlasFile": "301102_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sweetheart-Sweet-Nighty-Night-301102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sweetheart-Sweet-Nighty-Night-301102.zip",
+            "bytes": 2581021,
+            "sha256": "d1cb8f9f3223a5f393c54d28bb1670bb9a8434e5b45d7fdf9b479664bfcc13e7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sweetheart-Sweet-Nighty-Night-301102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sweetheart-Sweet-Nighty-Night-301102.zip",
+            "bytes": 1287369,
+            "sha256": "f040823f795b63567af90f62297f3d2aa91e2d1fc90669f006c0fdfe4b7b78c7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sweetheart-Sweet-Nighty-Night.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sweetheart-Sweet-Nighty-Night.zip",
+            "bytes": 996249,
+            "sha256": "e8ee1023019f2921d20c8d23b2be41c2a15913d946f2470c52c8b3c0ee59b673"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "301103",
+        "skinSlug": "The-Preaching-of-Venus",
+        "skinNameEn": "The Preaching of Venus",
+        "skinNameZh": "维纳斯的传道",
+        "skinDescription": "如此完美，如此完美的曲线。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-301103.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/301103/standing/301103_mll_p.skel",
+            "localAtlas": "models/spine-standing/301103/standing/301103_mll_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v1a4_301103_mll_p",
+            "skelFile": "301103_mll_p.skel",
+            "atlasFile": "301103_mll_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_301103_malilian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/301103/room/301103_malilian_room.skel",
+                "localAtlas": "models/spine-chibi/301103/room/301103_malilian.atlas",
+                "skelFile": "301103_malilian_room.skel",
+                "atlasFile": "301103_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/301103/fight/301103_malilian_fight.skel",
+                "localAtlas": "models/spine-chibi/301103/fight/301103_malilian.atlas",
+                "skelFile": "301103_malilian_fight.skel",
+                "atlasFile": "301103_malilian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Sweetheart-The-Preaching-of-Venus-301103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Sweetheart-The-Preaching-of-Venus-301103.zip",
+            "bytes": 2322056,
+            "sha256": "ef4c57b791ab34d164fb522cea85675e39bf876bb27da6eb6435ebc506c6d018"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Sweetheart-The-Preaching-of-Venus-301103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sweetheart-The-Preaching-of-Venus-301103.zip",
+            "bytes": 2673226,
+            "sha256": "c5d619ab0bc26925a3559b7affd458cb3467e5f66a32aeecdc14c267ecb2ec8a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sweetheart-The-Preaching-of-Venus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sweetheart-The-Preaching-of-Venus.zip",
+            "bytes": 1145382,
+            "sha256": "bd5dc3e2b617dc16f001a54cd7b37bb8acae61452b3a9e0c022d24f5c19db5e0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

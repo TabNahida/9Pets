@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3058",
+    "slug": "Erick",
+    "nameEn": "Erick",
+    "nameZh": "埃里克",
+    "birthday": "5/14",
+    "thumb": "assets/thumbs/char-3058.webp",
+    "skins": [
+      {
+        "skinId": "305801",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "最伟大的、最惊人的、最勇敢的海上之王将在此起航。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305801.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305801/standing/305801_ailike_p.skel",
+            "localAtlas": "models/spine-standing/305801/standing/305801_ailike_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305801_ailike_p",
+            "skelFile": "305801_ailike_p.skel",
+            "atlasFile": "305801_ailike_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305801_ailike",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305801/room/305801_ailike_room.skel",
+                "localAtlas": "models/spine-chibi/305801/room/305801_ailike.atlas",
+                "skelFile": "305801_ailike_room.skel",
+                "atlasFile": "305801_ailike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305801/fight/305801_ailike_fight.skel",
+                "localAtlas": "models/spine-chibi/305801/fight/305801_ailike.atlas",
+                "skelFile": "305801_ailike_fight.skel",
+                "atlasFile": "305801_ailike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Erick-Default-305801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Erick-Default-305801.zip",
+            "bytes": 1932183,
+            "sha256": "45a31becd61a90e30af7d1b5dfbc03f8276fb119db1d820255b7fca575f142b6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Erick-Default-305801.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Erick-Default-305801.zip",
+            "bytes": 582609,
+            "sha256": "678353427caf04a84bff8d4800063251cb05a1699d471c1ce643bb90db04318e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Erick-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Erick-Default.zip",
+            "bytes": 1588538,
+            "sha256": "6315e85b6e05631c9275ada73199572580ab523d62925e5a259d668a34347ae8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Erick-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Erick-Default.zip",
+            "bytes": 1422283,
+            "sha256": "b6327ef5ebade0bc959de3c356f7c014d9d1993b39a60946a40b68f0c42b1722"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305802",
+        "skinSlug": "The-Great-Jarl-Erick",
+        "skinNameEn": "The Great Jarl Erick",
+        "skinNameZh": "孩子王",
+        "skinDescription": "英勇的起航，成功的战役，美丽辉光之中的久别重逢。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305802.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305802/standing/305802_ailike_p.skel",
+            "localAtlas": "models/spine-standing/305802/standing/305802_ailike_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/305802_ailike_p",
+            "skelFile": "305802_ailike_p.skel",
+            "atlasFile": "305802_ailike_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305802_ailike",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305802/room/305802_ailike_room.skel",
+                "localAtlas": "models/spine-chibi/305802/room/305802_ailike.atlas",
+                "skelFile": "305802_ailike_room.skel",
+                "atlasFile": "305802_ailike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305802/fight/305802_ailike_fight.skel",
+                "localAtlas": "models/spine-chibi/305802/fight/305802_ailike.atlas",
+                "skelFile": "305802_ailike_fight.skel",
+                "atlasFile": "305802_ailike.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Erick-The-Great-Jarl-Erick-305802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Erick-The-Great-Jarl-Erick-305802.zip",
+            "bytes": 2067950,
+            "sha256": "95b89551e9ebc5655bd51374437af6facf3779ad3c1def1a1a017d6e0c7214a2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Erick-The-Great-Jarl-Erick-305802.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Erick-The-Great-Jarl-Erick-305802.zip",
+            "bytes": 571385,
+            "sha256": "53b86cea1376f1417ce5345c7e89f0e251f98687eb1e2aee332418abdbc10fdb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Erick-The-Great-Jarl-Erick.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Erick-The-Great-Jarl-Erick.zip",
+            "bytes": 1438368,
+            "sha256": "ebbdff12034c37ff144e85e1f188ceac40570c7b01e4f466429be4ec3addf98f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305803",
+        "skinSlug": "Oaths-and-Bonuses",
+        "skinNameEn": "Oaths and Bonuses",
+        "skinNameZh": "誓言与加值",
+        "skinDescription": "地下迷宫没什么可怕的，比熄灯后的黑暗差远了。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305803.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305803/standing/305803_alk_p.skel",
+            "localAtlas": "models/spine-standing/305803/standing/305803_alk_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a6_305803_alk_p",
+            "skelFile": "305803_alk_p.skel",
+            "atlasFile": "305803_alk_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a6_305803_alk",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305803/room/305803_alk_room.skel",
+                "localAtlas": "models/spine-chibi/305803/room/305803_alk.atlas",
+                "skelFile": "305803_alk_room.skel",
+                "atlasFile": "305803_alk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305803/fight/305803_alk_fight.skel",
+                "localAtlas": "models/spine-chibi/305803/fight/305803_alk.atlas",
+                "skelFile": "305803_alk_fight.skel",
+                "atlasFile": "305803_alk.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Erick-Oaths-and-Bonuses-305803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Erick-Oaths-and-Bonuses-305803.zip",
+            "bytes": 1813816,
+            "sha256": "c702c0b719b63e0b69552c2531b1d6dbe98096301915e285663e840299224095"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Erick-Oaths-and-Bonuses-305803.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Erick-Oaths-and-Bonuses-305803.zip",
+            "bytes": 770577,
+            "sha256": "af2d281cd70588953764befb4dbaa6b14071e949b9f1e2745e278cc810c085d7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Erick-Oaths-and-Bonuses.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Erick-Oaths-and-Bonuses.zip",
+            "bytes": 1204386,
+            "sha256": "754c3fb1250845ad18ff0143d2b219f9ed7ab46c6b76c1ca576a8b9d3626e093"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

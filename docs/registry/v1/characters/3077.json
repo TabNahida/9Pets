@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3077",
+    "slug": "Windsong",
+    "nameEn": "Windsong",
+    "nameZh": "北方哨歌",
+    "birthday": "10/13",
+    "thumb": "assets/thumbs/char-3077.webp",
+    "skins": [
+      {
+        "skinId": "307701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "尺度在她手中。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-307701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307701/v1a8_307701_beifangshaoge.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_307701_beifangshaoge",
+            "entryFile": "v1a8_307701_beifangshaoge.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_307701_beifangshaoge",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307701/room/307701_beifangshaoge_room.skel",
+                "localAtlas": "models/spine-chibi/307701/room/307701_beifangshaoge.atlas",
+                "skelFile": "307701_beifangshaoge_room.skel",
+                "atlasFile": "307701_beifangshaoge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307701/fight/307701_beifangshaoge_fight.skel",
+                "localAtlas": "models/spine-chibi/307701/fight/307701_beifangshaoge.atlas",
+                "skelFile": "307701_beifangshaoge_fight.skel",
+                "atlasFile": "307701_beifangshaoge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Windsong-Default-307701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Windsong-Default-307701.zip",
+            "bytes": 5475309,
+            "sha256": "1d5d80a49d215cc6a9144a1af3d21c0f76989fbde2e1e03dfe23ca93e6783b66"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Windsong-Default-307701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-Default-307701.zip",
+            "bytes": 1099334,
+            "sha256": "54ae33fada803728ecd6a2c41eb18d499420f54ce09c56112dd134b8144b5e12"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Windsong-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Windsong-Default.zip",
+            "bytes": 1171762,
+            "sha256": "1613e843c3354662d12145b4f7ff8e1405640d61adc6a5805f13944e280c18f4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Windsong-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Windsong-Default.zip",
+            "bytes": 1108996,
+            "sha256": "54a9efd23fee607de93cb4a40b8b68d605e8ac3a7514727b9b939f4c67d2fa3e"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307702",
+        "skinSlug": "Measuring-the-World",
+        "skinNameEn": "Measuring the World",
+        "skinNameZh": "于此丈量",
+        "skinDescription": "无垠世界中所刻下的一笔。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307702/v1a8_307702_beifangshaoge.model3.json",
+            "upstreamDir": "live2d/roles/v1a8_307702_beifangshaoge",
+            "entryFile": "v1a8_307702_beifangshaoge.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a8_307702_beifangshaoge",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307702/room/307702_beifangshaoge_room.skel",
+                "localAtlas": "models/spine-chibi/307702/room/307702_beifangshaoge.atlas",
+                "skelFile": "307702_beifangshaoge_room.skel",
+                "atlasFile": "307702_beifangshaoge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307702/fight/307702_beifangshaoge_fight.skel",
+                "localAtlas": "models/spine-chibi/307702/fight/307702_beifangshaoge.atlas",
+                "skelFile": "307702_beifangshaoge_fight.skel",
+                "atlasFile": "307702_beifangshaoge.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Windsong-Measuring-the-World-307702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Windsong-Measuring-the-World-307702.zip",
+            "bytes": 5374271,
+            "sha256": "f012a2c75918b3e4638f96cbb0716620540487368e9cd6f3ad459e92b92a3764"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Windsong-Measuring-the-World-307702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-Measuring-the-World-307702.zip",
+            "bytes": 1125598,
+            "sha256": "cf27a3003672c2ce425cf31b14bf42e55b227835e467b408a396f31fb4b87f4c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Windsong-Measuring-the-World.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Windsong-Measuring-the-World.zip",
+            "bytes": 904886,
+            "sha256": "613a8cc6eca8f6ea4c32769c84b9b8beb3d786b1875b83379859f446bb32aec6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Windsong-Measuring-the-World.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Windsong-Measuring-the-World.zip",
+            "bytes": 1046871,
+            "sha256": "dea720e181d505079e9a59b8e09db72dee2f0dee9ce4155c1c789344a3548728"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307703",
+        "skinSlug": "Records-from-the-Jade-Hunt",
+        "skinNameEn": "Records from the Jade Hunt",
+        "skinNameZh": "凿玉记",
+        "skinDescription": "名山有玉，应向绝处寻。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307703/v2a5_307703_bfsg.model3.json",
+            "upstreamDir": "live2d/roles/v2a5_307703_bfsg",
+            "entryFile": "v2a5_307703_bfsg.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 14,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a5_307703_bfsg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307703/room/307703_bfsg_room.skel",
+                "localAtlas": "models/spine-chibi/307703/room/307703_bfsg.atlas",
+                "skelFile": "307703_bfsg_room.skel",
+                "atlasFile": "307703_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307703/fight/307703_bfsg_fight.skel",
+                "localAtlas": "models/spine-chibi/307703/fight/307703_bfsg.atlas",
+                "skelFile": "307703_bfsg_fight.skel",
+                "atlasFile": "307703_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Windsong-Records-from-the-Jade-Hunt-307703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Windsong-Records-from-the-Jade-Hunt-307703.zip",
+            "bytes": 8057065,
+            "sha256": "48f9de5b2d49a5e3c0ac6025bb4bea4db29fda37f5ea9155dcfe5e8df910af66"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Windsong-Records-from-the-Jade-Hunt-307703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-Records-from-the-Jade-Hunt-307703.zip",
+            "bytes": 2056138,
+            "sha256": "883928e0e64e77d2641fb4674d7e3e7dd9517849b084ea1b20ef3b68157adef2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Windsong-Records-from-the-Jade-Hunt.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Windsong-Records-from-the-Jade-Hunt.zip",
+            "bytes": 1473143,
+            "sha256": "93f4c958c14f7f0f72239fbc15c9da8b220296f47946d3211333d1427c096d4c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Windsong-Records-from-the-Jade-Hunt.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Windsong-Records-from-the-Jade-Hunt.zip",
+            "bytes": 1113522,
+            "sha256": "9c5a22b5043ac73409905b15e2275390d2f5cfdafeb7808b4becb89d12f6eb1c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=34",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307704",
+        "skinSlug": "The-Nightmare-s-Trespasser",
+        "skinNameEn": "The Nightmare's Trespasser",
+        "skinNameZh": "魇与夜",
+        "skinDescription": "开枪之前不必祈祷，她已将子弹的轨迹计算万全。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307704.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307704/v3a1_307704_bfsg.model3.json",
+            "upstreamDir": "live2d/roles/v3a1_307704_bfsg",
+            "entryFile": "v3a1_307704_bfsg.model3.json",
+            "texturesKept": 11,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a1_307704_bfsg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307704/room/307704_bfsg_room.skel",
+                "localAtlas": "models/spine-chibi/307704/room/307704_bfsg.atlas",
+                "skelFile": "307704_bfsg_room.skel",
+                "atlasFile": "307704_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307704/fight/307704_bfsg_fight.skel",
+                "localAtlas": "models/spine-chibi/307704/fight/307704_bfsg.atlas",
+                "skelFile": "307704_bfsg_fight.skel",
+                "atlasFile": "307704_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Windsong-The-Nightmare-s-Trespasser-307704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Windsong-The-Nightmare-s-Trespasser-307704.zip",
+            "bytes": 7017678,
+            "sha256": "6ed61e535cd7dfadfdf22cc79d04fd74276419c3c377a3b928e321bb9d484ba3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Windsong-The-Nightmare-s-Trespasser-307704.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-The-Nightmare-s-Trespasser-307704.zip",
+            "bytes": 1535948,
+            "sha256": "b6d2b961f2a2daef4aa78c5e58a81f776fb04faeb1f58b81d3245e96c9196855"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Windsong-The-Nightmare-s-Trespasser.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Windsong-The-Nightmare-s-Trespasser.zip",
+            "bytes": 1319937,
+            "sha256": "37e06c28964e8d9efa05258bb0809821a59571ec2ffc7acd43ab38cc028402ab"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Windsong-The-Nightmare-s-Trespasser.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Windsong-The-Nightmare-s-Trespasser.zip",
+            "bytes": 1222024,
+            "sha256": "3b49c917112523d3cf947b8101b31b924a0ffe2e5c4dd1cf39a21f1cd0ed115c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=27",
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "307705",
+        "skinSlug": "Silver-Isoheight",
+        "skinNameEn": "Silver Isoheight",
+        "skinNameZh": "银色等高线",
+        "skinDescription": "她描绘闪耀的线，描绘一个全新的开始。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-307705.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/307705/s02_307705_bfsg.model3.json",
+            "upstreamDir": "live2d/roles/s02_307705_bfsg",
+            "entryFile": "s02_307705_bfsg.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 6,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_307705_bfsg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/307705/room/307705_bfsg_room.skel",
+                "localAtlas": "models/spine-chibi/307705/room/307705_bfsg.atlas",
+                "skelFile": "307705_bfsg_room.skel",
+                "atlasFile": "307705_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/307705/fight/307705_bfsg_fight.skel",
+                "localAtlas": "models/spine-chibi/307705/fight/307705_bfsg.atlas",
+                "skelFile": "307705_bfsg_fight.skel",
+                "atlasFile": "307705_bfsg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Windsong-Silver-Isoheight-307705.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Windsong-Silver-Isoheight-307705.zip",
+            "bytes": 7115636,
+            "sha256": "664e9f946317369a9f07813768c0a31d1421788f8926fb19e8ca797ff371d8e2"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Windsong-Silver-Isoheight-307705.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-Silver-Isoheight-307705.zip",
+            "bytes": 3990229,
+            "sha256": "b8cd59433104c89aa2b13d29f4d2069e198d8668e45883500755de4e8a5d4386"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

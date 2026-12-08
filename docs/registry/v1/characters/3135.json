@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3135",
+    "slug": "Brume",
+    "nameEn": "Brume",
+    "nameZh": "灰调蓝",
+    "birthday": "12/19",
+    "thumb": "assets/thumbs/char-3135.webp",
+    "skins": [
+      {
+        "skinId": "313501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "方向盘将索要一份午后阳光的自由。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313501/v3a2_313501_hdl.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_313501_hdl",
+            "entryFile": "v3a2_313501_hdl.model3.json",
+            "texturesKept": 31,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 8,
+              "Talk": 14
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_313501_hdl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313501/room/313501_hdl_room.skel",
+                "localAtlas": "models/spine-chibi/313501/room/313501_hdl.atlas",
+                "skelFile": "313501_hdl_room.skel",
+                "atlasFile": "313501_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313501/fight/313501_hdl_fight.skel",
+                "localAtlas": "models/spine-chibi/313501/fight/313501_hdl.atlas",
+                "skelFile": "313501_hdl_fight.skel",
+                "atlasFile": "313501_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brume-Default-313501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brume-Default-313501.zip",
+            "bytes": 7804227,
+            "sha256": "8298b9f5ac46cb34a2205756a5bd24ed7d24ae0717e75f3e5372cbc0b4596f73"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brume-Default-313501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brume-Default-313501.zip",
+            "bytes": 1995426,
+            "sha256": "5d830a6d1eb793fe49fadd504b8185e4e0bf6e56a3e2faeac86368d02f2cb5c3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brume-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brume-Default.zip",
+            "bytes": 1217849,
+            "sha256": "14d6646259985571e10eec8b13290a4110572815ac536e006fdcfe3a687c640d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brume-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brume-Default.zip",
+            "bytes": 1124241,
+            "sha256": "66100a36d9c01b36b7c9f8f0e326e1e554fdcf7be724b951c045460cf3d56d31"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=31",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313502",
+        "skinSlug": "A-Wayward-Intermission",
+        "skinNameEn": "A Wayward Intermission",
+        "skinNameZh": "意外停靠",
+        "skinDescription": "英雄不会随叫随到，司机却招手即停。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313502/v3a2_313502_hdl.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_313502_hdl",
+            "entryFile": "v3a2_313502_hdl.model3.json",
+            "texturesKept": 60,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 10,
+              "Mood": 8,
+              "Talk": 4
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_313502_hdl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313502/room/313502_hdl_room.skel",
+                "localAtlas": "models/spine-chibi/313502/room/313502_hdl.atlas",
+                "skelFile": "313502_hdl_room.skel",
+                "atlasFile": "313502_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313502/fight/313502_hdl_fight.skel",
+                "localAtlas": "models/spine-chibi/313502/fight/313502_hdl.atlas",
+                "skelFile": "313502_hdl_fight.skel",
+                "atlasFile": "313502_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brume-A-Wayward-Intermission-313502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brume-A-Wayward-Intermission-313502.zip",
+            "bytes": 9724032,
+            "sha256": "dae1cf1857d932ff086ef524ceb831332ac3d52daf9fb77079ca0042878c7685"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brume-A-Wayward-Intermission-313502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brume-A-Wayward-Intermission-313502.zip",
+            "bytes": 1733604,
+            "sha256": "b41d30757d7d0c28b725c8b71fb6d8e7e24cd0db4b77b21250813f136d301596"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brume-A-Wayward-Intermission.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brume-A-Wayward-Intermission.zip",
+            "bytes": 945206,
+            "sha256": "12050ac2350b1e27d383c1df76cee7e244e3cabbbd247b8758a02508e03c173c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brume-A-Wayward-Intermission.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brume-A-Wayward-Intermission.zip",
+            "bytes": 1117984,
+            "sha256": "b6ffe6204ef04546cca60f67f798d0163d97faf284b7064f0d50616773753057"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313503",
+        "skinSlug": "Full-Quack-Ahead",
+        "skinNameEn": "Full Quack Ahead",
+        "skinNameZh": "海盐急速",
+        "skinDescription": "人生一路，当激流勇进，然后顺手挖点命运埋下的彩蛋！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313503/v3a9_313503_hdl.model3.json",
+            "upstreamDir": "live2d/roles/v3a9_313503_hdl",
+            "entryFile": "v3a9_313503_hdl.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 2,
+              "Special": 13,
+              "Mood": 10,
+              "Talk": 3
+            },
+            "motionsTotal": 31,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a9_313503_hdl",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313503/room/313503_hdl_room.skel",
+                "localAtlas": "models/spine-chibi/313503/room/313503_hdl.atlas",
+                "skelFile": "313503_hdl_room.skel",
+                "atlasFile": "313503_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313503/fight/313503_hdl_fight.skel",
+                "localAtlas": "models/spine-chibi/313503/fight/313503_hdl.atlas",
+                "skelFile": "313503_hdl_fight.skel",
+                "atlasFile": "313503_hdl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Brume-Full-Quack-Ahead-313503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Brume-Full-Quack-Ahead-313503.zip",
+            "bytes": 8706439,
+            "sha256": "f281164460aabcc3e81aa48def4e1f30f277795ea0339f9ad2e353384977c4d5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Brume-Full-Quack-Ahead-313503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brume-Full-Quack-Ahead-313503.zip",
+            "bytes": 2631436,
+            "sha256": "032b253e89859416ca156d424d1e143c81081f27b3fb36cf1e0e8786433439d7"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

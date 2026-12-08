@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3045",
+    "slug": "Bette",
+    "nameEn": "Bette",
+    "nameZh": "贝蒂",
+    "birthday": "6/22",
+    "thumb": "assets/thumbs/char-3045.webp",
+    "skins": [
+      {
+        "skinId": "304501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她与她尘埃中的伟大梦想。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-304501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304501/standing/304501_beidi_p.skel",
+            "localAtlas": "models/spine-standing/304501/standing/304501_beidi_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/304501_beidi_p",
+            "skelFile": "304501_beidi_p.skel",
+            "atlasFile": "304501_beidi_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/304501_beidi",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304501/room/304501_beidi_room.skel",
+                "localAtlas": "models/spine-chibi/304501/room/304501_beidi.atlas",
+                "skelFile": "304501_beidi_room.skel",
+                "atlasFile": "304501_beidi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304501/fight/304501_beidi_fight.skel",
+                "localAtlas": "models/spine-chibi/304501/fight/304501_beidi.atlas",
+                "skelFile": "304501_beidi_fight.skel",
+                "atlasFile": "304501_beidi.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bette-Default-304501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bette-Default-304501.zip",
+            "bytes": 1381949,
+            "sha256": "55266f029ba9d5724e449ed6a8c6cf1c23e787c928d8fad72f8fa2eda22327a5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bette-Default-304501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bette-Default-304501.zip",
+            "bytes": 634153,
+            "sha256": "5984a82ee175f7794ab951bea0b8ad5ddefd1a6f0cfc7670a983ac9cf4702574"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bette-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bette-Default.zip",
+            "bytes": 898194,
+            "sha256": "7fa518bb3b727ac0ad10ed012e17908d7f08fc95649ae8fd003e33c79d0f4252"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bette-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bette-Default.zip",
+            "bytes": 950718,
+            "sha256": "cf4b453b8c4a51d354f4554bf402bcbb8516992a96f94c359bd837f21c60297f"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "304504",
+        "skinSlug": "A-Life-in-Frames",
+        "skinNameEn": "A Life in Frames",
+        "skinNameZh": "人生填色格",
+        "skinDescription": "十间摄影棚对她翘首以待，她作为职员的忙碌已不是扮演。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-304504.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/304504/standing/304504_bd_p.skel",
+            "localAtlas": "models/spine-standing/304504/standing/304504_bd_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a8_304504_bd_p",
+            "skelFile": "304504_bd_p.skel",
+            "atlasFile": "304504_bd_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a8_304504_bd",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/304504/room/304504_bd_room.skel",
+                "localAtlas": "models/spine-chibi/304504/room/304504_bd.atlas",
+                "skelFile": "304504_bd_room.skel",
+                "atlasFile": "304504_bd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/304504/fight/304504_bd_fight.skel",
+                "localAtlas": "models/spine-chibi/304504/fight/304504_bd.atlas",
+                "skelFile": "304504_bd_fight.skel",
+                "atlasFile": "304504_bd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Bette-A-Life-in-Frames-304504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Bette-A-Life-in-Frames-304504.zip",
+            "bytes": 1716373,
+            "sha256": "fc02bc9fbcc8c92cf69175892b2c5dfada5da37e5f6cc19c5980f1882456473e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bette-A-Life-in-Frames-304504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bette-A-Life-in-Frames-304504.zip",
+            "bytes": 782390,
+            "sha256": "217dd22fef219a27aa4fcca7e1e5d7055956c2c6707f7354b2e102bd8d1c6114"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bette-A-Life-in-Frames.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bette-A-Life-in-Frames.zip",
+            "bytes": 1068167,
+            "sha256": "ffacbf3058a2db38350de394f16800f8ae027053e9f40f5f6be62f88202b1ec1"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

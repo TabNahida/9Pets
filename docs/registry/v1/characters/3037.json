@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3037",
+    "slug": "Necrologist",
+    "nameEn": "Necrologist",
+    "nameZh": "讣告人",
+    "birthday": "11/2",
+    "thumb": "assets/thumbs/char-3037.webp",
+    "skins": [
+      {
+        "skinId": "303701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "偶尔，她也希望聆听生人的诉说。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303701.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303701/303701_fugaoren.model3.json",
+            "upstreamDir": "live2d/roles/303701_fugaoren",
+            "entryFile": "303701_fugaoren.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303701_fugaoren",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303701/room/303701_fugaoren_room.skel",
+                "localAtlas": "models/spine-chibi/303701/room/303701_fugaoren.atlas",
+                "skelFile": "303701_fugaoren_room.skel",
+                "atlasFile": "303701_fugaoren.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303701/fight/303701_fugaoren_fight.skel",
+                "localAtlas": "models/spine-chibi/303701/fight/303701_fugaoren.atlas",
+                "skelFile": "303701_fugaoren_fight.skel",
+                "atlasFile": "303701_fugaoren.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Necrologist-Default-303701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Necrologist-Default-303701.zip",
+            "bytes": 2946317,
+            "sha256": "52096aa3677eb2391056b3aff6d3a3aa151b84fe13231d19b13ced116d00a468"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Necrologist-Default-303701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Necrologist-Default-303701.zip",
+            "bytes": 915106,
+            "sha256": "409a44b6538b3b7de2ce41df1a2ecfd5fd5d4c187cb36ac8c2ff4898d66c425f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Necrologist-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Necrologist-Default.zip",
+            "bytes": 729541,
+            "sha256": "1bfac77a09f4266c14cde00b6293c5711d791d62663a62c3dacece0a91522bad"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Necrologist-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Necrologist-Default.zip",
+            "bytes": 886552,
+            "sha256": "94a934a521773dae8e0263261b29fe77bb19f8e1826a51c1ee212fc4296483a4"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303702",
+        "skinSlug": "Last-Words",
+        "skinNameEn": "Last Words",
+        "skinNameZh": "最后的诉说",
+        "skinDescription": "她并不希望博物馆太过拥挤。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303702.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303702/303702_fugaoren.model3.json",
+            "upstreamDir": "live2d/roles/303702_fugaoren",
+            "entryFile": "303702_fugaoren.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303702_fugaoren",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303702/room/303702_fugaoren_room.skel",
+                "localAtlas": "models/spine-chibi/303702/room/303702_fugaoren.atlas",
+                "skelFile": "303702_fugaoren_room.skel",
+                "atlasFile": "303702_fugaoren.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303702/fight/303702_fugaoren_fight.skel",
+                "localAtlas": "models/spine-chibi/303702/fight/303702_fugaoren.atlas",
+                "skelFile": "303702_fugaoren_fight.skel",
+                "atlasFile": "303702_fugaoren.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Necrologist-Last-Words-303702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Necrologist-Last-Words-303702.zip",
+            "bytes": 3586972,
+            "sha256": "cd5c94219036b9aa75915356a00632f2773386d0df43d0d7db4bc067b93c9430"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Necrologist-Last-Words-303702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Necrologist-Last-Words-303702.zip",
+            "bytes": 1186230,
+            "sha256": "93ae8f9ccfad97e3044f319b0cf7189b8e0e5ad6cdee02b1d24bd2faf4af4b36"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Necrologist-Last-Words.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Necrologist-Last-Words.zip",
+            "bytes": 842589,
+            "sha256": "247b6ec8c869d66c763336edd3f8c1bd39e796ef345ee9fa174eec58053526d9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Necrologist-Last-Words.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Necrologist-Last-Words.zip",
+            "bytes": 1146939,
+            "sha256": "2bb31624bda61ada83bce6d015ab79f145624b254c310da8825dfc5b92c83c68"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303703",
+        "skinSlug": "A-Voyage-with-No-Return",
+        "skinNameEn": "A Voyage with No Return",
+        "skinNameZh": "永不返航",
+        "skinDescription": "笑语、欢声、旅人，一同驶向不归。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303703.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/303703/v2a4_303703_fgr.model3.json",
+            "upstreamDir": "live2d/roles/v2a4_303703_fgr",
+            "entryFile": "v2a4_303703_fgr.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a4_303703_fgr",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303703/room/303703_fgr_room.skel",
+                "localAtlas": "models/spine-chibi/303703/room/303703_fgr.atlas",
+                "skelFile": "303703_fgr_room.skel",
+                "atlasFile": "303703_fgr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303703/fight/303703_fgr_fight.skel",
+                "localAtlas": "models/spine-chibi/303703/fight/303703_fgr.atlas",
+                "skelFile": "303703_fgr_fight.skel",
+                "atlasFile": "303703_fgr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Necrologist-A-Voyage-with-No-Return-303703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Necrologist-A-Voyage-with-No-Return-303703.zip",
+            "bytes": 5460329,
+            "sha256": "02da059b0a49fd02a4ec4f0345814c0638b8d428332f7529a45cc22176223d89"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Necrologist-A-Voyage-with-No-Return-303703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Necrologist-A-Voyage-with-No-Return-303703.zip",
+            "bytes": 1213818,
+            "sha256": "0eacd6a53930b2a972807e882137b96ff88c23a12068e8a4daea73b7598cfc73"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Necrologist-A-Voyage-with-No-Return.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Necrologist-A-Voyage-with-No-Return.zip",
+            "bytes": 892877,
+            "sha256": "6823803335949c0577f2fa2dc3ce951c709125e9dd94aec7f3e5475d7be7bf70"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Necrologist-A-Voyage-with-No-Return.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Necrologist-A-Voyage-with-No-Return.zip",
+            "bytes": 1155729,
+            "sha256": "49d7d2e7e4fa21ab2cfe3cf96bb661337f0b113b23a6496c884db0576adf4d7b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3134",
+    "slug": "Beryl",
+    "nameEn": "Beryl",
+    "nameZh": "贝丽尔",
+    "birthday": "12/21",
+    "thumb": "assets/thumbs/char-3134.webp",
+    "skins": [
+      {
+        "skinId": "313401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "命运无新意。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-313401.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313401/v3a2_313401_ble.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_313401_ble",
+            "entryFile": "v3a2_313401_ble.model3.json",
+            "texturesKept": 9,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 19,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 38,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_313401_ble",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313401/room/313401_ble_room.skel",
+                "localAtlas": "models/spine-chibi/313401/room/313401_ble.atlas",
+                "skelFile": "313401_ble_room.skel",
+                "atlasFile": "313401_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313401/fight/313401_ble_fight.skel",
+                "localAtlas": "models/spine-chibi/313401/fight/313401_ble.atlas",
+                "skelFile": "313401_ble_fight.skel",
+                "atlasFile": "313401_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Beryl-Default-313401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Beryl-Default-313401.zip",
+            "bytes": 7164886,
+            "sha256": "bcfba3149e29409e5a866a4e473302fbc9249cd5c5b93a75dbb23182fdeb6218"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Beryl-Default-313401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Beryl-Default-313401.zip",
+            "bytes": 1115142,
+            "sha256": "b6357ee73e0f681c7e665ce64a5e396047827d774cd49fc0d28cec5e835b7d5f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Beryl-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Beryl-Default.zip",
+            "bytes": 1160713,
+            "sha256": "3f3f29b446f33800b322219e71101f5bfe6b69018fdb4838572a650bd1f984a8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Beryl-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Beryl-Default.zip",
+            "bytes": 1265381,
+            "sha256": "240fd18f9da67f8fa19922de7e6b093d04a596505c1a7885fa7aba7805132c21"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=38",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313402",
+        "skinSlug": "The-Flowing-Stream-s-Luster",
+        "skinNameEn": "The Flowing Stream's Luster",
+        "skinNameZh": "水上浮光",
+        "skinDescription": "模糊的，不清晰的，变幻莫测的，亦是美丽的。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313402.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313402/v3a2_313402_ble.model3.json",
+            "upstreamDir": "live2d/roles/v3a2_313402_ble",
+            "entryFile": "v3a2_313402_ble.model3.json",
+            "texturesKept": 152,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 3,
+              "TapBody": 3,
+              "Special": 33,
+              "Mood": 4,
+              "Talk": 9
+            },
+            "motionsTotal": 52,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a2_313402_ble",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313402/room/313402_ble_room.skel",
+                "localAtlas": "models/spine-chibi/313402/room/313402_ble.atlas",
+                "skelFile": "313402_ble_room.skel",
+                "atlasFile": "313402_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313402/fight/313402_ble_fight.skel",
+                "localAtlas": "models/spine-chibi/313402/fight/313402_ble.atlas",
+                "skelFile": "313402_ble_fight.skel",
+                "atlasFile": "313402_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Beryl-The-Flowing-Stream-s-Luster-313402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Beryl-The-Flowing-Stream-s-Luster-313402.zip",
+            "bytes": 15406765,
+            "sha256": "6f03ad4afc342405a872574c04d7e7dd134aa963e290e1478fabb57437d9a5c0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Beryl-The-Flowing-Stream-s-Luster-313402.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Beryl-The-Flowing-Stream-s-Luster-313402.zip",
+            "bytes": 1175863,
+            "sha256": "906f68c79aa18c94b474e3d32bd6f5a45d599f6cc5fb13a99cca50be051d59c8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Beryl-The-Flowing-Stream-s-Luster.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Beryl-The-Flowing-Stream-s-Luster.zip",
+            "bytes": 1061665,
+            "sha256": "d34a41266ebbc43150aabe2389631577d89d24798505044047da1702070af323"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Beryl-The-Flowing-Stream-s-Luster.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Beryl-The-Flowing-Stream-s-Luster.zip",
+            "bytes": 1414724,
+            "sha256": "8a85c76c1ceda83612012374fb23a400cf21dc0aa7561ab2a6621f0632938c31"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=52",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "313403",
+        "skinSlug": "Plucking-the-Strings-of-Fate",
+        "skinNameEn": "Plucking the Strings of Fate",
+        "skinNameZh": "释命运以弦音",
+        "skinDescription": "即使每一节变奏都已书于谱面，亦需亲手拨动命运的丝弦。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-313403.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/313403/v4a0_313403_ble.model3.json",
+            "upstreamDir": "live2d/roles/v4a0_313403_ble",
+            "entryFile": "v4a0_313403_ble.model3.json",
+            "texturesKept": 57,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 18,
+              "Mood": 4,
+              "Talk": 7
+            },
+            "motionsTotal": 34,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v4a0_313403_ble",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313403/room/313403_ble_room.skel",
+                "localAtlas": "models/spine-chibi/313403/room/313403_ble.atlas",
+                "skelFile": "313403_ble_room.skel",
+                "atlasFile": "313403_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313403/fight/313403_ble_fight.skel",
+                "localAtlas": "models/spine-chibi/313403/fight/313403_ble.atlas",
+                "skelFile": "313403_ble_fight.skel",
+                "atlasFile": "313403_ble.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Beryl-Plucking-the-Strings-of-Fate-313403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Beryl-Plucking-the-Strings-of-Fate-313403.zip",
+            "bytes": 17803588,
+            "sha256": "14b26d51958db3073c67601113675336355bd90102a078c3287f846456e9aabe"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Beryl-Plucking-the-Strings-of-Fate-313403.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Beryl-Plucking-the-Strings-of-Fate-313403.zip",
+            "bytes": 1882302,
+            "sha256": "3ef70d46e6db5ea1a8c97110795b4576d8f3ee0584733960e73122ca9a2f0c9c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

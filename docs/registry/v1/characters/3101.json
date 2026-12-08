@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3101",
+    "slug": "White-Rum",
+    "nameEn": "White Rum",
+    "nameZh": "白朗姆",
+    "birthday": "1/15",
+    "thumb": "assets/thumbs/char-3101.webp",
+    "skins": [
+      {
+        "skinId": "310101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "两百年后的再起航。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310101.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/310101/standing/310101_blm_p.skel",
+            "localAtlas": "models/spine-standing/310101/standing/310101_blm_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a2_310101_blm_p",
+            "skelFile": "310101_blm_p.skel",
+            "atlasFile": "310101_blm_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310101_bailangmu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310101/room/310101_bailangmu_room.skel",
+                "localAtlas": "models/spine-chibi/310101/room/310101_bailangmu.atlas",
+                "skelFile": "310101_bailangmu_room.skel",
+                "atlasFile": "310101_bailangmu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310101/fight/310101_bailangmu_fight.skel",
+                "localAtlas": "models/spine-chibi/310101/fight/310101_bailangmu.atlas",
+                "skelFile": "310101_bailangmu_fight.skel",
+                "atlasFile": "310101_bailangmu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-White-Rum-Default-310101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-White-Rum-Default-310101.zip",
+            "bytes": 478227,
+            "sha256": "6035ebe56f5098625564e3ec959f3e71e808c5f2887798ca4799768e67403bab"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-White-Rum-Default-310101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-White-Rum-Default-310101.zip",
+            "bytes": 488351,
+            "sha256": "a2b3a7eae0d8755c44bd195153f84b02dc5c499d1f77b00dff381da85ec656c7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-White-Rum-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-White-Rum-Default.zip",
+            "bytes": 1291310,
+            "sha256": "72d707a0029bffa3a76d7fc76899b31b267484a7f0b074489895a6e33083534a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-White-Rum-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-White-Rum-Default.zip",
+            "bytes": 1334573,
+            "sha256": "e5de64830240f26e6dc4c9df9685430a5dcf24e2ac388553c1ca3436d2877b12"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310102",
+        "skinSlug": "Big-World-in-a-Small-Bottle",
+        "skinNameEn": "Big World in a Small Bottle",
+        "skinNameZh": "瓶中小世界",
+        "skinDescription": "直到未知世界尽头。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310102.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/310102/standing/310102_blm_p.skel",
+            "localAtlas": "models/spine-standing/310102/standing/310102_blm_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a2_310102_blm_p",
+            "skelFile": "310102_blm_p.skel",
+            "atlasFile": "310102_blm_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310102_bailangmu",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310102/room/310102_bailangmu_room.skel",
+                "localAtlas": "models/spine-chibi/310102/room/310102_bailangmu.atlas",
+                "skelFile": "310102_bailangmu_room.skel",
+                "atlasFile": "310102_bailangmu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310102/fight/310102_bailangmu_fight.skel",
+                "localAtlas": "models/spine-chibi/310102/fight/310102_bailangmu.atlas",
+                "skelFile": "310102_bailangmu_fight.skel",
+                "atlasFile": "310102_bailangmu.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-White-Rum-Big-World-in-a-Small-Bottle-310102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-White-Rum-Big-World-in-a-Small-Bottle-310102.zip",
+            "bytes": 812870,
+            "sha256": "61834b236699309c8f953d5766d97df32669714ddf371020e03fae47687ecc44"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-White-Rum-Big-World-in-a-Small-Bottle-310102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-White-Rum-Big-World-in-a-Small-Bottle-310102.zip",
+            "bytes": 461624,
+            "sha256": "78fe7ac6d43196319587de7f9bebbf6d5dcd1e8782f45e70c0c4f89b33633241"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-White-Rum-Big-World-in-a-Small-Bottle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-White-Rum-Big-World-in-a-Small-Bottle.zip",
+            "bytes": 1268566,
+            "sha256": "2bdf3f96b5e53dbe8e43103a3f94eb66cae1ca46f0dcdcb39c26baa315d9adc3"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310103",
+        "skinSlug": "Sailing-Around-the-World",
+        "skinNameEn": "Sailing Around the World",
+        "skinNameZh": "寰宇行舟",
+        "skinDescription": "她的尾焰将要比肩流星。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310103.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/310103/standing/310103_blm_p.skel",
+            "localAtlas": "models/spine-standing/310103/standing/310103_blm_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v3a6_310103_blm_p",
+            "skelFile": "310103_blm_p.skel",
+            "atlasFile": "310103_blm_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a6_310103_blm",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310103/room/310103_blm_room.skel",
+                "localAtlas": "models/spine-chibi/310103/room/310103_blm.atlas",
+                "skelFile": "310103_blm_room.skel",
+                "atlasFile": "310103_blm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310103/fight/310103_blm_fight.skel",
+                "localAtlas": "models/spine-chibi/310103/fight/310103_blm.atlas",
+                "skelFile": "310103_blm_fight.skel",
+                "atlasFile": "310103_blm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-White-Rum-Sailing-Around-the-World-310103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-White-Rum-Sailing-Around-the-World-310103.zip",
+            "bytes": 2645434,
+            "sha256": "bf4be687f849629d585c897e99aa3f9f9b994cc1fd51bd9be49baafc1b259b13"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-White-Rum-Sailing-Around-the-World-310103.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-White-Rum-Sailing-Around-the-World-310103.zip",
+            "bytes": 314487,
+            "sha256": "99d34941d48c6f579fa68087d0bfdddf2fab1ec2f5561fe3b8e456d303623f1d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-White-Rum-Sailing-Around-the-World.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-White-Rum-Sailing-Around-the-World.zip",
+            "bytes": 1002204,
+            "sha256": "3072e60110ad261afef7a95ad544115fc33baa088ab6c31ef7e6f7b4f7c78514"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

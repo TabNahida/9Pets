@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3053",
+    "slug": "Tooth-Fairy",
+    "nameEn": "Tooth Fairy",
+    "nameZh": "牙仙",
+    "birthday": "11/27",
+    "thumb": "assets/thumbs/char-3053.webp",
+    "skins": [
+      {
+        "skinId": "305301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "它不断地挣扎，鳞粉撒满了她的手臂，但没关系，这不重要。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-305301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305301/305301_yaxian.model3.json",
+            "upstreamDir": "live2d/roles/305301_yaxian",
+            "entryFile": "305301_yaxian.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 2,
+              "Mood": 15,
+              "Talk": 18
+            },
+            "motionsTotal": 40,
+            "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305301_yaxian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305301/room/305301_yaxian_room.skel",
+                "localAtlas": "models/spine-chibi/305301/room/305301_yaxian.atlas",
+                "skelFile": "305301_yaxian_room.skel",
+                "atlasFile": "305301_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305301/fight/305301_yaxian_fight.skel",
+                "localAtlas": "models/spine-chibi/305301/fight/305301_yaxian.atlas",
+                "skelFile": "305301_yaxian_fight.skel",
+                "atlasFile": "305301_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tooth-Fairy-Default-305301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tooth-Fairy-Default-305301.zip",
+            "bytes": 5168686,
+            "sha256": "d720ab7ae58ff0e64835d736533ee49b1e60bc4e9c151459a5c69b2e7dd01748"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tooth-Fairy-Default-305301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tooth-Fairy-Default-305301.zip",
+            "bytes": 698747,
+            "sha256": "ab9d0d6d5e0cfef38da09b6208f474b59ef5ba9074adc3645a8b3315e8069e62"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tooth-Fairy-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tooth-Fairy-Default.zip",
+            "bytes": 691946,
+            "sha256": "b11466b7d068c5d440f7328157b723d39f020cc6e1a77f68d9273fce1e384d3d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tooth-Fairy-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tooth-Fairy-Default.zip",
+            "bytes": 929147,
+            "sha256": "845f23b63f9d9b0e4d82b791d086c21ec946c0f13f9552e87d5a4415beccbcbd"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=40",
+            "live2d:expressions_registered=10"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305302",
+        "skinSlug": "Sweet-Dream",
+        "skinNameEn": "Sweet Dream",
+        "skinNameZh": "“甜美的梦”",
+        "skinDescription": "她感到扑朔的薄翅融化在舌面上，散发出栀子花混杂薄荷油的香气。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305302/305302_yaxian.model3.json",
+            "upstreamDir": "live2d/roles/305302_yaxian",
+            "entryFile": "305302_yaxian.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 4,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 3,
+              "Mood": 15,
+              "Talk": 19
+            },
+            "motionsTotal": 42,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/305302_yaxian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305302/room/305302_yaxian_room.skel",
+                "localAtlas": "models/spine-chibi/305302/room/305302_yaxian.atlas",
+                "skelFile": "305302_yaxian_room.skel",
+                "atlasFile": "305302_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305302/fight/305302_yaxian_fight.skel",
+                "localAtlas": "models/spine-chibi/305302/fight/305302_yaxian.atlas",
+                "skelFile": "305302_yaxian_fight.skel",
+                "atlasFile": "305302_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tooth-Fairy-Sweet-Dream-305302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tooth-Fairy-Sweet-Dream-305302.zip",
+            "bytes": 4702967,
+            "sha256": "22b38f50416f88e648bd84dc9f28ac42b2333eacddb1dcf5d0c35d2fe1856b69"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tooth-Fairy-Sweet-Dream-305302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tooth-Fairy-Sweet-Dream-305302.zip",
+            "bytes": 666315,
+            "sha256": "6b678e5be3d7cee92989768ff2b87be6dff6a5e43e8f6841ea4b893b8205f013"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tooth-Fairy-Sweet-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tooth-Fairy-Sweet-Dream.zip",
+            "bytes": 772674,
+            "sha256": "0da49915ee6194d090aecd6f84ea5b5440feccc086c05101655a0f728ef16961"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tooth-Fairy-Sweet-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tooth-Fairy-Sweet-Dream.zip",
+            "bytes": 959345,
+            "sha256": "f114df171aeceb5aa4dad94b0ef75e1e432969bbe0fd10ae9c20ebeb4dc75e89"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=4",
+            "live2d:motions_repaired=42",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/mask_115_hs.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_001_lw.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_005_ch.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_13_ld.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305303",
+        "skinSlug": "Bagel",
+        "skinNameEn": "Bagel",
+        "skinNameZh": "贝果核",
+        "skinDescription": "待到黄绿色与日晕重叠——你知道，就是这一刻。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305303.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305303/v1a5_305303_yaxian.model3.json",
+            "upstreamDir": "live2d/roles/v1a5_305303_yaxian",
+            "entryFile": "v1a5_305303_yaxian.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 4,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 15,
+              "Talk": 28
+            },
+            "motionsTotal": 52,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a5_305303_yaxian",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305303/room/305303_yaxian_room.skel",
+                "localAtlas": "models/spine-chibi/305303/room/305303_yaxian.atlas",
+                "skelFile": "305303_yaxian_room.skel",
+                "atlasFile": "305303_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305303/fight/305303_yaxian_fight.skel",
+                "localAtlas": "models/spine-chibi/305303/fight/305303_yaxian.atlas",
+                "skelFile": "305303_yaxian_fight.skel",
+                "atlasFile": "305303_yaxian.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tooth-Fairy-Bagel-305303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tooth-Fairy-Bagel-305303.zip",
+            "bytes": 6337669,
+            "sha256": "0ad9a6f116ffa830833bf52dd67a6d0611732d3e6dfed9e4a9044fe4876620ab"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tooth-Fairy-Bagel-305303.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tooth-Fairy-Bagel-305303.zip",
+            "bytes": 750745,
+            "sha256": "8131a50fa42fac6d781bf094e0e0338eac5479d86e1e0edd8bfdb0413ba3be65"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tooth-Fairy-Bagel.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tooth-Fairy-Bagel.zip",
+            "bytes": 807624,
+            "sha256": "27428c8b3c37e5980d4dbf8339f0414bade1635f835c1da6699e3262dca1837f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tooth-Fairy-Bagel.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tooth-Fairy-Bagel.zip",
+            "bytes": 911372,
+            "sha256": "936a63d11f426bc543b6924377e00108ff52dd750a03bef77d340f668508e0f6"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:missing_tex_replaced=4",
+            "live2d:motions_repaired=52",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [
+            "Replaced missing texture slot with transparent 1x1: textures/mask_115_hs.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_001_lw.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_005_ch.png",
+            "Replaced missing texture slot with transparent 1x1: textures/noise_13_ld.png"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305304",
+        "skinSlug": "Fairies-Dancing-at-Dawn",
+        "skinNameEn": "Fairies Dancing at Dawn",
+        "skinNameZh": "妖精蹈足于晨",
+        "skinDescription": "它们在说什么？石头，蘑菇，鲜花，来跳支庆祝丰获的舞！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305304.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305304/v2a3_305304_yaxian.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_305304_yaxian",
+            "entryFile": "v2a3_305304_yaxian.model3.json",
+            "texturesKept": 12,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 4,
+              "Mood": 15,
+              "Talk": 28
+            },
+            "motionsTotal": 52,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_305304_yx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305304/room/305304_yx_room.skel",
+                "localAtlas": "models/spine-chibi/305304/room/305304_yx.atlas",
+                "skelFile": "305304_yx_room.skel",
+                "atlasFile": "305304_yx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305304/fight/305304_yx_fight.skel",
+                "localAtlas": "models/spine-chibi/305304/fight/305304_yx.atlas",
+                "skelFile": "305304_yx_fight.skel",
+                "atlasFile": "305304_yx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tooth-Fairy-Fairies-Dancing-at-Dawn-305304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tooth-Fairy-Fairies-Dancing-at-Dawn-305304.zip",
+            "bytes": 6735053,
+            "sha256": "f717e424c1d8b2cafc9f10eb03e3c9e33c9758329b2b4f277cf9226cb59e714e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tooth-Fairy-Fairies-Dancing-at-Dawn-305304.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tooth-Fairy-Fairies-Dancing-at-Dawn-305304.zip",
+            "bytes": 2237151,
+            "sha256": "b19ef4ce48e53e1a532f69656e8fd8b2675056dcde8fcc8cb1314756010ee006"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tooth-Fairy-Fairies-Dancing-at-Dawn.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tooth-Fairy-Fairies-Dancing-at-Dawn.zip",
+            "bytes": 1070133,
+            "sha256": "bc374a12da8a78429b5bad4f2eb470af2d8c026de2a6c341592166cc514c345c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tooth-Fairy-Fairies-Dancing-at-Dawn.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tooth-Fairy-Fairies-Dancing-at-Dawn.zip",
+            "bytes": 1349769,
+            "sha256": "97263404514a8cb91d3f549b17a911153ce621e6f5093fb5bc92da0513004bd0"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=52",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "305305",
+        "skinSlug": "The-Woven-Legend",
+        "skinNameEn": "The Woven Legend",
+        "skinNameZh": "彩衣曲",
+        "skinDescription": "千丝万缕恩仇事，捻作金线绣彩蝶。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-305305.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/305305/v3a4_305305_yx.model3.json",
+            "upstreamDir": "live2d/roles/v3a4_305305_yx",
+            "entryFile": "v3a4_305305_yx.model3.json",
+            "texturesKept": 13,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 10,
+              "Mood": 8,
+              "Talk": 7
+            },
+            "motionsTotal": 30,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a4_305305_yx",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/305305/room/305305_yx_room.skel",
+                "localAtlas": "models/spine-chibi/305305/room/305305_yx.atlas",
+                "skelFile": "305305_yx_room.skel",
+                "atlasFile": "305305_yx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/305305/fight/305305_yx_fight.skel",
+                "localAtlas": "models/spine-chibi/305305/fight/305305_yx.atlas",
+                "skelFile": "305305_yx_fight.skel",
+                "atlasFile": "305305_yx.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Tooth-Fairy-The-Woven-Legend-305305.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Tooth-Fairy-The-Woven-Legend-305305.zip",
+            "bytes": 15666472,
+            "sha256": "c2de15e6a17be2b93b6cba86e7e4180cbf7f876fda83e3de6613625ff7f065f9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Tooth-Fairy-The-Woven-Legend-305305.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Tooth-Fairy-The-Woven-Legend-305305.zip",
+            "bytes": 2411200,
+            "sha256": "16b31f54f7e35978c5c5d69c1484b27404d639e8d78f53b8c8450adb0a82f6bd"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Tooth-Fairy-The-Woven-Legend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Tooth-Fairy-The-Woven-Legend.zip",
+            "bytes": 1739131,
+            "sha256": "fda305573e60966367f9180ad55651de98ae6fb55d88a36d1227fb02dbc053df"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Tooth-Fairy-The-Woven-Legend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Tooth-Fairy-The-Woven-Legend.zip",
+            "bytes": 1671794,
+            "sha256": "65399ae45daca62ac3dfaab7404711e034503e228920772af6cf41a480a8c6e5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=30",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

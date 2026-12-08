@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3105",
+    "slug": "Flutterpage",
+    "nameEn": "Flutterpage",
+    "nameZh": "纸信圈儿",
+    "birthday": "7/14",
+    "thumb": "assets/thumbs/char-3105.webp",
+    "skins": [
+      {
+        "skinId": "310501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她对生活有许多疑问。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310501.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310501/v2a3_310501_zxqe.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310501_zxqe",
+            "entryFile": "v2a3_310501_zxqe.model3.json",
+            "texturesKept": 5,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 21,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310501_zxqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310501/room/310501_zxqe_room.skel",
+                "localAtlas": "models/spine-chibi/310501/room/310501_zxqe.atlas",
+                "skelFile": "310501_zxqe_room.skel",
+                "atlasFile": "310501_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310501/fight/310501_zxqe_fight.skel",
+                "localAtlas": "models/spine-chibi/310501/fight/310501_zxqe.atlas",
+                "skelFile": "310501_zxqe_fight.skel",
+                "atlasFile": "310501_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Flutterpage-Default-310501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Flutterpage-Default-310501.zip",
+            "bytes": 7769812,
+            "sha256": "2780e5a4e69a2bb9704b853050cc1a76b6065d67c7a495f8f35492203d1517fe"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Flutterpage-Default-310501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Flutterpage-Default-310501.zip",
+            "bytes": 1173875,
+            "sha256": "99874e297866e4ba8443dc1d4b4b9ab63417171fd643dff66dea42894467d588"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Flutterpage-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Flutterpage-Default.zip",
+            "bytes": 1498227,
+            "sha256": "7c015b7e6cb6797cfdf6358429459e0baa4e3b468f764e60557ffc4ace561d8f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Flutterpage-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Flutterpage-Default.zip",
+            "bytes": 1363602,
+            "sha256": "a908cbe9878edd96e7a925d4420ee64a5e33f70d0f42ab6a9803aa8a4fe64ec2"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=21",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310502",
+        "skinSlug": "Chirpy-Morning-Ringer",
+        "skinNameEn": "Chirpy Morning Ringer",
+        "skinNameZh": "啁啾来访日",
+        "skinDescription": "她要自己找出答案。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310502.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310502/v2a3_310502_zxqe.model3.json",
+            "upstreamDir": "live2d/roles/v2a3_310502_zxqe",
+            "entryFile": "v2a3_310502_zxqe.model3.json",
+            "texturesKept": 16,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_310502_zxqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310502/room/310502_zxqe_room.skel",
+                "localAtlas": "models/spine-chibi/310502/room/310502_zxqe.atlas",
+                "skelFile": "310502_zxqe_room.skel",
+                "atlasFile": "310502_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310502/fight/310502_zxqe_fight.skel",
+                "localAtlas": "models/spine-chibi/310502/fight/310502_zxqe.atlas",
+                "skelFile": "310502_zxqe_fight.skel",
+                "atlasFile": "310502_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Flutterpage-Chirpy-Morning-Ringer-310502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Flutterpage-Chirpy-Morning-Ringer-310502.zip",
+            "bytes": 7592809,
+            "sha256": "e82e15ff63ab4cb6a64ed176ef66360b95cea9b2308172c002f87d543307fb84"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Flutterpage-Chirpy-Morning-Ringer-310502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Flutterpage-Chirpy-Morning-Ringer-310502.zip",
+            "bytes": 1379767,
+            "sha256": "9c5a5a86f362bf8ed4563772df226e45fd45727180fb48c3d592983498debf0e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Flutterpage-Chirpy-Morning-Ringer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Flutterpage-Chirpy-Morning-Ringer.zip",
+            "bytes": 1492900,
+            "sha256": "366bdfb865cfdaa47529f446caec5c8b86bc57f0b36badcdc1e4e4f3a96000fb"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Flutterpage-Chirpy-Morning-Ringer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Flutterpage-Chirpy-Morning-Ringer.zip",
+            "bytes": 1263407,
+            "sha256": "e5cb32c5156f54c32fe755ace763265d97793001820b6719dd731576e42a6cbc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=23",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310503",
+        "skinSlug": "Gently-Comes-the-Thawing-Breeze",
+        "skinNameEn": "Gently Comes the Thawing Breeze",
+        "skinNameZh": "明日的春风",
+        "skinDescription": "当她的春风刮起，悲伤的余烬都将被吹散。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310503.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310503/v3a0_310503_zxqe.model3.json",
+            "upstreamDir": "live2d/roles/v3a0_310503_zxqe",
+            "entryFile": "v3a0_310503_zxqe.model3.json",
+            "texturesKept": 18,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 9,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 29,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a0_310503_zxqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310503/room/310503_zxqe_room.skel",
+                "localAtlas": "models/spine-chibi/310503/room/310503_zxqe.atlas",
+                "skelFile": "310503_zxqe_room.skel",
+                "atlasFile": "310503_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310503/fight/310503_zxqe_fight.skel",
+                "localAtlas": "models/spine-chibi/310503/fight/310503_zxqe.atlas",
+                "skelFile": "310503_zxqe_fight.skel",
+                "atlasFile": "310503_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Flutterpage-Gently-Comes-the-Thawing-Breeze-310503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Flutterpage-Gently-Comes-the-Thawing-Breeze-310503.zip",
+            "bytes": 9057236,
+            "sha256": "643d68537be6d349acb87e1bca12c74c4fe8948c079d57719d03e4d2a8d89c34"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Flutterpage-Gently-Comes-the-Thawing-Breeze-310503.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Flutterpage-Gently-Comes-the-Thawing-Breeze-310503.zip",
+            "bytes": 2514530,
+            "sha256": "a28b62f5d6d03e783c9608bdd84303eb3f67311d3ecb9d6f9e9ff90d77624c06"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Flutterpage-Gently-Comes-the-Thawing-Breeze.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Flutterpage-Gently-Comes-the-Thawing-Breeze.zip",
+            "bytes": 1796556,
+            "sha256": "f0aff642572807c1a0996e53b3afc45e2202c32f8b3e3b0e7b4a0aa295f9c51c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Flutterpage-Gently-Comes-the-Thawing-Breeze.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Flutterpage-Gently-Comes-the-Thawing-Breeze.zip",
+            "bytes": 1541859,
+            "sha256": "bf406a4883081e46173551d33c5ecd91889b9be4635f663ddc0deab877290bc8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=29",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310504",
+        "skinSlug": "Atomic-Alarm",
+        "skinNameEn": "Atomic Alarm",
+        "skinNameZh": "原子时报晓",
+        "skinDescription": "这里记录了72种常见的鸟类叫声，致力为切洛梅带来充满自然气息的报晓服务。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310504.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310504/s02_310504_zxqe.model3.json",
+            "upstreamDir": "live2d/roles/s02_310504_zxqe",
+            "entryFile": "s02_310504_zxqe.model3.json",
+            "texturesKept": 7,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 3,
+              "Special": 15,
+              "Mood": 8,
+              "Talk": 8
+            },
+            "motionsTotal": 36,
+            "expressionsTotal": 9
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/s02_310504_zxqe",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310504/room/310504_zxqe_room.skel",
+                "localAtlas": "models/spine-chibi/310504/room/310504_zxqe.atlas",
+                "skelFile": "310504_zxqe_room.skel",
+                "atlasFile": "310504_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310504/fight/310504_zxqe_fight.skel",
+                "localAtlas": "models/spine-chibi/310504/fight/310504_zxqe.atlas",
+                "skelFile": "310504_zxqe_fight.skel",
+                "atlasFile": "310504_zxqe.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Flutterpage-Atomic-Alarm-310504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Flutterpage-Atomic-Alarm-310504.zip",
+            "bytes": 10603233,
+            "sha256": "fca25a11545f688f6227829953d5e7e60584a63adb02c413dce8d642fbcc3b7e"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Flutterpage-Atomic-Alarm-310504.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Flutterpage-Atomic-Alarm-310504.zip",
+            "bytes": 1982403,
+            "sha256": "beb070239fb0c6983dcaa5de0036e7c4a135ea316cb58a58b6a5024f4245c2b8"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:expressions_registered=9"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

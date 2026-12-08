@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3103",
+    "slug": "Mr-Duncan",
+    "nameEn": "Mr. Duncan",
+    "nameZh": "邓肯先生",
+    "birthday": "6/30",
+    "thumb": "assets/thumbs/char-3103.webp",
+    "skins": [
+      {
+        "skinId": "310301",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "“嗨！老邓肯为你效劳。”",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-310301.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310301/v2a2_310301_dengken.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310301_dengken",
+            "entryFile": "v2a2_310301_dengken.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310301_dkxs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310301/room/310301_dkxs_room.skel",
+                "localAtlas": "models/spine-chibi/310301/room/310301_dkxs.atlas",
+                "skelFile": "310301_dkxs_room.skel",
+                "atlasFile": "310301_dkxs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310301/fight/310301_dkxs_fight.skel",
+                "localAtlas": "models/spine-chibi/310301/fight/310301_dkxs.atlas",
+                "skelFile": "310301_dkxs_fight.skel",
+                "atlasFile": "310301_dkxs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mr-Duncan-Default-310301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mr-Duncan-Default-310301.zip",
+            "bytes": 6592831,
+            "sha256": "b2c0eb5b76b7e0ba97674f91121af1049d271d10690d91b0779eae71446b27e0"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mr-Duncan-Default-310301.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mr-Duncan-Default-310301.zip",
+            "bytes": 1173352,
+            "sha256": "d4997ed7e0f8cbd63517f8dbb3463862a89825cb283d058f52bf511d5b6a03ac"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mr-Duncan-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mr-Duncan-Default.zip",
+            "bytes": 907470,
+            "sha256": "6d7a81ffec36c9a88a660bf1262756f2db4da3decd71a2dcb5a6fd38f91d8e79"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mr-Duncan-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mr-Duncan-Default.zip",
+            "bytes": 1029800,
+            "sha256": "48e505ff3b239776f9e30327c5b625ae0de5244b0535790642a2bb40fb5c0313"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "310302",
+        "skinSlug": "The-Favela-Inventor",
+        "skinNameEn": "The Favela Inventor",
+        "skinNameZh": "巷尾发明家",
+        "skinDescription": "贫民区的废料艺术大师——至少孩子们这么认为。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-310302.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/310302/v2a2_310302_dengken.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_310302_dengken",
+            "entryFile": "v2a2_310302_dengken.model3.json",
+            "texturesKept": 14,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 2,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_310302_dkxs",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/310302/room/310302_dkxs_room.skel",
+                "localAtlas": "models/spine-chibi/310302/room/310302_dkxs.atlas",
+                "skelFile": "310302_dkxs_room.skel",
+                "atlasFile": "310302_dkxs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/310302/fight/310302_dkxs_fight.skel",
+                "localAtlas": "models/spine-chibi/310302/fight/310302_dkxs.atlas",
+                "skelFile": "310302_dkxs_fight.skel",
+                "atlasFile": "310302_dkxs.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Mr-Duncan-The-Favela-Inventor-310302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Mr-Duncan-The-Favela-Inventor-310302.zip",
+            "bytes": 7037910,
+            "sha256": "f13d155ef867fdbf2c97282c3bf71160693c1951ffd9217fa5781758e32a52a7"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Mr-Duncan-The-Favela-Inventor-310302.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mr-Duncan-The-Favela-Inventor-310302.zip",
+            "bytes": 1252298,
+            "sha256": "b9cbcd386670d2ebb604639fc091a514b2c19cc39825b658afec7dd4f9b7bf37"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mr-Duncan-The-Favela-Inventor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mr-Duncan-The-Favela-Inventor.zip",
+            "bytes": 958374,
+            "sha256": "c8a34accd923e0cd11b05d64b605a647b1a8dda2bd0a78ef2dd915708f8f92c3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mr-Duncan-The-Favela-Inventor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mr-Duncan-The-Favela-Inventor.zip",
+            "bytes": 1114267,
+            "sha256": "c339c0f1f5dcfa27b7f9a048a2466024c6ce4fc4b2ecf6685f15b625237b7909"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=7"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

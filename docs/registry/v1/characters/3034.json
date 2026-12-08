@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3034",
+    "slug": "aliEn-T",
+    "nameEn": "aliEn T",
+    "nameZh": "星之眼",
+    "birthday": "7/10",
+    "thumb": "assets/thumbs/char-3034.webp",
+    "skins": [
+      {
+        "skinId": "303401",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "远离故土的旅行者。一点吵闹，和更多力所不能及。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303401.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303401/standing/303401_xingzhiyan_p.skel",
+            "localAtlas": "models/spine-standing/303401/standing/303401_xingzhiyan_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303401_xingzhiyan_p",
+            "skelFile": "303401_xingzhiyan_p.skel",
+            "atlasFile": "303401_xingzhiyan_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303401_xingzhiyan",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303401/room/303401_xingzhiyan_room.skel",
+                "localAtlas": "models/spine-chibi/303401/room/303401_xingzhiyan.atlas",
+                "skelFile": "303401_xingzhiyan_room.skel",
+                "atlasFile": "303401_xingzhiyan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303401/fight/303401_xingzhiyan_fight.skel",
+                "localAtlas": "models/spine-chibi/303401/fight/303401_xingzhiyan.atlas",
+                "skelFile": "303401_xingzhiyan_fight.skel",
+                "atlasFile": "303401_xingzhiyan.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-aliEn-T-Default-303401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-aliEn-T-Default-303401.zip",
+            "bytes": 1303037,
+            "sha256": "12e6d6efc458b3d345fbe81c6e9c1029e2e1dde37743a4a2b481991b325d95d8"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-aliEn-T-Default-303401.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-aliEn-T-Default-303401.zip",
+            "bytes": 145568,
+            "sha256": "b8ea203bc5f12d09006d689af9d11ef59ed6edb50623b342038b2b3783d3e49b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-aliEn-T-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-aliEn-T-Default.zip",
+            "bytes": 1161572,
+            "sha256": "a97debadd7d1b8f3e169490fd66c46fd337d03b97899155408955386f9fe5183"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-aliEn-T-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-aliEn-T-Default.zip",
+            "bytes": 415290,
+            "sha256": "89a18459abc661c7cdc8ff99549401372c4db7adb97ffaa34bd15b59f98a31cf"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

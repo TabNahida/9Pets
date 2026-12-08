@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3035",
+    "slug": "Leilani",
+    "nameEn": "Leilani",
+    "nameZh": "莉拉妮",
+    "birthday": "9/23",
+    "thumb": "assets/thumbs/char-3035.webp",
+    "skins": [
+      {
+        "skinId": "303501",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "一颗热烈的小太阳，一支锐利的弓箭。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303501.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303501/standing/303501_lilani_p.skel",
+            "localAtlas": "models/spine-standing/303501/standing/303501_lilani_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303501_lilani_p",
+            "skelFile": "303501_lilani_p.skel",
+            "atlasFile": "303501_lilani_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303501_lilani",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303501/room/303501_lilani_room.skel",
+                "localAtlas": "models/spine-chibi/303501/room/303501_lilani.atlas",
+                "skelFile": "303501_lilani_room.skel",
+                "atlasFile": "303501_lilani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303501/fight/303501_lilani_fight.skel",
+                "localAtlas": "models/spine-chibi/303501/fight/303501_lilani.atlas",
+                "skelFile": "303501_lilani_fight.skel",
+                "atlasFile": "303501_lilani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Leilani-Default-303501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Leilani-Default-303501.zip",
+            "bytes": 2058566,
+            "sha256": "3059575a5204985cd56ed0c7cbaf1c18e719f54407ae2ffa029d5bf0c66e53cc"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Leilani-Default-303501.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Leilani-Default-303501.zip",
+            "bytes": 570369,
+            "sha256": "35d347803683b029b4a2431f4a31c55b51930586afa72e4e5b7f35c2797ca528"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Leilani-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Leilani-Default.zip",
+            "bytes": 1313982,
+            "sha256": "e64118c9f5f0dd5f58973d5e04a89ed1552622fd5eec5ffb838d81e59d136c27"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Leilani-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Leilani-Default.zip",
+            "bytes": 939569,
+            "sha256": "1f01bcd83443a577cdb160802264c2cbae1860ba5f51991d8e4dcc18887b9158"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303502",
+        "skinSlug": "The-Adventure-on-The-Mountains",
+        "skinNameEn": "The Adventure on The Mountains",
+        "skinNameZh": "远峰的巡游",
+        "skinDescription": "错误的登山路线，正确的观赏落日时间。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303502.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303502/standing/303502_lln_p.skel",
+            "localAtlas": "models/spine-standing/303502/standing/303502_lln_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303502_lln_p",
+            "skelFile": "303502_lln_p.skel",
+            "atlasFile": "303502_lln_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a3_303503_lilani",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303502/room/303503_lilani_room.skel",
+                "localAtlas": "models/spine-chibi/303502/room/303503_lilani.atlas",
+                "skelFile": "303503_lilani_room.skel",
+                "atlasFile": "303503_lilani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303502/fight/303503_lilani_fight.skel",
+                "localAtlas": "models/spine-chibi/303502/fight/303503_lilani.atlas",
+                "skelFile": "303503_lilani_fight.skel",
+                "atlasFile": "303503_lilani.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Leilani-The-Adventure-on-The-Mountains-303502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Leilani-The-Adventure-on-The-Mountains-303502.zip",
+            "bytes": 1708452,
+            "sha256": "1e5da1387e3fdff8877075b2d6320302c79d8a8656df525e128c13053c64fffb"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Leilani-The-Adventure-on-The-Mountains-303502.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Leilani-The-Adventure-on-The-Mountains-303502.zip",
+            "bytes": 897396,
+            "sha256": "b31cd89131c0d84a71d5d3ba44a38ee5e4ec42bba8adbafacb6e88814dff3781"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Leilani-The-Adventure-on-The-Mountains.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Leilani-The-Adventure-on-The-Mountains.zip",
+            "bytes": 970113,
+            "sha256": "6db77f4e995d5a74353918db0493f00668bd81b49e0d295fcbd3d07d55fbab2b"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

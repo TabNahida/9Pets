@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3099",
+    "slug": "Barbara",
+    "nameEn": "Barbara",
+    "nameZh": "数羊羔",
+    "birthday": "7/5",
+    "thumb": "assets/thumbs/char-3099.webp",
+    "skins": [
+      {
+        "skinId": "309901",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "广大世界中一行小小的足迹。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-309901.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309901/v2a1_309901_syg.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309901_syg",
+            "entryFile": "v2a1_309901_syg.model3.json",
+            "texturesKept": 1,
+            "bloomReplaced": 1,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 2,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 19,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309901_syg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309901/room/309901_syg_room.skel",
+                "localAtlas": "models/spine-chibi/309901/room/309901_syg.atlas",
+                "skelFile": "309901_syg_room.skel",
+                "atlasFile": "309901_syg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309901/fight/309901_syg_fight.skel",
+                "localAtlas": "models/spine-chibi/309901/fight/309901_syg.atlas",
+                "skelFile": "309901_syg_fight.skel",
+                "atlasFile": "309901_syg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Barbara-Default-309901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Barbara-Default-309901.zip",
+            "bytes": 3259766,
+            "sha256": "56e5485ef570f3b3de87b07d4cb897aae11a3e5dc5ac243b9864b04285b13fa6"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Barbara-Default-309901.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Barbara-Default-309901.zip",
+            "bytes": 493207,
+            "sha256": "6a6dac9ef46779517f860590df4c888f96fa98858ede67b2c831a550a8fd6300"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Barbara-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Barbara-Default.zip",
+            "bytes": 913704,
+            "sha256": "f4a6ce6aa565c1ac30891fe2619c904bfe1aea1354ad8adaf16d970852fc23d5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Barbara-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Barbara-Default.zip",
+            "bytes": 608894,
+            "sha256": "695dc30b48cb831c8f65dd90dfe78b8a3d63e2863c89f88ac1f694edfda5f7e5"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=1",
+            "live2d:motions_repaired=19",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "309902",
+        "skinSlug": "A-Meadow-in-Her-Dreams",
+        "skinNameEn": "A Meadow in Her Dreams",
+        "skinNameZh": "梦中青草地",
+        "skinDescription": "一处乐园，一处无拘无束的栖所。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-309902.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/309902/v2a1_309902_syg.model3.json",
+            "upstreamDir": "live2d/roles/v2a1_309902_syg",
+            "entryFile": "v2a1_309902_syg.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 3,
+              "Mood": 8,
+              "Talk": 3
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a1_309902_syg",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/309902/room/309902_syg_room.skel",
+                "localAtlas": "models/spine-chibi/309902/room/309902_syg.atlas",
+                "skelFile": "309902_syg_room.skel",
+                "atlasFile": "309902_syg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/309902/fight/309902_syg_fight.skel",
+                "localAtlas": "models/spine-chibi/309902/fight/309902_syg.atlas",
+                "skelFile": "309902_syg_fight.skel",
+                "atlasFile": "309902_syg.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Barbara-A-Meadow-in-Her-Dreams-309902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Barbara-A-Meadow-in-Her-Dreams-309902.zip",
+            "bytes": 4957593,
+            "sha256": "3eb0e4e1efd9c345b2d09f32b1c5e3e69d425be5c435fac87d10fccea404999c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Barbara-A-Meadow-in-Her-Dreams-309902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Barbara-A-Meadow-in-Her-Dreams-309902.zip",
+            "bytes": 519224,
+            "sha256": "f28e4fba1d6dff2a40848da3a8fa5ada31afcc46012fb884cef735788ddec27d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Barbara-A-Meadow-in-Her-Dreams.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Barbara-A-Meadow-in-Her-Dreams.zip",
+            "bytes": 919907,
+            "sha256": "80f8f0246d2be72dafe4c93ae69d7672f0b94a29c38a4162f352701ed28be093"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Barbara-A-Meadow-in-Her-Dreams.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Barbara-A-Meadow-in-Her-Dreams.zip",
+            "bytes": 1142566,
+            "sha256": "e27b4c9f92f970b2c7b6cd4478858caf413d32e9f6685c8cbd9a3b5e23f6d2dc"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=20",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3066",
+    "slug": "Thirty-seven",
+    "nameEn": "Thirty-seven",
+    "nameZh": "37",
+    "birthday": "7/27",
+    "thumb": "assets/thumbs/char-3066.webp",
+    "skins": [
+      {
+        "skinId": "306601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "现象世界的一环。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-306601.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306601/v1a4_306601_37.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_306601_37",
+            "entryFile": "v1a4_306601_37.model3.json",
+            "texturesKept": 2,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_306601_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306601/room/306601_37_room.skel",
+                "localAtlas": "models/spine-chibi/306601/room/306601_37.atlas",
+                "skelFile": "306601_37_room.skel",
+                "atlasFile": "306601_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306601/fight/306601_37_fight.skel",
+                "localAtlas": "models/spine-chibi/306601/fight/306601_37.atlas",
+                "skelFile": "306601_37_fight.skel",
+                "atlasFile": "306601_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Thirty-seven-Default-306601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Thirty-seven-Default-306601.zip",
+            "bytes": 8580938,
+            "sha256": "81da53d6a5b345c0d5c840da85e751f72e846a4e9180a3df9f7510fe74edeab9"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-Default-306601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Default-306601.zip",
+            "bytes": 6615830,
+            "sha256": "07ffd02332a70e930c6a744510c34139b58b70a76eaf6834fa5e3f6dc38d7fa6"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306602",
+        "skinSlug": "A-Prime-Number",
+        "skinNameEn": "A Prime Number",
+        "skinNameZh": "一位质数",
+        "skinDescription": "数字世界的基石。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306602.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306602/v1a4_306602_37.model3.json",
+            "upstreamDir": "live2d/roles/v1a4_306602_37",
+            "entryFile": "v1a4_306602_37.model3.json",
+            "texturesKept": 18,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 5,
+              "Mood": 10,
+              "Talk": 1
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_306602_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306602/room/306602_37_room.skel",
+                "localAtlas": "models/spine-chibi/306602/room/306602_37.atlas",
+                "skelFile": "306602_37_room.skel",
+                "atlasFile": "306602_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306602/fight/306602_37_fight.skel",
+                "localAtlas": "models/spine-chibi/306602/fight/306602_37.atlas",
+                "skelFile": "306602_37_fight.skel",
+                "atlasFile": "306602_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Thirty-seven-A-Prime-Number-306602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Thirty-seven-A-Prime-Number-306602.zip",
+            "bytes": 5805774,
+            "sha256": "3c24c072918b049398749f71a553ac2f004b02aee29bc3bba6cbe14ee6fe01e5"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-A-Prime-Number-306602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-A-Prime-Number-306602.zip",
+            "bytes": 7110835,
+            "sha256": "dc2cbc1b789945364c45f61fde49e8327691bbc989d42d28e9d042c4b576dfa9"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=22",
+            "live2d:expressions_registered=6"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306603",
+        "skinSlug": "Happy-Bird-Catcher",
+        "skinNameEn": "Happy Bird Catcher",
+        "skinNameZh": "快乐的捕鸟人",
+        "skinDescription": "嘀，嘀，嘀，嘀嘀哒啦！",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306603.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306603/v1a7_306603_37.model3.json",
+            "upstreamDir": "live2d/roles/v1a7_306603_37",
+            "entryFile": "v1a7_306603_37.model3.json",
+            "texturesKept": 31,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 7,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a7_306603_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306603/room/306603_37_room.skel",
+                "localAtlas": "models/spine-chibi/306603/room/306603_37.atlas",
+                "skelFile": "306603_37_room.skel",
+                "atlasFile": "306603_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306603/fight/306603_37_fight.skel",
+                "localAtlas": "models/spine-chibi/306603/fight/306603_37.atlas",
+                "skelFile": "306603_37_fight.skel",
+                "atlasFile": "306603_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Thirty-seven-Happy-Bird-Catcher-306603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Thirty-seven-Happy-Bird-Catcher-306603.zip",
+            "bytes": 7521359,
+            "sha256": "fc79616ac97baa02445b9d0a94cd68be9b37d518e85a2cc34dc0dd7f6458b3ae"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-Happy-Bird-Catcher-306603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Happy-Bird-Catcher-306603.zip",
+            "bytes": 6979225,
+            "sha256": "e5bc150e8566961e96768a788952172c9ca24e22a039650b957c0e72843328be"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=28",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306604",
+        "skinSlug": "Down-in-the-Grotto",
+        "skinNameEn": "Down in the Grotto",
+        "skinNameZh": "泉眼深处",
+        "skinDescription": "不谙日月的真理之底。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306604.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306604/v2a2_306604_37.model3.json",
+            "upstreamDir": "live2d/roles/v2a2_306604_37",
+            "entryFile": "v2a2_306604_37.model3.json",
+            "texturesKept": 49,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 5,
+              "Special": 14,
+              "Mood": 10,
+              "Talk": 6
+            },
+            "motionsTotal": 37,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a2_306604_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306604/room/306604_37_room.skel",
+                "localAtlas": "models/spine-chibi/306604/room/306604_37.atlas",
+                "skelFile": "306604_37_room.skel",
+                "atlasFile": "306604_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306604/fight/306604_37_fight.skel",
+                "localAtlas": "models/spine-chibi/306604/fight/306604_37.atlas",
+                "skelFile": "306604_37_fight.skel",
+                "atlasFile": "306604_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Thirty-seven-Down-in-the-Grotto-306604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Thirty-seven-Down-in-the-Grotto-306604.zip",
+            "bytes": 11285645,
+            "sha256": "0b8a4af803b9db3ce33b939018f7549799328c6e2779906a49f37ddbbd123467"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-Down-in-the-Grotto-306604.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Down-in-the-Grotto-306604.zip",
+            "bytes": 1072400,
+            "sha256": "2c515e4d2af9954f0ccf622dd12fd3f819fc61250eb1fe1c354d62fd77e91c48"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=37",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "306605",
+        "skinSlug": "A-Gift-of-Nourishment",
+        "skinNameEn": "A Gift of Nourishment",
+        "skinNameZh": "完美的流体",
+        "skinDescription": "牛奶在复杂曲面上流动的微分方程，这将是她的下一个课题。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-306605.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "localPath": "models/live2d/306605/v3a7_306605_37.model3.json",
+            "upstreamDir": "live2d/roles/v3a7_306605_37",
+            "entryFile": "v3a7_306605_37.model3.json",
+            "texturesKept": 4,
+            "bloomReplaced": 2,
+            "missingReplaced": 0,
+            "motionGroups": {
+              "Idle": 2,
+              "TapBody": 4,
+              "Special": 4,
+              "Mood": 10,
+              "Talk": 5
+            },
+            "motionsTotal": 25,
+            "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v3a7_306605_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/306605/room/306605_37_room.skel",
+                "localAtlas": "models/spine-chibi/306605/room/306605_37.atlas",
+                "skelFile": "306605_37_room.skel",
+                "atlasFile": "306605_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/306605/fight/306605_37_fight.skel",
+                "localAtlas": "models/spine-chibi/306605/fight/306605_37.atlas",
+                "skelFile": "306605_37_fight.skel",
+                "atlasFile": "306605_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Thirty-seven-A-Gift-of-Nourishment-306605.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Thirty-seven-A-Gift-of-Nourishment-306605.zip",
+            "bytes": 5488270,
+            "sha256": "fef87c4212c1c22f4737f36c3f8da5d351d830d17e30179fa97a318644d649b4"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-A-Gift-of-Nourishment-306605.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-A-Gift-of-Nourishment-306605.zip",
+            "bytes": 8268811,
+            "sha256": "42701f7cfe55aa8b8b386ce383379ff8a64ba533741cb07cf21504d127b4b6b4"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "live2d",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [
+            "live2d:bloom_slots_replaced=2",
+            "live2d:motions_repaired=25",
+            "live2d:expressions_registered=8"
+          ],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "30660001",
+        "skinSlug": "Portrait-of-the-Past",
+        "skinNameEn": "Portrait of the Past",
+        "skinNameZh": "37的往日",
+        "skinDescription": "一段沙滩上的过往，她对真理的追索由此而始。世界是一道纯粹优美的公式，稚嫩的视线永远落于空白处。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-30660001.webp",
+        "models": {
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v1a4_306601_37",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/30660001/room/306601_37_room.skel",
+                "localAtlas": "models/spine-chibi/30660001/room/306601_37.atlas",
+                "skelFile": "306601_37_room.skel",
+                "atlasFile": "306601_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/30660001/fight/306601_37_fight.skel",
+                "localAtlas": "models/spine-chibi/30660001/fight/306601_37.atlas",
+                "skelFile": "306601_37_fight.skel",
+                "atlasFile": "306601_37.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Thirty-seven-Portrait-of-the-Past-30660001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Portrait-of-the-Past-30660001.zip",
+            "bytes": 6616078,
+            "sha256": "795642f96de820a23a8a52c24262962f5d92d51884075aba518a8b366cc80d5a"
+          }
+        ],
+        "qa": {
+          "grade": "B",
+          "standingType": "none",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}

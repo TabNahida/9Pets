@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:46:24Z",
+  "character": {
+    "charId": "3036",
+    "slug": "John-Titor",
+    "nameEn": "John Titor",
+    "nameZh": "约翰·提托",
+    "birthday": "11/2",
+    "thumb": "assets/thumbs/char-3036.webp",
+    "skins": [
+      {
+        "skinId": "303601",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "skinDescription": "她能同时举起二十五公斤全速疾跑。",
+        "isDefault": true,
+        "thumb": "assets/thumbs/skin-303601.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303601/standing/303601_yuehantituo_p.skel",
+            "localAtlas": "models/spine-standing/303601/standing/303601_yuehantituo_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/303601_yuehantituo_p",
+            "skelFile": "303601_yuehantituo_p.skel",
+            "atlasFile": "303601_yuehantituo_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/303601_yuehantituo",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303601/room/303601_yuehantituo_room.skel",
+                "localAtlas": "models/spine-chibi/303601/room/303601_yuehantituo.atlas",
+                "skelFile": "303601_yuehantituo_room.skel",
+                "atlasFile": "303601_yuehantituo.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303601/fight/303601_yuehantituo_fight.skel",
+                "localAtlas": "models/spine-chibi/303601/fight/303601_yuehantituo.atlas",
+                "skelFile": "303601_yuehantituo_fight.skel",
+                "atlasFile": "303601_yuehantituo.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-John-Titor-Default-303601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-John-Titor-Default-303601.zip",
+            "bytes": 1335264,
+            "sha256": "afd48436e28b9fe724dce4cb5d75cc985597ca848fcda3620f05f856656c7a61"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-John-Titor-Default-303601.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-John-Titor-Default-303601.zip",
+            "bytes": 469194,
+            "sha256": "5db2ee58d305ab362ea7e2a8eaf03a261534206e158916b81f8d5d456b0c6f12"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-John-Titor-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-John-Titor-Default.zip",
+            "bytes": 915921,
+            "sha256": "abe205846c4e38911bd7a94e6c1411b8fd57603954a98bbf6450d2acccf54db6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-John-Titor-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-John-Titor-Default.zip",
+            "bytes": 970029,
+            "sha256": "464da877432bf2a785f91be6ccc9f3fa3d3695528bae5bd6da39870b0872f35a"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      },
+      {
+        "skinId": "303602",
+        "skinSlug": "Race-to-the-Finish-Line",
+        "skinNameEn": "Race to the Finish Line",
+        "skinNameZh": "疾步向前",
+        "skinDescription": "二十五公斤并非她的极限。",
+        "isDefault": false,
+        "thumb": "assets/thumbs/skin-303602.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/303602/standing/303602_yhtt_p.skel",
+            "localAtlas": "models/spine-standing/303602/standing/303602_yhtt_p.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v2a3_303602_yhtt_p",
+            "skelFile": "303602_yhtt_p.skel",
+            "atlasFile": "303602_yhtt_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "upstreamDir": "roles/v2a3_303602_yhtt",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/303602/room/303602_yhtt_room.skel",
+                "localAtlas": "models/spine-chibi/303602/room/303602_yhtt.atlas",
+                "skelFile": "303602_yhtt_room.skel",
+                "atlasFile": "303602_yhtt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/303602/fight/303602_yhtt_fight.skel",
+                "localAtlas": "models/spine-chibi/303602/fight/303602_yhtt.atlas",
+                "skelFile": "303602_yhtt_fight.skel",
+                "atlasFile": "303602_yhtt.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-John-Titor-Race-to-the-Finish-Line-303602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-John-Titor-Race-to-the-Finish-Line-303602.zip",
+            "bytes": 2661320,
+            "sha256": "272b0079f945a8e0cd08301973ae65334fcc1a755b07b915a3bee2b9ada1acb3"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-John-Titor-Race-to-the-Finish-Line-303602.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-John-Titor-Race-to-the-Finish-Line-303602.zip",
+            "bytes": 517010,
+            "sha256": "4b17f60493aa878f1ee9dfe5dc59052219e400840953f98e05430114d73da25f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-John-Titor-Race-to-the-Finish-Line.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-John-Titor-Race-to-the-Finish-Line.zip",
+            "bytes": 968067,
+            "sha256": "72480d8e48651428781af8ba0d8cd199f6b0949d98b2e3cf81bf53020eae951c"
+          }
+        ],
+        "qa": {
+          "grade": "A",
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ],
+          "fixesApplied": [],
+          "warnings": [],
+          "errors": []
+        }
+      }
+    ]
+  }
+}
