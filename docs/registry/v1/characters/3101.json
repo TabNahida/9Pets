@@ -272,6 +272,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 4,
+    "afflatus": "Intellect",
+    "releaseVersion": "2.2",
+    "releaseSortKey": 202,
+    "signatureUrl": "assets/signatures/3101.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E7%99%BD%E6%9C%97%E5%A7%86"
   }
 }

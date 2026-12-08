@@ -342,6 +342,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Intellect",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/3010.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/X"
   }
 }

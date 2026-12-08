@@ -257,11 +257,199 @@ select {
 /* Toolbar */
 .toolbar {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 0 14px;
+}
+
+.toolbar-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.afflatus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.aff-chip {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(18, 15, 13, 0.82);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.aff-chip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.aff-chip.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.aff-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Reverse: 1999 Official Six Afflatus Colors */
+.aff-Mineral { --aff-color: #d69c57; }
+.aff-Star { --aff-color: #6ea9db; }
+.aff-Plant { --aff-color: #6db57d; }
+.aff-Beast { --aff-color: #d45d4a; }
+.aff-Spirit { --aff-color: #b18ad6; }
+.aff-Intellect { --aff-color: #e6c675; }
+
+.aff-dot { background: var(--aff-color, var(--accent)); }
+
+.aff-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: rgba(12, 11, 10, 0.84);
+  border: 1px solid color-mix(in srgb, var(--aff-color, #dbb468) 55%, transparent);
+  color: var(--aff-color, var(--accent));
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ver-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  z-index: 3;
+  padding: 1px 6px;
+  background: rgba(12, 11, 10, 0.78);
+  border: 1px solid rgba(219, 180, 104, 0.25);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 1px;
+}
+
+.rarity-stars {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.rarity-stars.r6 { color: #eb8c47; }
+.rarity-stars.r5 { color: #e2be68; }
+
+.card-id-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+.dossier-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dossier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(14, 12, 10, 0.85);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dossier-pill.aff {
+  color: var(--aff-color, var(--accent));
+  border-color: color-mix(in srgb, var(--aff-color, #dbb468) 45%, transparent);
+}
+
+.signature-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(219, 180, 104, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 22px 0 14px;
+}
+
+.signature-img {
+  max-height: 44px;
+  max-width: 190px;
+  object-fit: contain;
+  opacity: 0.82;
+  filter: sepia(0.35) brightness(1.08);
+}
+
+.wiki-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(219, 180, 104, 0.08);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wiki-link:hover {
+  border-color: var(--accent);
+  background: rgba(219, 180, 104, 0.16);
+}
+
+.skin-lore {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  background: rgba(219, 180, 104, 0.06);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
 }
 
 .search-wrap {

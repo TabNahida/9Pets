@@ -1,0 +1,1640 @@
+{
+  "伊芙琳": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Evelyn",
+    "nameZh": "伊芙琳"
+  },
+  "Evelyn": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Evelyn",
+    "nameZh": "伊芙琳"
+  },
+  "佩施塔": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Perchta",
+    "nameZh": "佩施塔"
+  },
+  "Perchta": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Perchta",
+    "nameZh": "佩施塔"
+  },
+  "德雷克": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Drake",
+    "nameZh": "德雷克"
+  },
+  "Drake": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Drake",
+    "nameZh": "德雷克"
+  },
+  "纳西索斯": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Narcissus",
+    "nameZh": "纳西索斯"
+  },
+  "Narcissus": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Narcissus",
+    "nameZh": "纳西索斯"
+  },
+  "赫多涅": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Hedone",
+    "nameZh": "赫多涅"
+  },
+  "Hedone": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Hedone",
+    "nameZh": "赫多涅"
+  },
+  "狩勋女巫红弩箭": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Huntsworn Lilya",
+    "nameZh": "狩勋女巫红弩箭"
+  },
+  "Huntsworn Lilya": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Huntsworn Lilya",
+    "nameZh": "狩勋女巫红弩箭"
+  },
+  "双生舞伶": {
+    "rarity": 6,
+    "afflatus": "Mineral & star",
+    "nameEn": "The Twins",
+    "nameZh": "双生舞伶"
+  },
+  "The Twins": {
+    "rarity": 6,
+    "afflatus": "Mineral & star",
+    "nameEn": "The Twins",
+    "nameZh": "双生舞伶"
+  },
+  "无名者": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. Stranger",
+    "nameZh": "无名者"
+  },
+  "Ms. Stranger": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. Stranger",
+    "nameZh": "无名者"
+  },
+  "小瑞安侬": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Rhiannon",
+    "nameZh": "小瑞安侬"
+  },
+  "Rhiannon": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Rhiannon",
+    "nameZh": "小瑞安侬"
+  },
+  "回声谣": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Everecho",
+    "nameZh": "回声谣"
+  },
+  "Everecho": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Everecho",
+    "nameZh": "回声谣"
+  },
+  "珐琅眼": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Coppélia",
+    "nameZh": "珐琅眼"
+  },
+  "Coppélia": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Coppélia",
+    "nameZh": "珐琅眼"
+  },
+  "哑谜": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Enigma",
+    "nameZh": "哑谜"
+  },
+  "Enigma": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Enigma",
+    "nameZh": "哑谜"
+  },
+  "拉莫纳": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Ramona",
+    "nameZh": "拉莫纳"
+  },
+  "Ramona": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Ramona",
+    "nameZh": "拉莫纳"
+  },
+  "鹭鸶剪": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Paper Heron",
+    "nameZh": "鹭鸶剪"
+  },
+  "Paper Heron": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Paper Heron",
+    "nameZh": "鹭鸶剪"
+  },
+  "奠基石": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Cornerstone",
+    "nameZh": "奠基石"
+  },
+  "Cornerstone": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Cornerstone",
+    "nameZh": "奠基石"
+  },
+  "洛伦兹蝴蝶": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Lorentz Butterfly",
+    "nameZh": "洛伦兹蝴蝶"
+  },
+  "Lorentz Butterfly": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Lorentz Butterfly",
+    "nameZh": "洛伦兹蝴蝶"
+  },
+  "程和光": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Cheng Heguang",
+    "nameZh": "程和光"
+  },
+  "Cheng Heguang": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Cheng Heguang",
+    "nameZh": "程和光"
+  },
+  "灰调蓝": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Brume",
+    "nameZh": "灰调蓝"
+  },
+  "Brume": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Brume",
+    "nameZh": "灰调蓝"
+  },
+  "贝丽尔": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Beryl",
+    "nameZh": "贝丽尔"
+  },
+  "Beryl": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Beryl",
+    "nameZh": "贝丽尔"
+  },
+  "告死鸟": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Corvus",
+    "nameZh": "告死鸟"
+  },
+  "Corvus": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Corvus",
+    "nameZh": "告死鸟"
+  },
+  "卡戎": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Charon",
+    "nameZh": "卡戎"
+  },
+  "Charon": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Charon",
+    "nameZh": "卡戎"
+  },
+  "玛尔纱": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Marsha",
+    "nameZh": "玛尔纱"
+  },
+  "Marsha": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Marsha",
+    "nameZh": "玛尔纱"
+  },
+  "玛丽安娜": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Sentinel",
+    "nameZh": "玛丽安娜"
+  },
+  "Sentinel": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Sentinel",
+    "nameZh": "玛丽安娜"
+  },
+  "野树莓": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Rubuska",
+    "nameZh": "野树莓"
+  },
+  "Rubuska": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Rubuska",
+    "nameZh": "野树莓"
+  },
+  "卡珊德拉": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Kassandra",
+    "nameZh": "卡珊德拉"
+  },
+  "Kassandra": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Kassandra",
+    "nameZh": "卡珊德拉"
+  },
+  "艾吉奥·奥迪托雷": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Ezio Auditore",
+    "nameZh": "艾吉奥·奥迪托雷"
+  },
+  "Ezio Auditore": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Ezio Auditore",
+    "nameZh": "艾吉奥·奥迪托雷"
+  },
+  "莫莉德尔": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Moldir",
+    "nameZh": "莫莉德尔"
+  },
+  "Moldir": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Moldir",
+    "nameZh": "莫莉德尔"
+  },
+  "诺谛卡": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Nautika",
+    "nameZh": "诺谛卡"
+  },
+  "Nautika": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Nautika",
+    "nameZh": "诺谛卡"
+  },
+  "库珀花环": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Kiperina",
+    "nameZh": "库珀花环"
+  },
+  "Kiperina": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Kiperina",
+    "nameZh": "库珀花环"
+  },
+  "冷周六": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Hissabeth",
+    "nameZh": "冷周六"
+  },
+  "Hissabeth": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Hissabeth",
+    "nameZh": "冷周六"
+  },
+  "虚构集": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Recoleta",
+    "nameZh": "虚构集"
+  },
+  "Recoleta": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Recoleta",
+    "nameZh": "虚构集"
+  },
+  "阿莱夫": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Aleph",
+    "nameZh": "阿莱夫"
+  },
+  "Aleph": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Aleph",
+    "nameZh": "阿莱夫"
+  },
+  "菲林士多": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Noire",
+    "nameZh": "菲林士多"
+  },
+  "Noire": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Noire",
+    "nameZh": "菲林士多"
+  },
+  "梁月": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Liang Yue",
+    "nameZh": "梁月"
+  },
+  "Liang Yue": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Liang Yue",
+    "nameZh": "梁月"
+  },
+  "图图石子": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Fatutu",
+    "nameZh": "图图石子"
+  },
+  "Fatutu": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Fatutu",
+    "nameZh": "图图石子"
+  },
+  "芭卡洛儿": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Barcarola",
+    "nameZh": "芭卡洛儿"
+  },
+  "Barcarola": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Barcarola",
+    "nameZh": "芭卡洛儿"
+  },
+  "乌尔里希": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Ulrich",
+    "nameZh": "乌尔里希"
+  },
+  "Ulrich": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Ulrich",
+    "nameZh": "乌尔里希"
+  },
+  "纸信圈儿": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Flutterpage",
+    "nameZh": "纸信圈儿"
+  },
+  "Flutterpage": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Flutterpage",
+    "nameZh": "纸信圈儿"
+  },
+  "笃笃骨": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Willow",
+    "nameZh": "笃笃骨"
+  },
+  "Willow": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Willow",
+    "nameZh": "笃笃骨"
+  },
+  "洛佩拉": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Lopera",
+    "nameZh": "洛佩拉"
+  },
+  "Lopera": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Lopera",
+    "nameZh": "洛佩拉"
+  },
+  "天使娜娜": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Anjo Nala",
+    "nameZh": "天使娜娜"
+  },
+  "Anjo Nala": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Anjo Nala",
+    "nameZh": "天使娜娜"
+  },
+  "蓝手帕": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Tuesday",
+    "nameZh": "蓝手帕"
+  },
+  "Tuesday": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Tuesday",
+    "nameZh": "蓝手帕"
+  },
+  "阿尔古斯": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Argus",
+    "nameZh": "阿尔古斯"
+  },
+  "Argus": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Argus",
+    "nameZh": "阿尔古斯"
+  },
+  "环状水星": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Mercuria",
+    "nameZh": "环状水星"
+  },
+  "Mercuria": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Mercuria",
+    "nameZh": "环状水星"
+  },
+  "J": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "J",
+    "nameZh": "J"
+  },
+  "伊戈尔": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Igor",
+    "nameZh": "伊戈尔"
+  },
+  "Igor": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Igor",
+    "nameZh": "伊戈尔"
+  },
+  "塞梅尔维斯": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Semmelweis",
+    "nameZh": "塞梅尔维斯"
+  },
+  "Semmelweis": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Semmelweis",
+    "nameZh": "塞梅尔维斯"
+  },
+  "维拉": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Vila",
+    "nameZh": "维拉"
+  },
+  "Vila": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Vila",
+    "nameZh": "维拉"
+  },
+  "露西": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Lucy",
+    "nameZh": "露西"
+  },
+  "Lucy": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "Lucy",
+    "nameZh": "露西"
+  },
+  "葛天": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Getian",
+    "nameZh": "葛天"
+  },
+  "Getian": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Getian",
+    "nameZh": "葛天"
+  },
+  "曲娘": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Jiu Niangzi",
+    "nameZh": "曲娘"
+  },
+  "Jiu Niangzi": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Jiu Niangzi",
+    "nameZh": "曲娘"
+  },
+  "伊索尔德": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Isolde",
+    "nameZh": "伊索尔德"
+  },
+  "Isolde": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "Isolde",
+    "nameZh": "伊索尔德"
+  },
+  "卡卡尼亚": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Kakania",
+    "nameZh": "卡卡尼亚"
+  },
+  "Kakania": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Kakania",
+    "nameZh": "卡卡尼亚"
+  },
+  "6": {
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "nameEn": "6",
+    "nameZh": "6"
+  },
+  "北方哨歌": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Windsong",
+    "nameZh": "北方哨歌"
+  },
+  "Windsong": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Windsong",
+    "nameZh": "北方哨歌"
+  },
+  "爱兹拉": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Ezra Theodore",
+    "nameZh": "爱兹拉"
+  },
+  "Ezra Theodore": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Ezra Theodore",
+    "nameZh": "爱兹拉"
+  },
+  "可燃点": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Spathodea",
+    "nameZh": "可燃点"
+  },
+  "Spathodea": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Spathodea",
+    "nameZh": "可燃点"
+  },
+  "鬃毛沙砾": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Shamane",
+    "nameZh": "鬃毛沙砾"
+  },
+  "Shamane": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Shamane",
+    "nameZh": "鬃毛沙砾"
+  },
+  "伽菈波那": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Kaalaa Baunaa",
+    "nameZh": "伽菈波那"
+  },
+  "Kaalaa Baunaa": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Kaalaa Baunaa",
+    "nameZh": "伽菈波那"
+  },
+  "37": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "37",
+    "nameZh": "37"
+  },
+  "马库斯": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Marcus",
+    "nameZh": "马库斯"
+  },
+  "Marcus": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Marcus",
+    "nameZh": "马库斯"
+  },
+  "皮克勒斯": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Pickles",
+    "nameZh": "皮克勒斯"
+  },
+  "Pickles": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Pickles",
+    "nameZh": "皮克勒斯"
+  },
+  "梅兰妮": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Melania",
+    "nameZh": "梅兰妮"
+  },
+  "Melania": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Melania",
+    "nameZh": "梅兰妮"
+  },
+  "洁西卡": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Jessica",
+    "nameZh": "洁西卡"
+  },
+  "Jessica": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Jessica",
+    "nameZh": "洁西卡"
+  },
+  "牙仙": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Tooth Fairy",
+    "nameZh": "牙仙"
+  },
+  "Tooth Fairy": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Tooth Fairy",
+    "nameZh": "牙仙"
+  },
+  "新巴别塔": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. NewBabel",
+    "nameZh": "新巴别塔"
+  },
+  "Ms. NewBabel": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. NewBabel",
+    "nameZh": "新巴别塔"
+  },
+  "温妮弗雷德": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Eternity",
+    "nameZh": "温妮弗雷德"
+  },
+  "Eternity": {
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "nameEn": "Eternity",
+    "nameZh": "温妮弗雷德"
+  },
+  "远旅": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Voyager",
+    "nameZh": "远旅"
+  },
+  "Voyager": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Voyager",
+    "nameZh": "远旅"
+  },
+  "兔毛手袋": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Medicine Pocket",
+    "nameZh": "兔毛手袋"
+  },
+  "Medicine Pocket": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Medicine Pocket",
+    "nameZh": "兔毛手袋"
+  },
+  "泥鯭的士": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "An-an Lee",
+    "nameZh": "泥鯭的士"
+  },
+  "An-an Lee": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "An-an Lee",
+    "nameZh": "泥鯭的士"
+  },
+  "百夫长": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Centurion",
+    "nameZh": "百夫长"
+  },
+  "Centurion": {
+    "rarity": 6,
+    "afflatus": "Beast",
+    "nameEn": "Centurion",
+    "nameZh": "百夫长"
+  },
+  "星锑": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Regulus",
+    "nameZh": "星锑"
+  },
+  "Regulus": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Regulus",
+    "nameZh": "星锑"
+  },
+  "苏芙比": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Sotheby",
+    "nameZh": "苏芙比"
+  },
+  "Sotheby": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Sotheby",
+    "nameZh": "苏芙比"
+  },
+  "未锈铠": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "A Knight",
+    "nameZh": "未锈铠"
+  },
+  "A Knight": {
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "nameEn": "A Knight",
+    "nameZh": "未锈铠"
+  },
+  "红弩箭": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Lilya",
+    "nameZh": "红弩箭"
+  },
+  "Lilya": {
+    "rarity": 6,
+    "afflatus": "Star",
+    "nameEn": "Lilya",
+    "nameZh": "红弩箭"
+  },
+  "槲寄生": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Druvis III",
+    "nameZh": "槲寄生"
+  },
+  "Druvis III": {
+    "rarity": 6,
+    "afflatus": "Plant",
+    "nameEn": "Druvis III",
+    "nameZh": "槲寄生"
+  },
+  "银装小春雀儿": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Silverwing Eagle",
+    "nameZh": "银装小春雀儿"
+  },
+  "Silverwing Eagle": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Silverwing Eagle",
+    "nameZh": "银装小春雀儿"
+  },
+  "阿利克西欧斯": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Alexios",
+    "nameZh": "阿利克西欧斯"
+  },
+  "Alexios": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Alexios",
+    "nameZh": "阿利克西欧斯"
+  },
+  "命名日": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Name Day",
+    "nameZh": "命名日"
+  },
+  "Name Day": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Name Day",
+    "nameZh": "命名日"
+  },
+  "嚼嚼松果": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Buddy Fairchild",
+    "nameZh": "嚼嚼松果"
+  },
+  "Buddy Fairchild": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Buddy Fairchild",
+    "nameZh": "嚼嚼松果"
+  },
+  "空脑袋": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Loggerhead",
+    "nameZh": "空脑袋"
+  },
+  "Loggerhead": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Loggerhead",
+    "nameZh": "空脑袋"
+  },
+  "宽檐帽": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Brimley",
+    "nameZh": "宽檐帽"
+  },
+  "Brimley": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Brimley",
+    "nameZh": "宽檐帽"
+  },
+  "邓肯先生": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Mr. Duncan",
+    "nameZh": "邓肯先生"
+  },
+  "Mr. Duncan": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Mr. Duncan",
+    "nameZh": "邓肯先生"
+  },
+  "数羊羔": {
+    "rarity": 5,
+    "afflatus": "Spirit",
+    "nameEn": "Barbara",
+    "nameZh": "数羊羔"
+  },
+  "Barbara": {
+    "rarity": 5,
+    "afflatus": "Spirit",
+    "nameEn": "Barbara",
+    "nameZh": "数羊羔"
+  },
+  "罗蕾莱": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Lorelei",
+    "nameZh": "罗蕾莱"
+  },
+  "Lorelei": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Lorelei",
+    "nameZh": "罗蕾莱"
+  },
+  "小叶尼塞": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Yenisei",
+    "nameZh": "小叶尼塞"
+  },
+  "Yenisei": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Yenisei",
+    "nameZh": "小叶尼塞"
+  },
+  "阿夫西维": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Avgust",
+    "nameZh": "阿夫西维"
+  },
+  "Avgust": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Avgust",
+    "nameZh": "阿夫西维"
+  },
+  "和平乌鲁": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Ulu",
+    "nameZh": "和平乌鲁"
+  },
+  "Ulu": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Ulu",
+    "nameZh": "和平乌鲁"
+  },
+  "沙丝绒": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Desert Flannel",
+    "nameZh": "沙丝绒"
+  },
+  "Desert Flannel": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Desert Flannel",
+    "nameZh": "沙丝绒"
+  },
+  "坎吉拉": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Kanjira",
+    "nameZh": "坎吉拉"
+  },
+  "Kanjira": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Kanjira",
+    "nameZh": "坎吉拉"
+  },
+  "挖掘艺术": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Diggers",
+    "nameZh": "挖掘艺术"
+  },
+  "Diggers": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Diggers",
+    "nameZh": "挖掘艺术"
+  },
+  "恐怖通": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Horropedia",
+    "nameZh": "恐怖通"
+  },
+  "Horropedia": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Horropedia",
+    "nameZh": "恐怖通"
+  },
+  "金蜜儿": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Blonney",
+    "nameZh": "金蜜儿"
+  },
+  "Blonney": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Blonney",
+    "nameZh": "金蜜儿"
+  },
+  "喀嚓喀嚓": {
+    "rarity": 5,
+    "afflatus": "Spirit",
+    "nameEn": "Click",
+    "nameZh": "喀嚓喀嚓"
+  },
+  "Click": {
+    "rarity": 5,
+    "afflatus": "Spirit",
+    "nameEn": "Click",
+    "nameZh": "喀嚓喀嚓"
+  },
+  "坦南特": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Tennant",
+    "nameZh": "坦南特"
+  },
+  "Tennant": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Tennant",
+    "nameZh": "坦南特"
+  },
+  "玛蒂尔达": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Matilda",
+    "nameZh": "玛蒂尔达"
+  },
+  "Matilda": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Matilda",
+    "nameZh": "玛蒂尔达"
+  },
+  "五色月": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Satsuki",
+    "nameZh": "五色月"
+  },
+  "Satsuki": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Satsuki",
+    "nameZh": "五色月"
+  },
+  "讣告人": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Necrologist",
+    "nameZh": "讣告人"
+  },
+  "Necrologist": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Necrologist",
+    "nameZh": "讣告人"
+  },
+  "气球派对": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Balloon Party",
+    "nameZh": "气球派对"
+  },
+  "Balloon Party": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Balloon Party",
+    "nameZh": "气球派对"
+  },
+  "十四行诗": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Sonetto",
+    "nameZh": "十四行诗"
+  },
+  "Sonetto": {
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "nameEn": "Sonetto",
+    "nameZh": "十四行诗"
+  },
+  "帕米埃": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Dikke",
+    "nameZh": "帕米埃"
+  },
+  "Dikke": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Dikke",
+    "nameZh": "帕米埃"
+  },
+  "柏林以东": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Bkornblume",
+    "nameZh": "柏林以东"
+  },
+  "Bkornblume": {
+    "rarity": 5,
+    "afflatus": "Plant",
+    "nameEn": "Bkornblume",
+    "nameZh": "柏林以东"
+  },
+  "夏利": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Charlie",
+    "nameZh": "夏利"
+  },
+  "Charlie": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Charlie",
+    "nameZh": "夏利"
+  },
+  "婴儿蓝": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Baby Blue",
+    "nameZh": "婴儿蓝"
+  },
+  "Baby Blue": {
+    "rarity": 5,
+    "afflatus": "Star",
+    "nameEn": "Baby Blue",
+    "nameZh": "婴儿蓝"
+  },
+  "玛丽莲": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Sweetheart",
+    "nameZh": "玛丽莲"
+  },
+  "Sweetheart": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Sweetheart",
+    "nameZh": "玛丽莲"
+  },
+  "X": {
+    "rarity": 5,
+    "afflatus": "Intellect",
+    "nameEn": "X",
+    "nameZh": "X"
+  },
+  "Glyndŵr": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Glyndŵr",
+    "nameZh": ""
+  },
+  "诺拉": {
+    "rarity": 4,
+    "afflatus": "Spirit",
+    "nameEn": "NORA",
+    "nameZh": "诺拉"
+  },
+  "NORA": {
+    "rarity": 4,
+    "afflatus": "Spirit",
+    "nameEn": "NORA",
+    "nameZh": "诺拉"
+  },
+  "芦草结": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Reed",
+    "nameZh": "芦草结"
+  },
+  "Reed": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Reed",
+    "nameZh": "芦草结"
+  },
+  "《湖边的女人》": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Lady by the Lake",
+    "nameZh": "《湖边的女人》"
+  },
+  "Lady by the Lake": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Lady by the Lake",
+    "nameZh": "《湖边的女人》"
+  },
+  "白朗姆": {
+    "rarity": 4,
+    "afflatus": "Intellect",
+    "nameEn": "White Rum",
+    "nameZh": "白朗姆"
+  },
+  "White Rum": {
+    "rarity": 4,
+    "afflatus": "Intellect",
+    "nameEn": "White Rum",
+    "nameZh": "白朗姆"
+  },
+  "埃里克": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "Erick",
+    "nameZh": "埃里克"
+  },
+  "Erick": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "Erick",
+    "nameZh": "埃里克"
+  },
+  "小梅斯梅尔": {
+    "rarity": 4,
+    "afflatus": "Intellect",
+    "nameEn": "Mesmer Jr.",
+    "nameZh": "小梅斯梅尔"
+  },
+  "Mesmer Jr.": {
+    "rarity": 4,
+    "afflatus": "Intellect",
+    "nameEn": "Mesmer Jr.",
+    "nameZh": "小梅斯梅尔"
+  },
+  "吵闹鬼": {
+    "rarity": 4,
+    "afflatus": "Spirit",
+    "nameEn": "Poltergeist",
+    "nameZh": "吵闹鬼"
+  },
+  "Poltergeist": {
+    "rarity": 4,
+    "afflatus": "Spirit",
+    "nameEn": "Poltergeist",
+    "nameZh": "吵闹鬼"
+  },
+  "莫桑女士": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. Moissan",
+    "nameZh": "莫桑女士"
+  },
+  "Ms. Moissan": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Ms. Moissan",
+    "nameZh": "莫桑女士"
+  },
+  "爱宠": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Rabies",
+    "nameZh": "爱宠"
+  },
+  "Rabies": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Rabies",
+    "nameZh": "爱宠"
+  },
+  "TTT": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "TTT",
+    "nameZh": "TTT"
+  },
+  "铅玻璃": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Cristallo",
+    "nameZh": "铅玻璃"
+  },
+  "Cristallo": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Cristallo",
+    "nameZh": "铅玻璃"
+  },
+  "APPLe": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "APPLe",
+    "nameZh": "APPLe"
+  },
+  "红斗篷": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Mondlicht",
+    "nameZh": "红斗篷"
+  },
+  "Mondlicht": {
+    "rarity": 4,
+    "afflatus": "Mineral",
+    "nameEn": "Mondlicht",
+    "nameZh": "红斗篷"
+  },
+  "雾行者": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "Oliver Fog",
+    "nameZh": "雾行者"
+  },
+  "Oliver Fog": {
+    "rarity": 4,
+    "afflatus": "Star",
+    "nameEn": "Oliver Fog",
+    "nameZh": "雾行者"
+  },
+  "狼群": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Pavia",
+    "nameZh": "狼群"
+  },
+  "Pavia": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Pavia",
+    "nameZh": "狼群"
+  },
+  "芭妮芭妮": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Bunny Bunny",
+    "nameZh": "芭妮芭妮"
+  },
+  "Bunny Bunny": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Bunny Bunny",
+    "nameZh": "芭妮芭妮"
+  },
+  "冬": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Зима",
+    "nameZh": "冬"
+  },
+  "Зима": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Зима",
+    "nameZh": "冬"
+  },
+  "小春雀儿": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Eagle",
+    "nameZh": "小春雀儿"
+  },
+  "Eagle": {
+    "rarity": 4,
+    "afflatus": "Plant",
+    "nameEn": "Eagle",
+    "nameZh": "小春雀儿"
+  },
+  "尼克·波顿": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Nick Bottom",
+    "nameZh": "尼克·波顿"
+  },
+  "Nick Bottom": {
+    "rarity": 4,
+    "afflatus": "Beast",
+    "nameEn": "Nick Bottom",
+    "nameZh": "尼克·波顿"
+  },
+  "先驱者": {
+    "rarity": 3,
+    "afflatus": "Spirit",
+    "nameEn": "Pioneer",
+    "nameZh": "先驱者"
+  },
+  "Pioneer": {
+    "rarity": 3,
+    "afflatus": "Spirit",
+    "nameEn": "Pioneer",
+    "nameZh": "先驱者"
+  },
+  "斯普特尼克": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "Sputnik",
+    "nameZh": "斯普特尼克"
+  },
+  "Sputnik": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "Sputnik",
+    "nameZh": "斯普特尼克"
+  },
+  "洋葱头": {
+    "rarity": 3,
+    "afflatus": "Mineral",
+    "nameEn": "ONiON",
+    "nameZh": "洋葱头"
+  },
+  "ONiON": {
+    "rarity": 3,
+    "afflatus": "Mineral",
+    "nameEn": "ONiON",
+    "nameZh": "洋葱头"
+  },
+  "哒哒达利": {
+    "rarity": 3,
+    "afflatus": "Beast",
+    "nameEn": "Darley Clatter",
+    "nameZh": "哒哒达利"
+  },
+  "Darley Clatter": {
+    "rarity": 3,
+    "afflatus": "Beast",
+    "nameEn": "Darley Clatter",
+    "nameZh": "哒哒达利"
+  },
+  "贝蒂": {
+    "rarity": 3,
+    "afflatus": "Mineral",
+    "nameEn": "Bette",
+    "nameZh": "贝蒂"
+  },
+  "Bette": {
+    "rarity": 3,
+    "afflatus": "Mineral",
+    "nameEn": "Bette",
+    "nameZh": "贝蒂"
+  },
+  "丽莎&路易斯": {
+    "rarity": 3,
+    "afflatus": "Spirit",
+    "nameEn": "Twins Sleep",
+    "nameZh": "丽莎&路易斯"
+  },
+  "Twins Sleep": {
+    "rarity": 3,
+    "afflatus": "Spirit",
+    "nameEn": "Twins Sleep",
+    "nameZh": "丽莎&路易斯"
+  },
+  "约翰·提托": {
+    "rarity": 3,
+    "afflatus": "Intellect",
+    "nameEn": "John Titor",
+    "nameZh": "约翰·提托"
+  },
+  "John Titor": {
+    "rarity": 3,
+    "afflatus": "Intellect",
+    "nameEn": "John Titor",
+    "nameZh": "约翰·提托"
+  },
+  "莉拉妮": {
+    "rarity": 3,
+    "afflatus": "Beast",
+    "nameEn": "Leilani",
+    "nameZh": "莉拉妮"
+  },
+  "Leilani": {
+    "rarity": 3,
+    "afflatus": "Beast",
+    "nameEn": "Leilani",
+    "nameZh": "莉拉妮"
+  },
+  "星之眼": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "aliEn T",
+    "nameZh": "星之眼"
+  },
+  "aliEn T": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "aliEn T",
+    "nameZh": "星之眼"
+  },
+  "拉拉泉": {
+    "rarity": 3,
+    "afflatus": "Plant",
+    "nameEn": "La Source",
+    "nameZh": "拉拉泉"
+  },
+  "La Source": {
+    "rarity": 3,
+    "afflatus": "Plant",
+    "nameEn": "La Source",
+    "nameZh": "拉拉泉"
+  },
+  "弄臣": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "The Fool",
+    "nameZh": "弄臣"
+  },
+  "The Fool": {
+    "rarity": 3,
+    "afflatus": "Star",
+    "nameEn": "The Fool",
+    "nameZh": "弄臣"
+  },
+  "门": {
+    "rarity": 2,
+    "afflatus": "Intellect",
+    "nameEn": "Door",
+    "nameZh": "门"
+  },
+  "Door": {
+    "rarity": 2,
+    "afflatus": "Intellect",
+    "nameEn": "Door",
+    "nameZh": "门"
+  },
+  "无线电小姐": {
+    "rarity": 2,
+    "afflatus": "Spirit",
+    "nameEn": "Ms. Radio",
+    "nameZh": "无线电小姐"
+  },
+  "Ms. Radio": {
+    "rarity": 2,
+    "afflatus": "Spirit",
+    "nameEn": "Ms. Radio",
+    "nameZh": "无线电小姐"
+  },
+  "斯奈德": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Schneider",
+    "nameZh": "斯奈德"
+  },
+  "Schneider": {
+    "rarity": 5,
+    "afflatus": "Beast",
+    "nameEn": "Schneider",
+    "nameZh": "斯奈德"
+  }
+}

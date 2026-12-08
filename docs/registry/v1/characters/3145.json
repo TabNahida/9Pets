@@ -270,6 +270,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Mineral",
+    "releaseVersion": "3.8",
+    "releaseSortKey": 308,
+    "signatureUrl": "assets/signatures/3145.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%9B%9E%E5%A3%B0%E8%B0%A3"
   }
 }

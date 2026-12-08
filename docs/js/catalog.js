@@ -1,12 +1,23 @@
 // Catalog page logic (Pure Vanilla ES Module — zero TypeScript, zero Vite)
 import { applyStaticI18n, bindLangToggle, getLang, t } from "./i18n.js";
 
+const AFF_LABEL_KEY = {
+  Mineral: "affMineral",
+  Star: "affStar",
+  Plant: "affPlant",
+  Beast: "affBeast",
+  Spirit: "affSpirit",
+  Intellect: "affIntellect",
+};
+
 const state = {
   characters: [],
   stats: null,
   search: "",
   filter: "all",
-  sort: "name",
+  afflatus: "all",
+  rarity: "all",
+  sort: "version",
   renderToken: 0,
 };
 
@@ -14,19 +25,23 @@ const els = {
   grid: document.getElementById("charGrid"),
   search: document.getElementById("searchInput"),
   sort: document.getElementById("sortSelect"),
+  rarity: document.getElementById("raritySelect"),
   resultMeta: document.getElementById("resultMeta"),
   statChars: document.getElementById("statChars"),
   statSkins: document.getElementById("statSkins"),
   statLive2d: document.getElementById("statLive2d"),
   statSpine: document.getElementById("statSpine"),
   filterChips: [...document.querySelectorAll("[data-filter]")],
+  affChips: [...document.querySelectorAll("[data-afflatus]")],
 };
 
 function matchesFilter(ch) {
-  if (state.filter === "live2d") return ch.hasLive2D;
-  if (state.filter === "standing") return ch.hasStandingSpine;
-  if (state.filter === "chibi") return ch.hasChibiSpine;
-  if (state.filter === "codex") return ch.hasCodex;
+  if (state.filter === "live2d" && !ch.hasLive2D) return false;
+  if (state.filter === "standing" && !ch.hasStandingSpine) return false;
+  if (state.filter === "chibi" && !ch.hasChibiSpine) return false;
+  if (state.filter === "codex" && !ch.hasCodex) return false;
+  if (state.afflatus !== "all" && ch.afflatus !== state.afflatus) return false;
+  if (state.rarity !== "all" && String(ch.rarity || "") !== state.rarity) return false;
   return true;
 }
 
@@ -37,6 +52,8 @@ function matchesSearch(ch, query) {
     ch.nameZh,
     ch.charId,
     ch.slug,
+    ch.afflatus,
+    ch.releaseVersion,
     ...(ch.skinNames || []),
   ]
     .join(" ")
@@ -47,7 +64,21 @@ function matchesSearch(ch, query) {
 function getFilteredCharacters() {
   const q = state.search.trim().toLowerCase();
   const list = state.characters.filter((ch) => matchesFilter(ch) && matchesSearch(ch, q));
-  if (state.sort === "skins") {
+  if (state.sort === "version") {
+    list.sort(
+      (a, b) =>
+        (b.releaseSortKey || 0) - (a.releaseSortKey || 0) ||
+        (b.rarity || 0) - (a.rarity || 0) ||
+        a.nameEn.localeCompare(b.nameEn)
+    );
+  } else if (state.sort === "rarity") {
+    list.sort(
+      (a, b) =>
+        (b.rarity || 0) - (a.rarity || 0) ||
+        (b.releaseSortKey || 0) - (a.releaseSortKey || 0) ||
+        a.nameEn.localeCompare(b.nameEn)
+    );
+  } else if (state.sort === "skins") {
     list.sort((a, b) => b.skinCount - a.skinCount || a.nameEn.localeCompare(b.nameEn));
   } else if (state.sort === "id") {
     list.sort((a, b) => Number(a.charId) - Number(b.charId));
@@ -78,18 +109,40 @@ function createCard(ch) {
     media.appendChild(img);
   }
 
-  const noBadge = document.createElement("span");
-  noBadge.className = "archive-no";
-  noBadge.textContent = `NO.${ch.charId}`;
-  media.appendChild(noBadge);
+  if (ch.afflatus && AFF_LABEL_KEY[ch.afflatus]) {
+    const aff = document.createElement("span");
+    aff.className = `aff-pill aff-${ch.afflatus}`;
+    aff.innerHTML = `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
+    media.appendChild(aff);
+  }
 
   const skinPill = document.createElement("span");
   skinPill.className = "skin-count-pill";
   skinPill.textContent = t("skinsBadge", ch.skinCount);
   media.appendChild(skinPill);
 
+  if (ch.releaseVersion) {
+    const ver = document.createElement("span");
+    ver.className = "ver-pill";
+    ver.textContent = ch.releaseVersion.startsWith("S") ? ch.releaseVersion : `v${ch.releaseVersion}`;
+    media.appendChild(ver);
+  }
+
   const body = document.createElement("div");
   body.className = "card-body";
+
+  const topMeta = document.createElement("div");
+  topMeta.className = "card-meta-top";
+  if (ch.rarity) {
+    const stars = document.createElement("span");
+    stars.className = `rarity-stars r${ch.rarity}`;
+    stars.textContent = "★".repeat(ch.rarity);
+    topMeta.appendChild(stars);
+  }
+  const code = document.createElement("span");
+  code.className = "card-id-code";
+  code.textContent = `NO.${ch.charId}`;
+  topMeta.appendChild(code);
 
   const titleEl = document.createElement("h2");
   titleEl.className = "card-name";
@@ -127,7 +180,7 @@ function createCard(ch) {
     badges.appendChild(b);
   }
 
-  body.append(titleEl, subEl, badges);
+  body.append(topMeta, titleEl, subEl, badges);
   card.append(media, body);
   return card;
 }
@@ -190,10 +243,27 @@ function bindEvents() {
     renderGrid();
   });
 
+  if (els.rarity) {
+    els.rarity.addEventListener("change", (e) => {
+      state.rarity = e.target.value;
+      renderGrid();
+    });
+  }
+
   for (const chip of els.filterChips) {
     chip.addEventListener("click", () => {
       state.filter = chip.dataset.filter;
       for (const other of els.filterChips) {
+        other.classList.toggle("active", other === chip);
+      }
+      renderGrid();
+    });
+  }
+
+  for (const chip of els.affChips) {
+    chip.addEventListener("click", () => {
+      state.afflatus = chip.dataset.afflatus;
+      for (const other of els.affChips) {
         other.classList.toggle("active", other === chip);
       }
       renderGrid();

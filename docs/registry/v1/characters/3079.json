@@ -4,7 +4,7 @@
   "character": {
     "charId": "3079",
     "slug": "Six",
-    "nameEn": "Six",
+    "nameEn": "6",
     "nameZh": "6",
     "birthday": "2/13",
     "thumb": "assets/thumbs/char-3079.webp",
@@ -454,6 +454,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "releaseVersion": "1.4",
+    "releaseSortKey": 104,
+    "signatureUrl": "assets/signatures/3079.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/6"
   }
 }

@@ -62,32 +62,54 @@
 
       <section aria-label="Arcanist archive">
         <div class="toolbar">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-3.5-3.5"></path>
-            </svg>
-            <input
-              id="searchInput"
-              class="search-input"
-              type="search"
-              autocomplete="off"
-              data-i18n-placeholder="searchPlaceholder"
-              placeholder="搜索神秘学家中/英文名、衣着名或档案编号..."
-            >
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                id="searchInput"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="搜索神秘学家中/英文名、衣着名或档案编号..."
+              >
+            </div>
+
+            <div class="filter-bar">
+              <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">全部角色</button>
+              <button class="chip" type="button" data-filter="live2d" data-i18n="filterLive2d">Live2D 立绘</button>
+              <button class="chip" type="button" data-filter="standing" data-i18n="filterStanding">Spine 立绘</button>
+              <button class="chip" type="button" data-filter="chibi" data-i18n="filterChibi">局内小人 Spine</button>
+              <button class="chip" type="button" data-filter="codex" data-i18n="filterCodex">Codex 桌宠</button>
+              <select id="raritySelect" class="sort-select" aria-label="Filter by rarity">
+                <option value="all" data-i18n="rarityAll">全部星级</option>
+                <option value="6">6★</option>
+                <option value="5">5★</option>
+                <option value="4">4★</option>
+                <option value="3">3★</option>
+                <option value="2">2★</option>
+              </select>
+              <select id="sortSelect" class="sort-select" aria-label="Sort characters">
+                <option value="version" data-i18n="sortVersion">按最新版本</option>
+                <option value="rarity" data-i18n="sortRarity">按星级排序</option>
+                <option value="name" data-i18n="sortName">按名称排序</option>
+                <option value="skins" data-i18n="sortSkins">按衣着数排序</option>
+                <option value="id" data-i18n="sortId">按编号排序</option>
+              </select>
+            </div>
           </div>
 
-          <div class="filter-bar">
-            <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">全部角色</button>
-            <button class="chip" type="button" data-filter="live2d" data-i18n="filterLive2d">Live2D 立绘</button>
-            <button class="chip" type="button" data-filter="standing" data-i18n="filterStanding">Spine 立绘</button>
-            <button class="chip" type="button" data-filter="chibi" data-i18n="filterChibi">局内小人 Spine</button>
-            <button class="chip" type="button" data-filter="codex" data-i18n="filterCodex">Codex 桌宠</button>
-            <select id="sortSelect" class="sort-select" aria-label="Sort characters">
-              <option value="name" data-i18n="sortName">按名称排序</option>
-              <option value="skins" data-i18n="sortSkins">按衣着数排序</option>
-              <option value="id" data-i18n="sortId">按编号排序</option>
-            </select>
+          <div class="afflatus-bar" aria-label="Afflatus filter">
+            <button class="aff-chip active" type="button" data-afflatus="all" data-i18n="affAll">全部灵感</button>
+            <button class="aff-chip aff-Mineral" type="button" data-afflatus="Mineral"><span class="aff-dot"></span><span data-i18n="affMineral">岩</span></button>
+            <button class="aff-chip aff-Star" type="button" data-afflatus="Star"><span class="aff-dot"></span><span data-i18n="affStar">星</span></button>
+            <button class="aff-chip aff-Plant" type="button" data-afflatus="Plant"><span class="aff-dot"></span><span data-i18n="affPlant">木</span></button>
+            <button class="aff-chip aff-Beast" type="button" data-afflatus="Beast"><span class="aff-dot"></span><span data-i18n="affBeast">兽</span></button>
+            <button class="aff-chip aff-Spirit" type="button" data-afflatus="Spirit"><span class="aff-dot"></span><span data-i18n="affSpirit">灵</span></button>
+            <button class="aff-chip aff-Intellect" type="button" data-afflatus="Intellect"><span class="aff-dot"></span><span data-i18n="affIntellect">智</span></button>
           </div>
         </div>
 

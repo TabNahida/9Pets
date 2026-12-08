@@ -4,7 +4,7 @@
   "character": {
     "charId": "3056",
     "slug": "Changeling",
-    "nameEn": "Changeling",
+    "nameEn": "Jessica",
     "nameZh": "洁西卡",
     "birthday": "4/11",
     "thumb": "assets/thumbs/char-3056.webp",
@@ -368,6 +368,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Plant",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/3056.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E6%B4%81%E8%A5%BF%E5%8D%A1"
   }
 }

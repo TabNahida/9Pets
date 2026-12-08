@@ -323,6 +323,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "releaseVersion": "3.1",
+    "releaseSortKey": 301,
+    "signatureUrl": "assets/signatures/3132.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%91%8A%E6%AD%BB%E9%B8%9F"
   }
 }

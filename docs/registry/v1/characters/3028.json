@@ -357,6 +357,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 4,
+    "afflatus": "Star",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/3028.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/APPLe"
   }
 }

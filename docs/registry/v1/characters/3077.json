@@ -516,6 +516,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Star",
+    "releaseVersion": "1.8",
+    "releaseSortKey": 108,
+    "signatureUrl": "assets/signatures/3077.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%8C%97%E6%96%B9%E5%93%A8%E6%AD%8C"
   }
 }

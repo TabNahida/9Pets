@@ -14,11 +14,25 @@ const state = {
   currentControls: null,
 };
 
+const AFF_LABEL_KEY = {
+  Mineral: "affMineral",
+  Star: "affStar",
+  Plant: "affPlant",
+  Beast: "affBeast",
+  Spirit: "affSpirit",
+  Intellect: "affIntellect",
+};
+
 const els = {
   avatar: document.getElementById("charAvatar"),
   title: document.getElementById("charTitle"),
   meta: document.getElementById("charMeta"),
+  dossierTags: document.getElementById("dossierTags"),
+  signatureWrap: document.getElementById("signatureWrap"),
+  signatureImg: document.getElementById("signatureImg"),
+  huijiLink: document.getElementById("huijiLink"),
   skinList: document.getElementById("skinList"),
+  skinLore: document.getElementById("skinLore"),
   modeTabs: document.getElementById("modeTabs"),
   viewport: document.getElementById("stageViewport"),
   overlay: document.getElementById("stageOverlay"),
@@ -92,9 +106,54 @@ function renderHeader() {
   els.title.textContent = primary;
   const bits = [];
   if (secondary && secondary !== primary) bits.push(secondary);
-  bits.push(`#${ch.charId}`);
-  if (ch.birthday) bits.push(`🎂 ${ch.birthday}`);
+  bits.push(`NO.${ch.charId}`);
+  if (ch.birthday) bits.push(ch.birthday);
   els.meta.textContent = bits.join(" · ");
+
+  if (els.dossierTags) {
+    els.dossierTags.textContent = "";
+    if (ch.rarity) {
+      const p = document.createElement("span");
+      p.className = "dossier-pill";
+      p.innerHTML = `<span class="rarity-stars r${ch.rarity}">${"★".repeat(ch.rarity)}</span>`;
+      els.dossierTags.appendChild(p);
+    }
+    if (ch.afflatus && AFF_LABEL_KEY[ch.afflatus]) {
+      const p = document.createElement("span");
+      p.className = `dossier-pill aff aff-${ch.afflatus}`;
+      p.innerHTML = `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
+      els.dossierTags.appendChild(p);
+    }
+    if (ch.releaseVersion) {
+      const p = document.createElement("span");
+      p.className = "dossier-pill";
+      p.textContent = ch.releaseVersion.startsWith("S") ? ch.releaseVersion : `v${ch.releaseVersion}`;
+      els.dossierTags.appendChild(p);
+    }
+  }
+
+  if (els.signatureWrap) {
+    const hasSig = Boolean(ch.signatureUrl);
+    const hasWiki = Boolean(ch.huijiUrl);
+    els.signatureWrap.style.display = hasSig || hasWiki ? "" : "none";
+    if (els.signatureImg) {
+      if (hasSig) {
+        els.signatureImg.src = ch.signatureUrl;
+        els.signatureImg.style.display = "";
+        els.signatureImg.onerror = () => { els.signatureImg.style.display = "none"; };
+      } else {
+        els.signatureImg.style.display = "none";
+      }
+    }
+    if (els.huijiLink) {
+      if (hasWiki) {
+        els.huijiLink.href = ch.huijiUrl;
+        els.huijiLink.style.display = "";
+      } else {
+        els.huijiLink.style.display = "none";
+      }
+    }
+  }
 }
 
 function renderSkins() {
@@ -237,6 +296,16 @@ function renderTechInfo() {
 }
 
 function renderSkinDetails() {
+  const skin = currentSkin();
+  if (els.skinLore) {
+    const desc = (skin?.skinDescription || "").trim();
+    if (desc) {
+      els.skinLore.textContent = `“${desc}”`;
+      els.skinLore.style.display = "";
+    } else {
+      els.skinLore.style.display = "none";
+    }
+  }
   renderModeTabs();
   renderDownloads();
   renderTechInfo();

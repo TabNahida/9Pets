@@ -4,7 +4,7 @@
   "character": {
     "charId": "3066",
     "slug": "Thirty-seven",
-    "nameEn": "Thirty-seven",
+    "nameEn": "37",
     "nameZh": "37",
     "birthday": "7/27",
     "thumb": "assets/thumbs/char-3066.webp",
@@ -513,6 +513,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Star",
+    "releaseVersion": "1.4",
+    "releaseSortKey": 104,
+    "signatureUrl": "assets/signatures/3066.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/37"
   }
 }

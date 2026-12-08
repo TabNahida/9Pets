@@ -219,6 +219,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Spirit",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/3049.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%96%80%E5%9A%93%E5%96%80%E5%9A%93"
   }
 }

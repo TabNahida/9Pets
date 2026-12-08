@@ -267,6 +267,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Mineral & star",
+    "releaseVersion": "S02",
+    "releaseSortKey": 395,
+    "signatureUrl": "assets/signatures/3149.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%8F%8C%E7%94%9F%E8%88%9E%E4%BC%B6"
   }
 }

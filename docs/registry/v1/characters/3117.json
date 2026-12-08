@@ -515,6 +515,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Star",
+    "releaseVersion": "2.7",
+    "releaseSortKey": 207,
+    "signatureUrl": "assets/signatures/3117.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%BA%93%E7%8F%80%E8%8A%B1%E7%8E%AF"
   }
 }

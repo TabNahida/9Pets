@@ -219,6 +219,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Plant",
+    "releaseVersion": "2.5",
+    "releaseSortKey": 205,
+    "signatureUrl": "assets/signatures/3112.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E7%A9%BA%E8%84%91%E8%A2%8B"
   }
 }

@@ -181,6 +181,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Beast",
+    "releaseVersion": "4.1",
+    "releaseSortKey": 401,
+    "signatureUrl": "assets/signatures/3160.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E4%BC%8A%E8%8A%99%E7%90%B3"
   }
 }

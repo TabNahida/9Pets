@@ -4,7 +4,7 @@
   "character": {
     "charId": "3094",
     "slug": "Joe",
-    "nameEn": "Joe",
+    "nameEn": "J",
     "nameZh": "J",
     "birthday": "4/18",
     "thumb": "assets/thumbs/char-3094.webp",
@@ -276,6 +276,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Beast",
+    "releaseVersion": "2.0",
+    "releaseSortKey": 200,
+    "signatureUrl": "assets/signatures/3094.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/J"
   }
 }

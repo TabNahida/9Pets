@@ -4,7 +4,7 @@
   "character": {
     "charId": "9998",
     "slug": "Machine-D-III",
-    "nameEn": "Machine D III",
+    "nameEn": "Зима",
     "nameZh": "???",
     "birthday": "",
     "thumb": "assets/thumbs/char-9998.webp",
@@ -86,6 +86,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 4,
+    "afflatus": "Plant",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/9998.webp",
+    "huijiUrl": ""
   }
 }

@@ -409,6 +409,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Intellect",
+    "releaseVersion": "3.5",
+    "releaseSortKey": 305,
+    "signatureUrl": "assets/signatures/3139.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E6%B4%9B%E4%BC%A6%E5%85%B9%E8%9D%B4%E8%9D%B6"
   }
 }

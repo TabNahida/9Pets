@@ -4,7 +4,7 @@
   "character": {
     "charId": "3078",
     "slug": "char-3078",
-    "nameEn": "Авксивий",
+    "nameEn": "Avgust",
     "nameZh": "阿夫西维",
     "birthday": "8/7",
     "thumb": "assets/thumbs/char-3078.webp",
@@ -187,6 +187,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Plant",
+    "releaseVersion": "1.8",
+    "releaseSortKey": 108,
+    "signatureUrl": "assets/signatures/3078.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E9%98%BF%E5%A4%AB%E8%A5%BF%E7%BB%B4"
   }
 }

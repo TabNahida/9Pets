@@ -4,7 +4,7 @@
   "character": {
     "charId": "3041",
     "slug": "Matilda-Bouanich",
-    "nameEn": "Matilda Bouanich",
+    "nameEn": "Matilda",
     "nameZh": "玛蒂尔达",
     "birthday": "6/22",
     "thumb": "assets/thumbs/char-3041.webp",
@@ -364,6 +364,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Star",
+    "releaseVersion": "1.0",
+    "releaseSortKey": 100,
+    "signatureUrl": "assets/signatures/3041.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E7%8E%9B%E8%92%82%E5%B0%94%E8%BE%BE"
   }
 }

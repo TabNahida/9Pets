@@ -27,6 +27,7 @@ from pipeline.config import (
     RELEASE_TAG_SPINE,
     UPSTREAM_RAW_BASE,
 )
+from pipeline.enrich import enrich_character_dict, load_arcanist_raw_map, load_enrichment_map
 
 
 def make_smart_portrait_card(src: Path, dst: Path, out_w: int = 480, out_h: int = 640, *, force: bool = False) -> bool:
@@ -234,7 +235,11 @@ def write_registry(
         "codexPackages": 0,
     }
 
+    enrichment_map = load_enrichment_map()
+    raw_arcanists = load_arcanist_raw_map()
+
     for char in characters_full:
+        enrich_character_dict(char, enrichment_map, raw_arcanists)
         skins = char["skins"]
         stats["skins"] += len(skins)
         has_l2d = any(s["models"].get("live2d") for s in skins)
@@ -281,6 +286,10 @@ def write_registry(
                 "nameEn": char["nameEn"],
                 "nameZh": char["nameZh"],
                 "birthday": char["birthday"],
+                "rarity": char.get("rarity"),
+                "afflatus": char.get("afflatus", ""),
+                "releaseVersion": char.get("releaseVersion", "1.0"),
+                "releaseSortKey": char.get("releaseSortKey", 100),
                 "thumb": char["thumb"],
                 "skinCount": len(skins),
                 "hasLive2D": has_l2d,

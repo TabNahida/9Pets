@@ -428,6 +428,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Plant",
+    "releaseVersion": "1.7",
+    "releaseSortKey": 107,
+    "signatureUrl": "assets/signatures/3065.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E9%A9%AC%E5%BA%93%E6%96%AF"
   }
 }

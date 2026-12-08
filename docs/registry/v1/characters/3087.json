@@ -4,7 +4,7 @@
   "character": {
     "charId": "3087",
     "slug": "char-3087",
-    "nameEn": "Вила",
+    "nameEn": "Vila",
     "nameZh": "维拉",
     "birthday": "4/6",
     "thumb": "assets/thumbs/char-3087.webp",
@@ -365,6 +365,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 6,
+    "afflatus": "Plant",
+    "releaseVersion": "1.8",
+    "releaseSortKey": 108,
+    "signatureUrl": "assets/signatures/3087.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E7%BB%B4%E6%8B%89"
   }
 }

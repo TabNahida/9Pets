@@ -4,7 +4,7 @@
   "character": {
     "charId": "3082",
     "slug": "char-3082",
-    "nameEn": "Енисей",
+    "nameEn": "Yenisei",
     "nameZh": "小叶尼塞",
     "birthday": "3/4",
     "thumb": "assets/thumbs/char-3082.webp",
@@ -277,6 +277,12 @@
           "errors": []
         }
       }
-    ]
+    ],
+    "rarity": 5,
+    "afflatus": "Star",
+    "releaseVersion": "1.6",
+    "releaseSortKey": 106,
+    "signatureUrl": "assets/signatures/3082.webp",
+    "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E5%B0%8F%E5%8F%B6%E5%B0%BC%E5%A1%9E"
   }
 }
