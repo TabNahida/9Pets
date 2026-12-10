@@ -10,6 +10,15 @@ const AFF_LABEL_KEY = {
   Intellect: "affIntellect",
 };
 
+const AFF_ICON_SRC = {
+  Mineral: "assets/icons/afflatus-mineral.webp",
+  Star: "assets/icons/afflatus-star.webp",
+  Plant: "assets/icons/afflatus-plant.webp",
+  Beast: "assets/icons/afflatus-beast.webp",
+  Spirit: "assets/icons/afflatus-spirit.webp",
+  Intellect: "assets/icons/afflatus-intellect.webp",
+};
+
 const state = {
   characters: [],
   stats: null,
@@ -112,7 +121,10 @@ function createCard(ch) {
   if (ch.afflatus && AFF_LABEL_KEY[ch.afflatus]) {
     const aff = document.createElement("span");
     aff.className = `aff-pill aff-${ch.afflatus}`;
-    aff.innerHTML = `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
+    const icon = AFF_ICON_SRC[ch.afflatus];
+    aff.innerHTML = icon
+      ? `<img class="aff-icon" src="${icon}" alt="" width="14" height="14"><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`
+      : `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
     media.appendChild(aff);
   }
 

@@ -23,6 +23,15 @@ const AFF_LABEL_KEY = {
   Intellect: "affIntellect",
 };
 
+const AFF_ICON_SRC = {
+  Mineral: "assets/icons/afflatus-mineral.webp",
+  Star: "assets/icons/afflatus-star.webp",
+  Plant: "assets/icons/afflatus-plant.webp",
+  Beast: "assets/icons/afflatus-beast.webp",
+  Spirit: "assets/icons/afflatus-spirit.webp",
+  Intellect: "assets/icons/afflatus-intellect.webp",
+};
+
 const els = {
   avatar: document.getElementById("charAvatar"),
   title: document.getElementById("charTitle"),
@@ -121,7 +130,10 @@ function renderHeader() {
     if (ch.afflatus && AFF_LABEL_KEY[ch.afflatus]) {
       const p = document.createElement("span");
       p.className = `dossier-pill aff aff-${ch.afflatus}`;
-      p.innerHTML = `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
+      const icon = AFF_ICON_SRC[ch.afflatus];
+      p.innerHTML = icon
+        ? `<img class="aff-icon" src="${icon}" alt="" width="15" height="15"><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`
+        : `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
       els.dossierTags.appendChild(p);
     }
     if (ch.releaseVersion) {

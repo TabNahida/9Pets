@@ -74,13 +74,23 @@ const errors = [];
 const page = await browser.newPage({{ viewport: {{ width: 1366, height: 900 }} }});
 page.on("pageerror", (err) => errors.push("pageerror: " + err.message));
 page.on("console", (msg) => {{
-  if (msg.type() === "error") errors.push("console.error: " + msg.text());
+  if (msg.type() === "error") {{
+    const txt = msg.text();
+    // Ignore expected external CDN fetch blocks when running offline in sandbox
+    if (/ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(txt)) return;
+    errors.push("console.error: " + txt);
+  }}
 }});
 
-// 1. Catalog page
+// 1. Catalog page + Official Afflatus Icons check
 await page.goto(baseUrl + "/index.html", {{ waitUntil: "networkidle" }});
 await page.waitForSelector(".char-card", {{ timeout: 15000 }});
 await page.waitForTimeout(500);
+const affIconsLoaded = await page.evaluate(() => {{
+  const imgs = [...document.querySelectorAll(".afflatus-bar img.aff-icon")];
+  return imgs.length === 6 && imgs.every((im) => im.complete && im.naturalWidth > 0);
+}});
+if (!affIconsLoaded) throw new Error("Official Afflatus icons did not load cleanly on index.html");
 await page.screenshot({{ path: join({str(work)!r}, "home-desktop.png"), fullPage: false }});
 const totalCards = await page.locator(".char-card").count();
 if (totalCards < 130) throw new Error("Expected >= 130 char cards, got " + totalCards);
@@ -162,6 +172,45 @@ await page.goto(baseUrl + "/guides.html", {{ waitUntil: "networkidle" }});
 const guideCards = await page.locator(".guide-card").count();
 if (guideCards < 4) throw new Error("Expected >= 4 guide cards, got " + guideCards);
 
+// 5. Combat Simulator & Monte Carlo page
+await page.goto(baseUrl + "/simulator.html", {{ waitUntil: "domcontentloaded" }});
+await page.waitForFunction(() => {{
+  const kpi = document.getElementById("kpiMean");
+  return kpi && kpi.textContent && kpi.textContent.trim() !== "-";
+}}, {{ timeout: 25000 }});
+await page.waitForTimeout(1200);
+const simStats = await page.evaluate(() => {{
+  const mean = document.getElementById("kpiMean")?.textContent?.trim();
+  const dpt = document.getElementById("kpiDpt")?.textContent?.trim();
+  const slots = document.querySelectorAll("#squadSlots .slot-card").length;
+  const presets = document.querySelectorAll("#presetStrip .preset-btn").length;
+  const logs = document.querySelectorAll("#battleLog .log-row").length;
+  const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
+  const hasCanvas = Boolean(document.querySelector("#battleViewport canvas"));
+  return {{ mean, dpt, slots, presets, logs, stageStatus, hasCanvas }};
+}});
+if (simStats.slots < 3 || simStats.presets < 5 || simStats.logs < 10 || !simStats.hasCanvas) {{
+  throw new Error("Simulator failed verification: " + JSON.stringify(simStats));
+}}
+// Step demo to trigger Spine animation + Skill Callout + Floating Damage
+await page.click("#stepDemoBtn");
+await page.waitForTimeout(250);
+await page.click("#stepDemoBtn");
+await page.waitForTimeout(300);
+const calloutVisible = await page.locator("#skillCallout.visible").count();
+if (calloutVisible < 1) throw new Error("Skill callout did not appear on demo step");
+await page.screenshot({{ path: join({str(work)!r}, "simulator-top.png"), fullPage: false }});
+
+// Pin A/B baseline and switch preset to verify comparison delta
+await page.click("#pinBaselineBtn");
+await page.locator("#presetStrip .preset-btn").nth(1).click();
+await page.waitForTimeout(900);
+const hasDelta = await page.locator("#kpiMean .delta-pos, #kpiMean .delta-neg").count();
+if (hasDelta < 1) throw new Error("A/B baseline comparison delta did not render");
+await page.evaluate(() => window.scrollTo(0, 560));
+await page.waitForTimeout(300);
+await page.screenshot({{ path: join({str(work)!r}, "simulator-charts.png"), fullPage: false }});
+
 await browser.close();
 
 if (errors.length) {{
@@ -171,6 +220,7 @@ if (errors.length) {{
 console.log(JSON.stringify({{
   ok: true,
   totalCards,
+  affIconsLoaded,
   zhSearchAKnight: zhCount,
   standingSpineCharacters: standingCount,
   toggledHeroH1: h1Text,
@@ -178,6 +228,7 @@ console.log(JSON.stringify({{
   char37ChibiMotions: chibiMotionCount,
   char37DownloadCards: l2dDlCount,
   aKnightModes: knightModes,
+  simStats,
   guideCards,
 }}, null, 2));
 """,

@@ -12,6 +12,7 @@ def main() -> None:
             "Commands:\n"
             "  sync     Sync latest Reverse-1999-CN-Asset mappings & missing models\n"
             "  build    Sanitize models, run QA, package Release ZIPs, and build Registry v1\n"
+            "  combat   Build official character, Psychube, and monster combat JSON data\n"
             "  vendor   Prepare pre-built browser runtime scripts under docs/vendor/\n"
             "  serve    Run local preview server (docs/ + /models/ canonical mount)\n"
             "  release  Upload release-assets/<tag>/*.zip to GitHub Releases\n"
@@ -25,6 +26,8 @@ def main() -> None:
         from pipeline.sync.upstream import main as run
     elif cmd == "build":
         from pipeline.build_all import main as run
+    elif cmd == "combat":
+        from pipeline.combat.build_combat_data import main as run
     elif cmd == "vendor":
         from pipeline.vendor import main as run
     elif cmd == "serve":
