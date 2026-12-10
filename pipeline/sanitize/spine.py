@@ -87,7 +87,7 @@ def _classify_chibi_skels(source_dir: Path) -> list[tuple[str, Path]]:
 
     Prefers .skel files matching the folder's own 6-digit skin ID (e.g. 311303 in v3a1_311303_alf).
     """
-    m = re.search(r"(?:^|_)(\d{6})(?:_|$)", source_dir.name)
+    m = re.search(r"(?:^|_)(\d{6,8})(?:_|$)", source_dir.name)
     folder_sid = m.group(1) if m else ""
     skels = sorted(
         source_dir.glob("*.skel"),

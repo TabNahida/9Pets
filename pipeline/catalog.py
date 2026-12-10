@@ -103,7 +103,7 @@ def _match_story_spine_index(cache_dir: Path) -> dict[str, str]:
             sp = extract_repo_path(entry.get("spine"))
             if not sp.startswith("rolesstory/rolesprefab/"):
                 continue
-            m = re.search(r"(?:^|[_/])(\d{6})(?:[_/]|$)", sp)
+            m = re.search(r"(?:^|[_/])(\d{6,8})(?:[_/]|$)", sp)
             if not m:
                 continue
             sid = m.group(1)
@@ -172,8 +172,8 @@ def load_catalog(cache_dir: Path = ASSET_CACHE_DIR) -> list[CharacterRecord]:
             elif skin_id in local_roles:
                 chibi_dir = local_roles[skin_id].relative_to(cache_dir).as_posix()
 
-            # Secondary 6-digit ID from spine folder (e.g., Regulus 302501 uses 500501_xingti2hao)
-            spine_sid_match = re.search(r"(?:^|[_/])(\d{6})(?:[_/]|$)", chibi_dir or up_spine)
+            # Secondary 6-to-8-digit ID from spine folder (e.g., Regulus 302501 uses 500501_xingti2hao)
+            spine_sid_match = re.search(r"(?:^|[_/])(\d{6,8})(?:[_/]|$)", chibi_dir or up_spine)
             alt_sid = spine_sid_match.group(1) if spine_sid_match else ""
 
             # Resolve Standing Portrait Spine (rolesstory/rolesprefab/*_p)

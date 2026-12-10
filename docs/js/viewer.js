@@ -1,11 +1,20 @@
 // Interactive WebGL Live2D + Spine 60fps Viewer (Pure Vanilla ES Module)
-// Works both locally (`python -m pipeline serve` -> /models/...) and on GitHub Pages
-// (streams from CORS-enabled raw.githubusercontent.com with on-the-fly bloom/motion sanitization).
+// Fast-loading architecture:
+// 1. Localhost (`python -m pipeline serve`) loads pre-sanitized `/models/...` directly;
+//    online hosts skip wasted `/models/` 404 probes and stream via jsDelivr Edge CDN
+//    (Brotli compression shrinks ~12 MB .moc3 -> ~1.1 MB) with automatic GitHub Raw fallback.
+// 2. Parallel prefetch (`Promise.all`) of .moc3 + kept textures + Idle motion into RAM Blob URLs
+//    eliminates `live2d-renderer`'s internal 30-request sequential waterfall.
+// 3. Non-Idle motions and expressions are lazy-loaded on demand when clicked and cached in RAM.
 
 const TRANSPARENT_1X1_DATA_URI =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYPgPAAEDAQDABJzQAAAAAElFTkSuQmCC";
 
+const DEFAULT_CDN_BASE = "https://cdn.jsdelivr.net/gh/myssal/Reverse-1999-CN-Asset@master";
+const DEFAULT_RAW_BASE = "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master";
 const BLOOM_RE = /(?:^|[/_-])bloom(?:[._-]|$)/i;
+
+const IS_LOCALHOST = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname || "");
 
 let live2dRuntimePromise = null;
 let spineRuntimePromise = null;
@@ -59,6 +68,12 @@ function patchMotionJson(motion) {
     motion.UserData = [];
     motion.Meta.UserDataCount = 0;
     motion.Meta.TotalUserDataSize = 0;
+  } else {
+    motion.Meta.UserDataCount = motion.UserData.length;
+    motion.Meta.TotalUserDataSize = motion.UserData.reduce(
+      (sum, item) => sum + String(item?.Value || "").length,
+      0
+    );
   }
   return motion;
 }
@@ -89,6 +104,21 @@ async function urlExists(url) {
   }
 }
 
+async function fetchWithFallback(primaryUrl, fallbackUrl) {
+  try {
+    const res = await fetch(primaryUrl);
+    if (res.ok) return { res, usedUrl: primaryUrl };
+  } catch {
+    /* fallback below */
+  }
+  if (fallbackUrl && fallbackUrl !== primaryUrl) {
+    const res = await fetch(fallbackUrl);
+    if (res.ok) return { res, usedUrl: fallbackUrl };
+    throw new Error(`HTTP ${res.status} (${fallbackUrl})`);
+  }
+  throw new Error(`Failed to fetch ${primaryUrl}`);
+}
+
 export class ModelStage {
   constructor(viewportEl, overlayEl, onCallbacks = {}) {
     this.viewport = viewportEl;
@@ -111,6 +141,8 @@ export class ModelStage {
     this.dragStart = { x: 0, y: 0 };
     this.blobUrls = [];
     this.loadToken = 0;
+    this._motionCache = new Map();
+    this._exprCache = new Map();
 
     this._bindInteractions();
   }
@@ -199,11 +231,19 @@ export class ModelStage {
     }
   }
 
+  _trackBlobUrl(blob) {
+    const url = URL.createObjectURL(blob);
+    this.blobUrls.push(url);
+    return url;
+  }
+
   destroyCurrent() {
     for (const url of this.blobUrls) {
       URL.revokeObjectURL(url);
     }
     this.blobUrls = [];
+    this._motionCache.clear();
+    this._exprCache.clear();
 
     if (this.live2dModel) {
       try {
@@ -224,7 +264,6 @@ export class ModelStage {
       this.spineApp = null;
       this.spineObj = null;
     }
-    // Remove only canvas children, keep overlay & hint
     for (const canvas of [...this.viewport.querySelectorAll("canvas")]) {
       canvas.remove();
     }
@@ -246,92 +285,162 @@ export class ModelStage {
     }
   }
 
-  async loadLive2D(info, upstreamRawBase) {
+  async _resolveBaseUrls(localRelPath, upstreamDir, fileName, upstreamRawBase, upstreamCdnBase) {
+    if (IS_LOCALHOST && localRelPath && (await urlExists(localRelPath))) {
+      const full = new URL(localRelPath, window.location.href).href;
+      return { primary: full, fallback: full, isLocal: true };
+    }
+    const cdnBase = upstreamCdnBase || DEFAULT_CDN_BASE;
+    const rawBase = upstreamRawBase || DEFAULT_RAW_BASE;
+    if (upstreamDir && fileName) {
+      return {
+        primary: `${cdnBase}/${upstreamDir}/${fileName}`,
+        fallback: `${rawBase}/${upstreamDir}/${fileName}`,
+        isLocal: false,
+      };
+    }
+    return { primary: "", fallback: "", isLocal: false };
+  }
+
+  async _fetchMotionArrayBuffer(primaryUrl, fallbackUrl) {
+    const key = primaryUrl;
+    if (this._motionCache.has(key)) return this._motionCache.get(key);
+    const { res } = await fetchWithFallback(primaryUrl, fallbackUrl);
+    const rawJson = await res.json();
+    const patched = patchMotionJson(rawJson);
+    const buf = new TextEncoder().encode(JSON.stringify(patched)).buffer;
+    this._motionCache.set(key, buf);
+    return buf;
+  }
+
+  async loadLive2D(info, upstreamRawBase, upstreamCdnBase) {
     const token = ++this.loadToken;
     this.destroyCurrent();
-    this.setOverlay(this.onCallbacks.loadingText || "Loading Live2D...");
+    const baseMsg = this.onCallbacks.loadingText || "Loading Live2D...";
+    this.setOverlay(baseMsg);
 
-    // 1. Resolve local sanitized model first; fallback to CORS-enabled upstream raw URL
-    let modelUrl = "";
-    let isUpstream = false;
-    if (info.localPath && (await urlExists(info.localPath))) {
-      modelUrl = new URL(info.localPath, window.location.href).href;
-    } else if (info.upstreamDir && upstreamRawBase) {
-      modelUrl = `${upstreamRawBase}/${info.upstreamDir}/${info.entryFile}`;
-      isUpstream = true;
-    }
-
-    if (!modelUrl) {
+    const [{ Live2DCubismModel }, resolved] = await Promise.all([
+      loadLive2DRuntime(),
+      this._resolveBaseUrls(info.localPath, info.upstreamDir, info.entryFile, upstreamRawBase, upstreamCdnBase),
+    ]);
+    if (token !== this.loadToken) return;
+    if (!resolved.primary) {
       this.setOverlay("Live2D model URL unavailable.");
       return;
     }
 
-    const { Live2DCubismModel } = await loadLive2DRuntime();
+    const { res: m3Res } = await fetchWithFallback(resolved.primary, resolved.fallback);
     if (token !== this.loadToken) return;
+    const modelJson = await m3Res.json();
+    const primaryDir = resolved.primary.slice(0, resolved.primary.lastIndexOf("/") + 1);
+    const fallbackDir = resolved.fallback.slice(0, resolved.fallback.lastIndexOf("/") + 1);
 
-    // Fetch model3.json to extract motion & expression catalog (and sanitize on-the-fly if upstream)
-    const rawRes = await fetch(modelUrl);
-    if (!rawRes.ok) throw new Error(`HTTP ${rawRes.status} loading model3.json`);
-    const modelJson = await rawRes.json();
-    const baseDirUrl = modelUrl.slice(0, modelUrl.lastIndexOf("/") + 1);
-
-    let loadTargetUrl = modelUrl;
+    const fr = modelJson.FileReferences || {};
     const motionList = [];
     const expressionList = [];
 
-    if (isUpstream) {
-      // Rewrite relative paths to absolute upstream URLs, neutralize bloom textures preserving indices!
-      const fr = modelJson.FileReferences || {};
-      if (fr.Moc) fr.Moc = new URL(fr.Moc, baseDirUrl).href;
-      if (Array.isArray(fr.Textures)) {
-        const nonBloomExists = fr.Textures.some((t) => !BLOOM_RE.test(t));
-        fr.Textures = fr.Textures.map((t) => {
-          if (nonBloomExists && BLOOM_RE.test(t)) return TRANSPARENT_1X1_DATA_URI;
-          return new URL(t, baseDirUrl).href;
-        });
-      }
-      if (fr.Physics) fr.Physics = new URL(fr.Physics, baseDirUrl).href;
-      if (fr.Pose) fr.Pose = new URL(fr.Pose, baseDirUrl).href;
-      if (Array.isArray(fr.Expressions)) {
-        fr.Expressions = fr.Expressions.map((e) => ({
-          ...e,
-          File: new URL(e.File, baseDirUrl).href,
-        }));
-      }
-      if (fr.Motions && typeof fr.Motions === "object") {
-        const patched = {};
-        for (const [grp, entries] of Object.entries(fr.Motions)) {
-          patched[grp] = (entries || []).map((e) => ({
-            ...e,
-            File: new URL(e.File, baseDirUrl).href,
-          }));
-        }
-        fr.Motions = patched;
-      }
-      const blob = new Blob([JSON.stringify(modelJson)], { type: "application/json" });
-      loadTargetUrl = URL.createObjectURL(blob);
-      this.blobUrls.push(loadTargetUrl);
-    }
-
-    // Collect motions & expressions for UI
-    const fr = modelJson.FileReferences || {};
     if (fr.Motions && typeof fr.Motions === "object") {
       for (const [grp, entries] of Object.entries(fr.Motions)) {
         (entries || []).forEach((entry, idx) => {
-          const fname = String(entry.File || "").split("/").pop().replace(/\.motion3\.json$/i, "");
+          const relFile = String(entry.File || "");
+          const fname = relFile.split("/").pop().replace(/\.motion3\.json$/i, "");
           motionList.push({
             label: fname || `${grp || "Motion"} #${idx + 1}`,
             group: grp,
             index: idx,
+            primaryUrl: new URL(relFile, primaryDir).href,
+            fallbackUrl: new URL(relFile, fallbackDir).href,
           });
         });
       }
     }
     if (Array.isArray(fr.Expressions)) {
       fr.Expressions.forEach((e) => {
-        expressionList.push({ name: e.Name || e.File, file: e.File });
+        expressionList.push({
+          name: e.Name || e.File,
+          primaryUrl: new URL(e.File, primaryDir).href,
+          fallbackUrl: new URL(e.File, fallbackDir).href,
+        });
       });
     }
+
+    // Pick ONLY 1 Idle motion for instant first frame (all other motions lazy-load on click!)
+    const idleItem =
+      motionList.find((m) => m.group === "Idle" && /b_idle/i.test(m.label)) ||
+      motionList.find((m) => m.group === "Idle") ||
+      motionList.find((m) => /idle/i.test(m.label)) ||
+      motionList[0] ||
+      null;
+
+    // Parallel prefetch: .moc3 + kept textures + Idle motion (all at once over HTTP/2!)
+    const rawTextures = Array.isArray(fr.Textures) ? fr.Textures : [];
+    const nonBloomExists = rawTextures.some((t) => !BLOOM_RE.test(t));
+
+    let doneTasks = 0;
+    const textureJobs = rawTextures.map((t) => ({
+      rel: t,
+      skip: !resolved.isLocal && nonBloomExists && BLOOM_RE.test(t),
+    }));
+    const totalTasks = 1 + textureJobs.filter((j) => !j.skip).length + (idleItem ? 1 : 0);
+    const bumpProgress = () => {
+      doneTasks += 1;
+      if (token === this.loadToken) {
+        const pct = Math.min(99, Math.round((doneTasks / Math.max(1, totalTasks)) * 100));
+        this.setOverlay(`${baseMsg} (${pct}%)`);
+      }
+    };
+
+    const fetchBlobUrl = async (relPath) => {
+      try {
+        const { res } = await fetchWithFallback(
+          new URL(relPath, primaryDir).href,
+          new URL(relPath, fallbackDir).href
+        );
+        const blob = await res.blob();
+        bumpProgress();
+        return this._trackBlobUrl(blob);
+      } catch {
+        bumpProgress();
+        return TRANSPARENT_1X1_DATA_URI;
+      }
+    };
+
+    const [mocBlobUrl, idleBlobUrl, ...texUrls] = await Promise.all([
+      fetchBlobUrl(fr.Moc),
+      idleItem
+        ? this._fetchMotionArrayBuffer(idleItem.primaryUrl, idleItem.fallbackUrl)
+            .then((buf) => {
+              bumpProgress();
+              return this._trackBlobUrl(new Blob([buf], { type: "application/json" }));
+            })
+            .catch(() => {
+              bumpProgress();
+              return "";
+            })
+        : Promise.resolve(""),
+      ...textureJobs.map((j) => (j.skip ? Promise.resolve(TRANSPARENT_1X1_DATA_URI) : fetchBlobUrl(j.rel))),
+    ]);
+    if (token !== this.loadToken) return;
+
+    // Build minimal fast-boot model3.json referencing RAM Blob URLs!
+    const fastModelJson = {
+      Version: modelJson.Version || 3,
+      FileReferences: {
+        Moc: mocBlobUrl,
+        Textures: texUrls,
+        Physics: fr.Physics ? new URL(fr.Physics, primaryDir).href : null,
+        Pose: fr.Pose ? new URL(fr.Pose, primaryDir).href : null,
+        // Put 2 entries pointing to the same RAM idleBlobUrl because live2d-renderer's
+        // MotionController.update() hardcodes `startMotion("Idle", 1, ...)` on idle loop!
+        Motions: idleBlobUrl ? { Idle: [{ File: idleBlobUrl }, { File: idleBlobUrl }] } : {},
+        Expressions: [],
+      },
+      Groups: modelJson.Groups || [],
+      HitAreas: modelJson.HitAreas || [],
+    };
+    const fastModelUrl = this._trackBlobUrl(
+      new Blob([JSON.stringify(fastModelJson)], { type: "application/json" })
+    );
 
     const rect = this.viewport.getBoundingClientRect();
     const w = Math.max(320, Math.round(rect.width));
@@ -364,7 +473,7 @@ export class ModelStage {
       enablePose: true,
     });
 
-    await model.load(loadTargetUrl);
+    await model.load(fastModelUrl);
     if (token !== this.loadToken) {
       model.destroy(false);
       return;
@@ -401,14 +510,9 @@ export class ModelStage {
     this.live2dModel = model;
     this._applyTransform();
 
-    // Start Idle motion if present
-    const idleItem =
-      motionList.find((m) => m.group === "Idle") ||
-      motionList.find((m) => /idle/i.test(m.label)) ||
-      motionList[0];
-    if (idleItem) {
+    if (idleBlobUrl) {
       try {
-        await model.startMotion(idleItem.group, idleItem.index, 2);
+        await model.startMotion("Idle", 0, 2);
       } catch {
         /* ignore */
       }
@@ -423,15 +527,29 @@ export class ModelStage {
         activeMotion: idleItem?.label || "",
         playMotion: async (m) => {
           try {
-            await model.startMotion(m.group, m.index, 3);
+            const buf = await this._fetchMotionArrayBuffer(m.primaryUrl, m.fallbackUrl);
+            if (token !== this.loadToken || !this.live2dModel) return;
+            const motionObj = model.loadMotion(buf, buf.byteLength, null);
+            if (motionObj) {
+              motionObj.setEffectIds(model.eyeBlinkIds, model.lipSyncIds);
+              model.motionManager.startMotionPriority(motionObj, true, 3);
+            }
           } catch {
             /* ignore */
           }
         },
         playExpression: async (exp) => {
           try {
-            if (typeof model.setExpression === "function") {
-              await model.setExpression(exp.name);
+            let buf = this._exprCache.get(exp.primaryUrl);
+            if (!buf) {
+              const { res } = await fetchWithFallback(exp.primaryUrl, exp.fallbackUrl);
+              buf = await res.arrayBuffer();
+              this._exprCache.set(exp.primaryUrl, buf);
+            }
+            if (token !== this.loadToken || !this.live2dModel) return;
+            const expMotion = model.loadExpression(buf, buf.byteLength, exp.name);
+            if (expMotion && model.expressionManager) {
+              model.expressionManager.startMotionPriority(expMotion, true, 3);
             }
           } catch {
             /* ignore */
@@ -441,34 +559,33 @@ export class ModelStage {
     }
   }
 
-  async loadSpine(info, upstreamRawBase, isStanding = false) {
+  async loadSpine(info, upstreamRawBase, isStanding = false, upstreamCdnBase = "") {
     const token = ++this.loadToken;
     this.destroyCurrent();
-    this.setOverlay(this.onCallbacks.loadingText || "Loading Spine...");
+    const baseMsg = this.onCallbacks.loadingText || "Loading Spine...";
+    this.setOverlay(baseMsg);
 
-    let skelUrl = "";
-    let atlasUrl = "";
-    if (info.localSkel && (await urlExists(info.localSkel))) {
-      skelUrl = new URL(info.localSkel, window.location.href).href;
-      atlasUrl = new URL(info.localAtlas, window.location.href).href;
-    } else if (info.upstreamDir && upstreamRawBase) {
-      skelUrl = `${upstreamRawBase}/${info.upstreamDir}/${info.skelFile}`;
-      atlasUrl = `${upstreamRawBase}/${info.upstreamDir}/${info.atlasFile}`;
-    }
-
-    if (!skelUrl || !atlasUrl) {
+    const [{ Application, Assets, Spine }, skelResInfo, atlasResInfo] = await Promise.all([
+      loadSpineRuntime(),
+      this._resolveBaseUrls(info.localSkel, info.upstreamDir, info.skelFile, upstreamRawBase, upstreamCdnBase),
+      this._resolveBaseUrls(info.localAtlas, info.upstreamDir, info.atlasFile, upstreamRawBase, upstreamCdnBase),
+    ]);
+    if (token !== this.loadToken) return;
+    if (!skelResInfo.primary || !atlasResInfo.primary) {
       this.setOverlay("Spine model URL unavailable.");
       return;
     }
 
-    const { Application, Assets, Spine } = await loadSpineRuntime();
+    // Fetch .atlas + .skel in parallel!
+    const [{ res: atlasRes, usedUrl: usedAtlasUrl }, { usedUrl: usedSkelUrl }] = await Promise.all([
+      fetchWithFallback(atlasResInfo.primary, atlasResInfo.fallback),
+      fetchWithFallback(skelResInfo.primary, skelResInfo.fallback).then((r) => ({ ...r })),
+    ]);
     if (token !== this.loadToken) return;
 
-    const atlasRes = await fetch(atlasUrl);
-    if (!atlasRes.ok) throw new Error(`HTTP ${atlasRes.status} loading .atlas`);
     const atlasText = await atlasRes.text();
     const pages = parseAtlasPages(atlasText);
-    const baseDir = atlasUrl.slice(0, atlasUrl.lastIndexOf("/") + 1);
+    const baseDir = usedAtlasUrl.slice(0, usedAtlasUrl.lastIndexOf("/") + 1);
     const imageMap = {};
     for (const page of pages) {
       imageMap[page] = new URL(page, baseDir).href;
@@ -496,8 +613,8 @@ export class ModelStage {
     this.mode = "spine";
 
     const key = `sp-${token}`;
-    Assets.add({ alias: `${key}-skel`, src: skelUrl });
-    Assets.add({ alias: `${key}-atlas`, src: atlasUrl, data: { images: imageMap } });
+    Assets.add({ alias: `${key}-skel`, src: usedSkelUrl });
+    Assets.add({ alias: `${key}-atlas`, src: usedAtlasUrl, data: { images: imageMap } });
     await Assets.load([`${key}-skel`, `${key}-atlas`]);
     if (token !== this.loadToken) return;
 
@@ -518,7 +635,6 @@ export class ModelStage {
     }
 
     app.stage.addChild(spine);
-    // Compute natural fit scale from setup pose bounds
     spine.update(0.016);
     const bounds = spine.getBounds();
     const bw = Math.max(100, bounds.width || 400);

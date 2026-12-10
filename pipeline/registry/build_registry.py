@@ -25,6 +25,7 @@ from pipeline.config import (
     RELEASE_TAG_CODEX,
     RELEASE_TAG_LIVE2D,
     RELEASE_TAG_SPINE,
+    UPSTREAM_CDN_BASE,
     UPSTREAM_RAW_BASE,
 )
 from pipeline.enrich import enrich_character_dict, load_arcanist_raw_map, load_enrichment_map
@@ -306,6 +307,7 @@ def write_registry(
         "schemaVersion": 2,
         "generatedAt": generated_at,
         "repo": GITHUB_REPO,
+        "upstreamCdnBase": UPSTREAM_CDN_BASE,
         "upstreamRawBase": UPSTREAM_RAW_BASE,
         "releaseTags": {
             "live2d": RELEASE_TAG_LIVE2D,

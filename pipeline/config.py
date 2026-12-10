@@ -46,6 +46,7 @@ DOCS_VENDOR_DIR = DOCS_DIR / "vendor"
 
 # Upstream repository info
 UPSTREAM_REPO_URL = "https://github.com/myssal/Reverse-1999-CN-Asset.git"
+UPSTREAM_CDN_BASE = "https://cdn.jsdelivr.net/gh/myssal/Reverse-1999-CN-Asset@master"
 UPSTREAM_RAW_BASE = "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master"
 UPSTREAM_TREE_BASE = "https://github.com/myssal/Reverse-1999-CN-Asset/tree/master"
 

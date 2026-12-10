@@ -115,8 +115,30 @@ const l2dMotionCount = await page.locator("#motionChips .motion-chip").count();
 const l2dDlCount = await page.locator("#downloadList .dl-card").count();
 if (l2dMotionCount < 1) throw new Error("37 Live2D has 0 motion chips");
 if (l2dDlCount < 2) throw new Error("37 has fewer than 2 download cards: " + l2dDlCount);
+// Click a non-Idle motion chip to verify lazy-loaded motion playback
+if (l2dMotionCount > 2) {{
+  await page.locator("#motionChips .motion-chip").nth(2).click();
+  await page.waitForTimeout(300);
+}}
 
-// Switch to In-Game SD Room Spine mode
+// Check 37's Past skin (30660001) now has Standing Spine Portrait!
+await page.goto(baseUrl + "/character.html?id=3066&skin=30660001", {{ waitUntil: "networkidle" }});
+await page.waitForFunction(() => {{
+  const ov = document.getElementById("stageOverlay");
+  return ov && ov.classList.contains("hidden");
+}}, {{ timeout: 30000 }});
+const pastModes = await page.locator("#modeTabs button").allTextContents();
+if (!pastModes.some((m) => /Spine Portrait|Spine 立绘/.test(m))) {{
+  throw new Error("37 Portrait of the Past missing Spine Portrait mode: " + JSON.stringify(pastModes));
+}}
+await page.screenshot({{ path: join({str(work)!r}, "char-37-past.png"), fullPage: false }});
+
+// Return to 37 default and switch to In-Game SD Room Spine mode
+await page.goto(baseUrl + "/character.html?id=3066", {{ waitUntil: "networkidle" }});
+await page.waitForFunction(() => {{
+  const ov = document.getElementById("stageOverlay");
+  return ov && ov.classList.contains("hidden");
+}}, {{ timeout: 30000 }});
 const roomBtn = page.locator("#modeTabs button", {{ hasText: /Room|荒原/ }}).first();
 await roomBtn.click();
 await page.waitForFunction(() => {{

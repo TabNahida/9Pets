@@ -90,8 +90,8 @@ def sync_mappings(cache_dir: Path = ASSET_CACHE_DIR) -> dict[str, Any]:
 
 
 def _skin_id_from_path(repo_path: str) -> str | None:
-    """Extract 6-digit skin ID like 300701 or 306605 from a path segment."""
-    m = re.search(r"(?:^|[_/])(\d{6})(?:[_/]|$)", repo_path)
+    """Extract 6-to-8-digit skin ID like 300701 or 30660001 from a path segment."""
+    m = re.search(r"(?:^|[_/])(\d{6,8})(?:[_/]|$)", repo_path)
     return m.group(1) if m else None
 
 
@@ -166,7 +166,7 @@ def collect_required_paths(cache_dir: Path = ASSET_CACHE_DIR) -> dict[str, list[
 
 
 def build_local_id_index(root: Path) -> dict[str, Path]:
-    """Map 6-digit skin IDs to existing local directories (handles vXaY_ prefix renames)."""
+    """Map 6-to-8-digit skin IDs to existing local directories (handles vXaY_ prefix renames)."""
     index: dict[str, Path] = {}
     if not root.exists():
         return index
@@ -175,7 +175,7 @@ def build_local_id_index(root: Path) -> dict[str, Path]:
             continue
         if not any(entry.iterdir()):
             continue
-        m = re.search(r"(?:^|_)(\d{6})(?:_|$)", entry.name)
+        m = re.search(r"(?:^|_)(\d{6,8})(?:_|$)", entry.name)
         if m:
             # Prefer exact non-prefixed or non-_s folders when multiple exist
             sid = m.group(1)

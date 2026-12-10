@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T17:46:24Z",
+  "generatedAt": "2026-12-10T19:36:42Z",
   "character": {
     "charId": "3066",
     "slug": "Thirty-seven",
@@ -463,6 +463,16 @@
         "isDefault": false,
         "thumb": "assets/thumbs/skin-30660001.webp",
         "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/30660001/standing/30660001.skel",
+            "localAtlas": "models/spine-standing/30660001/standing/30660001.atlas",
+            "upstreamDir": "rolesstory/rolesprefab/v4a0_30660001",
+            "skelFile": "30660001.skel",
+            "atlasFile": "30660001.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
           "chibiSpine": {
             "modelClass": "ingame-sd-spine",
             "upstreamDir": "roles/v1a4_306601_37",
@@ -493,6 +503,14 @@
         },
         "artifacts": [
           {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Thirty-seven-Portrait-of-the-Past-30660001.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Thirty-seven-Portrait-of-the-Past-30660001.zip",
+            "bytes": 2181512,
+            "sha256": "9b6cd099fe0ef3de323f3afc84d93024d43162fa4d52286f26d7ee1ac9ad499b"
+          },
+          {
             "formatId": "spine-sd",
             "releaseTag": "assets-spine-v2",
             "filename": "9Pets-Spine-SD-Thirty-seven-Portrait-of-the-Past-30660001.zip",
@@ -502,8 +520,8 @@
           }
         ],
         "qa": {
-          "grade": "B",
-          "standingType": "none",
+          "grade": "A",
+          "standingType": "spine",
           "hasChibi": true,
           "spineVersions": [
             "4.2.36"

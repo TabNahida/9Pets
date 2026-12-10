@@ -365,11 +365,12 @@ async function loadSelectedMode() {
   }
 
   const rawBase = state.indexData?.upstreamRawBase || "";
+  const cdnBase = state.indexData?.upstreamCdnBase || "";
   try {
     if (chosen.id === "live2d") {
-      await state.stage.loadLive2D(chosen.info, rawBase);
+      await state.stage.loadLive2D(chosen.info, rawBase, cdnBase);
     } else {
-      await state.stage.loadSpine(chosen.info, rawBase, chosen.id === "standing");
+      await state.stage.loadSpine(chosen.info, rawBase, chosen.id === "standing", cdnBase);
     }
   } catch (err) {
     state.stage.setOverlay(`Preview failed: ${err.message}`);

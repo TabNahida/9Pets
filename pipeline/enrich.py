@@ -18,7 +18,7 @@ from urllib.parse import quote
 
 from PIL import Image
 
-from pipeline.config import ASSET_CACHE_DIR, CONFIGS_DIR, DOCS_DIR, DOCS_REGISTRY_DIR, UPSTREAM_RAW_BASE
+from pipeline.config import ASSET_CACHE_DIR, CONFIGS_DIR, DOCS_DIR, DOCS_REGISTRY_DIR, UPSTREAM_CDN_BASE, UPSTREAM_RAW_BASE
 from pipeline.sync.upstream import extract_repo_path
 
 ENRICHMENT_FILE = CONFIGS_DIR / "enrichment" / "arcanist_meta.json"
@@ -141,7 +141,9 @@ def enrich_registry_in_place(registry_dir: Path = DOCS_REGISTRY_DIR) -> dict[str
     index_path = registry_dir / "index.json"
     index_data = json.loads(index_path.read_text(encoding="utf-8"))
 
+    index_data["upstreamCdnBase"] = UPSTREAM_CDN_BASE
     enriched_count = 0
+    standing_count = 0
     for item in index_data.get("characters", []):
         cid = item["charId"]
         detail_path = registry_dir / "characters" / f"{cid}.json"
@@ -157,9 +159,13 @@ def enrich_registry_in_place(registry_dir: Path = DOCS_REGISTRY_DIR) -> dict[str
         item["afflatus"] = char["afflatus"]
         item["releaseVersion"] = char["releaseVersion"]
         item["releaseSortKey"] = char["releaseSortKey"]
+        item["hasStandingSpine"] = any(s.get("models", {}).get("standingSpine") for s in char.get("skins", []))
+        standing_count += sum(1 for s in char.get("skins", []) if s.get("models", {}).get("standingSpine"))
         if char["rarity"] and char["afflatus"]:
             enriched_count += 1
 
+    if isinstance(index_data.get("stats"), dict):
+        index_data["stats"]["standingSpineModels"] = standing_count
     index_path.write_text(json.dumps(index_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"total": len(index_data.get("characters", [])), "enriched": enriched_count}
 
