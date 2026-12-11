@@ -45,9 +45,35 @@ def test_official_afflatus_dmg_and_fight_ui_assets_exist():
         "ring-ally.webp",
         "ring-enemy.webp",
         "icon-genesis.webp",
+        "scene-nightwoods.webp",
+        "scene-riverside.webp",
+        "scene-suitcase.webp",
+        "scene-storm.webp",
+        "insight-1.webp",
+        "insight-2.webp",
+        "insight-3.webp",
+        "ribbon-mineral.webp",
+        "ribbon-star.webp",
+        "ribbon-plant.webp",
+        "ribbon-beast.webp",
+        "ribbon-spirit.webp",
+        "ribbon-intellect.webp",
+        "clock-bg.webp",
+        "clock-hand.webp",
     ]:
         p = fight_dir / name
         assert p.exists() and p.stat().st_size > 200, f"Missing battle sprite {p}"
+
+    skill_webps = list((DOCS / "assets" / "skills").glob("*.webp"))
+    psy_webps = list((DOCS / "assets" / "psychubes").glob("*.webp"))
+    assert len(skill_webps) >= 400, f"Expected >= 400 local skill WebPs, got {len(skill_webps)}"
+    assert len(psy_webps) >= 115, f"Expected >= 115 local psychube WebPs, got {len(psy_webps)}"
+    for folder, skel in [
+        ("420401_anliekantuo", "420401_anliekantuo_fight.skel"),
+        ("410101_shoukabangkelu", "410101_shoukabangkelu_fight.skel"),
+    ]:
+        ep = DOCS / "assets" / "enemies" / folder / skel
+        assert ep.exists() and ep.stat().st_size > 1000, f"Missing bundled enemy spine {ep}"
 
 
 def test_combat_registry_v2_integrity():

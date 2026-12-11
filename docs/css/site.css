@@ -3133,3 +3133,806 @@ body.embed-mode .canvas-viewport {
   color: var(--text-muted);
   line-height: 1.5;
 }
+
+
+/* =====================================================================
+   v3 Authentic Reverse: 1999 Visual Polish:
+   Scenic Backdrops, Compact Top Strip, 3-Tab Console, 4-Card Formation
+   Bench, Tactile Insight/Portray/Skin/Psychube Controls, Card Hover Tip
+   ===================================================================== */
+
+.sim-top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-top-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sim-top-title h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sim-top-title span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.arena-panel {
+  margin-top: 12px;
+}
+
+/* Official Scenic Battleground Backdrop + Floor Depth Vignette */
+.battle-viewport {
+  height: 390px;
+  background-color: #0d0b0a;
+  background-image:
+    linear-gradient(180deg, rgba(10, 9, 8, 0.44) 0%, rgba(10, 9, 8, 0.12) 44%, rgba(10, 9, 8, 0.72) 86%, rgba(8, 7, 6, 0.94) 100%),
+    var(--arena-bg-img, url("../assets/fight/scene-nightwoods.webp"));
+  background-size: cover;
+  background-position: center 55%;
+}
+
+/* Turn Clock Badge in Arena Topbar */
+.clock-turn-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 10px 2px 5px;
+  border: 1px solid rgba(219, 180, 104, 0.45);
+  background: rgba(12, 10, 9, 0.86);
+}
+
+.clock-dial {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.clock-dial img.clock-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.clock-dial img.clock-hand {
+  position: relative;
+  height: 18px;
+  object-fit: contain;
+  animation: clockTick 14s linear infinite;
+}
+
+@keyframes clockTick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Segmented Pill Controls (Replaces ugly native <select> dropdowns!) */
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  background: rgba(12, 10, 9, 0.84);
+  border-radius: var(--radius-sm);
+}
+
+.seg-btn {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--accent-soft);
+  border-color: rgba(219, 180, 104, 0.72);
+  color: #fff2d6;
+}
+
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
+/* Phase Banner & Ultimate Cut-In Clock */
+.phase-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, transparent, rgba(16, 13, 10, 0.90) 24%, rgba(16, 13, 10, 0.90) 76%, transparent);
+  border-top: 1px solid rgba(219, 180, 104, 0.65);
+  border-bottom: 1px solid rgba(219, 180, 104, 0.65);
+  animation: phaseSlide 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.phase-banner strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.phase-banner span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@keyframes phaseSlide {
+  0% { opacity: 0; transform: scaleX(0.7); }
+  20% { opacity: 1; transform: scaleX(1); }
+  78% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.06); }
+}
+
+.ult-cutin-clock {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  opacity: 0.28;
+  animation: clockTick 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Floating Rich Skill Hover Tooltip inside Arena (anchored top-center so unit HUDs remain clear) */
+.card-hover-tip {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(460px, 92%);
+  padding: 9px 13px;
+  background: rgba(12, 10, 9, 0.94);
+  border: 1px solid rgba(219, 180, 104, 0.58);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.arena-stage-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgba(235, 224, 204, 0.72);
+  background: rgba(10, 9, 8, 0.62);
+  border: 1px solid rgba(219, 180, 104, 0.22);
+  padding: 2px 7px;
+  pointer-events: none;
+}
+
+.arena-topbar {
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.arena-topbar .seg-btn {
+  padding: 0 8px;
+  font-size: 11px;
+  height: 28px;
+}
+
+.arena-topbar .btn {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.card-hover-tip.visible {
+  opacity: 1;
+}
+
+.card-hover-tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-hover-tip-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff2d6;
+}
+
+.card-hover-tip-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.card-hover-tip-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Upgraded Hand Card Framing + Rank Glow + Drag Feedback */
+.r1999-card.rank-2 {
+  filter: drop-shadow(0 0 6px rgba(220, 232, 245, 0.25));
+}
+
+.r1999-card.rank-3 {
+  filter: drop-shadow(0 0 10px rgba(235, 188, 92, 0.45));
+}
+
+.r1999-card.is-ult {
+  filter: drop-shadow(0 0 12px rgba(219, 180, 104, 0.58));
+}
+
+.r1999-card.drag-over {
+  transform: translateY(-12px) scale(1.06);
+  outline: 1.5px solid var(--accent);
+}
+
+/* =====================================================================
+   3-Tab Workspace Navigation Bar
+   ===================================================================== */
+
+.workspace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.workspace-tab-list {
+  display: flex;
+  gap: 4px;
+}
+
+.ws-tab {
+  position: relative;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.ws-tab:hover {
+  color: var(--text);
+}
+
+.ws-tab.active {
+  background: rgba(22, 18, 15, 0.92);
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+.ws-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.ws-tab-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  background: rgba(219, 180, 104, 0.14);
+  color: var(--accent);
+}
+
+.ws-pane {
+  display: none;
+  padding-top: 16px;
+}
+
+.ws-pane.active {
+  display: block;
+}
+
+/* =====================================================================
+   Authentic Reverse: 1999 Horizontal 4-Card Formation Bench
+   ===================================================================== */
+
+.formation-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.formation-section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.formation-bench {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-card {
+  position: relative;
+  height: 215px;
+  border: 1px solid var(--border);
+  background: #14110f;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.form-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(219, 180, 104, 0.45), 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+.form-card-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.25s ease;
+}
+
+.form-card:hover .form-card-portrait {
+  transform: scale(1.03);
+}
+
+.form-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 9, 0.18) 0%, rgba(12, 10, 9, 0.08) 42%, rgba(10, 9, 8, 0.92) 86%, rgba(8, 7, 6, 0.98) 100%);
+}
+
+.form-card-ribbon {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 28px;
+  height: 44px;
+  object-fit: contain;
+  z-index: 3;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+.form-card-top-right {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+
+.form-swap-btn {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(219, 180, 104, 0.45);
+  background: rgba(12, 10, 9, 0.82);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-swap-btn:hover {
+  background: rgba(219, 180, 104, 0.22);
+  color: #fff;
+}
+
+.form-card-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.form-card-identity {
+  min-width: 0;
+}
+
+.form-card-stars {
+  font-size: 10px;
+  color: #eb984e;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.form-card-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #fff6e5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.form-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.form-tag {
+  padding: 1px 5px;
+  background: rgba(219, 180, 104, 0.16);
+  border: 1px solid rgba(219, 180, 104, 0.32);
+  color: var(--accent);
+}
+
+.form-tag.adv-strong { color: #7ee09b; border-color: rgba(126, 224, 155, 0.45); background: rgba(40, 95, 55, 0.35); }
+.form-tag.adv-weak { color: #f08370; border-color: rgba(240, 131, 112, 0.45); background: rgba(110, 35, 28, 0.35); }
+
+.form-card-psy {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(219, 180, 104, 0.55);
+  background: #14110f;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Focused Arcanist Tactile Inspector */
+.inspector-card {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: rgba(16, 13, 11, 0.90);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 18px;
+}
+
+.inspector-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.inspector-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Visual Garment Skin Carousel */
+.skin-carousel {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.skin-thumb-btn {
+  flex: 0 0 auto;
+  width: 68px;
+  border: 1px solid var(--border);
+  background: #120f0d;
+  padding: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-muted);
+  transition: border-color 0.14s ease;
+}
+
+.skin-thumb-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #fff3da;
+}
+
+.skin-thumb-btn img {
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.skin-thumb-btn span {
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Tactile Psychube Showcase Button */
+.psychube-showcase {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  background: rgba(12, 10, 9, 0.85);
+}
+
+.psychube-showcase img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid rgba(219, 180, 104, 0.45);
+  background: #171310;
+}
+
+.psychube-showcase-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.psychube-showcase-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Portray 5-Diamond Tactile Track */
+.portray-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portray-node {
+  height: 30px;
+  min-width: 42px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  background: rgba(12, 10, 9, 0.85);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.14s ease;
+}
+
+.portray-node.lit {
+  border-color: rgba(219, 180, 104, 0.55);
+  background: rgba(219, 180, 104, 0.12);
+  color: var(--accent);
+}
+
+.portray-node.current {
+  border-color: var(--accent);
+  background: rgba(219, 180, 104, 0.28);
+  color: #fff6e0;
+  box-shadow: 0 0 10px rgba(219, 180, 104, 0.24);
+}
+
+.insight-icon-sm {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.res-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.res-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.inspector-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inspector-skill-tile {
+  border: 1px solid var(--border);
+  background: rgba(12, 10, 9, 0.78);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inspector-skill-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.inspector-skill-head img {
+  width: 32px;
+  height: 44px;
+  object-fit: cover;
+  border: 1px solid rgba(219, 180, 104, 0.4);
+  flex-shrink: 0;
+}
+
+/* Horizontal Enemy Formation Cards */
+.enemy-bench {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.enemy-bench-card {
+  border: 1px solid var(--border);
+  background: rgba(16, 13, 11, 0.88);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enemy-bench-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.enemy-bench-top img.enemy-thumb {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border: 1px solid rgba(209, 88, 43, 0.55);
+  background: #120f0d;
+  flex-shrink: 0;
+}
+
+.enemy-add-card {
+  border: 1px dashed rgba(219, 180, 104, 0.35);
+  background: rgba(16, 13, 11, 0.45);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  min-height: 112px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.enemy-add-card:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Analytics Dual Chart Grid */
+.analytics-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.analytics-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 1020px) {
+  .formation-bench,
+  .enemy-bench {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inspector-card,
+  .analytics-charts-grid,
+  .analytics-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+  .inspector-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .formation-bench,
+  .enemy-bench {
+    grid-template-columns: 1fr;
+  }
+  .battle-viewport {
+    height: 300px;
+  }
+}

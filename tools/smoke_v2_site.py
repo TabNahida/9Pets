@@ -108,10 +108,12 @@ await page.waitForTimeout(200);
 const standingCount = await page.locator(".char-card").count();
 if (standingCount < 20) throw new Error("Standing Spine filter returned too few: " + standingCount);
 
-// Test language toggle
+// Test language toggle (EN then back to ZH)
 await page.click("#langToggle");
 await page.waitForTimeout(100);
 const h1Text = await page.locator(".hero h1").textContent();
+await page.click("#langToggle");
+await page.waitForTimeout(100);
 
 // 2. Character workbench: 37 (Live2D + In-Game SD Room Spine)
 await page.goto(baseUrl + "/character.html?id=3066", {{ waitUntil: "networkidle" }});
@@ -172,19 +174,23 @@ await page.goto(baseUrl + "/guides.html", {{ waitUntil: "networkidle" }});
 const guideCards = await page.locator(".guide-card").count();
 if (guideCards < 4) throw new Error("Expected >= 4 guide cards, got " + guideCards);
 
-// 5. Combat Simulator v2 (Monsters LEFT, Allies RIGHT, Official Card Hand, 523-Monster Picker, Optimizer)
+// 5. Combat Simulator v3 (Official Battlegrounds, Tactile 1999 Controls, Zero <select>, 3 Tabs)
 await page.goto(baseUrl + "/simulator.html", {{ waitUntil: "domcontentloaded" }});
 await page.waitForFunction(() => {{
   const kpi = document.getElementById("kpiMean");
   return kpi && kpi.textContent && kpi.textContent.trim() !== "-";
 }}, {{ timeout: 25000 }});
-await page.waitForTimeout(1100);
+await page.waitForTimeout(1200);
 const simStats = await page.evaluate(() => {{
+  const selectCount = document.querySelectorAll("select").length;
   const mean = document.getElementById("kpiMean")?.textContent?.trim();
-  const dpt = document.getElementById("kpiDpt")?.textContent?.trim();
-  const slots = document.querySelectorAll("#squadSlots .slot-card").length;
+  const tabMean = document.getElementById("tabMeanBadge")?.textContent?.trim();
+  const formCards = document.querySelectorAll("#formationBench .form-card").length;
+  const enemyCards = document.querySelectorAll("#enemyBench .enemy-bench-card").length;
   const presets = document.querySelectorAll("#presetStrip .preset-btn").length;
   const handCards = document.querySelectorAll("#handCardsRow .r1999-card").length;
+  const skinThumbs = document.querySelectorAll("#focusedInspector .skin-thumb-btn").length;
+  const portrayNodes = document.querySelectorAll("#focusedInspector .portray-node").length;
   const enemyHud = document.querySelector(".unit-hud-enemy");
   const allyHud = document.querySelector(".unit-hud-ally");
   const enemyX = enemyHud ? parseFloat(enemyHud.style.left) : -1;
@@ -192,49 +198,124 @@ const simStats = await page.evaluate(() => {{
   const cardFramesOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-bg")].every(
     (im) => im.complete && im.naturalWidth > 0
   );
+  const skillArtsOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-art")].every(
+    (im) => im.complete && im.naturalWidth > 0
+  );
+  const ribbonsOk = [...document.querySelectorAll("#formationBench img.form-card-ribbon")].every(
+    (im) => im.complete && im.naturalWidth > 0
+  );
+  const clockImgsOk = [...document.querySelectorAll(".clock-dial img")].every(
+    (im) => im.complete && im.naturalWidth > 0
+  );
   const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
   const hasCanvas = Boolean(document.querySelector("#battleViewport canvas.battle-canvas"));
-  return {{ mean, dpt, slots, presets, handCards, enemyX, allyX, cardFramesOk, stageStatus, hasCanvas }};
+  const hasSceneBg = getComputedStyle(document.getElementById("battleViewport")).backgroundImage.includes("scene-");
+  return {{
+    selectCount, mean, tabMean, formCards, enemyCards, presets, handCards,
+    skinThumbs, portrayNodes, enemyX, allyX, cardFramesOk, skillArtsOk, ribbonsOk, clockImgsOk,
+    stageStatus, hasCanvas, hasSceneBg,
+  }};
 }});
-if (simStats.slots < 3 || simStats.presets < 5 || simStats.handCards < 5 || !simStats.hasCanvas) {{
-  throw new Error("Simulator v2 failed verification: " + JSON.stringify(simStats));
+if (simStats.selectCount !== 0) {{
+  throw new Error("Simulator v3 must have ZERO ugly native <select> elements! Found: " + simStats.selectCount);
+}}
+if (simStats.formCards < 3 || simStats.enemyCards < 1 || simStats.presets < 5 || simStats.handCards < 5 || !simStats.hasCanvas) {{
+  throw new Error("Simulator v3 failed verification: " + JSON.stringify(simStats));
+}}
+if (simStats.portrayNodes !== 6 || simStats.skinThumbs < 1) {{
+  throw new Error("Focused Inspector controls missing: " + JSON.stringify(simStats));
 }}
 if (!(simStats.enemyX > 0 && simStats.allyX > simStats.enemyX)) {{
   throw new Error("Formation check failed: enemies must be LEFT of allies! " + JSON.stringify(simStats));
 }}
-if (!simStats.cardFramesOk) {{
-  throw new Error("Official card frame images did not load cleanly!");
+if (!simStats.cardFramesOk || !simStats.skillArtsOk || !simStats.ribbonsOk || !simStats.clockImgsOk || !simStats.hasSceneBg) {{
+  throw new Error("Official battle UI assets failed to load: " + JSON.stringify(simStats));
+}}
+if (!/(Enemies\\(L\\)|敌方\\(左\\)) 1\\/1/.test(simStats.stageStatus || "")) {{
+  throw new Error("Bundled starter enemy Spine did not load on left side! stageStatus=" + simStats.stageStatus);
 }}
 
-// Queue 2 cards into AP slots & screenshot the Playable Card Hand Arena!
+// Queue 2 cards into AP slots, hover 3rd card to check rich skill tooltip, screenshot Viewport #1!
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(100);
 await page.locator("#handCardsRow .r1999-card").first().click();
 await page.waitForTimeout(120);
-await page.locator("#handCardsRow .r1999-card").first().click();
+await page.locator("#handCardsRow .r1999-card").nth(2).hover();
+await page.waitForTimeout(150);
+const hoverTipVisible = await page.locator("#cardHoverTip.visible").count();
+if (hoverTipVisible < 1) throw new Error("In-arena card hover skill tooltip did not appear!");
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-viewport1.png"), fullPage: false }});
+
+// Switch scene to Storm London & execute turn (ACT) so multi-phase Spine choreography + enemy counterattack run!
+await page.click('#sceneSegGroup [data-scene="storm"]');
 await page.waitForTimeout(180);
-await page.screenshot({{ path: join({str(work)!r}, "simulator-top.png"), fullPage: false }});
-
-// Execute turn (ACT) so Spine attacks + enemy counterattack run cleanly!
 await page.click("#actTurnBtn");
-await page.waitForTimeout(1600);
+await page.waitForTimeout(2200);
+await page.click('#sceneSegGroup [data-scene="nightwoods"]');
+await page.waitForTimeout(150);
 
-// Test Visual 523-Monster Picker Modal
-await page.locator("#enemyFormationList .js-pick-enemy").first().click();
+// Test Tab 1 Tactile Inspector: click P4 diamond on 37 -> verify real P4 text -> screenshot Squad & Inspector!
+await page.locator('#focusedInspector [data-port="4"]').click();
+await page.waitForTimeout(200);
+const portrayDesc = await page.locator("#focusedInspector .portray-desc-box").textContent();
+if (!portrayDesc || !/P4|240|补充算式/.test(portrayDesc)) {{
+  throw new Error("Portray P4 description did not update cleanly: " + portrayDesc);
+}}
+await page.evaluate(() => window.scrollTo(0, 620));
 await page.waitForTimeout(250);
-const monsterModalItems = await page.locator("#pickerGrid .picker-item").count();
-if (monsterModalItems < 50) throw new Error("Monster picker rendered too few items: " + monsterModalItems);
-await page.screenshot({{ path: join({str(work)!r}, "simulator-picker.png"), fullPage: false }});
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-squad.png"), fullPage: false }});
+await page.evaluate(() => window.scrollTo(0, 1080));
+await page.waitForTimeout(200);
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-enemy-bench.png"), fullPage: false }});
+await page.evaluate(() => window.scrollTo(0, 620));
+await page.waitForTimeout(150);
+
+// Test 123-Psychube Visual Picker Modal
+await page.locator("#focusedInspector .js-pick-psy").click();
+await page.waitForTimeout(350);
+const psychubeModalItems = await page.locator("#pickerGrid .picker-item").count();
+const psychubeLoadedImgs = await page.evaluate(() => {{
+  return [...document.querySelectorAll("#pickerGrid .picker-item img")].slice(0, 15).filter((im) => im.complete && im.naturalWidth > 0).length;
+}});
+if (psychubeModalItems < 100 || psychubeLoadedImgs < 15) {{
+  throw new Error("Psychube picker images failed: items=" + psychubeModalItems + " loadedVisible=" + psychubeLoadedImgs);
+}}
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-psychube-modal.png"), fullPage: false }});
 await page.click("#pickerCloseBtn");
 await page.waitForTimeout(150);
 
-// Run Best-Squad Monte Carlo Optimizer!
+// Test 523-Monster Visual Picker Modal
+await page.locator("#enemyBench .js-pick-enemy").first().click();
+await page.waitForTimeout(250);
+const monsterModalItems = await page.locator("#pickerGrid .picker-item").count();
+if (monsterModalItems < 50) throw new Error("Monster picker rendered too few items: " + monsterModalItems);
+await page.click("#pickerCloseBtn");
+await page.waitForTimeout(150);
+
+// Test Tab 2 Analytics (Histogram + Turn Curve canvases draw when tab becomes visible!)
+await page.click('[data-wstab="analytics"]');
+await page.waitForTimeout(350);
+await page.evaluate(() => window.scrollTo(0, 560));
+await page.waitForTimeout(250);
+const chartsDrawn = await page.evaluate(() => {{
+  const h = document.getElementById("histCanvas");
+  const t = document.getElementById("turnCanvas");
+  return h && t && h.width > 100 && t.width > 100;
+}});
+if (!chartsDrawn) throw new Error("Analytics canvases failed to size/draw when switching to Analytics tab!");
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-analytics.png"), fullPage: false }});
+
+// Test Tab 3 Best-Squad Monte Carlo Optimizer!
+await page.click('[data-wstab="optimizer"]');
+await page.waitForTimeout(200);
 await page.click("#runOptBtn");
 await page.waitForFunction(() => {{
   return document.querySelectorAll("#optResults .opt-card").length >= 3;
 }}, {{ timeout: 30000 }});
 const optCount = await page.locator("#optResults .opt-card").count();
-await page.evaluate(() => window.scrollTo(0, 720));
-await page.waitForTimeout(300);
-await page.screenshot({{ path: join({str(work)!r}, "simulator-charts.png"), fullPage: false }});
+await page.evaluate(() => window.scrollTo(0, 580));
+await page.waitForTimeout(250);
+await page.screenshot({{ path: join({str(work)!r}, "sim-v3-optimizer.png"), fullPage: false }});
 
 await browser.close();
 
@@ -254,7 +335,10 @@ console.log(JSON.stringify({{
   char37DownloadCards: l2dDlCount,
   aKnightModes: knightModes,
   simStats,
+  hoverTipVisible,
+  psychubeModalItems,
   monsterModalItems,
+  chartsDrawn,
   optCount,
   guideCards,
 }}, null, 2));

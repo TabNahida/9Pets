@@ -1,5 +1,7 @@
-// Reverse: 1999 Core Combat Recreation, Interactive Card Battle, Monte Carlo & Best-Squad Optimizer Controller
-// Pure Vanilla ES Module — zero TypeScript, zero bundler.
+// Reverse: 1999 Core Combat Recreation v3 Controller (Pure Vanilla ES Module)
+// Zero native <select> clutter: visual Formation Bench, tactile Insight/Portray/Skin/Psychube inspector,
+// 3-tab console, Drag-and-Drop Official Card Hand, 141-Char / 523-Monster / 123-Psychube Modals,
+// Monte Carlo Lab & Best-Squad Optimizer.
 
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
 import {
@@ -20,6 +22,15 @@ const AFF_ICON_SRC = {
   Beast: "assets/icons/afflatus-beast.webp",
   Spirit: "assets/icons/afflatus-spirit.webp",
   Intellect: "assets/icons/afflatus-intellect.webp",
+};
+
+const AFF_RIBBON_SRC = {
+  Mineral: "assets/fight/ribbon-mineral.webp",
+  Star: "assets/fight/ribbon-star.webp",
+  Plant: "assets/fight/ribbon-plant.webp",
+  Beast: "assets/fight/ribbon-beast.webp",
+  Spirit: "assets/fight/ribbon-spirit.webp",
+  Intellect: "assets/fight/ribbon-intellect.webp",
 };
 
 const DMG_ICON_SRC = {
@@ -61,21 +72,28 @@ const state = {
   presets: [],
   activePresetId: null,
 
-  // Squad (right side, 3-4 units)
+  // Squad (right side) & currently focused slot for the Tactile Inspector
   squadSize: 4,
-  slots: [], // [{ charId, skinId, insight, psychubeId, psychubeAmp, resonance, resProfile, portray, euphoriaLevel, overrides }]
+  focusedSlotIdx: 0,
+  slots: [],
 
-  // Enemy formation (left side, 1-4 independent custom monsters from all 523!)
-  enemySlots: [], // [enemyId, ...]
-  enemyOverrides: {}, // overrides applied to primary enemy slot 0
+  // Enemy formation (left side, 1-4 custom monsters from all 523)
+  enemySlots: [],
+  enemyOverrides: {},
 
-  // Arena mode & Interactive Playable Session
+  // Workspace tab & Arena mode
+  activeTab: "squad", // "squad" | "analytics" | "optimizer"
   arenaMode: "play", // "play" | "replay"
+  sceneKey: "nightwoods",
   cardSkin: "classic",
+  sfxEnabled: false,
+
+  // Interactive battle session
   battleSession: null,
   isAnimatingTurn: false,
   moveMode: false,
   moveSourceIdx: -1,
+  dragSrcIdx: -1,
 
   // Monte Carlo settings
   iterations: 1000,
@@ -89,11 +107,14 @@ const state = {
   baseline: null,
   isRunning: false,
 
-  // Optimizer state
+  // Optimizer settings
   lockedOptIds: new Set(),
+  optGoal: "balanced",
+  optAff: "all",
+  optTier: 0,
   isOptimizing: false,
 
-  // Stage & replay controls
+  // Stage & Replay
   stage: null,
   demoIdx: -1,
   demoPlaying: false,
@@ -101,8 +122,8 @@ const state = {
   demoTimer: null,
   stageReloadTimer: null,
 
-  // Picker modal state
-  pickerKind: null, // "char" | "enemy"
+  // Shared Visual Picker Modal ("char" | "enemy" | "psychube")
+  pickerKind: null,
   pickerTargetSlot: 0,
   pickerSearch: "",
   pickerAff: "all",
@@ -116,7 +137,9 @@ const els = {
   modeReplayBtn: document.getElementById("modeReplayBtn"),
   arenaTurnBadge: document.getElementById("arenaTurnBadge"),
   arenaStageStatus: document.getElementById("arenaStageStatus"),
-  cardSkinSelect: document.getElementById("cardSkinSelect"),
+  sceneSegGroup: document.getElementById("sceneSegGroup"),
+  cardSkinSegGroup: document.getElementById("cardSkinSegGroup"),
+  sfxToggleBtn: document.getElementById("sfxToggleBtn"),
   totalEnemyHpBadge: document.getElementById("totalEnemyHpBadge"),
 
   battleViewport: document.getElementById("battleViewport"),
@@ -127,6 +150,10 @@ const els = {
   calloutHead: document.getElementById("calloutHead"),
   calloutName: document.getElementById("calloutName"),
   calloutSub: document.getElementById("calloutSub"),
+  cardHoverTip: document.getElementById("cardHoverTip"),
+  hoverTipTitle: document.getElementById("hoverTipTitle"),
+  hoverTipMeta: document.getElementById("hoverTipMeta"),
+  hoverTipDesc: document.getElementById("hoverTipDesc"),
 
   playHandDock: document.getElementById("playHandDock"),
   apLabel: document.getElementById("apLabel"),
@@ -145,11 +172,18 @@ const els = {
   speedDemoBtn: document.getElementById("speedDemoBtn"),
   moxieStrip: document.getElementById("moxieStrip"),
 
-  squadSlots: document.getElementById("squadSlots"),
-  toggleSlot4Btn: document.getElementById("toggleSlot4Btn"),
-  enemyFormationList: document.getElementById("enemyFormationList"),
-  addEnemySlotBtn: document.getElementById("addEnemySlotBtn"),
-  enemyAffSelect: document.getElementById("enemyAffSelect"),
+  wsTabs: [...document.querySelectorAll("[data-wstab]")],
+  tabSquadBadge: document.getElementById("tabSquadBadge"),
+  tabMeanBadge: document.getElementById("tabMeanBadge"),
+  quickRunSimBtn: document.getElementById("quickRunSimBtn"),
+
+  squadSize3Btn: document.getElementById("squadSize3Btn"),
+  squadSize4Btn: document.getElementById("squadSize4Btn"),
+  formationBench: document.getElementById("formationBench"),
+  focusedInspector: document.getElementById("focusedInspector"),
+  enemyBench: document.getElementById("enemyBench"),
+  enemyAffSegGroup: document.getElementById("enemyAffSegGroup"),
+  enemyAttacksCheck: document.getElementById("enemyAttacksCheck"),
   enemyHpInput: document.getElementById("enemyHpInput"),
   enemyAtkInput: document.getElementById("enemyAtkInput"),
   enemyDefInput: document.getElementById("enemyDefInput"),
@@ -157,21 +191,10 @@ const els = {
   enemyCritDefInput: document.getElementById("enemyCritDefInput"),
   enemyDmgRedInput: document.getElementById("enemyDmgRedInput"),
 
-  optLockStrip: document.getElementById("optLockStrip"),
-  optGoalSelect: document.getElementById("optGoalSelect"),
-  optAffSelect: document.getElementById("optAffSelect"),
-  optPortraySelect: document.getElementById("optPortraySelect"),
-  optRequireSustain: document.getElementById("optRequireSustain"),
-  runOptBtn: document.getElementById("runOptBtn"),
-  optProgressTrack: document.getElementById("optProgressTrack"),
-  optProgressFill: document.getElementById("optProgressFill"),
-  optResults: document.getElementById("optResults"),
-
-  iterSelect: document.getElementById("iterSelect"),
+  iterSegGroup: document.getElementById("iterSegGroup"),
+  policySegGroup: document.getElementById("policySegGroup"),
   turnsInput: document.getElementById("turnsInput"),
-  policySelect: document.getElementById("policySelect"),
   seedInput: document.getElementById("seedInput"),
-  enemyAttacksCheck: document.getElementById("enemyAttacksCheck"),
   stopOnKillCheck: document.getElementById("stopOnKillCheck"),
   runSimBtn: document.getElementById("runSimBtn"),
   pinBaselineBtn: document.getElementById("pinBaselineBtn"),
@@ -191,6 +214,16 @@ const els = {
   turnCanvas: document.getElementById("turnCanvas"),
   breakdownList: document.getElementById("breakdownList"),
   battleLog: document.getElementById("battleLog"),
+
+  optLockStrip: document.getElementById("optLockStrip"),
+  optGoalSeg: document.getElementById("optGoalSeg"),
+  optAffSeg: document.getElementById("optAffSeg"),
+  optTierSeg: document.getElementById("optTierSeg"),
+  optRequireSustain: document.getElementById("optRequireSustain"),
+  runOptBtn: document.getElementById("runOptBtn"),
+  optProgressTrack: document.getElementById("optProgressTrack"),
+  optProgressFill: document.getElementById("optProgressFill"),
+  optResults: document.getElementById("optResults"),
 
   pickerModal: document.getElementById("pickerModal"),
   pickerTitle: document.getElementById("pickerTitle"),
@@ -219,22 +252,35 @@ function affIconHtml(afflatus, size = 14) {
   return "";
 }
 
+function primaryAffRibbon(afflatus) {
+  if (!afflatus) return "";
+  if (AFF_RIBBON_SRC[afflatus]) return AFF_RIBBON_SRC[afflatus];
+  if (afflatus.includes("&")) {
+    const first = afflatus.split("&")[0].trim();
+    const norm = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+    return AFF_RIBBON_SRC[norm] || "";
+  }
+  return "";
+}
+
 function fmtNum(n) {
   return Number.isFinite(n) ? Math.round(n).toLocaleString() : "-";
 }
-
 function fmtCompact(n) {
   if (!Number.isFinite(n)) return "-";
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (Math.abs(n) >= 10_000) return `${(n / 1_000).toFixed(1)}k`;
   return Math.round(n).toLocaleString();
 }
-
 function skillIconUrl(iconFile) {
-  return iconFile ? `${UPSTREAM_CDN_BASE}/singlebg/fight/skill/${iconFile}` : "";
+  if (!iconFile) return "";
+  const stem = iconFile.replace(/\.[^.]+$/, "");
+  return `assets/skills/${stem}.webp`;
 }
 function equipIconUrl(iconFile) {
-  return iconFile ? `${UPSTREAM_CDN_BASE}/singlebg/equip_defaulticon/${iconFile}` : "";
+  if (!iconFile) return "assets/fight/card-empty.webp";
+  const stem = iconFile.replace(/\.[^.]+$/, "");
+  return `assets/psychubes/${stem}.webp`;
 }
 function monsterIconUrl(iconFile) {
   return iconFile ? `${UPSTREAM_CDN_BASE}/singlebg/headicon_monster/${iconFile}` : "";
@@ -244,6 +290,9 @@ function charDisplayName(ch) {
 }
 function enemyDisplayName(en) {
   return getLang() === "zh" ? en.nameZh || en.nameEn : en.nameEn || en.nameZh;
+}
+function psychDisplayName(p) {
+  return getLang() === "zh" ? p.nameZh || p.nameEn : p.nameEn || p.nameZh;
 }
 
 function pickDefaultPsychubeId(ch) {
@@ -303,8 +352,25 @@ function getActiveCombatants() {
 }
 
 /* =====================================================================
-   Arena Mode Switching & Interactive Reverse: 1999 Card Battle
+   Workspace Tabs & Arena Modes
    ===================================================================== */
+
+function setActiveTab(tab) {
+  state.activeTab = tab;
+  for (const btn of els.wsTabs) {
+    btn.classList.toggle("active", btn.dataset.wstab === tab);
+  }
+  for (const key of ["squad", "analytics", "optimizer"]) {
+    const pane = document.getElementById(`pane-${key}`);
+    if (pane) pane.classList.toggle("active", key === tab);
+  }
+  if (tab === "analytics" && state.lastResult) {
+    requestAnimationFrame(() => {
+      drawHistogram(state.lastResult, state.baseline);
+      drawTurnCurve(state.lastResult);
+    });
+  }
+}
 
 function setArenaMode(mode) {
   state.arenaMode = mode;
@@ -320,6 +386,10 @@ function setArenaMode(mode) {
     resetDemoToStart();
   }
 }
+
+/* =====================================================================
+   Interactive Playable Reverse: 1999 Card Battle (Click + Drag & Drop)
+   ===================================================================== */
 
 function initInteractiveBattle() {
   const members = getActiveCombatants();
@@ -339,6 +409,7 @@ function initInteractiveBattle() {
     (Number(state.seed) || 1999) + Math.floor(Math.random() * 997)
   );
   els.skillCallout.classList.remove("visible");
+  els.cardHoverTip.classList.remove("visible");
   syncStageFromInteractive();
   renderHandDock();
 }
@@ -347,6 +418,7 @@ function syncStageFromInteractive() {
   const s = state.battleSession;
   if (!s) return;
   els.arenaTurnBadge.textContent = `TURN ${String(s.turn).padStart(2, "0")} / ${String(s.maxTurns).padStart(2, "0")}`;
+  els.tabSquadBadge.textContent = `${state.squadSize} VS ${state.enemySlots.length}`;
   const { cur, max } = s.getTotalEnemyHp();
   els.totalEnemyHpBadge.textContent =
     s.status === "victory"
@@ -356,6 +428,21 @@ function syncStageFromInteractive() {
         : `ENEMY HP ${fmtCompact(cur)} / ${fmtCompact(max)}`;
   state.stage?.setSelectedEnemy(s.selectedEnemyIdx);
   state.stage?.syncCombatBars(s.allyStates, s.enemyStates);
+}
+
+function showCardHoverTip(m, sk, card, rankInfo) {
+  const stars = card.isUlt ? "ULTIMATE · 至终的仪式" : `${"★".repeat(card.rank)} 阶咒语`;
+  const mults = [];
+  if (rankInfo.mult > 0) mults.push(`${Math.round(rankInfo.mult * 100)}%`);
+  if (rankInfo.genesisAtk > 0) mults.push(`+${Math.round(rankInfo.genesisAtk * 100)}% 本源`);
+  els.hoverTipTitle.textContent = `${charDisplayName(m)} · ${sk.nameZh}`;
+  els.hoverTipMeta.textContent = `${stars}${mults.length ? ` · ${mults.join(" ")}` : ""}`;
+  els.hoverTipDesc.textContent = rankInfo.descZh || "";
+  els.cardHoverTip.classList.add("visible");
+}
+
+function hideCardHoverTip() {
+  els.cardHoverTip.classList.remove("visible");
 }
 
 function renderHandDock() {
@@ -369,7 +456,6 @@ function renderHandDock() {
   els.autoQueueBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.apLeft <= 0;
   els.actTurnBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0;
 
-  // Render AP Action Queue slots (using official card-empty.webp all-seeing triangle slots!)
   els.apSlotsRow.textContent = "";
   for (let i = 0; i < s.apMax; i++) {
     const q = s.queue[i];
@@ -384,7 +470,6 @@ function renderHandDock() {
       const sk = m.skills[q.card.slot];
       const icon = skillIconUrl(sk?.icon);
       const rankTag = q.card.isUlt ? "ULT" : "★".repeat(q.card.rank);
-      div.title = `${charDisplayName(m)} · ${sk?.nameZh || ""} (${lang === "zh" ? "点击撤回" : "Click to undo"})`;
       div.innerHTML = `
         ${icon ? `<img class="ap-slot-art" src="${icon}" alt="" onerror="this.style.display='none'">` : ""}
         <span class="ap-slot-tag">${rankTag}</span>
@@ -392,6 +477,7 @@ function renderHandDock() {
       div.addEventListener("click", () => {
         if (state.isAnimatingTurn) return;
         s.unqueueCard(i);
+        state.stage?.sfx.play("card");
         syncStageFromInteractive();
         renderHandDock();
       });
@@ -399,7 +485,6 @@ function renderHandDock() {
     els.apSlotsRow.appendChild(div);
   }
 
-  // Render Official Reverse: 1999 Incantation Hand Cards!
   els.handCardsRow.textContent = "";
   if (s.status !== "playing") {
     const msg = document.createElement("div");
@@ -411,7 +496,7 @@ function renderHandDock() {
           : `Victory! Total DMG ${fmtNum(s.totalDamage)} in ${s.turn} turns`
         : lang === "zh"
           ? `战斗结束（总伤害 ${fmtNum(s.totalDamage)}），点击「重开对局」再战一局。`
-          : `Battle ended (Total DMG ${fmtNum(s.totalDamage)}). Click Restart to play again.`;
+          : `Battle ended (Total DMG ${fmtNum(s.totalDamage)}). Click Restart.`;
     els.handCardsRow.appendChild(msg);
     return;
   }
@@ -442,8 +527,8 @@ function renderHandDock() {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `r1999-card${card.isUlt ? " is-ult" : ""}${card.justMerged ? " just-merged" : ""}${state.moveMode && state.moveSourceIdx === idx ? " move-selected" : ""}`;
-    btn.title = `${charDisplayName(m)} · ${sk.nameZh} [${card.isUlt ? "ULT" : `${card.rank}★`}]\n${rankInfo.descZh || ""}`;
+    btn.draggable = true;
+    btn.className = `r1999-card rank-${card.rank}${card.isUlt ? " is-ult" : ""}${card.justMerged ? " just-merged" : ""}${state.moveMode && state.moveSourceIdx === idx ? " move-selected" : ""}`;
     btn.innerHTML = `
       ${!card.isUlt ? `<img class="r1999-card-bg" src="${frameSrc}" alt="">` : ""}
       ${icon ? `<img class="r1999-card-art" src="${icon}" alt="" onerror="this.style.display='none'">` : `<div class="r1999-card-art"></div>`}
@@ -457,7 +542,38 @@ function renderHandDock() {
       </div>
     `;
 
+    btn.addEventListener("mouseenter", () => showCardHoverTip(m, sk, card, rankInfo));
+    btn.addEventListener("mouseleave", hideCardHoverTip);
+
+    // Drag-and-drop card move/merge (costs 1 AP, grants +1 Moxie!)
+    btn.addEventListener("dragstart", () => {
+      state.dragSrcIdx = idx;
+      hideCardHoverTip();
+    });
+    btn.addEventListener("dragover", (e) => {
+      if (state.dragSrcIdx >= 0 && state.dragSrcIdx !== idx) {
+        e.preventDefault();
+        btn.classList.add("drag-over");
+      }
+    });
+    btn.addEventListener("dragleave", () => btn.classList.remove("drag-over"));
+    btn.addEventListener("drop", (e) => {
+      e.preventDefault();
+      btn.classList.remove("drag-over");
+      if (state.dragSrcIdx >= 0 && state.dragSrcIdx !== idx && !state.isAnimatingTurn) {
+        const ok = s.moveCard(state.dragSrcIdx, idx);
+        state.dragSrcIdx = -1;
+        if (ok) {
+          state.stage?.sfx.play("merge");
+          showToast(lang === "zh" ? "拖拽移卡完成 (+1 激情)" : "Moved card (+1 Moxie)");
+        }
+        syncStageFromInteractive();
+        renderHandDock();
+      }
+    });
+
     btn.addEventListener("click", () => {
+      hideCardHoverTip();
       if (state.isAnimatingTurn || s.status !== "playing") return;
       if (state.moveMode) {
         if (state.moveSourceIdx < 0) {
@@ -470,16 +586,22 @@ function renderHandDock() {
           const ok = s.moveCard(state.moveSourceIdx, idx);
           state.moveSourceIdx = -1;
           state.moveMode = false;
-          if (ok) showToast(lang === "zh" ? "移卡完成 (+1 激情)" : "Card moved (+1 Moxie)");
+          if (ok) {
+            state.stage?.sfx.play("merge");
+            showToast(lang === "zh" ? "移卡完成 (+1 激情)" : "Card moved (+1 Moxie)");
+          }
           syncStageFromInteractive();
           renderHandDock();
         }
       } else {
         if (s.apLeft <= 0) {
-          showToast(lang === "zh" ? "行动点已满，请点击「开始行动」" : "AP full — click ACT to execute turn");
+          showToast(lang === "zh" ? "行动点已满，请点击「开始行动」" : "AP full — click ACT");
           return;
         }
+        const beforeLen = s.hand.length;
         s.queueCard(idx);
+        const merged = s.hand.length < beforeLen - 1;
+        state.stage?.sfx.play(merged ? "merge" : "card");
         syncStageFromInteractive();
         renderHandDock();
       }
@@ -495,24 +617,40 @@ async function executeInteractiveTurnAnimated() {
   state.isAnimatingTurn = true;
   state.moveMode = false;
   state.moveSourceIdx = -1;
+  hideCardHoverTip();
   renderHandDock();
 
   const turnEvents = s.executeTurn(true);
-  const stepDelay = Math.round(760 / state.demoSpeed);
+  const stepDelay = Math.round(820 / state.demoSpeed);
+  let shownEnemyBanner = false;
 
   for (const ev of turnEvents) {
-    showEventCallout(ev);
-    state.stage?.playAction(ev);
-    if (ev.snapshotAllies && ev.snapshotEnemies) {
-      state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
+    if (ev.side === "enemy" && !shownEnemyBanner) {
+      shownEnemyBanner = true;
+      state.stage?.showPhaseBanner("ENEMY ACTION", "敌方行动阶段");
+      await new Promise((r) => setTimeout(r, 420));
     }
-    els.totalEnemyHpBadge.textContent = `ENEMY HP ${fmtCompact(ev.enemyHpAfter)} / ${fmtCompact(ev.enemyMaxHp)}`;
-    await new Promise((r) => setTimeout(r, ev.skillSlot === "ult" ? stepDelay + 340 : stepDelay));
+    showEventCallout(ev);
+    state.stage?.playAction(ev, state.demoSpeed);
+    const barSyncDelay = Math.round((ev.skillSlot === "ult" ? 360 : 210) / state.demoSpeed);
+    setTimeout(() => {
+      if (ev.snapshotAllies && ev.snapshotEnemies) {
+        state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
+      }
+      els.totalEnemyHpBadge.textContent = `ENEMY HP ${fmtCompact(ev.enemyHpAfter)} / ${fmtCompact(ev.enemyMaxHp)}`;
+    }, barSyncDelay);
+    await new Promise((r) => setTimeout(r, ev.skillSlot === "ult" ? stepDelay + 400 : stepDelay));
   }
 
   if (s.status === "playing") {
     s.startNextTurn();
+    state.stage?.showPhaseBanner(`ROUND ${String(s.turn).padStart(2, "0")}`, "PLAYER PHASE · 发牌阶段");
+  } else if (s.status === "victory") {
+    state.stage?.showPhaseBanner("VICTORY ✦", "战斗胜利");
+  } else if (s.status === "defeat") {
+    state.stage?.showPhaseBanner("DEFEAT", "全员撤退");
   }
+
   state.isAnimatingTurn = false;
   syncStageFromInteractive();
   renderHandDock();
@@ -520,7 +658,7 @@ async function executeInteractiveTurnAnimated() {
 
 function showEventCallout(ev) {
   const lang = getLang();
-  const icon = skillIconUrl(ev.skillIcon);
+  const icon = ev.side === "enemy" ? "assets/fight/intent-boss.webp" : skillIconUrl(ev.skillIcon);
   els.calloutImg.src = icon;
   els.calloutImg.style.display = icon ? "" : "none";
   els.calloutImg.onerror = () => { els.calloutImg.style.display = "none"; };
@@ -539,8 +677,7 @@ function showEventCallout(ev) {
 }
 
 /* =====================================================================
-   Presets, Squad Builder (142 chars / 436 skins / P0-P5 / Euphoria)
-   & Custom 1-4 Enemy Formation Builder (523 monsters)
+   Presets, 4-Card Formation Bench & Zero-Select Tactile Inspector
    ===================================================================== */
 
 function renderPresets() {
@@ -565,12 +702,12 @@ function applyPreset(presetId) {
   if (!preset) return;
   state.activePresetId = preset.id;
   state.squadSize = Math.min(4, Math.max(3, preset.memberIds.length));
+  state.focusedSlotIdx = 0;
   state.slots = preset.memberIds.map((cid) => makeDefaultSlot(cid));
   while (state.slots.length < 4) {
     state.slots.push(makeDefaultSlot(state.characters[state.slots.length]?.id));
   }
 
-  // Expand enemyIds (if dummy has default count=3 like Carbuncle Squad, create 3 enemy slots!)
   const firstE = state.enemyById.get(preset.enemyIds?.[0]) || state.enemies[0];
   const cnt = Math.min(4, Math.max(1, firstE?.count || 1));
   state.enemySlots = Array.from({ length: cnt }, () => firstE.id);
@@ -578,63 +715,369 @@ function applyPreset(presetId) {
   state.lockedOptIds.clear();
 
   renderPresets();
-  renderEnemyFormation();
-  renderSquadSlots();
+  renderFormationBench();
+  renderFocusedInspector();
+  renderEnemyBench();
   renderOptimizerLocks();
   initInteractiveBattle();
   scheduleStageReload();
   runSimulation();
 }
 
-function renderEnemyFormation() {
+function renderFormationBench() {
   const lang = getLang();
-  const enemies = getEffectiveEnemies();
-  els.addEnemySlotBtn.disabled = state.enemySlots.length >= 4;
-  els.enemyFormationList.textContent = "";
+  const primaryEnemy = getEffectiveEnemies()[0];
+  els.squadSize3Btn.classList.toggle("active", state.squadSize === 3);
+  els.squadSize4Btn.classList.toggle("active", state.squadSize === 4);
+  if (state.focusedSlotIdx >= state.squadSize) state.focusedSlotIdx = 0;
 
-  enemies.forEach((en, idx) => {
-    const row = document.createElement("div");
-    row.className = "enemy-slot-card";
-    const icon = monsterIconUrl(en.headIcon);
-    const affIcon = affIconHtml(en.afflatus, 14);
-    const skillNames = (en.skills || []).map((s) => s.nameZh).slice(0, 3).join(" / ");
+  els.formationBench.textContent = "";
+  els.formationBench.style.gridTemplateColumns =
+    state.squadSize === 3 ? "repeat(3, minmax(0, 1fr))" : "";
 
-    row.innerHTML = `
-      ${icon ? `<img class="enemy-slot-thumb" src="${icon}" alt="" onerror="this.style.display='none'">` : `<div class="enemy-slot-thumb"></div>`}
-      <div class="enemy-slot-info">
-        <div class="enemy-slot-name">
-          ${affIcon}
-          <span>${enemyDisplayName(en)}</span>
-          <span class="mini-pill" style="font-size:10px;">#${idx + 1}</span>
-        </div>
-        <div class="enemy-slot-meta">HP ${fmtCompact(en.stats.hp)} · ATK ${en.stats.atk} · DEF ${en.stats.def}/${en.stats.mdef} · ${skillNames}</div>
+  for (let i = 0; i < state.squadSize; i++) {
+    const slot = state.slots[i];
+    const ch = state.charById.get(slot.charId) || state.characters[0];
+    const psy = state.psychById.get(Number(slot.psychubeId)) || null;
+    const combatant = buildMemberCombatant(slot, ch, psy);
+    const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus);
+    const ribbon = primaryAffRibbon(ch.afflatus);
+
+    const card = document.createElement("div");
+    card.className = `form-card${i === state.focusedSlotIdx ? " selected" : ""}`;
+    const advTag =
+      affRel.state === "strong"
+        ? `<span class="form-tag adv-strong">+30%</span>`
+        : affRel.state === "weak"
+          ? `<span class="form-tag adv-weak">-30%</span>`
+          : "";
+
+    card.innerHTML = `
+      <img class="form-card-portrait" src="${combatant.thumb}" alt="${charDisplayName(ch)}">
+      <div class="form-card-scrim"></div>
+      ${ribbon ? `<img class="form-card-ribbon" src="${ribbon}" alt="">` : ""}
+      <div class="form-card-top-right">
+        <button class="form-swap-btn js-swap-char" type="button">${t("simPickChar")}</button>
       </div>
-      <div style="display:flex;gap:5px;">
-        <button class="btn js-pick-enemy" type="button">${lang === "zh" ? "更换" : "Pick"}</button>
-        ${state.enemySlots.length > 1 ? `<button class="btn js-del-enemy" type="button" title="Remove">✕</button>` : ""}
+      <div class="form-card-bottom">
+        <div class="form-card-identity">
+          <div class="form-card-stars">${"★".repeat(ch.rarity)}</div>
+          <div class="form-card-name">${charDisplayName(ch)}</div>
+          <div class="form-card-tags">
+            <span class="form-tag">I${slot.insight}</span>
+            <span class="form-tag">P${slot.portray}</span>
+            <span class="form-tag">R${slot.resonance}</span>
+            ${slot.euphoriaLevel > 0 ? `<span class="form-tag">狂${slot.euphoriaLevel}</span>` : ""}
+            ${advTag}
+          </div>
+        </div>
+        ${psy?.icon ? `<img class="form-card-psy" src="${equipIconUrl(psy.icon)}" alt="" title="${psychDisplayName(psy)}" onerror="this.style.display='none'">` : ""}
       </div>
     `;
 
-    row.querySelector(".js-pick-enemy").addEventListener("click", () => openPicker("enemy", idx));
-    const delBtn = row.querySelector(".js-del-enemy");
-    if (delBtn) {
-      delBtn.addEventListener("click", () => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".js-swap-char")) {
+        openPicker("char", i);
+        return;
+      }
+      state.focusedSlotIdx = i;
+      renderFormationBench();
+      renderFocusedInspector();
+    });
+    els.formationBench.appendChild(card);
+  }
+}
+
+function renderFocusedInspector() {
+  const i = state.focusedSlotIdx;
+  const slot = state.slots[i];
+  if (!slot) return;
+  const lang = getLang();
+  const ch = state.charById.get(slot.charId) || state.characters[0];
+  const psy = state.psychById.get(Number(slot.psychubeId)) || null;
+  const combatant = buildMemberCombatant(slot, ch, psy);
+  const maxIns = ch.stats?.insight ?? 3;
+  const effAtk = Math.round(combatant.baseAtk * (1 + combatant.staticAtkPct));
+
+  // Garment skin visual thumbnails
+  const skinsHtml = (ch.skins || [])
+    .map((sk) => {
+      const sname = lang === "zh" ? sk.nameZh || sk.skinId : sk.nameEn || sk.nameZh || sk.skinId;
+      return `
+        <button type="button" class="skin-thumb-btn${slot.skinId === sk.skinId ? " active" : ""}" data-skin="${sk.skinId}">
+          <img src="${sk.thumb || ch.thumb}" alt="" loading="lazy">
+          <span>${sname}</span>
+        </button>`;
+    })
+    .join("");
+
+  // Insight tactile pill bar with official triangle emblems!
+  const insightHtml = Array.from({ length: maxIns + 1 }, (_, lv) => {
+    const ic = lv > 0 ? `<img class="insight-icon-sm" src="assets/fight/insight-${lv}.webp" alt="">` : "";
+    return `<button type="button" class="seg-btn${slot.insight === lv ? " active" : ""}" data-ins="${lv}">${ic}<span>I${lv}</span></button>`;
+  }).join("");
+
+  // Portray 5-Diamond Tactile Track!
+  const portrayNodesHtml = [0, 1, 2, 3, 4, 5]
+    .map((lv) => {
+      const cls =
+        lv === slot.portray
+          ? "portray-node current"
+          : lv > 0 && lv <= slot.portray
+            ? "portray-node lit"
+            : "portray-node";
+      return `<button type="button" class="${cls}" data-port="${lv}">${lv > 0 ? "◆" : ""}P${lv}</button>`;
+    })
+    .join("");
+  const activePortrayObj = (ch.portrays || []).find((p) => p.level === slot.portray);
+
+  // Euphoria tactile bar (only if character has Euphoria)
+  const euphHtml = ch.euphoria
+    ? `<div>
+         <div class="inspector-label"><span>${t("simEuphoria")}</span></div>
+         <div class="seg-group">
+           ${[0, 1, 2, 3, 4].map((lv) => `<button type="button" class="seg-btn${slot.euphoriaLevel === lv ? " active" : ""}" data-euph="${lv}">${lv === 0 ? t("simEuphOff") : `Lv.${lv}`}</button>`).join("")}
+         </div>
+       </div>`
+    : "";
+
+  // 3 Official Skill Cards
+  const skillsHtml = [combatant.skills.s1, combatant.skills.s2, combatant.skills.ult]
+    .filter(Boolean)
+    .map((sk) => {
+      const iconSrc = skillIconUrl(sk.icon);
+      const multStr = sk.ranks
+        .map((r) => {
+          const bits = [];
+          if (r.mult > 0) bits.push(`${Math.round(r.mult * 100)}%`);
+          if (r.genesisAtk > 0) bits.push(`+${Math.round(r.genesisAtk * 100)}%本源`);
+          return bits.join("") || (sk.kind === "heal" ? "治疗" : "增益");
+        })
+        .join(" / ");
+      return `
+        <div class="inspector-skill-tile">
+          <div class="inspector-skill-head">
+            ${iconSrc ? `<img src="${iconSrc}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:700;color:var(--text);">${sk.nameZh}</div>
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);">${sk.slot === "ult" ? "ULT" : sk.slot.toUpperCase()} · ${multStr}</div>
+            </div>
+          </div>
+          <div class="skill-mini-desc">${sk.ranks[0]?.descZh || ""}</div>
+        </div>`;
+    })
+    .join("");
+
+  els.focusedInspector.innerHTML = `
+    <div class="inspector-block">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${affIconHtml(ch.afflatus, 18)}
+          <img class="dmg-icon" src="${DMG_ICON_SRC[ch.dmgType]}" alt="" width="16" height="16">
+          <strong style="font-family:var(--font-serif);font-size:18px;color:var(--text);">${charDisplayName(ch)}</strong>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);">SLOT ${i + 1}</span>
+        </div>
+        <button class="btn js-insp-swap" type="button">${t("simPickChar")} (${state.characters.length})</button>
+      </div>
+
+      <div>
+        <div class="inspector-label"><span>${t("simSkin")} (${(ch.skins || []).length})</span></div>
+        <div class="skin-carousel">${skinsHtml}</div>
+      </div>
+
+      <div>
+        <div class="inspector-label">
+          <span>${t("simPsychube")} (${state.psychubes.length})</span>
+          <div class="seg-group">
+            ${[1, 2, 3, 4, 5].map((lv) => `<button type="button" class="seg-btn${slot.psychubeAmp === lv ? " active" : ""}" data-amp="${lv}">${t("simAmp")}${lv}</button>`).join("")}
+          </div>
+        </div>
+        <div class="psychube-showcase">
+          <img src="${equipIconUrl(psy?.icon)}" alt="" onerror="this.src='assets/fight/card-empty.webp'">
+          <div style="min-width:0;">
+            <div class="psychube-showcase-name">${psy ? `${psy.rarity}★ ${psychDisplayName(psy)}` : "-"}</div>
+            <div class="psychube-showcase-sub">${psy ? `ATK +${psy.stats.atk} · HP +${psy.stats.hp} · ${(psy.descZh || "").slice(0, 62)}` : ""}</div>
+          </div>
+          <button class="btn active js-pick-psy" type="button">${t("simPickPsychube")}</button>
+        </div>
+      </div>
+
+      <div class="slot-stats-bar" style="border-top:1px solid var(--border);padding-top:9px;">
+        <span>HP <strong style="color:var(--text);">${combatant.baseHp}</strong></span>
+        <span>ATK <strong style="color:var(--accent);">${effAtk}</strong></span>
+        <span>CR <strong style="color:var(--text);">${(combatant.staticCritRate * 100).toFixed(1)}%</strong></span>
+        <span>CD <strong style="color:var(--text);">${(combatant.staticCritDmg * 100).toFixed(1)}%</strong></span>
+        <span>DMG+ <strong style="color:var(--text);">${(combatant.staticDmgBonus * 100).toFixed(0)}%</strong></span>
+      </div>
+    </div>
+
+    <div class="inspector-block">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;">
+        <div>
+          <div class="inspector-label"><span>${t("simInsight")}</span></div>
+          <div class="seg-group">${insightHtml}</div>
+        </div>
+        ${euphHtml}
+      </div>
+
+      <div>
+        <div class="inspector-label"><span>${t("simPortray")} (${t("simPortrayNote")})</span></div>
+        <div class="portray-track">${portrayNodesHtml}</div>
+        ${activePortrayObj ? `<div class="portray-desc-box"><strong>P${slot.portray}：</strong>${activePortrayObj.descZh}</div>` : ""}
+      </div>
+
+      <div>
+        <div class="inspector-label">
+          <span>${t("simResonance")}: R${slot.resonance}</span>
+          <div class="seg-group">
+            ${[0, 5, 10, 12, 15].map((lv) => `<button type="button" class="seg-btn${slot.resonance === lv ? " active" : ""}" data-res="${lv}">R${lv}</button>`).join("")}
+          </div>
+        </div>
+        <div class="res-slider-row">
+          <input class="js-res-range" type="range" min="0" max="15" step="1" value="${slot.resonance}">
+        </div>
+      </div>
+
+      <div>
+        <div class="inspector-label"><span>${t("simSkillsHeading")}</span></div>
+        <div class="inspector-skills-grid">${skillsHtml}</div>
+      </div>
+    </div>
+  `;
+
+  els.focusedInspector.querySelector(".js-insp-swap").addEventListener("click", () => openPicker("char", i));
+  els.focusedInspector.querySelector(".js-pick-psy").addEventListener("click", () => openPicker("psychube", i));
+
+  for (const btn of els.focusedInspector.querySelectorAll("[data-skin]")) {
+    btn.addEventListener("click", () => {
+      slot.skinId = btn.dataset.skin;
+      renderFormationBench();
+      renderFocusedInspector();
+      initInteractiveBattle();
+      scheduleStageReload();
+    });
+  }
+  for (const btn of els.focusedInspector.querySelectorAll("[data-ins]")) {
+    btn.addEventListener("click", () => {
+      slot.insight = Number(btn.dataset.ins);
+      renderFormationBench();
+      renderFocusedInspector();
+      initInteractiveBattle();
+      runSimulation();
+    });
+  }
+  for (const btn of els.focusedInspector.querySelectorAll("[data-port]")) {
+    btn.addEventListener("click", () => {
+      slot.portray = Number(btn.dataset.port);
+      renderFormationBench();
+      renderFocusedInspector();
+      initInteractiveBattle();
+      runSimulation();
+    });
+  }
+  for (const btn of els.focusedInspector.querySelectorAll("[data-amp]")) {
+    btn.addEventListener("click", () => {
+      slot.psychubeAmp = Number(btn.dataset.amp);
+      renderFocusedInspector();
+      initInteractiveBattle();
+      runSimulation();
+    });
+  }
+  for (const btn of els.focusedInspector.querySelectorAll("[data-euph]")) {
+    btn.addEventListener("click", () => {
+      slot.euphoriaLevel = Number(btn.dataset.euph);
+      renderFormationBench();
+      renderFocusedInspector();
+      initInteractiveBattle();
+      runSimulation();
+    });
+  }
+  for (const btn of els.focusedInspector.querySelectorAll("[data-res]")) {
+    btn.addEventListener("click", () => {
+      slot.resonance = Number(btn.dataset.res);
+      renderFormationBench();
+      renderFocusedInspector();
+      initInteractiveBattle();
+      runSimulation();
+    });
+  }
+  els.focusedInspector.querySelector(".js-res-range").addEventListener("change", (e) => {
+    slot.resonance = Number(e.target.value);
+    renderFormationBench();
+    renderFocusedInspector();
+    initInteractiveBattle();
+    runSimulation();
+  });
+}
+
+function renderEnemyBench() {
+  const lang = getLang();
+  const enemies = getEffectiveEnemies();
+  els.enemyBench.textContent = "";
+
+  enemies.forEach((en, idx) => {
+    const card = document.createElement("div");
+    card.className = "enemy-bench-card";
+    const icon = monsterIconUrl(en.headIcon);
+    const skillNames = (en.skills || []).map((s) => s.nameZh).slice(0, 3).join(" · ");
+
+    card.innerHTML = `
+      <div class="enemy-bench-top">
+        ${icon ? `<img class="enemy-thumb" src="${icon}" alt="" onerror="this.style.display='none'">` : `<div class="enemy-thumb"></div>`}
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;">
+            ${affIconHtml(en.afflatus, 14)}
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${enemyDisplayName(en)}</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);margin-top:2px;">
+            HP ${fmtCompact(en.stats.hp)} · DEF ${en.stats.def}/${en.stats.mdef}
+          </div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skillNames}</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn active js-pick-enemy" type="button" style="flex:1;">${lang === "zh" ? "更换怪物" : "Swap"}</button>
+        ${state.enemySlots.length > 1 ? `<button class="btn js-del-enemy" type="button">✕</button>` : ""}
+      </div>
+    `;
+    card.querySelector(".js-pick-enemy").addEventListener("click", () => openPicker("enemy", idx));
+    const del = card.querySelector(".js-del-enemy");
+    if (del) {
+      del.addEventListener("click", () => {
         state.enemySlots.splice(idx, 1);
         if (idx === 0) state.enemyOverrides = {};
-        renderEnemyFormation();
-        renderSquadSlots();
+        renderEnemyBench();
+        renderFormationBench();
         initInteractiveBattle();
         scheduleStageReload();
         runSimulation();
       });
     }
-    els.enemyFormationList.appendChild(row);
+    els.enemyBench.appendChild(card);
   });
 
-  // Sync primary enemy stat inputs
+  if (state.enemySlots.length < 4) {
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "enemy-add-card";
+    addBtn.innerHTML = `<span style="font-size:20px;color:var(--accent);">+</span><span>${t("simAddEnemy")}</span>`;
+    addBtn.addEventListener("click", () => {
+      state.enemySlots.push(state.enemySlots[0] || state.enemies[0].id);
+      renderEnemyBench();
+      renderFormationBench();
+      initInteractiveBattle();
+      scheduleStageReload();
+      runSimulation();
+    });
+    els.enemyBench.appendChild(addBtn);
+  }
+
+  // Sync primary enemy segmented afflatus + numbers
   const p0 = enemies[0];
   if (p0) {
-    els.enemyAffSelect.value = p0.afflatus;
+    for (const btn of els.enemyAffSegGroup.querySelectorAll("[data-eaff]")) {
+      btn.classList.toggle("active", btn.dataset.eaff === p0.afflatus);
+    }
     els.enemyHpInput.value = p0.stats.hp;
     els.enemyAtkInput.value = p0.stats.atk;
     els.enemyDefInput.value = p0.stats.def;
@@ -644,278 +1087,8 @@ function renderEnemyFormation() {
   }
 }
 
-function buildPsychubeOptionsHtml(selectedId) {
-  const lang = getLang();
-  return state.psychubes
-    .map((p) => {
-      const name = lang === "zh" ? p.nameZh : p.nameEn;
-      const sel = p.id === Number(selectedId) ? " selected" : "";
-      return `<option value="${p.id}"${sel}>${p.rarity}★ ${name}</option>`;
-    })
-    .join("");
-}
-
-function renderSquadSlots() {
-  const lang = getLang();
-  const primaryEnemy = getEffectiveEnemies()[0];
-  els.toggleSlot4Btn.textContent = state.squadSize === 4 ? t("simUseSlot3") : t("simAddSlot4");
-  els.squadSlots.textContent = "";
-
-  const psyOptsTemplate = buildPsychubeOptionsHtml("");
-
-  for (let i = 0; i < state.squadSize; i++) {
-    const slot = state.slots[i];
-    const ch = state.charById.get(slot.charId) || state.characters[0];
-    const psy = state.psychById.get(Number(slot.psychubeId)) || null;
-    const combatant = buildMemberCombatant(slot, ch, psy);
-    const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus);
-
-    const card = document.createElement("div");
-    card.className = "slot-card";
-
-    const advLabel =
-      affRel.state === "strong"
-        ? t("simAdvStrong")
-        : affRel.state === "weak"
-          ? t("simAdvWeak")
-          : t("simAdvNeutral");
-    const dmgLabel = ch.dmgType === "mental" ? t("simDmgMental") : t("simDmgReality");
-    const effAtk = Math.round(combatant.baseAtk * (1 + combatant.staticAtkPct));
-    const maxIns = ch.stats?.insight ?? 3;
-
-    // Garment skin dropdown options (all official skins for this character!)
-    const skinOpts = (ch.skins || [])
-      .map((sk) => {
-        const sname = lang === "zh" ? sk.nameZh || sk.skinId : sk.nameEn || sk.nameZh || sk.skinId;
-        return `<option value="${sk.skinId}"${slot.skinId === sk.skinId ? " selected" : ""}>${sname}</option>`;
-      })
-      .join("");
-
-    // Current portray real official description
-    const activePortrayObj = (ch.portrays || []).find((p) => p.level === slot.portray);
-    const portrayBoxHtml = activePortrayObj
-      ? `<div class="portray-desc-box"><strong>P${slot.portray}：</strong>${activePortrayObj.descZh}</div>`
-      : "";
-
-    // Euphoria (狂想) selector if character supports it
-    const euphHtml = ch.euphoria
-      ? `<div class="mini-field">
-           <label>${t("simEuphoria")}</label>
-           <select class="sim-select js-euph-sel">
-             ${[0, 1, 2, 3, 4].map((lv) => `<option value="${lv}"${slot.euphoriaLevel === lv ? " selected" : ""}>${lv === 0 ? "未开启" : `狂想 Lv.${lv}`}</option>`).join("")}
-           </select>
-         </div>`
-      : "";
-
-    // Skills inspector (reflects REAL active P0-P5 upgraded multipliers!)
-    const skillsHtml = [combatant.skills.s1, combatant.skills.s2, combatant.skills.ult]
-      .filter(Boolean)
-      .map((sk) => {
-        const iconSrc = skillIconUrl(sk.icon);
-        const multStr = sk.ranks
-          .map((r) => {
-            const bits = [];
-            if (r.mult > 0) bits.push(`${Math.round(r.mult * 100)}%`);
-            if (r.genesisAtk > 0) bits.push(`+${Math.round(r.genesisAtk * 100)}%本源`);
-            return bits.join("") || (sk.kind === "heal" ? "治疗" : "增益");
-          })
-          .join(" / ");
-        const slotTag = sk.slot === "ult" ? "ULT" : sk.slot.toUpperCase();
-        const desc = sk.ranks[0]?.descZh || "";
-        return `
-          <div class="skill-mini-card">
-            ${iconSrc ? `<img src="${iconSrc}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<div style="width:38px;height:50px;background:#1a1612;"></div>`}
-            <div>
-              <div class="skill-mini-head">
-                <span class="skill-mult-tag">${slotTag}</span>
-                <span>${sk.nameZh}</span>
-                <span class="skill-mult-tag">${multStr}</span>
-              </div>
-              <div class="skill-mini-desc">${desc}</div>
-            </div>
-          </div>`;
-      })
-      .join("");
-
-    // Full P1-P5 official portray list inside details
-    const portraysListHtml = (ch.portrays || [])
-      .map((p) => `<div style="font-size:11px;color:${p.level <= slot.portray ? "var(--accent)" : "var(--text-dim)"};margin-top:3px;"><strong>P${p.level}</strong>: ${p.descZh}</div>`)
-      .join("");
-
-    card.innerHTML = `
-      <div class="slot-top">
-        <img class="slot-avatar js-open-char" src="${combatant.thumb}" alt="${charDisplayName(ch)}" style="cursor:pointer;" title="${t("simPickChar")}">
-        <div class="slot-selects">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="font-family:var(--font-serif);font-size:15px;color:var(--text);">${charDisplayName(ch)} <span style="font-size:11px;color:var(--accent);">${"★".repeat(ch.rarity)}</span></strong>
-            <button class="btn js-open-char" type="button" style="height:26px;padding:0 9px;font-size:11.5px;">${t("simPickChar")} (${state.characters.length})</button>
-          </div>
-          <div class="slot-badges">
-            <span class="mini-pill aff-${ch.afflatus}">
-              ${affIconHtml(ch.afflatus, 14)}
-              <span>${AFF_LABEL_KEY[ch.afflatus] ? t(AFF_LABEL_KEY[ch.afflatus]) : ch.afflatus}</span>
-            </span>
-            <span class="mini-pill">
-              <img class="dmg-icon" src="${DMG_ICON_SRC[ch.dmgType]}" alt="" width="14" height="14">
-              <span>${dmgLabel}</span>
-            </span>
-            <span class="mini-pill adv-${affRel.state}">${advLabel}</span>
-            <span class="mini-pill">SLOT ${i + 1}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="slot-subgrid" style="grid-template-columns:minmax(0,1.2fr) 68px 68px 68px;">
-        <div class="mini-field">
-          <label>${t("simSkin")}</label>
-          <select class="sim-select js-skin-sel">${skinOpts}</select>
-        </div>
-        <div class="mini-field">
-          <label>${t("simInsight")}</label>
-          <select class="sim-select js-ins-sel">
-            ${Array.from({ length: maxIns + 1 }, (_, lv) => `<option value="${lv}"${slot.insight === lv ? " selected" : ""}>I${lv}</option>`).join("")}
-          </select>
-        </div>
-        <div class="mini-field">
-          <label>${t("simPortray")}</label>
-          <select class="sim-select js-port-sel">
-            ${[0, 1, 2, 3, 4, 5].map((lv) => `<option value="${lv}"${slot.portray === lv ? " selected" : ""}>P${lv}</option>`).join("")}
-          </select>
-        </div>
-        <div class="mini-field">
-          <label>${t("simResonance")}</label>
-          <select class="sim-select js-res-sel">
-            ${[0, 5, 10, 12, 15].map((lv) => `<option value="${lv}"${slot.resonance === lv ? " selected" : ""}>R${lv}</option>`).join("")}
-          </select>
-        </div>
-      </div>
-
-      <div class="slot-subgrid" style="grid-template-columns:${ch.euphoria ? "minmax(0,1.4fr) 70px 104px" : "minmax(0,1.6fr) 78px"};">
-        <div class="mini-field">
-          <label>${t("simPsychube")}</label>
-          <div class="psychube-row">
-            ${psy?.icon ? `<img class="psychube-icon" src="${equipIconUrl(psy.icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
-            <select class="sim-select js-psy-sel">${psyOptsTemplate}</select>
-          </div>
-        </div>
-        <div class="mini-field">
-          <label>${t("simAmp")}</label>
-          <select class="sim-select js-amp-sel">
-            ${[1, 2, 3, 4, 5].map((lv) => `<option value="${lv}"${slot.psychubeAmp === lv ? " selected" : ""}>Lv.${lv}</option>`).join("")}
-          </select>
-        </div>
-        ${euphHtml}
-      </div>
-
-      ${portrayBoxHtml}
-
-      <div class="slot-stats-bar">
-        <span>HP ${combatant.baseHp}</span>
-        <span>ATK ${effAtk}</span>
-        <span>CR ${(combatant.staticCritRate * 100).toFixed(1)}%</span>
-        <span>CD ${(combatant.staticCritDmg * 100).toFixed(1)}%</span>
-        <span>DMG+ ${(combatant.staticDmgBonus * 100).toFixed(0)}%</span>
-      </div>
-
-      <details class="slot-details">
-        <summary>${t("simSkillsInspect")}</summary>
-        <div class="skill-cards-list">${skillsHtml}</div>
-        ${portraysListHtml ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(219,180,104,0.16);"><div style="font-size:11px;color:var(--accent);font-weight:700;">官方塑造 P1–P5 详情</div>${portraysListHtml}</div>` : ""}
-        <div class="override-row">
-          <div class="mini-field">
-            <label>${lang === "zh" ? "额外攻击" : "+Flat ATK"}</label>
-            <input class="sim-input js-ov-atk" type="number" step="50" value="${slot.overrides.flatAtk || 0}">
-          </div>
-          <div class="mini-field">
-            <label>${lang === "zh" ? "额外暴击%" : "+Crit %"}</label>
-            <input class="sim-input js-ov-cr" type="number" step="5" value="${Math.round((slot.overrides.critRate || 0) * 100)}">
-          </div>
-          <div class="mini-field">
-            <label>${lang === "zh" ? "倍率缩放×" : "Mult Scale×"}</label>
-            <input class="sim-input js-ov-mult" type="number" step="0.1" min="0.2" max="3" value="${slot.overrides.multScale || 1}">
-          </div>
-        </div>
-      </details>
-    `;
-
-    for (const trigger of card.querySelectorAll(".js-open-char")) {
-      trigger.addEventListener("click", () => openPicker("char", i));
-    }
-
-    card.querySelector(".js-skin-sel").addEventListener("change", (e) => {
-      slot.skinId = e.target.value;
-      renderSquadSlots();
-      initInteractiveBattle();
-      scheduleStageReload();
-    });
-    card.querySelector(".js-ins-sel").addEventListener("change", (e) => {
-      slot.insight = Number(e.target.value);
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-    card.querySelector(".js-port-sel").addEventListener("change", (e) => {
-      slot.portray = Number(e.target.value);
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-    card.querySelector(".js-res-sel").addEventListener("change", (e) => {
-      slot.resonance = Number(e.target.value);
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-
-    const psySel = card.querySelector(".js-psy-sel");
-    psySel.value = String(slot.psychubeId || "");
-    psySel.addEventListener("change", (e) => {
-      slot.psychubeId = Number(e.target.value);
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-    card.querySelector(".js-amp-sel").addEventListener("change", (e) => {
-      slot.psychubeAmp = Number(e.target.value);
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-
-    const euphSel = card.querySelector(".js-euph-sel");
-    if (euphSel) {
-      euphSel.addEventListener("change", (e) => {
-        slot.euphoriaLevel = Number(e.target.value);
-        renderSquadSlots();
-        initInteractiveBattle();
-        runSimulation();
-      });
-    }
-
-    card.querySelector(".js-ov-atk").addEventListener("change", (e) => {
-      slot.overrides.flatAtk = Number(e.target.value) || 0;
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-    card.querySelector(".js-ov-cr").addEventListener("change", (e) => {
-      slot.overrides.critRate = (Number(e.target.value) || 0) / 100;
-      renderSquadSlots();
-      initInteractiveBattle();
-      runSimulation();
-    });
-    card.querySelector(".js-ov-mult").addEventListener("change", (e) => {
-      slot.overrides.multScale = Math.max(0.2, Number(e.target.value) || 1);
-      initInteractiveBattle();
-      runSimulation();
-    });
-
-    els.squadSlots.appendChild(card);
-  }
-}
-
 /* =====================================================================
-   Visual Searchable Picker Modal (All 142 Characters & All 523 Monsters)
+   Shared Visual Picker Modal (141 Characters / 523 Monsters / 123 Psychubes)
    ===================================================================== */
 
 function openPicker(kind, slotIdx) {
@@ -927,14 +1100,22 @@ function openPicker(kind, slotIdx) {
   state.pickerRarity = "all";
 
   const lang = getLang();
-  els.pickerTitle.textContent =
-    kind === "char"
-      ? lang === "zh"
+  if (kind === "char") {
+    els.pickerTitle.textContent =
+      lang === "zh"
         ? `选择出战神秘学家 · 槽位 ${slotIdx + 1}（全 ${state.characters.length} 位）`
-        : `Select Arcanist · Slot ${slotIdx + 1} (${state.characters.length} Total)`
-      : lang === "zh"
+        : `Select Arcanist · Slot ${slotIdx + 1} (${state.characters.length} Total)`;
+  } else if (kind === "enemy") {
+    els.pickerTitle.textContent =
+      lang === "zh"
         ? `选择敌方怪物 · 位置 ${slotIdx + 1}（全 ${state.enemies.length} 种）`
         : `Select Enemy Monster · Slot ${slotIdx + 1} (${state.enemies.length} Total)`;
+  } else {
+    els.pickerTitle.textContent =
+      lang === "zh"
+        ? `选择心相 · 槽位 ${slotIdx + 1}（全 ${state.psychubes.length} 个）`
+        : `Select Psychube · Slot ${slotIdx + 1} (${state.psychubes.length} Total)`;
+  }
 
   renderPickerFilters();
   renderPickerGrid();
@@ -948,31 +1129,42 @@ function closePicker() {
 function renderPickerFilters() {
   const lang = getLang();
   const affs = ["Mineral", "Star", "Plant", "Beast", "Spirit", "Intellect"];
+  const affBar =
+    state.pickerKind !== "psychube"
+      ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">
+           <button class="aff-chip${state.pickerAff === "all" ? " active" : ""}" data-paff="all" type="button">${t("affAll")}</button>
+           ${affs
+             .map(
+               (a) =>
+                 `<button class="aff-chip aff-${a}${state.pickerAff === a ? " active" : ""}" data-paff="${a}" type="button"><img class="aff-icon" src="${AFF_ICON_SRC[a]}" alt="" width="14" height="14"><span>${t(AFF_LABEL_KEY[a])}</span></button>`
+             )
+             .join("")}
+         </div>`
+      : "";
+
+  const extraFilter =
+    state.pickerKind === "enemy"
+      ? `<div class="seg-group">
+           ${[
+             ["all", lang === "zh" ? "全部" : "All"],
+             ["dummy", lang === "zh" ? "测伤木桩" : "Dummies"],
+             ["raid", lang === "zh" ? "团本首领" : "Raid"],
+             ["limbo", lang === "zh" ? "梦游精英" : "Limbo"],
+             ["story", lang === "zh" ? "经典怪物" : "Story"],
+           ]
+             .map(([v, lbl]) => `<button type="button" class="seg-btn${state.pickerTier === v ? " active" : ""}" data-ptier="${v}">${lbl}</button>`)
+             .join("")}
+         </div>`
+      : `<div class="seg-group">
+           ${(state.pickerKind === "psychube" ? ["all", "6", "5"] : ["all", "6", "5", "4", "3", "2"])
+             .map((r) => `<button type="button" class="seg-btn${state.pickerRarity === r ? " active" : ""}" data-prar="${r}">${r === "all" ? (lang === "zh" ? "全星级" : "All") : `${r}★`}</button>`)
+             .join("")}
+         </div>`;
+
   els.pickerFilters.innerHTML = `
-    <input id="pickerSearchInput" class="sim-input" style="max-width:240px;" type="search" placeholder="${lang === "zh" ? "搜索中/英文名称..." : "Search name..."}" value="${state.pickerSearch}">
-    <div style="display:flex;flex-wrap:wrap;gap:5px;">
-      <button class="aff-chip${state.pickerAff === "all" ? " active" : ""}" data-paff="all" type="button">${t("affAll")}</button>
-      ${affs
-        .map(
-          (a) =>
-            `<button class="aff-chip aff-${a}${state.pickerAff === a ? " active" : ""}" data-paff="${a}" type="button"><img class="aff-icon" src="${AFF_ICON_SRC[a]}" alt="" width="14" height="14"><span>${t(AFF_LABEL_KEY[a])}</span></button>`
-        )
-        .join("")}
-    </div>
-    ${
-      state.pickerKind === "enemy"
-        ? `<select id="pickerTierSelect" class="sim-select" style="width:auto;">
-             <option value="all">${lang === "zh" ? "全部级别" : "All Tiers"}</option>
-             <option value="dummy">${lang === "zh" ? "标准测伤木桩" : "Dummies"}</option>
-             <option value="raid">${lang === "zh" ? "团本首领 (Raid)" : "Raid Bosses"}</option>
-             <option value="limbo">${lang === "zh" ? "人工梦游精英 (Limbo)" : "Limbo Elites"}</option>
-             <option value="story">${lang === "zh" ? "经典怪物 (Story)" : "Story Monsters"}</option>
-           </select>`
-        : `<select id="pickerRaritySelect" class="sim-select" style="width:auto;">
-             <option value="all">${t("rarityAll")}</option>
-             <option value="6">6★</option><option value="5">5★</option><option value="4">4★</option><option value="3">3★</option><option value="2">2★</option>
-           </select>`
-    }
+    <input id="pickerSearchInput" class="sim-input" style="max-width:220px;" type="search" placeholder="${lang === "zh" ? "输入中/英文名检索..." : "Search..."}" value="${state.pickerSearch}">
+    ${affBar}
+    ${extraFilter}
   `;
 
   els.pickerFilters.querySelector("#pickerSearchInput").addEventListener("input", (e) => {
@@ -986,19 +1178,17 @@ function renderPickerFilters() {
       renderPickerGrid();
     });
   }
-  const tierSel = els.pickerFilters.querySelector("#pickerTierSelect");
-  if (tierSel) {
-    tierSel.value = state.pickerTier;
-    tierSel.addEventListener("change", (e) => {
-      state.pickerTier = e.target.value;
+  for (const btn of els.pickerFilters.querySelectorAll("[data-ptier]")) {
+    btn.addEventListener("click", () => {
+      state.pickerTier = btn.dataset.ptier;
+      renderPickerFilters();
       renderPickerGrid();
     });
   }
-  const rarSel = els.pickerFilters.querySelector("#pickerRaritySelect");
-  if (rarSel) {
-    rarSel.value = state.pickerRarity;
-    rarSel.addEventListener("change", (e) => {
-      state.pickerRarity = e.target.value;
+  for (const btn of els.pickerFilters.querySelectorAll("[data-prar]")) {
+    btn.addEventListener("click", () => {
+      state.pickerRarity = btn.dataset.prar;
+      renderPickerFilters();
       renderPickerGrid();
     });
   }
@@ -1010,39 +1200,76 @@ function renderPickerGrid() {
 
   if (state.pickerKind === "char") {
     const list = state.characters.filter((c) => {
-      if (state.pickerAff !== "all" && c.afflatus !== state.pickerAff) return false;
+      if (state.pickerAff !== "all" && !c.afflatus.toLowerCase().includes(state.pickerAff.toLowerCase())) return false;
       if (state.pickerRarity !== "all" && String(c.rarity) !== state.pickerRarity) return false;
       if (q && !`${c.nameZh} ${c.nameEn} ${c.id}`.toLowerCase().includes(q)) return false;
       return true;
     });
-
     const frag = document.createDocumentFragment();
     for (const ch of list) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "picker-item";
       btn.innerHTML = `
-        <div class="picker-item-media">
-          <img src="${ch.thumb}" alt="" loading="lazy">
-        </div>
+        <div class="picker-item-media"><img src="${ch.thumb}" alt="" loading="lazy"></div>
         <div class="picker-item-title">${charDisplayName(ch)}</div>
         <div class="picker-item-sub">
-          <span style="display:inline-flex;align-items:center;gap:3px;">
-            ${affIconHtml(ch.afflatus, 13)}
-            <img class="dmg-icon" src="${DMG_ICON_SRC[ch.dmgType]}" alt="" width="13" height="13">
-          </span>
+          <span style="display:inline-flex;align-items:center;gap:3px;">${affIconHtml(ch.afflatus, 13)}<img class="dmg-icon" src="${DMG_ICON_SRC[ch.dmgType]}" alt="" width="13" height="13"></span>
           <span style="color:var(--accent);">${ch.rarity}★</span>
         </div>
       `;
       btn.addEventListener("click", () => {
         state.activePresetId = null;
         state.slots[state.pickerTargetSlot] = makeDefaultSlot(ch.id);
+        state.focusedSlotIdx = state.pickerTargetSlot;
         closePicker();
         renderPresets();
-        renderSquadSlots();
+        renderFormationBench();
+        renderFocusedInspector();
         renderOptimizerLocks();
         initInteractiveBattle();
         scheduleStageReload();
+        runSimulation();
+      });
+      frag.appendChild(btn);
+    }
+    els.pickerGrid.appendChild(frag);
+  } else if (state.pickerKind === "psychube") {
+    const curCharId = state.slots[state.pickerTargetSlot]?.charId || "";
+    const curChar = state.charById.get(curCharId);
+    const recSet = new Set(curChar?.recPsychubes || []);
+
+    const list = state.psychubes
+      .filter((p) => {
+        if (state.pickerRarity !== "all" && String(p.rarity) !== state.pickerRarity) return false;
+        if (q && !`${p.nameZh} ${p.nameEn} ${p.descZh}`.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (recSet.has(b.id) ? 1 : 0) - (recSet.has(a.id) ? 1 : 0) || b.rarity - a.rarity);
+
+    const frag = document.createDocumentFragment();
+    for (const p of list) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "picker-item";
+      const isRec = recSet.has(p.id) || (p.sigChars || []).includes(curCharId);
+      btn.innerHTML = `
+        <div class="picker-item-media" style="aspect-ratio:1/1;">
+          <img src="${equipIconUrl(p.icon)}" alt="" loading="lazy" style="${p.icon ? "" : "opacity:0.45;object-fit:contain;padding:12px;"}" onerror="this.src='assets/fight/card-empty.webp'">
+        </div>
+        <div class="picker-item-title">${isRec ? "★ " : ""}${psychDisplayName(p)}</div>
+        <div class="picker-item-sub">
+          <span>ATK +${p.stats.atk}</span>
+          <span style="color:var(--accent);">${p.rarity}★</span>
+        </div>
+      `;
+      btn.title = p.descZh || "";
+      btn.addEventListener("click", () => {
+        state.slots[state.pickerTargetSlot].psychubeId = p.id;
+        closePicker();
+        renderFormationBench();
+        renderFocusedInspector();
+        initInteractiveBattle();
         runSimulation();
       });
       frag.appendChild(btn);
@@ -1055,25 +1282,20 @@ function renderPickerGrid() {
       if (q && !`${e.nameZh} ${e.nameEn} ${e.skinId}`.toLowerCase().includes(q)) return false;
       return true;
     });
-
     const frag = document.createDocumentFragment();
-    // Cap initial DOM render at 120 items for instant open; search narrows all 523!
     const shown = list.slice(0, 120);
     for (const en of shown) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "picker-item";
       const icon = monsterIconUrl(en.headIcon);
-      const affImg = AFF_ICON_SRC[en.afflatus]
-        ? `<img class="aff-icon" src="${AFF_ICON_SRC[en.afflatus]}" alt="" width="13" height="13">`
-        : "";
       btn.innerHTML = `
         <div class="picker-item-media">
           ${icon ? `<img src="${icon}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span style="color:var(--accent);font-family:var(--font-serif);">${en.nameZh.slice(0, 2)}</span>`}
         </div>
         <div class="picker-item-title">${enemyDisplayName(en)}</div>
         <div class="picker-item-sub">
-          <span style="display:inline-flex;align-items:center;gap:3px;">${affImg}<span>${en.tier.toUpperCase()}</span></span>
+          <span style="display:inline-flex;align-items:center;gap:3px;">${affIconHtml(en.afflatus, 13)}<span>${en.tier.toUpperCase()}</span></span>
           <span>HP ${fmtCompact(en.stats.hp)}</span>
         </div>
       `;
@@ -1081,8 +1303,8 @@ function renderPickerGrid() {
         state.enemySlots[state.pickerTargetSlot] = en.id;
         if (state.pickerTargetSlot === 0) state.enemyOverrides = {};
         closePicker();
-        renderEnemyFormation();
-        renderSquadSlots();
+        renderEnemyBench();
+        renderFormationBench();
         initInteractiveBattle();
         scheduleStageReload();
         runSimulation();
@@ -1094,8 +1316,8 @@ function renderPickerGrid() {
       note.style.cssText = "grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-dim);padding:8px;";
       note.textContent =
         getLang() === "zh"
-          ? `共匹配 ${list.length} 种怪物（当前显示前 ${shown.length} 种，输入关键词可精准搜索全部 523 种）`
-          : `Showing ${shown.length} of ${list.length} matching monsters — type to narrow search.`;
+          ? `共匹配 ${list.length} 种怪物（当前显示前 ${shown.length} 种，输入关键词可检索全部 523 种）`
+          : `Showing ${shown.length} of ${list.length} monsters — search to narrow.`;
       frag.appendChild(note);
     }
     els.pickerGrid.appendChild(frag);
@@ -1103,13 +1325,12 @@ function renderPickerGrid() {
 }
 
 /* =====================================================================
-   Best-Squad Monte Carlo Optimizer Panel
+   Best-Squad Optimizer, Monte Carlo Lab & Replay
    ===================================================================== */
 
 function renderOptimizerLocks() {
   els.optLockStrip.textContent = "";
-  const activeSlots = state.slots.slice(0, state.squadSize);
-  for (const sl of activeSlots) {
+  for (const sl of state.slots.slice(0, state.squadSize)) {
     const ch = state.charById.get(sl.charId);
     if (!ch) continue;
     const locked = state.lockedOptIds.has(ch.id);
@@ -1120,7 +1341,7 @@ function renderOptimizerLocks() {
     btn.addEventListener("click", () => {
       if (state.lockedOptIds.has(ch.id)) state.lockedOptIds.delete(ch.id);
       else if (state.lockedOptIds.size < state.squadSize - 1) state.lockedOptIds.add(ch.id);
-      else showToast(getLang() === "zh" ? "至少留 1 个自由槽位用于寻优" : "Leave at least 1 open slot to optimize");
+      else showToast(getLang() === "zh" ? "至少留 1 个自由槽位用于寻优" : "Leave at least 1 open slot");
       renderOptimizerLocks();
     });
     els.optLockStrip.appendChild(btn);
@@ -1136,7 +1357,7 @@ async function runBestSquadOptimizer() {
   els.optProgressFill.style.width = "6%";
 
   const enemies = getEffectiveEnemies();
-  const pVal = Number(els.optPortraySelect.value) || 0;
+  const pVal = Number(state.optTier) || 0;
   const rVal = pVal >= 5 ? 15 : 10;
 
   try {
@@ -1148,15 +1369,13 @@ async function runBestSquadOptimizer() {
       squadSize: state.squadSize,
       turns: state.turns,
       policy: state.policy,
-      afflatusFilter: els.optAffSelect.value,
+      afflatusFilter: state.optAff,
       requireSustain: els.optRequireSustain.checked,
-      goal: els.optGoalSelect.value,
+      goal: state.optGoal,
       resonance: rVal,
       portray: pVal,
       seed: state.seed,
-      onProgress: (p) => {
-        els.optProgressFill.style.width = `${Math.round(p * 100)}%`;
-      },
+      onProgress: (p) => { els.optProgressFill.style.width = `${Math.round(p * 100)}%`; },
     });
     renderOptimizerResults(res, pVal, rVal);
   } finally {
@@ -1191,7 +1410,9 @@ function renderOptimizerResults(res, portrayVal, resVal) {
           </span>`
       )
       .join("");
-    const tagsHtml = sq.tags.map((tg) => `<span class="mini-pill">${tg}</span>`).join("");
+    const tagsHtml = sq.tags
+      .map((tg) => `<span class="mini-pill">${tg === "含续航" ? t("simSustainBadge") : tg}</span>`)
+      .join("");
 
     card.innerHTML = `
       <div class="opt-card-top">
@@ -1210,20 +1431,17 @@ function renderOptimizerResults(res, portrayVal, resVal) {
         <span>${lang === "zh" ? "存活" : "Survive"} ${(sq.survivalRate * 100).toFixed(0)}%</span>
       </div>
     `;
-
     card.querySelector(".js-apply-opt").addEventListener("click", () => {
       state.activePresetId = null;
       state.squadSize = sq.memberIds.length;
+      state.focusedSlotIdx = 0;
       state.slots = sq.memberIds.map((cid, mi) =>
-        makeDefaultSlot(cid, {
-          psychubeId: sq.psychubeIds[mi],
-          portray: portrayVal,
-          resonance: resVal,
-        })
+        makeDefaultSlot(cid, { psychubeId: sq.psychubeIds[mi], portray: portrayVal, resonance: resVal })
       );
       while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters[0].id));
       renderPresets();
-      renderSquadSlots();
+      renderFormationBench();
+      renderFocusedInspector();
       renderOptimizerLocks();
       initInteractiveBattle();
       scheduleStageReload();
@@ -1234,10 +1452,6 @@ function renderOptimizerResults(res, portrayVal, resVal) {
   });
 }
 
-/* =====================================================================
-   Stage Reload & Monte Carlo Analytics Charts
-   ===================================================================== */
-
 function scheduleStageReload() {
   clearTimeout(state.stageReloadTimer);
   state.stageReloadTimer = setTimeout(() => reloadBattleStage(), 70);
@@ -1246,12 +1460,8 @@ function scheduleStageReload() {
 async function reloadBattleStage() {
   if (!state.stage) return;
   stopDemoPlayback();
-  const members = getActiveCombatants();
-  const enemies = getEffectiveEnemies();
-  await state.stage.loadScene(members, enemies);
-  if (state.arenaMode === "play") {
-    syncStageFromInteractive();
-  }
+  await state.stage.loadScene(getActiveCombatants(), getEffectiveEnemies());
+  if (state.arenaMode === "play") syncStageFromInteractive();
 }
 
 async function runSimulation() {
@@ -1262,11 +1472,9 @@ async function runSimulation() {
   els.simProgressTrack.classList.add("active");
   els.simProgressFill.style.width = "8%";
 
-  const members = getActiveCombatants();
-  const enemies = getEffectiveEnemies();
   const cfg = {
-    members,
-    enemies,
+    members: getActiveCombatants(),
+    enemies: getEffectiveEnemies(),
     turns: Math.max(3, Math.min(30, Number(state.turns) || 12)),
     policy: state.policy,
     stopOnKill: state.stopOnKill,
@@ -1277,9 +1485,7 @@ async function runSimulation() {
     const res = await runMonteCarloAsync(cfg, {
       iterations: state.iterations,
       seed: state.seed,
-      onProgress: (p) => {
-        els.simProgressFill.style.width = `${Math.round(p * 100)}%`;
-      },
+      onProgress: (p) => { els.simProgressFill.style.width = `${Math.round(p * 100)}%`; },
     });
     state.lastResult = res;
     renderResults(res);
@@ -1298,26 +1504,25 @@ async function runSimulation() {
 function formatDeltaHtml(cur, base) {
   if (!Number.isFinite(base) || base <= 0) return "";
   const pct = ((cur - base) / base) * 100;
-  const sign = pct >= 0 ? "+" : "";
-  return ` <span class="${pct >= 0 ? "delta-pos" : "delta-neg"}">(${sign}${pct.toFixed(1)}%)</span>`;
+  return ` <span class="${pct >= 0 ? "delta-pos" : "delta-neg"}">(${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)</span>`;
 }
 
 function renderResults(res) {
   const base = state.baseline;
+  els.tabMeanBadge.textContent = `MEAN ${fmtCompact(res.mean)}`;
   els.kpiMean.innerHTML = `${fmtCompact(res.mean)}${base ? formatDeltaHtml(res.mean, base.mean) : ""}`;
   els.kpiMeanSub.textContent = `P50: ${fmtCompact(res.median)} · N=${res.iterations}`;
-
   els.kpiDpt.innerHTML = `${fmtCompact(res.meanDpt)}${base ? formatDeltaHtml(res.meanDpt, base.meanDpt) : ""}`;
   els.kpiDptSub.textContent = `σ: ±${fmtCompact(res.stdDev)}`;
-
   els.kpiRange.textContent = `${fmtCompact(res.p10)} – ${fmtCompact(res.p90)}`;
   els.kpiRangeSub.textContent = `CV: ${(res.cv * 100).toFixed(1)}% · Max ${fmtCompact(res.max)}`;
-
   els.kpiClear.textContent = `${(res.clearRate * 100).toFixed(1)}%`;
   els.kpiClearSub.textContent = `${t("simKpiSurvive")}: ${(res.survivalRate * 100).toFixed(0)}%${res.avgClearTurn ? ` · T${res.avgClearTurn.toFixed(1)}` : ""}`;
 
-  drawHistogram(res, base);
-  drawTurnCurve(res);
+  if (state.activeTab === "analytics") {
+    drawHistogram(res, base);
+    drawTurnCurve(res);
+  }
   renderBreakdown(res);
   renderBattleLog(res.sampleRun);
 }
@@ -1345,21 +1550,16 @@ function drawHistogram(res, baseline) {
   ctx.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
     const y = pad.t + (plotH * i) / 3;
-    ctx.beginPath();
-    ctx.moveTo(pad.l, y);
-    ctx.lineTo(w - pad.r, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
   }
 
   const maxCount = Math.max(1, ...res.bins.map((b) => b.count));
   const barW = plotW / res.bins.length;
   res.bins.forEach((b, i) => {
     const bh = (b.count / maxCount) * plotH;
-    const x = pad.l + i * barW + 1;
-    const y = pad.t + plotH - bh;
     const mid = (b.start + b.end) * 0.5;
     ctx.fillStyle = mid >= res.p10 && mid <= res.p90 ? "rgba(219, 180, 104, 0.78)" : "rgba(219, 180, 104, 0.28)";
-    ctx.fillRect(x, y, Math.max(2, barW - 2), bh);
+    ctx.fillRect(pad.l + i * barW + 1, pad.t + plotH - bh, Math.max(2, barW - 2), bh);
   });
 
   const span = Math.max(1, res.max - res.min);
@@ -1367,37 +1567,24 @@ function drawHistogram(res, baseline) {
   const drawMarker = (val, color, label, dashed = false) => {
     const x = xFor(val);
     ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5;
     if (dashed) ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(x, pad.t - 4);
-    ctx.lineTo(x, pad.t + plotH);
-    ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.font = "600 10px Consolas, monospace";
+    ctx.beginPath(); ctx.moveTo(x, pad.t - 4); ctx.lineTo(x, pad.t + plotH); ctx.stroke();
+    ctx.fillStyle = color; ctx.font = "600 10px Consolas, monospace";
     ctx.textAlign = x > w - 70 ? "right" : "left";
     ctx.fillText(label, x + (x > w - 70 ? -4 : 4), pad.t + 8);
     ctx.restore();
   };
-
   drawMarker(res.p10, "#8aa4bf", "P10", true);
   drawMarker(res.mean, "#ffe19c", `MEAN ${fmtCompact(res.mean)}`, false);
   drawMarker(res.p90, "#e37e4f", "P90", true);
   if (baseline && baseline.mean >= res.min && baseline.mean <= res.max) {
     drawMarker(baseline.mean, "#7ee09b", `BASE ${fmtCompact(baseline.mean)}`, true);
   }
-
-  ctx.fillStyle = "#9d9282";
-  ctx.font = "10px Consolas, monospace";
-  ctx.textAlign = "left";
-  ctx.fillText(fmtCompact(res.min), pad.l, h - 8);
-  ctx.textAlign = "center";
-  ctx.fillText(fmtCompact(res.median), pad.l + plotW / 2, h - 8);
-  ctx.textAlign = "right";
-  ctx.fillText(fmtCompact(res.max), w - pad.r, h - 8);
-  ctx.fillText(`${Math.round((maxCount / res.iterations) * 100)}%`, pad.l - 6, pad.t + 8);
-  ctx.fillText("0%", pad.l - 6, pad.t + plotH);
+  ctx.fillStyle = "#9d9282"; ctx.font = "10px Consolas, monospace";
+  ctx.textAlign = "left"; ctx.fillText(fmtCompact(res.min), pad.l, h - 8);
+  ctx.textAlign = "center"; ctx.fillText(fmtCompact(res.median), pad.l + plotW / 2, h - 8);
+  ctx.textAlign = "right"; ctx.fillText(fmtCompact(res.max), w - pad.r, h - 8);
 }
 
 function drawTurnCurve(res) {
@@ -1413,47 +1600,25 @@ function drawTurnCurve(res) {
   ctx.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
     const y = pad.t + (plotH * i) / 3;
-    ctx.beginPath();
-    ctx.moveTo(pad.l, y);
-    ctx.lineTo(w - pad.r, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
   }
-
   const step = plotW / n;
   for (let i = 0; i < n; i++) {
     const bh = (res.turnAvgDmg[i] / maxTurn) * plotH * 0.88;
     ctx.fillStyle = "rgba(201, 90, 43, 0.56)";
     ctx.fillRect(pad.l + i * step + step * 0.16, pad.t + plotH - bh, Math.max(4, step * 0.68), bh);
   }
-
-  ctx.strokeStyle = "#dbb468";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
+  ctx.strokeStyle = "#dbb468"; ctx.lineWidth = 2; ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const x = pad.l + (i + 0.5) * step;
     const y = pad.t + plotH - (res.turnAvgCum[i] / maxCum) * plotH;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
   ctx.stroke();
-
-  ctx.fillStyle = "#ffe5a8";
-  for (let i = 0; i < n; i++) {
-    ctx.beginPath();
-    ctx.arc(pad.l + (i + 0.5) * step, pad.t + plotH - (res.turnAvgCum[i] / maxCum) * plotH, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.fillStyle = "#9d9282";
-  ctx.font = "10px Consolas, monospace";
-  ctx.textAlign = "right";
-  ctx.fillText(fmtCompact(maxTurn), pad.l - 6, pad.t + 10);
-  ctx.fillText("0", pad.l - 6, pad.t + plotH);
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#dbb468";
-  ctx.fillText(fmtCompact(maxCum), w - pad.r + 5, pad.t + 10);
-  ctx.fillStyle = "#9d9282";
-  ctx.textAlign = "center";
+  ctx.fillStyle = "#9d9282"; ctx.font = "10px Consolas, monospace";
+  ctx.textAlign = "right"; ctx.fillText(fmtCompact(maxTurn), pad.l - 6, pad.t + 10);
+  ctx.textAlign = "left"; ctx.fillStyle = "#dbb468"; ctx.fillText(fmtCompact(maxCum), w - pad.r + 5, pad.t + 10);
+  ctx.fillStyle = "#9d9282"; ctx.textAlign = "center";
   for (let i = 0; i < n; i++) {
     if (n <= 12 || i % 2 === 0 || i === n - 1) ctx.fillText(`T${i + 1}`, pad.l + (i + 0.5) * step, h - 8);
   }
@@ -1463,7 +1628,6 @@ function renderBreakdown(res) {
   els.breakdownList.textContent = "";
   const sorted = [...res.perMember].sort((a, b) => b.meanDmg - a.meanDmg);
   const maxMember = Math.max(1, sorted[0]?.meanDmg || 1);
-
   for (const m of sorted) {
     const row = document.createElement("div");
     row.className = "bd-row";
@@ -1473,12 +1637,10 @@ function renderBreakdown(res) {
     const genPct = Math.min(1 - ultPct, m.meanGenesis / total);
     const extPct = Math.min(1 - ultPct - genPct, m.meanExtra / total);
     const dirPct = Math.max(0, 1 - ultPct - genPct - extPct);
-    const affIcon = affIconHtml(m.afflatus, 14);
-
     row.innerHTML = `
       <div class="bd-head">
-        <span class="bd-name">${affIcon}<span>${charDisplayName(m)}</span></span>
-        <span class="bd-nums">${fmtCompact(m.meanDmg)} (${(m.share * 100).toFixed(1)}%) · ULT ${m.meanUlts.toFixed(1)} · CR ${(m.critRateObserved * 100).toFixed(0)}%${m.meanHeal > 200 ? ` · +${fmtCompact(m.meanHeal)} HP` : ""}</span>
+        <span class="bd-name">${affIconHtml(m.afflatus, 14)}<span>${charDisplayName(m)}</span></span>
+        <span class="bd-nums">${fmtCompact(m.meanDmg)} (${(m.share * 100).toFixed(1)}%) · ULT ${m.meanUlts.toFixed(1)} · CR ${(m.critRateObserved * 100).toFixed(0)}%</span>
       </div>
       <div class="bd-bar-track">
         <div class="bd-seg-direct" style="width:${(dirPct * scale).toFixed(2)}%"></div>
@@ -1495,24 +1657,14 @@ function renderBattleLog(sampleRun) {
   els.battleLog.textContent = "";
   const events = sampleRun?.events || [];
   const lang = getLang();
-
   events.forEach((ev, idx) => {
     const row = document.createElement("button");
     row.type = "button";
     row.className = "log-row";
     row.dataset.evIdx = String(idx);
-
     const stars = ev.side === "enemy" ? "ENEMY" : ev.skillSlot === "ult" ? "ULT" : ev.isExtra ? "EXTRA" : "★".repeat(ev.rank || 1);
-    const icon = skillIconUrl(ev.skillIcon);
+    const icon = ev.side === "enemy" ? "assets/fight/intent-common.webp" : skillIconUrl(ev.skillIcon);
     const actorName = lang === "zh" ? ev.actorNameZh : ev.actorNameEn;
-    const dmgCls =
-      ev.side === "enemy"
-        ? "log-dmg"
-        : ev.dmgTotal > 0
-          ? ev.isCrit
-            ? "log-dmg crit"
-            : "log-dmg"
-          : "log-dmg buff";
     const dmgText =
       ev.side === "enemy"
         ? `-${fmtNum(ev.dmgTotal)}`
@@ -1523,15 +1675,14 @@ function renderBattleLog(sampleRun) {
             : ev.buffs?.length
               ? `✦ ${ev.buffs[0]}`
               : "BUFF";
-
     row.innerHTML = `
       <span class="log-turn" style="${ev.side === "enemy" ? "color:#e86b4a;" : ""}">T${String(ev.turn).padStart(2, "0")}</span>
       ${icon ? `<img class="log-icon" src="${icon}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="log-icon"></span>`}
       <div class="log-main">
         <div class="log-title">${actorName} · ${ev.skillNameZh} <span style="color:${ev.side === "enemy" ? "#e86b4a" : "var(--accent)"};font-size:10.5px;">[${stars}]</span></div>
-        <div class="log-sub">${ev.genesisDmg > 0 ? `+${fmtNum(ev.genesisDmg)} 本源 · ` : ""}Moxie ${ev.moxieAfter}/5${ev.buffs?.length ? ` · ${ev.buffs.join(", ")}` : ""}</div>
+        <div class="log-sub">${ev.genesisDmg > 0 ? `+${fmtNum(ev.genesisDmg)} 本源 · ` : ""}Moxie ${ev.moxieAfter}/5</div>
       </div>
-      <span class="${dmgCls}" style="${ev.side === "enemy" ? "color:#f07862;" : ""}">${dmgText}</span>
+      <span class="log-dmg${ev.isCrit ? " crit" : ""}" style="${ev.side === "enemy" ? "color:#f07862;" : ""}">${dmgText}</span>
     `;
     row.addEventListener("click", () => {
       if (state.arenaMode !== "replay") setArenaMode("replay");
@@ -1542,10 +1693,6 @@ function renderBattleLog(sampleRun) {
   });
 }
 
-/* =====================================================================
-   Replay Controls (Mode B)
-   ===================================================================== */
-
 function renderMoxieStrip(moxieArr) {
   const members = getActiveCombatants();
   els.moxieStrip.textContent = "";
@@ -1553,10 +1700,7 @@ function renderMoxieStrip(moxieArr) {
     const val = moxieArr[idx] || 0;
     const chip = document.createElement("div");
     chip.className = "moxie-unit";
-    const pips = Array.from({ length: 5 }, (_, p) => {
-      const cls = p < val ? (val >= 5 ? "moxie-pip filled full" : "moxie-pip filled") : "moxie-pip";
-      return `<span class="${cls}"></span>`;
-    }).join("");
+    const pips = Array.from({ length: 5 }, (_, p) => `<span class="moxie-pip${p < val ? (val >= 5 ? " filled full" : " filled") : ""}"></span>`).join("");
     chip.innerHTML = `<span>${charDisplayName(m)}</span><span class="moxie-pips">${pips}</span>`;
     els.moxieStrip.appendChild(chip);
   });
@@ -1567,11 +1711,9 @@ function resetDemoToStart() {
   state.demoIdx = -1;
   els.arenaTurnBadge.textContent = `TURN 00 / ${String(state.turns).padStart(2, "0")}`;
   els.skillCallout.classList.remove("visible");
-  const enemies = getEffectiveEnemies();
-  const maxHp = enemies.reduce((s, e) => s + e.stats.hp, 0);
+  const maxHp = getEffectiveEnemies().reduce((s, e) => s + e.stats.hp, 0);
   els.totalEnemyHpBadge.textContent = `ENEMY HP ${fmtCompact(maxHp)} / ${fmtCompact(maxHp)}`;
   renderMoxieStrip(new Array(state.squadSize).fill(0));
-  for (const r of els.battleLog.querySelectorAll(".log-row.active")) r.classList.remove("active");
 }
 
 function presentEventAtIndex(idx) {
@@ -1579,16 +1721,13 @@ function presentEventAtIndex(idx) {
   if (!events.length || idx < 0 || idx >= events.length) return;
   state.demoIdx = idx;
   const ev = events[idx];
-
   els.arenaTurnBadge.textContent = `TURN ${String(ev.turn).padStart(2, "0")} / ${String(state.turns).padStart(2, "0")}`;
   els.totalEnemyHpBadge.textContent = `ENEMY HP ${fmtCompact(ev.enemyHpAfter)} / ${fmtCompact(ev.enemyMaxHp)}`;
-
   if (ev.snapshotAllies && ev.snapshotEnemies) {
     state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
     renderMoxieStrip(ev.snapshotAllies.map((a) => a.moxie));
   }
   showEventCallout(ev);
-
   for (const r of els.battleLog.querySelectorAll(".log-row.active")) r.classList.remove("active");
   const activeRow = els.battleLog.querySelector(`[data-ev-idx="${idx}"]`);
   if (activeRow) {
@@ -1596,7 +1735,7 @@ function presentEventAtIndex(idx) {
     const targetTop = Math.max(0, activeRow.offsetTop - els.battleLog.offsetTop - els.battleLog.clientHeight * 0.35);
     els.battleLog.scrollTo({ top: targetTop, behavior: "smooth" });
   }
-  state.stage?.playAction(ev);
+  state.stage?.playAction(ev, state.demoSpeed);
 }
 
 function stepDemo() {
@@ -1614,12 +1753,9 @@ function startDemoPlayback() {
   const tick = () => {
     if (!state.demoPlaying) return;
     const next = state.demoIdx + 1;
-    if (next >= events.length) {
-      stopDemoPlayback();
-      return;
-    }
+    if (next >= events.length) { stopDemoPlayback(); return; }
     presentEventAtIndex(next);
-    state.demoTimer = setTimeout(tick, Math.round(860 / state.demoSpeed));
+    state.demoTimer = setTimeout(tick, Math.round(900 / state.demoSpeed));
   };
   tick();
 }
@@ -1630,19 +1766,46 @@ function stopDemoPlayback() {
   els.playDemoBtn.textContent = t("simPlayDemo");
 }
 
-/* =====================================================================
-   Event Binding & Initialization
-   ===================================================================== */
+function bindSegmented(container, attr, onSelect) {
+  for (const btn of container.querySelectorAll(`[data-${attr}]`)) {
+    btn.addEventListener("click", () => {
+      for (const other of container.querySelectorAll(`[data-${attr}]`)) {
+        other.classList.toggle("active", other === btn);
+      }
+      onSelect(btn.dataset[attr]);
+    });
+  }
+}
 
 function bindEvents() {
-  els.modePlayBtn.addEventListener("click", () => setArenaMode("play"));
-  els.modeReplayBtn.addEventListener("click", () => setArenaMode("replay"));
-  els.cardSkinSelect.addEventListener("change", (e) => {
-    state.cardSkin = e.target.value;
-    renderHandDock();
+  for (const tabBtn of els.wsTabs) {
+    tabBtn.addEventListener("click", () => setActiveTab(tabBtn.dataset.wstab));
+  }
+  els.quickRunSimBtn.addEventListener("click", () => {
+    setActiveTab("analytics");
+    runSimulation();
   });
 
-  // Playable Card Battle Controls
+  els.modePlayBtn.addEventListener("click", () => setArenaMode("play"));
+  els.modeReplayBtn.addEventListener("click", () => setArenaMode("replay"));
+
+  bindSegmented(els.sceneSegGroup, "scene", (val) => {
+    state.sceneKey = val;
+    state.stage?.setScene(val);
+  });
+  bindSegmented(els.cardSkinSegGroup, "cardskin", (val) => {
+    state.cardSkin = val;
+    renderHandDock();
+  });
+  els.sfxToggleBtn.addEventListener("click", () => {
+    state.sfxEnabled = !state.sfxEnabled;
+    els.sfxToggleBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
+    els.sfxToggleBtn.classList.toggle("active", state.sfxEnabled);
+    state.stage?.setSfxEnabled(state.sfxEnabled);
+    if (state.sfxEnabled) state.stage?.sfx.play("card");
+  });
+
+  // Hand Battle Controls
   els.moveModeBtn.addEventListener("click", () => {
     if (state.isAnimatingTurn) return;
     state.moveMode = !state.moveMode;
@@ -1653,10 +1816,7 @@ function bindEvents() {
     const s = state.battleSession;
     if (!s || state.isAnimatingTurn) return;
     for (let i = s.queue.length - 1; i >= 0; i--) {
-      if (s.queue[i].type === "card") {
-        s.unqueueCard(i);
-        break;
-      }
+      if (s.queue[i].type === "card") { s.unqueueCard(i); break; }
     }
     syncStageFromInteractive();
     renderHandDock();
@@ -1665,74 +1825,66 @@ function bindEvents() {
     const s = state.battleSession;
     if (!s || state.isAnimatingTurn || s.status !== "playing") return;
     s.autoFillQueue(state.policy);
+    state.stage?.sfx.play("card");
     syncStageFromInteractive();
     renderHandDock();
   });
   els.actTurnBtn.addEventListener("click", () => executeInteractiveTurnAnimated());
   els.restartBattleBtn.addEventListener("click", () => initInteractiveBattle());
 
-  // Squad & Enemy Controls
-  els.toggleSlot4Btn.addEventListener("click", () => {
-    state.squadSize = state.squadSize === 4 ? 3 : 4;
+  // Squad Size Toggle
+  const setSquadSize = (n) => {
+    if (state.squadSize === n) return;
+    state.squadSize = n;
     state.activePresetId = null;
     renderPresets();
-    renderSquadSlots();
+    renderFormationBench();
+    renderFocusedInspector();
     renderOptimizerLocks();
     initInteractiveBattle();
     scheduleStageReload();
     runSimulation();
-  });
-  els.addEnemySlotBtn.addEventListener("click", () => {
-    if (state.enemySlots.length >= 4) return;
-    state.enemySlots.push(state.enemySlots[0] || state.enemies[0].id);
-    renderEnemyFormation();
-    renderSquadSlots();
+  };
+  els.squadSize3Btn.addEventListener("click", () => setSquadSize(3));
+  els.squadSize4Btn.addEventListener("click", () => setSquadSize(4));
+
+  // Primary Enemy Controls
+  bindSegmented(els.enemyAffSegGroup, "eaff", (val) => {
+    state.enemyOverrides.afflatus = val;
+    renderEnemyBench();
+    renderFormationBench();
     initInteractiveBattle();
-    scheduleStageReload();
     runSimulation();
   });
-
   const bindEnemyNum = (el, key, scale = 1) => {
     el.addEventListener("change", () => {
       state.enemyOverrides[key] = (Number(el.value) || 0) * scale;
-      renderEnemyFormation();
-      renderSquadSlots();
+      renderEnemyBench();
       initInteractiveBattle();
       runSimulation();
     });
   };
-  els.enemyAffSelect.addEventListener("change", () => {
-    state.enemyOverrides.afflatus = els.enemyAffSelect.value;
-    renderEnemyFormation();
-    renderSquadSlots();
-    initInteractiveBattle();
-    runSimulation();
-  });
   bindEnemyNum(els.enemyHpInput, "hp", 1);
   bindEnemyNum(els.enemyAtkInput, "atk", 1);
   bindEnemyNum(els.enemyDefInput, "def", 1);
   bindEnemyNum(els.enemyMdefInput, "mdef", 1);
   bindEnemyNum(els.enemyCritDefInput, "critDef", 0.01);
   bindEnemyNum(els.enemyDmgRedInput, "dmgRed", 0.01);
-
-  // Optimizer & Monte Carlo Controls
-  els.runOptBtn.addEventListener("click", () => runBestSquadOptimizer());
-  els.iterSelect.addEventListener("change", () => { state.iterations = Number(els.iterSelect.value) || 1000; });
-  els.turnsInput.addEventListener("change", () => {
-    state.turns = Math.max(3, Math.min(30, Number(els.turnsInput.value) || 12));
-    initInteractiveBattle();
-  });
-  els.policySelect.addEventListener("change", () => { state.policy = els.policySelect.value; runSimulation(); });
-  els.seedInput.addEventListener("change", () => { state.seed = Number(els.seedInput.value) || 1999; });
   els.enemyAttacksCheck.addEventListener("change", () => {
     state.enemyAttacks = Boolean(els.enemyAttacksCheck.checked);
     initInteractiveBattle();
     runSimulation();
   });
-  els.stopOnKillCheck.addEventListener("change", () => {
-    state.stopOnKill = Boolean(els.stopOnKillCheck.checked);
-    runSimulation();
+
+  // Analytics Segmented Controls
+  bindSegmented(els.iterSegGroup, "iter", (val) => { state.iterations = Number(val) || 1000; });
+  bindSegmented(els.policySegGroup, "policy", (val) => { state.policy = val; runSimulation(); });
+  els.turnsInput.addEventListener("change", () => {
+    state.turns = Math.max(3, Math.min(30, Number(els.turnsInput.value) || 12));
+    initInteractiveBattle();
   });
+  els.seedInput.addEventListener("change", () => { state.seed = Number(els.seedInput.value) || 1999; });
+  els.stopOnKillCheck.addEventListener("change", () => { state.stopOnKill = Boolean(els.stopOnKillCheck.checked); runSimulation(); });
   els.runSimBtn.addEventListener("click", () => runSimulation());
 
   els.pinBaselineBtn.addEventListener("click", () => {
@@ -1744,10 +1896,16 @@ function bindEvents() {
       state.baseline = { mean: state.lastResult.mean, meanDpt: state.lastResult.meanDpt, p90: state.lastResult.p90 };
       els.pinBaselineBtn.textContent = t("simUnpinBtn");
       els.pinBaselineBtn.classList.add("active");
-      showToast(getLang() === "zh" ? "已锁定当前配队作为 A/B 对比基准" : "Pinned A/B baseline");
+      showToast(getLang() === "zh" ? "已锁定 A/B 对比基准" : "Pinned A/B baseline");
     }
     if (state.lastResult) renderResults(state.lastResult);
   });
+
+  // Optimizer Segmented Controls
+  bindSegmented(els.optGoalSeg, "goal", (val) => { state.optGoal = val; });
+  bindSegmented(els.optAffSeg, "oaff", (val) => { state.optAff = val; });
+  bindSegmented(els.optTierSeg, "tier", (val) => { state.optTier = Number(val) || 0; });
+  els.runOptBtn.addEventListener("click", () => runBestSquadOptimizer());
 
   // Replay Controls
   els.playDemoBtn.addEventListener("click", () => (state.demoPlaying ? stopDemoPlayback() : startDemoPlayback()));
@@ -1760,15 +1918,10 @@ function bindEvents() {
 
   // Picker Modal Close
   els.pickerCloseBtn.addEventListener("click", closePicker);
-  els.pickerModal.addEventListener("click", (e) => {
-    if (e.target === els.pickerModal) closePicker();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closePicker();
-  });
-
+  els.pickerModal.addEventListener("click", (e) => { if (e.target === els.pickerModal) closePicker(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePicker(); });
   window.addEventListener("resize", () => {
-    if (state.lastResult) {
+    if (state.activeTab === "analytics" && state.lastResult) {
       drawHistogram(state.lastResult, state.baseline);
       drawTurnCurve(state.lastResult);
     }
@@ -1779,8 +1932,9 @@ async function init() {
   applyStaticI18n();
   bindLangToggle(() => {
     renderPresets();
-    renderEnemyFormation();
-    renderSquadSlots();
+    renderFormationBench();
+    renderFocusedInspector();
+    renderEnemyBench();
     renderOptimizerLocks();
     renderHandDock();
     if (state.lastResult) renderResults(state.lastResult);
@@ -1791,7 +1945,7 @@ async function init() {
     onStatus: (status, info) => {
       const lang = getLang();
       if (status === "loading") {
-        els.arenaStageStatus.textContent = lang === "zh" ? "正在加载真实 Spine 战斗模型..." : "Loading Spine battle models...";
+        els.arenaStageStatus.textContent = lang === "zh" ? "正在加载 Spine 模型..." : "Loading Spine...";
       } else if (status === "ready") {
         const a = info?.alliesLoaded ?? 0;
         const e = info?.enemiesLoaded ?? 0;
@@ -1802,9 +1956,7 @@ async function init() {
         if (state.arenaMode === "play") syncStageFromInteractive();
       }
     },
-    onSelectEnemy: (idx) => {
-      state.battleSession?.setSelectedEnemy(idx);
-    },
+    onSelectEnemy: (idx) => { state.battleSession?.setSelectedEnemy(idx); },
   });
 
   const [charsData, psyData, enemyData, presetData] = await Promise.all([
@@ -1831,8 +1983,9 @@ async function init() {
     state.squadSize = Math.min(4, Math.max(3, ids.length));
     state.slots = ids.map((cid) => makeDefaultSlot(cid));
     renderPresets();
-    renderEnemyFormation();
-    renderSquadSlots();
+    renderFormationBench();
+    renderFocusedInspector();
+    renderEnemyBench();
     renderOptimizerLocks();
     initInteractiveBattle();
     reloadBattleStage();
