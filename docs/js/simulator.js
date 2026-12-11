@@ -85,6 +85,7 @@ const state = {
 
   pickerKind: null,
   pickerTargetSlot: 0,
+  pickerPreviewCharId: null,
   pickerSearch: "",
   pickerAff: "all",
   pickerTier: "all",
@@ -152,10 +153,15 @@ const els = {
   optResults: document.getElementById("optResults"),
 
   pickerModal: document.getElementById("pickerModal"),
+  pickerDialog: document.getElementById("pickerDialog"),
   pickerTitle: document.getElementById("pickerTitle"),
   pickerCloseBtn: document.getElementById("pickerCloseBtn"),
+  pickerCharPreview: document.getElementById("pickerCharPreview"),
   pickerFilters: document.getElementById("pickerFilters"),
   pickerGrid: document.getElementById("pickerGrid"),
+  pickerFooterActions: document.getElementById("pickerFooterActions"),
+  pickerCancelBtn: document.getElementById("pickerCancelBtn"),
+  pickerConfirmBtn: document.getElementById("pickerConfirmBtn"),
 };
 
 function affIconHtml(afflatus, size = 14) {
@@ -201,6 +207,14 @@ function fmtCompact(n) {
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (Math.abs(n) >= 10_000) return `${(n / 1_000).toFixed(1)}k`;
   return Math.round(n).toLocaleString();
+}
+function charCardArtUrl(ch, skinId = "") {
+  // Official Reverse: 1999 dedicated vertical selection card cutout (`singlebg/headicon_middle/`)
+  const defaultSkin = ch.skins?.[0]?.skinId || "";
+  if (!skinId || skinId === defaultSkin) {
+    return `assets/cards/char-${ch.id}.webp`;
+  }
+  return `${UPSTREAM_CDN_BASE}/singlebg/headicon_middle/${skinId}.png`;
 }
 function skillIconUrl(iconFile) {
   if (!iconFile) return "";
@@ -420,39 +434,41 @@ function renderFormationBench() {
     const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus);
     const ribbon = primaryAffRibbon(ch.afflatus);
     const rar = rarityNum(ch.rarity);
+    const cardArt = charCardArtUrl(ch, slot.skinId);
+    const lvNum = slot.insight >= 3 ? 60 : slot.insight === 2 ? 50 : slot.insight === 1 ? 40 : 30;
+    const insIcon = slot.insight > 0 ? `<img class="r1999-card-ins" src="assets/fight/insight-${slot.insight}.webp" alt="I${slot.insight}">` : "";
 
     const card = document.createElement("div");
-    card.className = `form-card form-card-tall rar-${rar}${i === state.focusedSlotIdx ? " selected" : ""}`;
-    const advTag =
+    card.className = `r1999-official-card form-wave-card wave-${i % 2} rar-${rar}${i === state.focusedSlotIdx ? " selected" : ""}`;
+    const advLabel =
       affRel.state === "strong"
-        ? `<span class="form-tag adv-strong">+30%</span>`
+        ? `<div class="r1999-adv-strip strong">${getLang() === "zh" ? "克制 Stronger +30%" : "Stronger +30%"}</div>`
         : affRel.state === "weak"
-          ? `<span class="form-tag adv-weak">-30%</span>`
+          ? `<div class="r1999-adv-strip weak">${getLang() === "zh" ? "弱势 Weaker -30%" : "Weaker -30%"}</div>`
           : "";
 
     card.innerHTML = `
-      <img class="form-card-portrait" src="${combatant.thumb}" alt="${charDisplayName(ch)}">
-      <img class="r1999-rar-glow" src="assets/fight/card-rar-${rar}.webp" alt="">
-      <img class="r1999-rar-corner" src="assets/fight/card-corner-${rar}.webp" alt="">
-      <div class="form-card-scrim"></div>
-      ${ribbon ? `<img class="form-card-ribbon" src="${ribbon}" alt="">` : ""}
-      <div class="form-card-top-right">
+      <div class="r1999-card-art-stage">
+        <img class="r1999-card-cutout" src="${cardArt}" alt="${charDisplayName(ch)}" onerror="this.src='assets/cards/char-${ch.id}.webp'">
+      </div>
+      <div class="r1999-card-fade"></div>
+      ${ribbon ? `<img class="r1999-card-ribbon" src="${ribbon}" alt="">` : ""}
+      <div class="r1999-card-top-right">
         <button class="form-swap-btn js-swap-char" type="button">${t("simPickChar")}</button>
       </div>
-      <div class="form-card-bottom">
-        <div class="form-card-identity">
-          <div class="form-card-stars">${"★".repeat(ch.rarity)}</div>
-          <div class="form-card-name">${charDisplayName(ch)}</div>
-          <div class="form-card-tags">
-            <span class="form-tag">I${slot.insight}</span>
-            <span class="form-tag">P${slot.portray}</span>
-            <span class="form-tag">R${slot.resonance}</span>
-            ${slot.euphoriaLevel > 0 ? `<span class="form-tag">狂${slot.euphoriaLevel}</span>` : ""}
-            ${advTag}
-          </div>
+      <div class="r1999-card-meta-stack">
+        ${insIcon}
+        <div class="r1999-card-lv"><small>LV.</small><span>${lvNum}</span></div>
+        <div class="r1999-card-stars">${"✦".repeat(ch.rarity)}</div>
+        <div class="r1999-card-name">${charDisplayName(ch)}</div>
+        <div class="r1999-card-en">${ch.nameEn || ""}</div>
+        <div class="r1999-card-psy-slot">
+          <img src="${equipIconUrl(psy?.icon)}" alt="" title="${psy ? psychDisplayName(psy) : ""}" onerror="this.src='assets/fight/card-empty.webp'">
+          <span>P${slot.portray} · R${slot.resonance}${slot.euphoriaLevel > 0 ? ` · 狂${slot.euphoriaLevel}` : ""}</span>
         </div>
-        <img class="form-card-psy" src="${equipIconUrl(psy?.icon)}" alt="" title="${psy ? psychDisplayName(psy) : ""}" onerror="this.src='assets/fight/card-empty.webp'">
+        ${advLabel}
       </div>
+      <div class="r1999-rar-bar rar-bar-${rar}"></div>
     `;
 
     card.addEventListener("click", (e) => {
@@ -754,17 +770,26 @@ function renderEnemyBench() {
 function openPicker(kind, slotIdx) {
   state.pickerKind = kind;
   state.pickerTargetSlot = slotIdx;
+  state.pickerPreviewCharId = kind === "char" ? state.slots[slotIdx]?.charId || state.characters[0]?.id : null;
   state.pickerSearch = "";
   state.pickerAff = "all";
   state.pickerTier = "all";
   state.pickerRarity = "all";
 
   const lang = getLang();
-  if (kind === "char") {
+  const isChar = kind === "char";
+  els.pickerCharPreview.style.display = isChar ? "" : "none";
+  els.pickerFooterActions.style.display = isChar ? "flex" : "none";
+  els.pickerDialog.classList.toggle("picker-dialog-split", isChar);
+  els.pickerCancelBtn.textContent = lang === "zh" ? "取消" : "Cancel";
+  els.pickerConfirmBtn.textContent = lang === "zh" ? "确认上阵" : "Confirm";
+
+  if (isChar) {
     els.pickerTitle.textContent =
       lang === "zh"
-        ? `选择出战神秘学家 · 槽位 ${slotIdx + 1}（全 ${state.characters.length} 张角色卡）`
-        : `Select Arcanist Card · Slot ${slotIdx + 1} (${state.characters.length} Arcanists)`;
+        ? `编队选人 · 槽位 ${slotIdx + 1}（全 ${state.characters.length} 位神秘学家）`
+        : `Select Arcanist · Slot ${slotIdx + 1} (${state.characters.length} Arcanists)`;
+    renderPickerCharPreview();
   } else if (kind === "enemy") {
     els.pickerTitle.textContent =
       lang === "zh"
@@ -777,10 +802,81 @@ function openPicker(kind, slotIdx) {
         : `Select Psychube · Slot ${slotIdx + 1} (${state.psychubes.length} Total)`;
   }
 
-  els.pickerGrid.classList.toggle("picker-grid-charcards", kind === "char");
+  els.pickerGrid.classList.toggle("picker-grid-charcards", isChar);
   renderPickerFilters();
   renderPickerGrid();
   els.pickerModal.classList.add("open");
+}
+
+function confirmCharSelection(charId) {
+  const cid = charId || state.pickerPreviewCharId;
+  if (!cid || !state.charById.has(cid)) return;
+  state.activePresetId = null;
+  state.slots[state.pickerTargetSlot] = makeDefaultSlot(cid);
+  state.focusedSlotIdx = state.pickerTargetSlot;
+  saveBattleConfig();
+  closePicker();
+  renderPresets();
+  renderFormationBench();
+  renderFocusedInspector();
+  renderOptimizerLocks();
+  runSimulation();
+}
+
+function renderPickerCharPreview() {
+  const ch = state.charById.get(state.pickerPreviewCharId) || state.characters[0];
+  if (!ch) return;
+  const lang = getLang();
+  const psy = state.psychById.get(pickDefaultPsychubeId(ch)) || null;
+  const comb = buildMemberCombatant(makeDefaultSlot(ch.id), ch, psy);
+  const sUlt = comb.skills.ult;
+  const s1 = comb.skills.s1;
+  const s2 = comb.skills.s2;
+
+  const miniCard = (sk, isUlt) => {
+    if (!sk) return "";
+    const icon = skillIconUrl(sk.icon);
+    const kindLbl = sk.kind === "heal" ? "治疗" : sk.kind === "buff" ? "增益" : sk.kind === "debuff" ? "减益" : "攻击";
+    return `
+      <div class="preview-skill-card${isUlt ? " is-ult" : ""}" title="${sk.ranks[0]?.descZh || ""}">
+        ${icon ? `<img class="preview-skill-art" src="${icon}" alt="" onerror="this.style.display='none'">` : ""}
+        ${isUlt ? `<img class="preview-skill-ultframe" src="assets/fight/card-ult.webp" alt="">` : ""}
+        <div class="preview-skill-foot">${isUlt ? "至终仪式" : kindLbl}</div>
+      </div>`;
+  };
+
+  els.pickerCharPreview.innerHTML = `
+    <div class="preview-char-head">
+      <div class="preview-aff-circle">${affIconHtml(ch.afflatus, 22)}</div>
+      <div style="min-width:0;">
+        <div class="preview-char-name">${charDisplayName(ch)}</div>
+        <div class="preview-char-sub">${ch.nameEn || ""} · ${"✦".repeat(ch.rarity)} · ${ch.dmgType === "mental" ? (lang === "zh" ? "精神创伤" : "Mental") : (lang === "zh" ? "现实创伤" : "Reality")}</div>
+      </div>
+    </div>
+
+    <div class="preview-stats-panel">
+      <div class="preview-section-lbl">${lang === "zh" ? "基础属性 (洞悉三 · Lv.60)" : "PERSONAL STATS (I3 · LV.60)"}</div>
+      <div class="preview-stat-row"><span>${lang === "zh" ? "攻击" : "ATK"}</span><strong>${ch.stats.atk}</strong></div>
+      <div class="preview-stat-row"><span>${lang === "zh" ? "生命" : "HP"}</span><strong>${ch.stats.hp}</strong></div>
+      <div class="preview-stat-row"><span>${lang === "zh" ? "现实防御" : "Reality DEF"}</span><strong>${ch.stats.def}</strong></div>
+      <div class="preview-stat-row"><span>${lang === "zh" ? "精神防御" : "Mental DEF"}</span><strong>${ch.stats.mdef}</strong></div>
+      <div class="preview-stat-row"><span>${lang === "zh" ? "暴击技巧" : "Crit Tech"}</span><strong>${ch.stats.technic || 0}</strong></div>
+    </div>
+
+    <div>
+      <div class="preview-section-lbl">${lang === "zh" ? "神秘术预览" : "ARCANE SKILLS"}</div>
+      <div class="preview-skills-row">
+        ${miniCard(sUlt, true)}
+        ${miniCard(s1, false)}
+        ${miniCard(s2, false)}
+      </div>
+      ${sUlt?.descArt ? `<div class="skill-art-quote" style="margin-top:8px;">“${sUlt.descArt}”</div>` : ""}
+    </div>
+
+    <div class="preview-hint-tip">
+      ${lang === "zh" ? "单击右侧角色卡预览，双击卡片或点击「确认上阵」编入队伍。" : "Click a card to inspect; double-click or press Confirm to deploy."}
+    </div>
+  `;
 }
 
 function closePicker() {
@@ -860,6 +956,7 @@ function renderPickerGrid() {
   els.pickerGrid.textContent = "";
 
   if (state.pickerKind === "char") {
+    const lang = getLang();
     const activeIds = new Set(state.slots.slice(0, state.squadSize).map((s) => s.charId));
     const currentSlotCharId = state.slots[state.pickerTargetSlot]?.charId || "";
     const list = state.characters.filter((c) => {
@@ -874,42 +971,43 @@ function renderPickerGrid() {
       const rar = rarityNum(ch.rarity);
       const ribbon = primaryAffRibbon(ch.afflatus);
       const inSquad = activeIds.has(ch.id);
-      const isCurrent = ch.id === currentSlotCharId;
+      const isSlotCurrent = ch.id === currentSlotCharId;
+      const isPicked = ch.id === state.pickerPreviewCharId;
+      const maxIns = ch.stats?.insight ?? 3;
+      const lvNum = maxIns >= 3 ? 60 : maxIns === 2 ? 50 : 40;
+      const insIcon = maxIns > 0 ? `<img class="r1999-card-ins" src="assets/fight/insight-${maxIns}.webp" alt="">` : "";
+      const torsoBanner = isSlotCurrent
+        ? `<div class="r1999-torso-ribbon is-current">${lang === "zh" ? "当前角色" : "Current"}</div>`
+        : inSquad
+          ? `<div class="r1999-torso-ribbon">${lang === "zh" ? "出战中" : "-In Use"}</div>`
+          : "";
 
       const card = document.createElement("button");
       card.type = "button";
-      card.className = `r1999-char-card rar-${rar}${isCurrent ? " is-current" : inSquad ? " in-squad" : ""}`;
+      card.className = `r1999-official-card roster-card rar-${rar}${isPicked ? " is-picked" : ""}${isSlotCurrent ? " is-current" : ""}`;
       card.innerHTML = `
-        <img class="r1999-char-portrait" src="${ch.thumb}" alt="${charDisplayName(ch)}" loading="lazy">
-        <img class="r1999-rar-glow" src="assets/fight/card-rar-${rar}.webp" alt="">
-        <img class="r1999-rar-corner" src="assets/fight/card-corner-${rar}.webp" alt="">
-        <div class="r1999-char-scrim"></div>
-        ${ribbon ? `<img class="r1999-char-ribbon" src="${ribbon}" alt="">` : ""}
-        <div class="r1999-char-top-right">
-          <img class="dmg-icon" src="${DMG_ICON_SRC[ch.dmgType]}" alt="" width="15" height="15">
-          ${inSquad ? `<span class="in-squad-stamp">${t("charInSquad")}</span>` : ""}
+        <div class="r1999-card-art-stage">
+          <img class="r1999-card-cutout" src="assets/cards/char-${ch.id}.webp" alt="${charDisplayName(ch)}" loading="lazy" onerror="this.src='${ch.thumb}'">
         </div>
-        <div class="r1999-char-bottom">
-          <div class="r1999-char-stars">${"★".repeat(ch.rarity)}</div>
-          <div class="r1999-char-name">${charDisplayName(ch)}</div>
-          <div class="r1999-char-meta">
-            <span>ATK ${ch.stats.atk}</span>
-            <span>${(ch.skins || []).length}衣着</span>
-          </div>
+        <div class="r1999-card-fade"></div>
+        ${ribbon ? `<img class="r1999-card-ribbon" src="${ribbon}" alt="">` : ""}
+        ${torsoBanner}
+        <div class="r1999-card-meta-stack roster-meta">
+          ${insIcon}
+          <div class="r1999-card-lv"><small>LV.</small><span>${lvNum}</span></div>
+          <div class="r1999-card-name">${charDisplayName(ch)}</div>
         </div>
+        <div class="r1999-rar-bar rar-bar-${rar}"></div>
       `;
       card.addEventListener("click", () => {
-        state.activePresetId = null;
-        state.slots[state.pickerTargetSlot] = makeDefaultSlot(ch.id);
-        state.focusedSlotIdx = state.pickerTargetSlot;
-        saveBattleConfig();
-        closePicker();
-        renderPresets();
-        renderFormationBench();
-        renderFocusedInspector();
-        renderOptimizerLocks();
-        runSimulation();
+        state.pickerPreviewCharId = ch.id;
+        renderPickerCharPreview();
+        for (const el of els.pickerGrid.querySelectorAll(".r1999-official-card.is-picked")) {
+          el.classList.remove("is-picked");
+        }
+        card.classList.add("is-picked");
       });
+      card.addEventListener("dblclick", () => confirmCharSelection(ch.id));
       frag.appendChild(card);
     }
     els.pickerGrid.appendChild(frag);
@@ -1473,6 +1571,8 @@ function bindEvents() {
   els.runOptBtn.addEventListener("click", runOptimizer);
 
   els.pickerCloseBtn.addEventListener("click", closePicker);
+  els.pickerCancelBtn.addEventListener("click", closePicker);
+  els.pickerConfirmBtn.addEventListener("click", () => confirmCharSelection(state.pickerPreviewCharId));
   els.pickerModal.addEventListener("click", (e) => {
     if (e.target === els.pickerModal) closePicker();
   });

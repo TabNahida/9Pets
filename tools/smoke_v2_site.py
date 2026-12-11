@@ -174,7 +174,7 @@ await page.goto(baseUrl + "/guides.html", {{ waitUntil: "networkidle" }});
 const guideCards = await page.locator(".guide-card").count();
 if (guideCards < 4) throw new Error("Expected >= 4 guide cards, got " + guideCards);
 
-// 5. Combat Prep Workbench (`simulator.html`) — Official Tall Character Cards, Zero <select>, MC Lab, Optimizer
+// 5. Combat Prep Workbench (`simulator.html`) — Official `headicon_middle` Character Cards & Split-Screen Picker
 await page.goto(baseUrl + "/simulator.html", {{ waitUntil: "domcontentloaded" }});
 await page.waitForFunction(() => {{
   const kpi = document.getElementById("kpiMean");
@@ -184,17 +184,17 @@ await page.waitForTimeout(800);
 const prepStats = await page.evaluate(() => {{
   const selectCount = document.querySelectorAll("select").length;
   const mean = document.getElementById("kpiMean")?.textContent?.trim();
-  const formCards = document.querySelectorAll("#formationBench .form-card-tall").length;
+  const formCards = document.querySelectorAll("#formationBench .r1999-official-card").length;
   const enemyCards = document.querySelectorAll("#enemyBench .enemy-bench-card").length;
   const presets = document.querySelectorAll("#presetStrip .preset-btn").length;
   const skinThumbs = document.querySelectorAll("#focusedInspector .skin-thumb-btn").length;
   const portrayNodes = document.querySelectorAll("#focusedInspector .portray-node").length;
-  const ribbonsOk = [...document.querySelectorAll("#formationBench img.form-card-ribbon")].every((im) => im.complete && im.naturalWidth > 0);
-  const rarGlowsOk = [...document.querySelectorAll("#formationBench img.r1999-rar-glow")].every((im) => im.complete && im.naturalWidth > 0);
+  const ribbonsOk = [...document.querySelectorAll("#formationBench img.r1999-card-ribbon")].every((im) => im.complete && im.naturalWidth > 0);
+  const cutoutsOk = [...document.querySelectorAll("#formationBench img.r1999-card-cutout")].every((im) => im.complete && im.naturalWidth > 0);
   const hasLaunchBtn = Boolean(document.getElementById("launchBattleBtn"));
-  return {{ selectCount, mean, formCards, enemyCards, presets, skinThumbs, portrayNodes, ribbonsOk, rarGlowsOk, hasLaunchBtn }};
+  return {{ selectCount, mean, formCards, enemyCards, presets, skinThumbs, portrayNodes, ribbonsOk, cutoutsOk, hasLaunchBtn }};
 }});
-if (prepStats.selectCount !== 0 || prepStats.formCards < 3 || !prepStats.ribbonsOk || !prepStats.rarGlowsOk || !prepStats.hasLaunchBtn) {{
+if (prepStats.selectCount !== 0 || prepStats.formCards < 3 || !prepStats.ribbonsOk || !prepStats.cutoutsOk || !prepStats.hasLaunchBtn) {{
   throw new Error("Prep workbench failed verification: " + JSON.stringify(prepStats));
 }}
 
@@ -205,20 +205,24 @@ const portrayDesc = await page.locator("#focusedInspector .portray-desc-box").te
 if (!portrayDesc || !/P4|240|补充算式/.test(portrayDesc)) {{
   throw new Error("Portray P4 description did not update cleanly: " + portrayDesc);
 }}
-await page.screenshot({{ path: join({str(work)!r}, "sim-v4-prep.png"), fullPage: false }});
+await page.screenshot({{ path: join({str(work)!r}, "sim-v5-prep.png"), fullPage: false }});
 
-// Open 141-Arcanist Official Tall Character Card Picker Modal!
+// Open Split-Screen Official Character Card Picker (`HeroGroupEditView` parity!)
 await page.locator("#formationBench .js-swap-char").first().click();
 await page.waitForTimeout(350);
-const charPickerCards = await page.locator("#pickerGrid .r1999-char-card").count();
+const charPickerCards = await page.locator("#pickerGrid .r1999-official-card.roster-card").count();
+const hasSplitPreview = await page.locator("#pickerCharPreview .preview-skills-row .preview-skill-card").count();
 const charPickerImgsOk = await page.evaluate(() => {{
-  return [...document.querySelectorAll("#pickerGrid .r1999-char-card img.r1999-char-portrait")].slice(0, 12).every((im) => im.complete && im.naturalWidth > 0);
+  return [...document.querySelectorAll("#pickerGrid .roster-card img.r1999-card-cutout")].slice(0, 10).every((im) => im.complete && im.naturalWidth > 0);
 }});
-if (charPickerCards < 140 || !charPickerImgsOk) {{
-  throw new Error("Official Character Card picker failed: cards=" + charPickerCards + " imgsOk=" + charPickerImgsOk);
+if (charPickerCards < 140 || hasSplitPreview < 3 || !charPickerImgsOk) {{
+  throw new Error("Official Split-Screen Character Card picker failed: cards=" + charPickerCards + " preview=" + hasSplitPreview + " imgsOk=" + charPickerImgsOk);
 }}
-await page.screenshot({{ path: join({str(work)!r}, "sim-v4-char-picker.png"), fullPage: false }});
-await page.click("#pickerCloseBtn");
+// Single-click 2nd card to verify live preview updates cleanly
+await page.locator("#pickerGrid .roster-card").nth(1).click();
+await page.waitForTimeout(150);
+await page.screenshot({{ path: join({str(work)!r}, "sim-v5-char-picker.png"), fullPage: false }});
+await page.click("#pickerCancelBtn");
 await page.waitForTimeout(150);
 
 // Test 123-Psychube Visual Picker Modal
@@ -251,58 +255,73 @@ await page.click("#runOptBtn");
 await page.waitForFunction(() => document.querySelectorAll("#optResults .opt-card").length >= 3, {{ timeout: 30000 }});
 const optCount = await page.locator("#optResults .opt-card").count();
 
-// 6. Launch Dedicated Full-Screen Battle Arena (`battle.html`) via `#launchBattleBtn`!
+// 6. Launch Dedicated Edge-to-Edge Full-Screen Battle Arena (`battle.html`) at 1920x1080!
+await page.setViewportSize({{ width: 1920, height: 1080 }});
 await page.click("#launchBattleBtn");
 await page.waitForURL(/battle\\.html/, {{ timeout: 15000 }});
 await page.waitForFunction(() => {{
   const st = document.getElementById("arenaStageStatus")?.textContent || "";
   return /(Enemies\\(L\\)|敌方\\(左\\)) 1\\/1/.test(st);
 }}, {{ timeout: 25000 }});
-await page.waitForTimeout(900);
+// Wait for official `born` entrance animation to land cleanly
+await page.waitForTimeout(1800);
 
 const battleStats = await page.evaluate(() => {{
   const selectCount = document.querySelectorAll("select").length;
-  const handCards = document.querySelectorAll("#handCardsRow .r1999-card").length;
+  const handCards = document.querySelectorAll("#handCardsRow .r1999-card-lg").length;
+  const apSlots = document.querySelectorAll("#apSlotsRow .ap-float-slot").length;
   const enemyHud = document.querySelector(".unit-hud-enemy");
-  const allyHud = document.querySelector(".unit-hud-ally");
+  const allyHuds = [...document.querySelectorAll(".unit-hud-ally")];
   const enemyX = enemyHud ? parseFloat(enemyHud.style.left) : -1;
-  const allyX = allyHud ? parseFloat(allyHud.style.left) : -1;
+  const allyXs = allyHuds.map((el) => Math.round(parseFloat(el.style.left)));
+  const overheadTops = allyHuds.map((el) => parseFloat(el.querySelector(".js-overhead")?.style.bottom || "0"));
   const cardFramesOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-bg")].every((im) => im.complete && im.naturalWidth > 0);
   const skillArtsOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-art")].every((im) => im.complete && im.naturalWidth > 0);
   const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
-  const vpH = document.getElementById("battleViewport")?.getBoundingClientRect()?.height || 0;
-  return {{ selectCount, handCards, enemyX, allyX, cardFramesOk, skillArtsOk, stageStatus, vpH }};
+  const vpRect = document.getElementById("battleViewport")?.getBoundingClientRect();
+  const tuningVal = document.getElementById("tuningEnergyBadge")?.textContent?.trim();
+  return {{
+    selectCount, handCards, apSlots, enemyX, allyXs, overheadTops,
+    cardFramesOk, skillArtsOk, stageStatus, tuningVal,
+    vpW: Math.round(vpRect?.width || 0), vpH: Math.round(vpRect?.height || 0),
+  }};
 }});
-if (battleStats.selectCount !== 0 || battleStats.handCards < 5 || !battleStats.cardFramesOk || !battleStats.skillArtsOk || battleStats.vpH < 420) {{
-  throw new Error("Standalone battle.html failed verification: " + JSON.stringify(battleStats));
+if (battleStats.selectCount !== 0 || battleStats.handCards < 5 || battleStats.apSlots !== 4 || !battleStats.cardFramesOk || !battleStats.skillArtsOk) {{
+  throw new Error("Edge-to-edge battle.html failed verification: " + JSON.stringify(battleStats));
 }}
-if (!(battleStats.enemyX > 0 && battleStats.allyX > battleStats.enemyX)) {{
-  throw new Error("Formation check failed on battle.html: " + JSON.stringify(battleStats));
+if (battleStats.vpH < 1000 || battleStats.vpW < 1800) {{
+  throw new Error("battle.html is not 100% edge-to-edge full-screen! " + JSON.stringify(battleStats));
+}}
+if (!(battleStats.enemyX > 0 && battleStats.allyXs.length === 4 && battleStats.allyXs[0] > battleStats.enemyX && battleStats.allyXs[1] > battleStats.allyXs[0] + 140)) {{
+  throw new Error("Formation spacing check failed on battle.html: " + JSON.stringify(battleStats));
 }}
 
-// Queue 2 cards, hover 3rd card -> verify official quote tooltip -> screenshot full-screen Battle Arena!
+// Queue 2 cards into floating Top-Center AP slots, screenshot 1920x1080 edge-to-edge live arena!
 await page.locator("#handCardsRow .r1999-card").first().click();
 await page.waitForTimeout(100);
 await page.locator("#handCardsRow .r1999-card").first().click();
-await page.waitForTimeout(120);
-await page.locator("#handCardsRow .r1999-card").nth(2).hover();
 await page.waitForTimeout(150);
-const hoverTipVisible = await page.locator("#cardHoverTip.visible").count();
-if (hoverTipVisible < 1) throw new Error("Card hover tooltip did not appear on battle.html!");
-await page.screenshot({{ path: join({str(work)!r}, "battle-v4-live.png"), fullPage: false }});
+await page.screenshot({{ path: join({str(work)!r}, "battle-v5-1920x1080.png"), fullPage: false }});
 
-// Switch to 2x speed & execute turn (ACT) -> capture LIVE mid-action choreography screenshot!
-await page.click('#speedSegGroup [data-spd="2"]');
-await page.click("#actTurnBtn");
-await page.waitForTimeout(750);
-await page.screenshot({{ path: join({str(work)!r}, "battle-v4-action.png"), fullPage: false }});
-await page.waitForTimeout(2600);
+// Test Vertin Tuning Reroll (0 AP, costs 25 energy)
+const beforeTuning = Number(await page.locator("#tuningEnergyBadge").textContent());
+await page.click("#tuningRerollBtn");
+await page.waitForTimeout(150);
+const afterTuning = Number(await page.locator("#tuningEnergyBadge").textContent());
+if (afterTuning !== beforeTuning - 25) {{
+  throw new Error(`Vertin Tuning reroll energy mismatch: before=${{beforeTuning}} after=${{afterTuning}}`);
+}}
 
-// Open Slide-Out Combat Log Drawer & screenshot!
-await page.click("#logDrawerToggleBtn");
-await page.waitForTimeout(300);
-const logRows = await page.locator("#battleLog .log-row").count();
-await page.screenshot({{ path: join({str(work)!r}, "battle-v4-log.png"), fullPage: false }});
+// Switch to 2x speed, fill remaining 2 AP slots -> verify AUTO-EXECUTE triggers & hides hand!
+await page.click("#speedCycleBtn");
+await page.click("#speedCycleBtn");
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(80);
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(950);
+const isExecuting = await page.evaluate(() => document.body.classList.contains("is-executing"));
+await page.screenshot({{ path: join({str(work)!r}, "battle-v5-action.png"), fullPage: false }});
+await page.waitForTimeout(3200);
 
 await browser.close();
 
@@ -323,12 +342,14 @@ console.log(JSON.stringify({{
   aKnightModes: knightModes,
   prepStats,
   charPickerCards,
+  hasSplitPreview,
   psychubeModalItems,
   chartsDrawn,
   optCount,
   battleStats,
-  hoverTipVisible,
-  logRows,
+  beforeTuning,
+  afterTuning,
+  isExecuting,
   guideCards,
 }}, null, 2));
 """,

@@ -307,15 +307,24 @@
       </section>
     </main>
 
-    <!-- Visual Official Card Gallery Picker Modal (141 Arcanist Tall Cards / 523 Monsters / 123 Psychubes) -->
+    <!-- Official Reverse: 1999 Split-Screen Character Card / 523-Monster / 123-Psychube Picker Modal -->
     <div id="pickerModal" class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
-      <div class="picker-dialog picker-dialog-wide">
+      <div id="pickerDialog" class="picker-dialog picker-dialog-wide">
         <div class="picker-header">
           <h3 id="pickerTitle">选择</h3>
           <button id="pickerCloseBtn" class="btn" type="button">✕</button>
         </div>
-        <div class="picker-filters" id="pickerFilters"></div>
-        <div class="picker-grid" id="pickerGrid"></div>
+        <div class="picker-body-wrap">
+          <aside id="pickerCharPreview" class="picker-char-preview" style="display:none;"></aside>
+          <div class="picker-right-col">
+            <div class="picker-filters" id="pickerFilters"></div>
+            <div class="picker-grid" id="pickerGrid"></div>
+            <div id="pickerFooterActions" class="picker-footer-actions" style="display:none;">
+              <button id="pickerCancelBtn" class="btn-r1999-light" type="button">取消</button>
+              <button id="pickerConfirmBtn" class="btn-r1999-confirm" type="button">确认上阵</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -77,8 +77,10 @@ def test_official_afflatus_dmg_and_fight_ui_assets_exist():
 
     skill_webps = list((DOCS / "assets" / "skills").glob("*.webp"))
     psy_webps = list((DOCS / "assets" / "psychubes").glob("*.webp"))
+    card_webps = list((DOCS / "assets" / "cards").glob("char-*.webp"))
     assert len(skill_webps) >= 400, f"Expected >= 400 local skill WebPs, got {len(skill_webps)}"
     assert len(psy_webps) >= 115, f"Expected >= 115 local psychube WebPs, got {len(psy_webps)}"
+    assert len(card_webps) >= 140, f"Expected >= 140 official headicon_middle card WebPs, got {len(card_webps)}"
     for folder, skel in [
         ("420401_anliekantuo", "420401_anliekantuo_fight.skel"),
         ("410101_shoukabangkelu", "410101_shoukabangkelu_fight.skel"),

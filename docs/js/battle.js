@@ -1,11 +1,15 @@
-// Dedicated Full-Screen Reverse: 1999 Live Battle Arena Controller (Pure Vanilla ES Module)
-// Loads the active squad & enemy formation saved by simulator.html (with safe preset fallback),
-// runs full-duration official Spine skill & ultimate animations, cinema camera, auto-battle,
-// drag-to-merge card hand, slide-out battle log, and Monte Carlo Replay playback.
+// Authentic Edge-to-Edge Full-Screen Reverse: 1999 Live Battle Arena Controller
+// Matches real in-game UX:
+// - Floating Top-Center translucent AP Queue Slots -> AUTO-EXECUTES turn when AP fills!
+// - Overhead HP/Afflatus/5-Moxie/Enemy-Intent HUDs + White Target Reticle
+// - Bottom-Left Vertin's Tuning ("最初的刻度"): 0-AP Reroll (25) & Rank-Up (50)
+// - Bottom-Right floating large Incantation Cards with "克制 Stronger" badge & arched Ultimates
+// - Execution Phase hides hand & shows active casting card + full-duration Spine cinema camera!
 
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
 import {
   buildMemberCombatant,
+  getAfflatusRelation,
   InteractiveBattleSession,
   runSingleBattle,
 } from "./sim-engine.js";
@@ -37,6 +41,8 @@ const CARD_ULT_FRAME = {
   tarot: "assets/fight/card-ult-tarot.webp",
 };
 
+const ROMAN = ["", "I", "II", "III"];
+
 const state = {
   characters: [],
   charById: new Map(),
@@ -56,13 +62,15 @@ const state = {
   sceneKey: "nightwoods",
   cardSkin: "classic",
 
-  arenaMode: "play", // "play" | "replay"
+  arenaMode: "play",
   speed: 1,
   sfxEnabled: false,
   autoBattle: false,
+  tuningEnergy: 50,
 
   battleSession: null,
   isAnimatingTurn: false,
+  autoActTimer: null,
   skipResolver: null,
   moveMode: false,
   moveSourceIdx: -1,
@@ -77,29 +85,39 @@ const state = {
 };
 
 const els = {
-  modePlayBtn: document.getElementById("modePlayBtn"),
-  modeReplayBtn: document.getElementById("modeReplayBtn"),
   arenaTurnBadge: document.getElementById("arenaTurnBadge"),
   arenaStageStatus: document.getElementById("arenaStageStatus"),
-  speedSegGroup: document.getElementById("speedSegGroup"),
+  modeTogglePill: document.getElementById("modeTogglePill"),
+  bossTopName: document.getElementById("bossTopName"),
   totalEnemyHpBadge: document.getElementById("totalEnemyHpBadge"),
   totalEnemyHpFill: document.getElementById("totalEnemyHpFill"),
   liveDmgCounter: document.getElementById("liveDmgCounter"),
+
+  speedCycleBtn: document.getElementById("speedCycleBtn"),
+  speedCycleLbl: document.getElementById("speedCycleLbl"),
   autoBattleBtn: document.getElementById("autoBattleBtn"),
+  settingsToggleBtn: document.getElementById("settingsToggleBtn"),
+  battleSettingsPop: document.getElementById("battleSettingsPop"),
   sceneSegGroup: document.getElementById("sceneSegGroup"),
   cardSkinSegGroup: document.getElementById("cardSkinSegGroup"),
   sfxToggleBtn: document.getElementById("sfxToggleBtn"),
+  restartBattleBtn: document.getElementById("restartBattleBtn"),
+  executingBadge: document.getElementById("executingBadge"),
+  skipAnimBtn: document.getElementById("skipAnimBtn"),
+
   logDrawerToggleBtn: document.getElementById("logDrawerToggleBtn"),
   closeLogDrawerBtn: document.getElementById("closeLogDrawerBtn"),
   battleLogDrawer: document.getElementById("battleLogDrawer"),
   battleLog: document.getElementById("battleLog"),
-  skipAnimBtn: document.getElementById("skipAnimBtn"),
 
   battleViewport: document.getElementById("battleViewport"),
   battleVfxCanvas: document.getElementById("battleVfxCanvas"),
   battleFxLayer: document.getElementById("battleFxLayer"),
-  skillCallout: document.getElementById("skillCallout"),
+
+  activeCastCardBox: document.getElementById("activeCastCardBox"),
   calloutImg: document.getElementById("calloutImg"),
+  calloutFrame: document.getElementById("calloutFrame"),
+  calloutStars: document.getElementById("calloutStars"),
   calloutHead: document.getElementById("calloutHead"),
   calloutName: document.getElementById("calloutName"),
   calloutSub: document.getElementById("calloutSub"),
@@ -110,21 +128,20 @@ const els = {
   hoverTipQuote: document.getElementById("hoverTipQuote"),
   hoverTipDesc: document.getElementById("hoverTipDesc"),
 
-  battleResultOverlay: document.getElementById("battleResultOverlay"),
-  resultEyebrow: document.getElementById("resultEyebrow"),
-  resultTitle: document.getElementById("resultTitle"),
-  resultSummaryLine: document.getElementById("resultSummaryLine"),
-  resultBreakdown: document.getElementById("resultBreakdown"),
-  resultAgainBtn: document.getElementById("resultAgainBtn"),
-
-  playHandDock: document.getElementById("playHandDock"),
+  apFloatZone: document.getElementById("apFloatZone"),
   apLabel: document.getElementById("apLabel"),
   apSlotsRow: document.getElementById("apSlotsRow"),
   moveModeBtn: document.getElementById("moveModeBtn"),
   undoQueueBtn: document.getElementById("undoQueueBtn"),
   autoQueueBtn: document.getElementById("autoQueueBtn"),
   actTurnBtn: document.getElementById("actTurnBtn"),
-  restartBattleBtn: document.getElementById("restartBattleBtn"),
+
+  tuningDock: document.getElementById("tuningDock"),
+  tuningEnergyBadge: document.getElementById("tuningEnergyBadge"),
+  tuningRerollBtn: document.getElementById("tuningRerollBtn"),
+  tuningRankUpBtn: document.getElementById("tuningRankUpBtn"),
+
+  playHandDock: document.getElementById("playHandDock"),
   handCardsRow: document.getElementById("handCardsRow"),
 
   replayControlsBar: document.getElementById("replayControlsBar"),
@@ -132,6 +149,13 @@ const els = {
   stepDemoBtn: document.getElementById("stepDemoBtn"),
   resetDemoBtn: document.getElementById("resetDemoBtn"),
   moxieStrip: document.getElementById("moxieStrip"),
+
+  battleResultOverlay: document.getElementById("battleResultOverlay"),
+  resultEyebrow: document.getElementById("resultEyebrow"),
+  resultTitle: document.getElementById("resultTitle"),
+  resultSummaryLine: document.getElementById("resultSummaryLine"),
+  resultBreakdown: document.getElementById("resultBreakdown"),
+  resultAgainBtn: document.getElementById("resultAgainBtn"),
 };
 
 function fmtNum(n) {
@@ -149,6 +173,9 @@ function skillIconUrl(iconFile) {
 }
 function charDisplayName(ch) {
   return getLang() === "zh" ? ch.nameZh || ch.nameEn : ch.nameEn || ch.nameZh;
+}
+function enemyDisplayName(en) {
+  return getLang() === "zh" ? en.nameZh || en.nameEn : en.nameEn || en.nameZh;
 }
 function affIconHtml(afflatus, size = 14) {
   if (!afflatus || afflatus === "Neutral") return "";
@@ -169,10 +196,26 @@ function affIconHtml(afflatus, size = 14) {
 }
 
 function updateTopEnemyBar(curHp, maxHp, totalDmg = 0) {
-  els.totalEnemyHpBadge.textContent = `ENEMY HP ${fmtCompact(curHp)} / ${fmtCompact(maxHp)}`;
+  const lead = state.enemiesWave[state.battleSession?.selectedEnemyIdx || 0] || state.enemiesWave[0];
+  if (lead) {
+    els.bossTopName.innerHTML = `${affIconHtml(lead.afflatus, 14)}<span>${enemyDisplayName(lead)}</span>`;
+  }
+  els.totalEnemyHpBadge.textContent = `${fmtCompact(curHp)} / ${fmtCompact(maxHp)}`;
   const pct = maxHp > 0 ? Math.max(0, Math.min(100, (curHp / maxHp) * 100)) : 0;
   els.totalEnemyHpFill.style.width = `${pct.toFixed(1)}%`;
-  els.liveDmgCounter.textContent = `${t("battleTotalDmg")} ${fmtNum(totalDmg)}`;
+  els.liveDmgCounter.textContent = `DMG ${fmtNum(totalDmg)}`;
+}
+
+function renderTuning() {
+  els.tuningEnergyBadge.textContent = String(state.tuningEnergy);
+  const locked = state.isAnimatingTurn || state.battleSession?.status !== "playing";
+  els.tuningRerollBtn.disabled = locked || state.tuningEnergy < 25;
+  els.tuningRankUpBtn.disabled = locked || state.tuningEnergy < 50;
+}
+
+function addTuningEnergy(delta) {
+  state.tuningEnergy = Math.max(0, Math.min(100, state.tuningEnergy + delta));
+  renderTuning();
 }
 
 function loadConfigOrPreset() {
@@ -205,7 +248,6 @@ function loadConfigOrPreset() {
 
   if (slots.length < 3 || !enemySlots.length) {
     const pr = state.presets[0];
-    squadSize = pr ? Math.min(4, pr.memberIds.length) : 4;
     const ids = pr ? pr.memberIds : state.characters.slice(0, 4).map((c) => c.id);
     slots = ids.map((cid) => {
       const ch = state.charById.get(cid) || state.characters[0];
@@ -258,11 +300,15 @@ function loadConfigOrPreset() {
 
 function setArenaMode(mode) {
   state.arenaMode = mode;
-  els.modePlayBtn.classList.toggle("active", mode === "play");
-  els.modeReplayBtn.classList.toggle("active", mode === "replay");
+  const lang = getLang();
+  els.modeTogglePill.textContent =
+    mode === "play"
+      ? lang === "zh" ? "⚔️ 实操模式 (切回放)" : "⚔️ Play Mode (→Replay)"
+      : lang === "zh" ? "🎬 录像回放 (切实操)" : "🎬 Replay (→Play)";
   els.playHandDock.style.display = mode === "play" ? "" : "none";
-  els.replayControlsBar.style.display = mode === "replay" ? "" : "none";
-  els.autoBattleBtn.style.display = mode === "play" ? "" : "none";
+  els.apFloatZone.style.display = mode === "play" ? "" : "none";
+  els.tuningDock.style.display = mode === "play" ? "" : "none";
+  els.replayControlsBar.style.display = mode === "replay" ? "flex" : "none";
   hideCardHoverTip();
   hideResultOverlay();
 
@@ -271,6 +317,7 @@ function setArenaMode(mode) {
     if (!state.battleSession) initInteractiveBattle();
     syncStageFromInteractive();
     renderHandDock();
+    renderTuning();
     renderLiveBattleLog(state.battleSession?.allEvents || []);
   } else {
     state.autoBattle = false;
@@ -281,10 +328,15 @@ function setArenaMode(mode) {
 }
 
 function initInteractiveBattle() {
+  clearTimeout(state.autoActTimer);
   state.stage?.clearPendingActions();
   state.isAnimatingTurn = false;
   state.moveMode = false;
   state.moveSourceIdx = -1;
+  state.tuningEnergy = 50;
+  document.body.classList.remove("is-executing");
+  els.executingBadge.style.display = "none";
+  els.activeCastCardBox.classList.remove("visible");
   hideResultOverlay();
 
   state.battleSession = new InteractiveBattleSession(
@@ -300,14 +352,15 @@ function initInteractiveBattle() {
   );
   syncStageFromInteractive();
   renderHandDock();
+  renderTuning();
   renderLiveBattleLog([]);
-  state.stage?.showPhaseBanner("ROUND 01", "PLAYER PHASE · 发牌阶段");
+  state.stage?.showPhaseBanner("ROUND 01", "PLAYER PHASE · 行动阶段");
 }
 
 function syncStageFromInteractive() {
   const s = state.battleSession;
   if (!s) return;
-  els.arenaTurnBadge.textContent = `TURN ${String(s.turn).padStart(2, "0")} / ${String(s.maxTurns).padStart(2, "0")}`;
+  els.arenaTurnBadge.textContent = `Round: ${s.turn}/${s.maxTurns}`;
   const { cur, max } = s.getTotalEnemyHp();
   updateTopEnemyBar(cur, max, s.totalDamage);
   state.stage?.setSelectedEnemy(s.selectedEnemyIdx);
@@ -333,10 +386,24 @@ function hideCardHoverTip() {
   els.cardHoverTip.setAttribute("aria-hidden", "true");
 }
 
+function kindFooterLabel(kind, rank, isUlt) {
+  const lang = getLang();
+  if (isUlt) return lang === "zh" ? "至终的仪式" : "Ultimate";
+  const rStr = ROMAN[rank] || "I";
+  if (lang === "zh") {
+    const map = { attack: "攻击", buff: "增益", debuff: "减益", heal: "治疗", counter: "反制", channel: "吟诵" };
+    return `${map[kind] || "攻击"} ${rStr}`;
+  }
+  const mapEn = { attack: "Attack", buff: "Buff", debuff: "Debuff", heal: "Heal", counter: "Counter", channel: "Channel" };
+  return `${mapEn[kind] || "Attack"} ${rStr}`;
+}
+
 function renderHandDock() {
   const s = state.battleSession;
   if (!s) return;
   const lang = getLang();
+  const targetEnemy = s.enemies[s.selectedEnemyIdx] || s.enemies[0];
+
   els.apLabel.textContent = `AP ${s.apLeft}/${s.apMax}`;
   els.moveModeBtn.classList.toggle("active", state.moveMode);
   els.actTurnBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0;
@@ -344,11 +411,12 @@ function renderHandDock() {
   els.undoQueueBtn.disabled = state.isAnimatingTurn || s.queue.length === 0;
   els.moveModeBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.apLeft <= 0;
 
+  // Top-Center Floating AP Queue Slots (exact Reverse: 1999 translucent eye-watermark cards!)
   els.apSlotsRow.textContent = "";
   for (let i = 0; i < s.apMax; i++) {
     const q = s.queue[i];
     const div = document.createElement("div");
-    div.className = `ap-slot${q ? " filled" : ""}`;
+    div.className = `ap-float-slot${q ? " filled" : ""}`;
     if (q) {
       if (q.type === "move") {
         div.innerHTML = `<span class="ap-slot-badge">⇄ 移卡</span>`;
@@ -357,12 +425,14 @@ function renderHandDock() {
         const sk = m.skills[q.card.slot];
         const icon = skillIconUrl(sk?.icon);
         div.innerHTML = `
-          ${icon ? `<img src="${icon}" alt="" onerror="this.style.display='none'">` : ""}
+          ${icon ? `<img class="ap-slot-art" src="${icon}" alt="" onerror="this.style.display='none'">` : ""}
+          <img class="ap-slot-owner" src="${m.thumb}" alt="">
           <span class="ap-slot-badge">${q.card.isUlt ? "ULT" : "★".repeat(q.card.rank)}</span>
         `;
-        div.title = `${charDisplayName(m)} · ${sk?.nameZh || ""}`;
+        div.title = `${charDisplayName(m)} · ${sk?.nameZh || ""} (${lang === "zh" ? "点击撤回" : "Click to cancel"})`;
         div.addEventListener("click", () => {
           if (state.isAnimatingTurn) return;
+          clearTimeout(state.autoActTimer);
           if (s.unqueueCard(i)) {
             state.stage?.sfx.play("card");
             syncStageFromInteractive();
@@ -371,32 +441,24 @@ function renderHandDock() {
         });
       }
     } else {
-      div.innerHTML = `<img src="assets/fight/card-empty.webp" alt="" style="opacity:0.42;object-fit:contain;padding:6px;">`;
+      div.innerHTML = `<img class="ap-slot-empty-img" src="assets/fight/card-empty.webp" alt="">`;
     }
     els.apSlotsRow.appendChild(div);
   }
 
+  // Bottom-Right Floating Large Incantation Hand!
   els.handCardsRow.textContent = "";
-  if (s.status !== "playing") {
-    const msg = document.createElement("div");
-    msg.style.cssText = "color:var(--accent);font-family:var(--font-serif);font-size:16px;padding:28px;";
-    msg.textContent =
-      s.status === "victory"
-        ? lang === "zh"
-          ? `战斗胜利！总伤害 ${fmtNum(s.totalDamage)}（共 ${s.turn} 回合）`
-          : `Victory! Total DMG ${fmtNum(s.totalDamage)} in ${s.turn} turns`
-        : lang === "zh"
-          ? `战斗结束（总伤害 ${fmtNum(s.totalDamage)}），点击「重开对局」再战一局。`
-          : `Battle ended (Total DMG ${fmtNum(s.totalDamage)}). Click Restart.`;
-    els.handCardsRow.appendChild(msg);
-    return;
-  }
+  if (s.status !== "playing") return;
 
   const ultFrameSrc = CARD_ULT_FRAME[state.cardSkin] || CARD_ULT_FRAME.classic;
-  s.hand.forEach((card, idx) => {
+  // Sort visually like Reverse: 1999 (normal cards left-to-right, Ultimates perched on the far right!)
+  const indexedHand = s.hand.map((card, idx) => ({ card, idx }));
+  indexedHand.sort((a, b) => (a.card.isUlt ? 1 : 0) - (b.card.isUlt ? 1 : 0) || a.idx - b.idx);
+
+  for (const { card, idx } of indexedHand) {
     const m = s.members[card.memberIdx];
     const sk = m.skills[card.slot];
-    if (!sk) return;
+    if (!sk) continue;
     const rankInfo = sk.ranks[Math.min(card.rank - 1, sk.ranks.length - 1)] || sk.ranks[0];
     const icon = skillIconUrl(sk.icon);
     const frameSrc = card.isUlt
@@ -409,27 +471,32 @@ function renderHandDock() {
     const typeSrc = TYPE_ICON_SRC[sk.kind] || TYPE_ICON_SRC.attack;
     const starImg = card.isUlt
       ? `<img src="assets/fight/star-arcane.webp" alt="">`
-      : Array.from({ length: card.rank }, () => `<img src="assets/fight/star-gold.webp" alt="">`).join("");
+      : [1, 2, 3]
+          .map((n) => `<img src="assets/fight/star-gold.webp" alt="" class="${n <= card.rank ? "star-on" : "star-dim"}">`)
+          .join("");
 
-    const multBits = [];
-    if (rankInfo.mult > 0) multBits.push(`${Math.round(rankInfo.mult * 100)}%`);
-    if (rankInfo.genesisAtk > 0) multBits.push(`+${Math.round(rankInfo.genesisAtk * 100)}%本源`);
-    const multLabel = multBits.join("") || (sk.kind === "heal" ? "HEAL" : "BUFF");
+    const affRel = sk.kind === "attack" && targetEnemy ? getAfflatusRelation(m.afflatus, targetEnemy.afflatus) : null;
+    const advBadge =
+      affRel?.state === "strong"
+        ? `<span class="card-stronger-tag">${lang === "zh" ? "克制" : "Stronger"}</span>`
+        : affRel?.state === "weak"
+          ? `<span class="card-weaker-tag">${lang === "zh" ? "弱势" : "Weaker"}</span>`
+          : "";
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.draggable = true;
-    btn.className = `r1999-card rank-${card.rank}${card.isUlt ? " is-ult" : ""}${card.justMerged ? " just-merged" : ""}${state.moveMode && state.moveSourceIdx === idx ? " move-selected" : ""}`;
+    btn.className = `r1999-card r1999-card-lg rank-${card.rank}${card.isUlt ? " is-ult" : ""}${card.justMerged ? " just-merged" : ""}${state.moveMode && state.moveSourceIdx === idx ? " move-selected" : ""}`;
     btn.innerHTML = `
       ${!card.isUlt ? `<img class="r1999-card-bg" src="${frameSrc}" alt="">` : ""}
       ${icon ? `<img class="r1999-card-art" src="${icon}" alt="" onerror="this.style.display='none'">` : `<div class="r1999-card-art"></div>`}
       ${card.isUlt ? `<img class="r1999-card-frame-overlay" src="${frameSrc}" alt="">` : ""}
       <div class="r1999-card-stars">${starImg}</div>
       <img class="r1999-card-owner" src="${m.thumb}" alt="">
-      <img class="r1999-card-type" src="${typeSrc}" alt="">
-      <div class="r1999-card-footer">
+      ${advBadge}
+      <div class="r1999-card-footer r1999-card-footer-official">
+        <div class="r1999-card-foot-cat"><img src="${typeSrc}" alt=""><span>${kindFooterLabel(sk.kind, card.rank, card.isUlt)}</span></div>
         <div class="r1999-card-title">${sk.nameZh}</div>
-        <div class="r1999-card-mult">${multLabel}</div>
       </div>
     `;
 
@@ -454,8 +521,10 @@ function renderHandDock() {
         const ok = s.moveCard(state.dragSrcIdx, idx);
         state.dragSrcIdx = -1;
         if (ok) {
+          addTuningEnergy(15);
           state.stage?.sfx.play("merge");
-          showToast(lang === "zh" ? "拖拽移卡完成 (+1 激情)" : "Moved card (+1 Moxie)");
+          showToast(lang === "zh" ? "拖拽移卡完成 (+1 激情 · +15 刻度)" : "Moved card (+1 Moxie · +15 Tuning)");
+          maybeAutoExecuteOnFullAp();
         }
         syncStageFromInteractive();
         renderHandDock();
@@ -477,27 +546,44 @@ function renderHandDock() {
           state.moveSourceIdx = -1;
           state.moveMode = false;
           if (ok) {
+            addTuningEnergy(15);
             state.stage?.sfx.play("merge");
             showToast(lang === "zh" ? "移卡完成 (+1 激情)" : "Card moved (+1 Moxie)");
+            maybeAutoExecuteOnFullAp();
           }
           syncStageFromInteractive();
           renderHandDock();
         }
       } else {
-        if (s.apLeft <= 0) {
-          showToast(lang === "zh" ? "行动点已满，请点击「开始行动」" : "AP full — click ACT");
-          return;
-        }
+        if (s.apLeft <= 0) return;
         const beforeLen = s.hand.length;
         s.queueCard(idx);
         const merged = s.hand.length < beforeLen - 1;
+        addTuningEnergy(merged ? 20 : 10);
         state.stage?.sfx.play(merged ? "merge" : "card");
         syncStageFromInteractive();
         renderHandDock();
+        maybeAutoExecuteOnFullAp();
       }
     });
     els.handCardsRow.appendChild(btn);
-  });
+  }
+}
+
+/**
+ * Exact Reverse: 1999 UX: as soon as all AP slots are filled, automatically execute the turn!
+ */
+function maybeAutoExecuteOnFullAp() {
+  const s = state.battleSession;
+  if (!s || state.isAnimatingTurn || s.status !== "playing") return;
+  if (s.apLeft === 0 && s.queue.length > 0) {
+    clearTimeout(state.autoActTimer);
+    state.autoActTimer = setTimeout(() => {
+      if (state.battleSession?.apLeft === 0 && !state.isAnimatingTurn) {
+        executeInteractiveTurnAnimated();
+      }
+    }, 340);
+  }
 }
 
 function waitSkippable(ms) {
@@ -515,6 +601,7 @@ function waitSkippable(ms) {
 }
 
 async function executeInteractiveTurnAnimated() {
+  clearTimeout(state.autoActTimer);
   const s = state.battleSession;
   if (!s || state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0) return;
 
@@ -522,8 +609,10 @@ async function executeInteractiveTurnAnimated() {
   state.moveMode = false;
   state.moveSourceIdx = -1;
   hideCardHoverTip();
-  els.skipAnimBtn.style.display = "";
+  document.body.classList.add("is-executing");
+  els.executingBadge.style.display = "flex";
   renderHandDock();
+  renderTuning();
 
   const turnEvents = s.executeTurn(true);
   let shownEnemyBanner = false;
@@ -532,7 +621,7 @@ async function executeInteractiveTurnAnimated() {
     if (ev.side === "enemy" && !shownEnemyBanner) {
       shownEnemyBanner = true;
       state.stage?.showPhaseBanner("ENEMY ACTION", "敌方行动阶段");
-      await waitSkippable(Math.round(520 / state.speed));
+      await waitSkippable(Math.round(480 / state.speed));
     }
     showEventCallout(ev);
     const timing = state.stage?.playAction(ev, state.speed) || { totalMs: 1200, impactMs: 520 };
@@ -552,7 +641,9 @@ async function executeInteractiveTurnAnimated() {
   }
 
   renderLiveBattleLog(s.allEvents);
-  els.skipAnimBtn.style.display = "none";
+  document.body.classList.remove("is-executing");
+  els.executingBadge.style.display = "none";
+  els.activeCastCardBox.classList.remove("visible");
 
   if (s.status === "playing") {
     s.startNextTurn();
@@ -566,9 +657,10 @@ async function executeInteractiveTurnAnimated() {
   state.isAnimatingTurn = false;
   syncStageFromInteractive();
   renderHandDock();
+  renderTuning();
 
   if (state.autoBattle && s.status === "playing" && state.arenaMode === "play") {
-    setTimeout(() => runAutoTurnIfActive(), 420);
+    setTimeout(() => runAutoTurnIfActive(), 380);
   }
 }
 
@@ -588,7 +680,76 @@ function runAutoTurnIfActive() {
 
 function syncAutoBattleBtn() {
   els.autoBattleBtn.classList.toggle("active", state.autoBattle);
-  els.autoBattleBtn.textContent = state.autoBattle ? t("battleAutoOn") : t("battleAutoOff");
+}
+
+/* =====================================================================
+   Vertin's Tuning Skills ("最初的刻度" — 0 AP!)
+   ===================================================================== */
+
+function useTuningReroll() {
+  const s = state.battleSession;
+  if (!s || state.isAnimatingTurn || s.status !== "playing" || state.tuningEnergy < 25) return;
+  const ults = s.hand.filter((c) => c.isUlt);
+  const normals = s.hand.filter((c) => !c.isUlt);
+  if (!normals.length) return;
+
+  const living = [];
+  for (let i = 0; i < s.members.length; i++) {
+    if (s.allyStates[i].hp > 0) living.push(i);
+  }
+  if (!living.length) return;
+
+  const fresh = normals.map(() => {
+    const mIdx = living[Math.floor(Math.random() * living.length)];
+    const slot = Math.random() < 0.5 ? "s1" : "s2";
+    return { uid: s.uidCounter++, memberIdx: mIdx, slot, rank: 1, isUlt: false };
+  });
+  s.hand = [...ults, ...fresh];
+  // Trigger auto-merge via harmless queue/merge helper
+  for (let pass = 0; pass < 4; pass++) {
+    let merged = false;
+    for (let i = 0; i < s.hand.length - 1; i++) {
+      const a = s.hand[i];
+      const b = s.hand[i + 1];
+      if (!a.isUlt && !b.isUlt && a.memberIdx === b.memberIdx && a.slot === b.slot && a.rank === b.rank && a.rank < 3) {
+        a.rank += 1;
+        a.justMerged = true;
+        s.hand.splice(i + 1, 1);
+        if (s.allyStates[a.memberIdx].hp > 0) {
+          s.allyStates[a.memberIdx].moxie = Math.min(5, s.allyStates[a.memberIdx].moxie + 1);
+        }
+        merged = true;
+        break;
+      }
+    }
+    if (!merged) break;
+  }
+
+  addTuningEnergy(-25);
+  state.stage?.sfx.play("merge");
+  showToast(getLang() === "zh" ? "最初的刻度 · 已重洗普通咒语 (0 AP)" : "First Melody · Redrew incantations (0 AP)");
+  syncStageFromInteractive();
+  renderHandDock();
+}
+
+function useTuningRankUp() {
+  const s = state.battleSession;
+  if (!s || state.isAnimatingTurn || s.status !== "playing" || state.tuningEnergy < 50) return;
+  const cand = s.hand.find((c) => !c.isUlt && c.rank < 3);
+  if (!cand) {
+    showToast(getLang() === "zh" ? "手牌中没有可升阶的咒语" : "No upgradeable card in hand");
+    return;
+  }
+  cand.rank += 1;
+  cand.justMerged = true;
+  if (s.allyStates[cand.memberIdx]?.hp > 0) {
+    s.allyStates[cand.memberIdx].moxie = Math.min(5, s.allyStates[cand.memberIdx].moxie + 1);
+  }
+  addTuningEnergy(-50);
+  state.stage?.sfx.play("merge");
+  showToast(getLang() === "zh" ? "最初的刻度 · 咒语升阶并 +1 激情 (0 AP)" : "First Melody · Card upgraded (+1 Moxie)");
+  syncStageFromInteractive();
+  renderHandDock();
 }
 
 function showResultOverlay(session) {
@@ -637,22 +798,38 @@ function hideResultOverlay() {
 
 function showEventCallout(ev) {
   const lang = getLang();
+  const isUlt = ev.skillSlot === "ult";
+  const rank = ev.rank || 1;
   const icon = ev.side === "enemy" ? "assets/fight/intent-boss.webp" : skillIconUrl(ev.skillIcon);
   els.calloutImg.src = icon;
   els.calloutImg.style.display = icon ? "" : "none";
   els.calloutImg.onerror = () => { els.calloutImg.style.display = "none"; };
 
-  const sideTag = ev.side === "enemy" ? (lang === "zh" ? "敌方行动" : "ENEMY") : "";
-  const stars = ev.skillSlot === "ult" ? "ULTIMATE" : ev.isExtra ? "FOLLOW-UP" : "★".repeat(ev.rank || 1);
+  if (els.calloutFrame) {
+    els.calloutFrame.src = isUlt
+      ? (CARD_ULT_FRAME[state.cardSkin] || CARD_ULT_FRAME.classic)
+      : rank === 3
+        ? "assets/fight/card-r3.webp"
+        : rank === 2
+          ? "assets/fight/card-r2.webp"
+          : "assets/fight/card-r1.webp";
+  }
+  if (els.calloutStars) {
+    els.calloutStars.textContent = ev.side === "enemy" ? "ENEMY" : isUlt ? "✦" : "★".repeat(rank);
+  }
+  els.activeCastCardBox.classList.toggle("is-ult", isUlt);
+
+  const sideTag = ev.side === "enemy" ? (lang === "zh" ? "敌方" : "ENEMY") : "";
+  const stars = isUlt ? "ULTIMATE" : ev.isExtra ? "FOLLOW-UP" : "★".repeat(rank);
   els.calloutHead.textContent = `${sideTag ? sideTag + " · " : ""}T${ev.turn} · ${lang === "zh" ? ev.actorNameZh : ev.actorNameEn} · ${stars}`;
   els.calloutName.textContent = ev.skillNameZh;
   els.calloutSub.textContent =
     ev.dmgTotal > 0
-      ? `${ev.side === "enemy" ? "-" : ""}${fmtNum(ev.dmgTotal)}${ev.isCrit ? " CRIT" : ""}${ev.genesisDmg > 0 ? ` (+${fmtNum(ev.genesisDmg)} Genesis)` : ""}`
+      ? `${ev.side === "enemy" ? "-" : ""}${fmtNum(ev.dmgTotal)}${ev.isCrit ? " CRIT" : ""}${ev.genesisDmg > 0 ? ` (+${fmtNum(ev.genesisDmg)} 本源)` : ""}`
       : ev.healTotal > 0
         ? `+${fmtNum(ev.healTotal)} HP`
         : ev.buffs?.join(" / ") || "Support";
-  els.skillCallout.classList.add("visible");
+  els.activeCastCardBox.classList.add("visible");
 }
 
 /* =====================================================================
@@ -732,8 +909,8 @@ function resetDemoToStart() {
   stopDemoPlayback();
   state.stage?.clearPendingActions();
   state.demoIdx = -1;
-  els.arenaTurnBadge.textContent = `TURN 00 / ${String(state.turns).padStart(2, "0")}`;
-  els.skillCallout.classList.remove("visible");
+  els.arenaTurnBadge.textContent = `Round: 0/${state.turns}`;
+  els.activeCastCardBox.classList.remove("visible");
   const maxHp = state.enemiesWave.reduce((s, e) => s + e.stats.hp, 0);
   updateTopEnemyBar(maxHp, maxHp, 0);
   renderMoxieStrip(new Array(state.members.length).fill(0));
@@ -743,7 +920,7 @@ function presentReplayAtIndex(idx) {
   if (!state.replayEvents.length || idx < 0 || idx >= state.replayEvents.length) return { totalMs: 900 };
   state.demoIdx = idx;
   const ev = state.replayEvents[idx];
-  els.arenaTurnBadge.textContent = `TURN ${String(ev.turn).padStart(2, "0")} / ${String(state.turns).padStart(2, "0")}`;
+  els.arenaTurnBadge.textContent = `Round: ${ev.turn}/${state.turns}`;
   const cumDmg = state.replayEvents.slice(0, idx + 1).reduce((s, x) => s + (x.side === "ally" ? x.dmgTotal : 0), 0);
   showEventCallout(ev);
   for (const r of els.battleLog.querySelectorAll(".log-row.active")) r.classList.remove("active");
@@ -798,12 +975,28 @@ function bindSegmented(container, attr, onSelect) {
 }
 
 function bindEvents() {
-  els.modePlayBtn.addEventListener("click", () => setArenaMode("play"));
-  els.modeReplayBtn.addEventListener("click", () => setArenaMode("replay"));
-
-  bindSegmented(els.speedSegGroup, "spd", (val) => {
-    state.speed = Number(val) || 1;
+  els.modeTogglePill.addEventListener("click", () => {
+    setArenaMode(state.arenaMode === "play" ? "replay" : "play");
   });
+
+  els.speedCycleBtn.addEventListener("click", () => {
+    state.speed = state.speed === 1 ? 1.5 : state.speed === 1.5 ? 2 : 1;
+    els.speedCycleLbl.textContent = `${state.speed}×`;
+    els.speedCycleBtn.classList.toggle("active", state.speed > 1);
+  });
+
+  els.settingsToggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    els.battleSettingsPop.classList.toggle("open");
+    els.settingsToggleBtn.classList.toggle("active", els.battleSettingsPop.classList.contains("open"));
+  });
+  document.addEventListener("click", (e) => {
+    if (!els.battleSettingsPop.contains(e.target) && e.target !== els.settingsToggleBtn) {
+      els.battleSettingsPop.classList.remove("open");
+      els.settingsToggleBtn.classList.remove("active");
+    }
+  });
+
   bindSegmented(els.sceneSegGroup, "scene", (val) => {
     state.sceneKey = val;
     state.stage?.setScene(val);
@@ -816,7 +1009,7 @@ function bindEvents() {
   els.sfxToggleBtn.addEventListener("click", () => {
     state.sfxEnabled = !state.sfxEnabled;
     state.stage?.setSfxEnabled(state.sfxEnabled);
-    els.sfxToggleBtn.textContent = state.sfxEnabled ? "🔊" : "🔇";
+    els.sfxToggleBtn.textContent = state.sfxEnabled ? "🔊 音效开" : "🔇 音效关";
     els.sfxToggleBtn.classList.toggle("active", state.sfxEnabled);
     if (state.sfxEnabled) state.stage?.sfx.play("card");
   });
@@ -824,6 +1017,7 @@ function bindEvents() {
   els.autoBattleBtn.addEventListener("click", () => {
     state.autoBattle = !state.autoBattle;
     syncAutoBattleBtn();
+    showToast(state.autoBattle ? t("battleAutoOn") : t("battleAutoOff"));
     if (state.autoBattle) runAutoTurnIfActive();
   });
 
@@ -838,6 +1032,9 @@ function bindEvents() {
     if (state.skipResolver) state.skipResolver();
   });
 
+  els.tuningRerollBtn.addEventListener("click", useTuningReroll);
+  els.tuningRankUpBtn.addEventListener("click", useTuningRankUp);
+
   els.moveModeBtn.addEventListener("click", () => {
     if (state.isAnimatingTurn) return;
     state.moveMode = !state.moveMode;
@@ -845,6 +1042,7 @@ function bindEvents() {
     renderHandDock();
   });
   els.undoQueueBtn.addEventListener("click", () => {
+    clearTimeout(state.autoActTimer);
     const s = state.battleSession;
     if (!s || state.isAnimatingTurn || !s.queue.length) return;
     for (let i = s.queue.length - 1; i >= 0; i--) {
@@ -864,6 +1062,7 @@ function bindEvents() {
     state.stage?.sfx.play("card");
     syncStageFromInteractive();
     renderHandDock();
+    maybeAutoExecuteOnFullAp();
   });
   els.actTurnBtn.addEventListener("click", executeInteractiveTurnAnimated);
   els.restartBattleBtn.addEventListener("click", () => {
@@ -927,7 +1126,7 @@ async function boot() {
     onStatus: (status, info) => {
       const lang = getLang();
       if (status === "loading") {
-        els.arenaStageStatus.textContent = lang === "zh" ? "正在加载全员 Spine 战斗模型..." : "Loading Spine battle sprites...";
+        els.arenaStageStatus.textContent = lang === "zh" ? "载入 Spine 战斗模型..." : "Loading Spine sprites...";
       } else {
         els.arenaStageStatus.textContent =
           lang === "zh"
@@ -938,6 +1137,8 @@ async function boot() {
     onSelectEnemy: (idx) => {
       if (state.battleSession) {
         state.battleSession.selectedEnemyIdx = idx;
+        renderHandDock();
+        syncStageFromInteractive();
         showToast(getLang() === "zh" ? `已锁定目标 #${idx + 1}` : `Locked Target #${idx + 1}`);
       }
     },
@@ -947,7 +1148,7 @@ async function boot() {
   bindEvents();
 
   const initialMode = new URLSearchParams(window.location.search).get("mode") === "replay" ? "replay" : "play";
-  await state.stage.loadScene(state.members, state.enemiesWave, { playBorn: true, speed: 1.3 });
+  await state.stage.loadScene(state.members, state.enemiesWave, { playBorn: true, speed: 1.55 });
 
   if (initialMode === "replay") {
     setArenaMode("replay");

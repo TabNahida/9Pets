@@ -3,101 +3,170 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>独立战斗舞台 - 9Pets Reverse: 1999</title>
-    <meta name="description" content="Dedicated full-screen Reverse: 1999 live Spine battle arena with full-length skill and ultimate animations, cinema camera, interactive card hand, and auto-battle.">
+    <title>战斗舞台 - 9Pets Reverse: 1999</title>
+    <meta name="description" content="Authentic full-screen Reverse: 1999 live combat arena with official Spine animations, overhead HUDs, floating top-center AP slots, Vertin's Tuning, and floating incantation hand.">
     <link rel="stylesheet" href="css/site.css">
   </head>
-  <body class="battle-standalone-body">
-    <!-- Top Floating Translucent In-Game Battle HUD -->
-    <header class="battle-hud-bar">
-      <div class="battle-hud-left">
-        <a class="btn" href="simulator.html" data-i18n="battleBackPrep">← 返回编队配置</a>
-        <div class="seg-group" role="tablist">
-          <button id="modePlayBtn" class="seg-btn active" type="button" data-i18n="simModePlay">⚔️ 实操手牌战斗</button>
-          <button id="modeReplayBtn" class="seg-btn" type="button" data-i18n="simModeReplay">🎬 模拟录像回放</button>
-        </div>
-        <div class="clock-turn-wrap">
-          <span class="clock-dial">
+  <body class="battle-fullscreen-body">
+    <!-- 100% Edge-to-Edge Live Reverse: 1999 Battlefield (ZERO opaque top/bottom black bars!) -->
+    <div id="battleViewport" class="battle-viewport battle-viewport-edge">
+      <canvas id="battleVfxCanvas" class="battle-vfx-canvas"></canvas>
+      <div id="battleFxLayer" class="battle-fx-layer"></div>
+
+      <!-- TOP-LEFT: Wave / Round Clock + Sleek Translucent Battle Intel Strip -->
+      <div class="hud-float-tl">
+        <div class="hud-round-line">
+          <span class="hud-wave-txt">Wave: 1/1</span>
+          <span class="clock-dial clock-dial-sm">
             <img class="clock-bg" src="assets/fight/clock-bg.webp" alt="">
             <img class="clock-hand" src="assets/fight/clock-hand.webp" alt="">
           </span>
-          <span id="arenaTurnBadge" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent);">TURN 01 / 12</span>
+          <span id="arenaTurnBadge" class="hud-round-txt">Round: 1/12</span>
         </div>
-        <div class="seg-group" id="speedSegGroup" aria-label="Animation speed">
-          <button class="seg-btn active" data-spd="1" type="button">1×</button>
-          <button class="seg-btn" data-spd="1.5" type="button">1.5×</button>
-          <button class="seg-btn" data-spd="2" type="button">2×</button>
+        <div class="hud-intel-strip">
+          <a class="hud-intel-link" href="simulator.html" data-i18n="battleBackPrep">← 返回编队</a>
+          <span class="hud-intel-sep">|</span>
+          <button id="modeTogglePill" class="hud-intel-link" type="button">⚔️ 实操模式</button>
+          <span class="hud-intel-sep">|</span>
+          <button id="logDrawerToggleBtn" class="hud-intel-link" type="button">战斗记录 🔍</button>
+        </div>
+        <div id="arenaStageStatus" class="hud-stage-micro">正在载入舞台...</div>
+      </div>
+
+      <!-- TOP-CENTER: Boss Wide HP Bar + Translucent Floating AP Action Slots -->
+      <div class="hud-float-tc">
+        <div class="boss-top-bar">
+          <div class="boss-top-meta">
+            <span id="bossTopName" class="boss-top-name">-</span>
+            <span id="totalEnemyHpBadge" class="boss-top-hp">HP -</span>
+            <span id="liveDmgCounter" class="boss-top-dmg">DMG 0</span>
+          </div>
+          <div class="boss-top-track">
+            <div id="totalEnemyHpFill" class="boss-top-fill" style="width:100%"></div>
+            <span class="boss-phase-diamond">◆</span>
+          </div>
+        </div>
+
+        <!-- Floating Translucent AP Queue Slots (exact Reverse: 1999 position!) -->
+        <div id="apFloatZone" class="ap-float-zone">
+          <div id="apSlotsRow" class="ap-float-slots"></div>
+          <div class="ap-float-tools">
+            <span id="apLabel" class="ap-float-counter">AP 4/4</span>
+            <button id="moveModeBtn" class="hud-mini-btn" type="button" data-i18n="simMoveModeBtn">移卡合卡</button>
+            <button id="undoQueueBtn" class="hud-mini-btn" type="button" data-i18n="simUndoQueueBtn">撤回</button>
+            <button id="autoQueueBtn" class="hud-mini-btn" type="button" data-i18n="simAutoQueueBtn">自动排卡</button>
+            <button id="actTurnBtn" class="hud-mini-btn is-act" type="button" data-i18n="simActBtn">立即行动</button>
+          </div>
         </div>
       </div>
 
-      <div class="battle-hud-center">
-        <div class="hud-enemy-bar">
-          <div class="hud-enemy-meta">
-            <span id="totalEnemyHpBadge">ENEMY HP -</span>
-            <span id="liveDmgCounter" class="hud-dmg-counter">TOTAL DMG 0</span>
+      <!-- TOP-RIGHT: 4 Official Rotated-Diamond Glass Controls + Executing Status -->
+      <div class="hud-float-tr">
+        <div class="diamond-controls-row">
+          <button id="speedCycleBtn" class="diamond-btn" type="button" title="切换倍速 (1× / 1.5× / 2×)"><span id="speedCycleLbl">1×</span></button>
+          <button id="autoBattleBtn" class="diamond-btn" type="button" title="自动战斗 / Auto-Battle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+          </button>
+          <button id="settingsToggleBtn" class="diamond-btn" type="button" title="场景、牌框与音效设置 / Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          <button id="restartBattleBtn" class="diamond-btn" type="button" title="重开本局 / Restart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+        <div id="executingBadge" class="executing-badge" style="display:none;">
+          <span>行为复现中 · EXECUTING</span>
+          <button id="skipAnimBtn" class="hud-mini-btn" type="button" data-i18n="battleSkipAnim">跳过</button>
+        </div>
+
+        <!-- Compact Floating Settings Popover (Scene / Card Frame / SFX / Lang) -->
+        <div id="battleSettingsPop" class="battle-settings-pop">
+          <div class="pop-row-lbl">战斗场景 / STAGE</div>
+          <div class="seg-group" id="sceneSegGroup">
+            <button class="seg-btn active" data-scene="nightwoods" type="button" data-i18n="simSceneNightwoods">绿湖林屋</button>
+            <button class="seg-btn" data-scene="riverside" type="button" data-i18n="simSceneRiverside">泰晤士河畔</button>
+            <button class="seg-btn" data-scene="suitcase" type="button" data-i18n="simSceneSuitcase">箱子大厅</button>
+            <button class="seg-btn" data-scene="storm" type="button" data-i18n="simSceneStorm">暴雨伦敦</button>
           </div>
-          <div class="hud-enemy-track"><div id="totalEnemyHpFill" class="hud-enemy-fill" style="width:100%"></div></div>
+          <div class="pop-row-lbl" style="margin-top:8px;">至终仪式牌框 / FRAME</div>
+          <div class="seg-group" id="cardSkinSegGroup">
+            <button class="seg-btn active" data-cardskin="classic" type="button" data-i18n="simFrameClassic">经典框</button>
+            <button class="seg-btn" data-cardskin="emerald" type="button" data-i18n="simFrameEmerald">翡翠框</button>
+            <button class="seg-btn" data-cardskin="tarot" type="button" data-i18n="simFrameTarot">塔罗框</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <button id="sfxToggleBtn" class="btn" type="button" style="flex:1;">🔇 音效关</button>
+            <button id="langToggle" class="lang-btn" type="button">EN</button>
+          </div>
         </div>
       </div>
 
-      <div class="battle-hud-right">
-        <button id="autoBattleBtn" class="btn" type="button" data-i18n="battleAutoOff">🤖 自动战斗</button>
-        <div class="seg-group" id="sceneSegGroup" aria-label="Battleground scene">
-          <button class="seg-btn active" data-scene="nightwoods" type="button" data-i18n="simSceneNightwoods">绿湖林屋</button>
-          <button class="seg-btn" data-scene="riverside" type="button" data-i18n="simSceneRiverside">泰晤士河畔</button>
-          <button class="seg-btn" data-scene="suitcase" type="button" data-i18n="simSceneSuitcase">箱子大厅</button>
-          <button class="seg-btn" data-scene="storm" type="button" data-i18n="simSceneStorm">暴雨伦敦</button>
+      <!-- Hover Skill Card Tooltip (anchored cleanly in upper sky, never blocking heads) -->
+      <div id="cardHoverTip" class="card-hover-tip" aria-hidden="true">
+        <div class="card-hover-tip-head">
+          <span id="hoverTipTitle" class="card-hover-tip-title">-</span>
+          <span id="hoverTipMeta" class="card-hover-tip-meta">-</span>
         </div>
-        <div class="seg-group" id="cardSkinSegGroup" aria-label="Card frame skin">
-          <button class="seg-btn active" data-cardskin="classic" type="button" data-i18n="simFrameClassic">经典框</button>
-          <button class="seg-btn" data-cardskin="emerald" type="button" data-i18n="simFrameEmerald">翡翠框</button>
-          <button class="seg-btn" data-cardskin="tarot" type="button" data-i18n="simFrameTarot">塔罗框</button>
-        </div>
-        <button id="sfxToggleBtn" class="btn" type="button" title="Toggle battle SFX">🔇</button>
-        <button id="logDrawerToggleBtn" class="btn" type="button" data-i18n="battleLogToggle">📜 战斗记录</button>
-        <button id="langToggle" class="lang-btn" type="button">EN</button>
+        <div id="hoverTipQuote" class="card-hover-tip-quote"></div>
+        <div id="hoverTipDesc" class="card-hover-tip-desc">-</div>
       </div>
-    </header>
 
-    <!-- Full-Bleed Cinema Battle Stage -->
-    <main class="battle-stage-shell">
-      <div id="battleViewport" class="battle-viewport battle-viewport-full">
-        <canvas id="battleVfxCanvas" class="battle-vfx-canvas"></canvas>
-        <div id="battleFxLayer" class="battle-fx-layer"></div>
-        <span id="arenaStageStatus" class="arena-stage-pill" data-i18n="simStageTitle">实时 Spine 战斗演示舞台</span>
-        <button id="skipAnimBtn" class="skip-anim-btn" type="button" style="display:none;" data-i18n="battleSkipAnim">跳过当前演出</button>
-
-        <div id="skillCallout" class="skill-callout" aria-live="polite">
-          <img id="calloutImg" class="skill-callout-img" src="" alt="">
-          <div class="skill-callout-body">
-            <div id="calloutHead" class="skill-callout-head">TURN 1 · ★</div>
-            <div id="calloutName" class="skill-callout-name">-</div>
-            <div id="calloutSub" class="skill-callout-sub">-</div>
+      <!-- BOTTOM-LEFT: Vertin's Tuning Meter (`司辰调律 · 最初的刻度`, 0 AP skills!) -->
+      <div id="tuningDock" class="hud-float-bl">
+        <div class="tuning-gauge">
+          <svg class="tuning-astrolabe" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(225,186,108,0.55)" stroke-width="1.2"/>
+            <polygon points="32,6 54,46 10,46" fill="none" stroke="rgba(225,186,108,0.72)" stroke-width="1.1"/>
+            <circle cx="32" cy="32" r="10" fill="none" stroke="rgba(255,232,175,0.65)" stroke-width="1"/>
+          </svg>
+          <div id="tuningEnergyBadge" class="tuning-energy-pill">50</div>
+        </div>
+        <div class="tuning-skills-bar">
+          <div class="tuning-title">最初的刻度 · TUNING</div>
+          <div class="tuning-btn-row">
+            <button id="tuningRerollBtn" class="tuning-skill-btn" type="button" title="消耗 25 刻度重洗普通咒语 (0 AP)">
+              <span>⟳</span><small>重洗 25</small>
+            </button>
+            <button id="tuningRankUpBtn" class="tuning-skill-btn" type="button" title="消耗 50 刻度提升1张咒语阶次 +1 激情 (0 AP)">
+              <span>△</span><small>升阶 50</small>
+            </button>
           </div>
         </div>
+      </div>
 
-        <div id="cardHoverTip" class="card-hover-tip" aria-hidden="true">
-          <div class="card-hover-tip-head">
-            <span id="hoverTipTitle" class="card-hover-tip-title">-</span>
-            <span id="hoverTipMeta" class="card-hover-tip-meta">-</span>
-          </div>
-          <div id="hoverTipQuote" class="card-hover-tip-quote"></div>
-          <div id="hoverTipDesc" class="card-hover-tip-desc">-</div>
-        </div>
+      <!-- BOTTOM-RIGHT: Floating Large Official Incantation Hand (NO black bar!) -->
+      <div id="playHandDock" class="hud-float-br">
+        <div id="handCardsRow" class="hand-cards-float" aria-label="Incantation hand"></div>
+      </div>
 
-        <!-- Victory / Defeat End-of-Battle Summary Overlay -->
-        <div id="battleResultOverlay" class="battle-result-overlay" aria-hidden="true">
-          <div class="battle-result-card">
-            <div id="resultEyebrow" class="result-eyebrow">OPERATION COMPLETE</div>
-            <h2 id="resultTitle">VICTORY ✦</h2>
-            <div id="resultSummaryLine" class="result-summary-line">-</div>
-            <div id="resultBreakdown" class="result-breakdown"></div>
-            <div class="result-actions">
-              <button id="resultAgainBtn" class="btn-act-vermilion" type="button" data-i18n="battleResultAgain">再战一局</button>
-              <a class="btn" href="simulator.html" data-i18n="battleResultBack">返回调整编队</a>
-            </div>
-          </div>
+      <!-- BOTTOM-RIGHT (Execution Phase): Official Upright Incantation Card Spotlight -->
+      <div id="activeCastCardBox" class="active-cast-card-box" aria-live="polite">
+        <div class="active-cast-meta">
+          <div id="calloutHead" class="active-cast-head">T1 · ★</div>
+          <div id="calloutName" class="active-cast-name">-</div>
+          <div id="calloutSub" class="active-cast-sub">-</div>
         </div>
+        <div class="active-cast-card-wrap">
+          <div id="calloutStars" class="active-cast-stars">★</div>
+          <img id="calloutImg" class="active-cast-img" src="" alt="">
+          <img id="calloutFrame" class="active-cast-frame" src="assets/fight/card-r1.webp" alt="">
+        </div>
+      </div>
+
+      <!-- BOTTOM-CENTER (Replay Mode Only): Floating Translucent Replay Bar -->
+      <div id="replayControlsBar" class="hud-float-replay" style="display:none;">
+        <button id="playDemoBtn" class="btn active" type="button" data-i18n="simPlayDemo">播放演示</button>
+        <button id="stepDemoBtn" class="btn" type="button" data-i18n="simStepDemo">单步演示</button>
+        <button id="resetDemoBtn" class="btn" type="button" data-i18n="simResetDemo">重置</button>
+        <div id="moxieStrip" class="moxie-strip" aria-label="Squad Moxie"></div>
       </div>
 
       <!-- Slide-Out Combat Log Drawer -->
@@ -108,36 +177,21 @@
         </div>
         <div id="battleLog" class="battle-log battle-log-tall"></div>
       </aside>
-    </main>
 
-    <!-- Bottom Official Reverse: 1999 Card Hand Dock / Replay Bar -->
-    <section class="battle-bottom-dock">
-      <div id="playHandDock" class="battle-hand-dock">
-        <div class="ap-queue-bar">
-          <div class="ap-slots-group">
-            <span id="apLabel" class="ap-label">AP 4/4</span>
-            <div id="apSlotsRow" class="ap-slots-group"></div>
-          </div>
-          <div class="hand-actions-group">
-            <button id="moveModeBtn" class="btn" type="button" data-i18n="simMoveModeBtn">移卡合卡 (1 AP)</button>
-            <button id="undoQueueBtn" class="btn" type="button" data-i18n="simUndoQueueBtn">撤回</button>
-            <button id="autoQueueBtn" class="btn" type="button" data-i18n="simAutoQueueBtn">自动排卡</button>
-            <button id="actTurnBtn" class="btn-act-vermilion" type="button" data-i18n="simActBtn">开始行动 (ACT)</button>
-            <button id="restartBattleBtn" class="btn" type="button" data-i18n="simRestartBattleBtn">重开对局</button>
+      <!-- Victory / Defeat Result Overlay -->
+      <div id="battleResultOverlay" class="battle-result-overlay" aria-hidden="true">
+        <div class="battle-result-card">
+          <div id="resultEyebrow" class="result-eyebrow">OPERATION COMPLETE</div>
+          <h2 id="resultTitle">VICTORY ✦</h2>
+          <div id="resultSummaryLine" class="result-summary-line">-</div>
+          <div id="resultBreakdown" class="result-breakdown"></div>
+          <div class="result-actions">
+            <button id="resultAgainBtn" class="btn-act-vermilion" type="button" data-i18n="battleResultAgain">再战一局</button>
+            <a class="btn" href="simulator.html" data-i18n="battleResultBack">返回调整编队</a>
           </div>
         </div>
-        <div id="handCardsRow" class="hand-cards-row" aria-label="Incantation hand"></div>
       </div>
-
-      <div id="replayControlsBar" class="arena-bottombar" style="display:none;">
-        <div class="arena-controls">
-          <button id="playDemoBtn" class="btn active" type="button" data-i18n="simPlayDemo">播放演示</button>
-          <button id="stepDemoBtn" class="btn" type="button" data-i18n="simStepDemo">单步演示</button>
-          <button id="resetDemoBtn" class="btn" type="button" data-i18n="simResetDemo">重置</button>
-        </div>
-        <div id="moxieStrip" class="moxie-strip" aria-label="Squad Moxie"></div>
-      </div>
-    </section>
+    </div>
 
     <script type="module" src="js/battle.js"></script>
   </body>

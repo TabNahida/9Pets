@@ -454,26 +454,30 @@ export class BattleStage {
     const affIcon = affIconsMarkup(meta.afflatus);
 
     if (side === "enemy") {
-      const frameSrc =
-        meta.tier === "raid"
-          ? "assets/fight/intent-boss.webp"
-          : meta.tier === "limbo"
-            ? "assets/fight/intent-elite.webp"
-            : "assets/fight/intent-common.webp";
       el.innerHTML = `
-        <div class="enemy-intent-badge js-intent" title="">
-          <img class="intent-ring" src="${frameSrc}" alt="">
-          <img class="intent-type js-intent-icon" src="assets/fight/type-attack.webp" alt="">
+        <div class="unit-overhead js-overhead">
+          <div class="enemy-intent-row js-intent" title="">
+            <div class="enemy-intent-card">
+              <div class="intent-stars js-intent-stars">★</div>
+              <img class="intent-type js-intent-icon" src="assets/fight/type-attack.webp" alt="">
+            </div>
+          </div>
+          <div class="unit-hp-row">
+            <span class="unit-aff-diamond">${affIcon}</span>
+            <div class="unit-hp-col">
+              <div class="unit-hp-track enemy"><div class="unit-hp-fill js-hp" style="width:100%"></div></div>
+              <div class="unit-sub-meta">
+                <div class="unit-moxie-mini js-moxie"></div>
+                <span class="unit-hp-num js-hp-txt">-</span>
+              </div>
+            </div>
+          </div>
         </div>
+        <div class="enemy-reticle js-reticle" aria-hidden="true"><span></span></div>
         <div class="unit-fallback js-fb" style="display:none;">
           <div class="battle-fallback-glyph">${(meta.nameZh || "怪").slice(0, 2)}</div>
         </div>
         <img class="unit-ground-ring" src="assets/fight/ring-enemy.webp" alt="">
-        <div class="unit-bar-plate">
-          <div class="unit-bar-name">${affIcon}<span>${meta.nameZh}</span></div>
-          <div class="unit-hp-track enemy"><div class="unit-hp-fill js-hp" style="width:100%"></div></div>
-          <div class="unit-hp-num js-hp-txt">-</div>
-        </div>
       `;
       el.style.pointerEvents = "auto";
       el.addEventListener("click", () => {
@@ -482,18 +486,23 @@ export class BattleStage {
       });
     } else {
       el.innerHTML = `
+        <div class="unit-overhead js-overhead">
+          <div class="unit-name-micro">${meta.nameZh}</div>
+          <div class="unit-hp-row">
+            <span class="unit-aff-diamond">${affIcon}</span>
+            <div class="unit-hp-col">
+              <div class="unit-hp-track ally">
+                <div class="unit-hp-fill js-hp" style="width:100%"></div>
+                <div class="unit-shield-fill js-sh" style="width:0%"></div>
+              </div>
+              <div class="unit-moxie-mini js-moxie"></div>
+            </div>
+          </div>
+        </div>
         <div class="unit-fallback js-fb" style="display:none;">
           <div class="battle-fallback-glyph">${(meta.nameZh || "角").slice(0, 2)}</div>
         </div>
         <img class="unit-ground-ring" src="assets/fight/ring-ally.webp" alt="">
-        <div class="unit-bar-plate">
-          <div class="unit-bar-name">${affIcon}<span>${meta.nameZh}</span></div>
-          <div class="unit-hp-track ally">
-            <div class="unit-hp-fill js-hp" style="width:100%"></div>
-            <div class="unit-shield-fill js-sh" style="width:0%"></div>
-          </div>
-          <div class="unit-moxie-mini js-moxie"></div>
-        </div>
       `;
     }
 
@@ -570,6 +579,9 @@ export class BattleStage {
           }
         }
         r.spine.update(0.1);
+        const lb = r.spine.getLocalBounds();
+        const idleHeight = Math.max(150, lb.height || 300);
+        const idleBottomOffset = lb.y + lb.height;
         this.app.stage.addChild(r.spine);
         this.enemyUnits.push({
           idx: r.idx,
@@ -578,6 +590,9 @@ export class BattleStage {
           anims: r.anims,
           animDurations: r.animDurations,
           idleAnim,
+          idleHeight,
+          idleBottomOffset,
+          visualHeight: 240,
           flipX: Boolean(r.enemy.spine?.flipX),
           baseX: 0,
           baseY: 0,
@@ -633,6 +648,9 @@ export class BattleStage {
           }
         }
         r.spine.update(0.1);
+        const lb = r.spine.getLocalBounds();
+        const idleHeight = Math.max(160, lb.height || 290);
+        const idleBottomOffset = lb.y + lb.height;
         this.app.stage.addChild(r.spine);
         this.allyUnits.push({
           memberIdx: r.idx,
@@ -641,6 +659,9 @@ export class BattleStage {
           anims: r.anims,
           animDurations: r.animDurations,
           idleAnim,
+          idleHeight,
+          idleBottomOffset,
+          visualHeight: 220,
           baseX: 0,
           baseY: 0,
           visualX: 0,
@@ -711,23 +732,25 @@ export class BattleStage {
     }
   }
 
-  _placeUnit(unit, x, y, targetH, faceRight) {
+  /**
+   * Places a unit using uniform Reverse: 1999 world scale & native ground pivot (0, 0).
+   * Never calls getLocalBounds() during active animations (prevents born/skill shift & prop-width shrinking!).
+   */
+  _placeUnit(unit, x, y, worldScale, maxHeightPx, faceRight) {
     unit.visualX = x;
     unit.visualY = y;
     const sp = unit.spine;
+    const rawH = unit.idleHeight || 290;
+    const clampedScale = Math.min(worldScale, maxHeightPx / rawH);
+    const visH = Math.round(rawH * clampedScale);
+    unit.visualHeight = visH;
+
     if (sp) {
-      sp.scale.set(1, 1);
-      sp.position.set(0, 0);
-      sp.update(0.016);
-      const lb = sp.getLocalBounds();
-      const bh = Math.max(80, lb.height || 300);
-      const bw = Math.max(60, lb.width || 240);
-      const s = Math.min(targetH / bh, (targetH * 1.18) / bw, 1.05);
       const dir = faceRight ? -1 : 1;
-      sp.scale.set(s * dir, s);
-      const bottomOffset = (lb.y + lb.height) * s;
-      const centerOffset = (lb.x + lb.width * 0.5) * s * dir;
-      unit.baseX = x - centerOffset;
+      sp.scale.set(clampedScale * dir, clampedScale);
+      // Reverse: 1999 fight Spines place feet at local origin (0, 0); idleBottomOffset fine-grounds feet
+      const bottomOffset = (unit.idleBottomOffset || 0) * clampedScale;
+      unit.baseX = x;
       unit.baseY = y - bottomOffset;
       sp.position.set(unit.baseX, unit.baseY);
       sp.zIndex = Math.round(y);
@@ -735,6 +758,14 @@ export class BattleStage {
     if (unit.hudEl) {
       unit.hudEl.style.left = `${x}px`;
       unit.hudEl.style.top = `${y}px`;
+      const overhead = unit.hudEl.querySelector(".js-overhead");
+      if (overhead) {
+        overhead.style.bottom = `${Math.max(120, visH + 12)}px`;
+      }
+      const reticle = unit.hudEl.querySelector(".js-reticle");
+      if (reticle) {
+        reticle.style.bottom = `${Math.round(visH * 0.48)}px`;
+      }
     }
   }
 
@@ -742,26 +773,41 @@ export class BattleStage {
     if (!this.app) return;
     const w = this.app.screen.width;
     const h = this.app.screen.height;
-    const groundY = h * 0.80;
+    // Reverse: 1999 ground plane sits at ~66-69% height so bottom ~30% stays clear for floating cards!
+    const groundY = h * 0.675;
+    const worldScale = Math.max(0.56, Math.min(0.98, Math.min(h / 740, w / 1380) * 0.94));
 
     const nEnemies = this.enemyUnits.length;
-    const enemyTargetH = nEnemies === 1 ? Math.min(h * 0.58, 280) : Math.min(h * 0.45, 215);
+    const enemyMaxH = nEnemies === 1 ? Math.min(h * 0.44, 340) : Math.min(h * 0.36, 265);
+    const enemyScale = nEnemies === 1 ? worldScale * 1.04 : worldScale * 0.92;
     this.enemyUnits.forEach((u, i) => {
       const x =
         nEnemies === 1
           ? w * 0.24
-          : w * (0.11 + (i / Math.max(1, nEnemies - 1)) * 0.28);
-      const y = groundY - (nEnemies === 1 ? 8 : i % 2 === 0 ? 28 : -10);
-      this._placeUnit(u, x, y, enemyTargetH, !u.flipX);
+          : w * (0.12 + (i / Math.max(1, nEnemies - 1)) * 0.25);
+      const y = groundY + (nEnemies === 1 ? 4 : i % 2 === 0 ? -18 : 14);
+      this._placeUnit(u, x, y, enemyScale, enemyMaxH, !u.flipX);
     });
 
     const nAllies = this.allyUnits.length;
-    const allyTargetH = Math.min(h * 0.50, 238);
+    const allyMaxH = Math.min(h * 0.38, 290);
+    // Authentic Reverse: 1999 staggered diagonal perspective on right ground plane
+    const allyCoords =
+      nAllies === 3
+        ? [
+            [0.62, -6],
+            [0.74, -24],
+            [0.86, 12],
+          ]
+        : [
+            [0.57, -2],
+            [0.68, -24],
+            [0.79, 14],
+            [0.90, -10],
+          ];
     this.allyUnits.forEach((u, i) => {
-      const t = nAllies > 1 ? i / (nAllies - 1) : 0.5;
-      const x = w * (0.57 + t * 0.34);
-      const y = groundY - (i % 2 === 0 ? 24 : -10);
-      this._placeUnit(u, x, y, allyTargetH, false);
+      const [xr, dy] = allyCoords[i] || [0.60 + i * 0.10, 0];
+      this._placeUnit(u, w * xr, groundY + dy, worldScale, allyMaxH, false);
     });
 
     this.app.stage.sortableChildren = true;
@@ -793,15 +839,24 @@ export class BattleStage {
       const hpPct = st.maxHp > 0 ? Math.max(0, Math.min(100, (st.hp / st.maxHp) * 100)) : 0;
       const hpFill = u.hudEl.querySelector(".js-hp");
       const hpTxt = u.hudEl.querySelector(".js-hp-txt");
+      const moxEl = u.hudEl.querySelector(".js-moxie");
       if (hpFill) hpFill.style.width = `${hpPct.toFixed(1)}%`;
       if (hpTxt) hpTxt.textContent = st.hp <= 0 ? "KO" : `${Math.round(st.hp).toLocaleString()}`;
+      if (moxEl) {
+        moxEl.innerHTML = Array.from({ length: 5 }, (_, p) => {
+          const filled = p < (st.moxie || 0);
+          return `<span class="mox-dot${filled ? (st.moxie >= 5 ? " full" : " on") : ""}"></span>`;
+        }).join("");
+      }
 
       const intentWrap = u.hudEl.querySelector(".js-intent");
       const intentIcon = u.hudEl.querySelector(".js-intent-icon");
+      const intentStars = u.hudEl.querySelector(".js-intent-stars");
       if (intentWrap && st.intent) {
         intentWrap.style.display = st.hp > 0 ? "" : "none";
         intentWrap.title = `${st.intent.nameZh} (${st.intent.mult > 0 ? Math.round(st.intent.mult * 100) + "%" : "辅助"})`;
         if (intentIcon) intentIcon.src = TYPE_ICON_SRC[st.intent.kind] || TYPE_ICON_SRC.attack;
+        if (intentStars) intentStars.textContent = st.intent.isUlt ? "✦" : "★".repeat(st.intent.rank || 1);
       }
       this._setDeadVisual(u, st.hp <= 0);
     });
@@ -840,8 +895,13 @@ export class BattleStage {
   _setSpotlight(activeUnit, dimOthers = 0.65) {
     for (const u of [...this.allyUnits, ...this.enemyUnits]) {
       if (!u.spine || u.dead) continue;
-      if (!activeUnit) u.spine.alpha = 1;
-      else u.spine.alpha = u === activeUnit ? 1 : dimOthers;
+      if (!activeUnit) {
+        u.spine.alpha = 1;
+        u.spine.zIndex = Math.round(u.visualY || 0);
+      } else {
+        u.spine.alpha = u === activeUnit ? 1 : dimOthers;
+        u.spine.zIndex = u === activeUnit ? 2000 : Math.round(u.visualY || 0);
+      }
     }
   }
 
