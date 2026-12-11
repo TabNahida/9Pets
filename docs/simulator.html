@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>核心战斗复刻 & 蒙特卡洛配队寻优 - 9Pets</title>
-    <meta name="description" content="Complete Reverse: 1999 core battle recreation with official battlegrounds, card frames, all 141 characters (435 skins, real P0-P5, Euphoria), all 523 monsters, Monte Carlo simulator, and Best-Squad Optimizer.">
+    <title>配队备战与蒙特卡洛实验室 - 9Pets</title>
+    <meta name="description" content="Reverse: 1999 pre-battle squad preparation, official character cards, 141 arcanists (435 skins, real P0-P5, Euphoria), 123 Psychubes, 523 monsters, Monte Carlo lab, and Best-Squad Optimizer.">
     <link rel="stylesheet" href="css/site.css">
   </head>
   <body>
@@ -27,99 +27,29 @@
     </header>
 
     <main class="container">
-      <!-- Compact Top Bar so the Battle Arena + Official Card Hand sit directly in viewport #1 -->
-      <section class="sim-top-strip">
-        <div class="sim-top-title">
+      <!-- Dedicated Pre-Battle Hero Header with Launch CTA to Full-Screen Battle Arena -->
+      <section class="prep-hero">
+        <div class="prep-hero-left">
+          <div class="prep-eyebrow">ST. PAVLOV TACTICAL LAB ▸ FORMATION &amp; THEORYCRAFT</div>
           <h1 data-i18n="simTitle">配队研究与蒙特卡洛战斗模拟</h1>
-          <span>ST. PAVLOV TACTICAL LAB ▸ 1999</span>
+          <p data-i18n="simPrepSubtitle">专注编队、塑造、心相与蒙特卡洛数值分析；点击「进入独立战斗舞台」全屏实操。</p>
         </div>
-        <div class="preset-strip" id="presetStrip" aria-label="Squad presets" style="margin-top:0;">
-          <span class="preset-label" data-i18n="simPresetsLabel">体系预设</span>
+        <div class="prep-hero-actions">
+          <button id="launchBattleBtn" class="btn-launch-battle" type="button" data-i18n="simLaunchBattle">⚔️ 进入独立战斗舞台</button>
+          <button id="launchReplayBtn" class="btn" type="button" data-i18n="simLaunchReplay">🎬 独立舞台回放对局</button>
         </div>
       </section>
 
-      <!-- Centerpiece: Authentic Reverse: 1999 Battle Arena (Monsters LEFT, Allies RIGHT) -->
-      <section class="arena-panel" aria-label="Live Reverse: 1999 Battle Arena">
-        <div class="arena-topbar">
-          <div class="arena-title-group">
-            <div class="seg-group" role="tablist">
-              <button id="modePlayBtn" class="seg-btn active" type="button" data-i18n="simModePlay">⚔️ 实操手牌战斗</button>
-              <button id="modeReplayBtn" class="seg-btn" type="button" data-i18n="simModeReplay">🎬 模拟录像回放</button>
-            </div>
-            <div class="clock-turn-wrap">
-              <span class="clock-dial">
-                <img class="clock-bg" src="assets/fight/clock-bg.webp" alt="">
-                <img class="clock-hand" src="assets/fight/clock-hand.webp" alt="">
-              </span>
-              <span id="arenaTurnBadge" style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent);">TURN 01 / 12</span>
-            </div>
-          </div>
-
-          <div class="arena-controls">
-            <div class="seg-group" id="sceneSegGroup" aria-label="Battleground scene">
-              <button class="seg-btn active" data-scene="nightwoods" type="button" data-i18n="simSceneNightwoods">绿湖林屋</button>
-              <button class="seg-btn" data-scene="riverside" type="button" data-i18n="simSceneRiverside">泰晤士河畔</button>
-              <button class="seg-btn" data-scene="suitcase" type="button" data-i18n="simSceneSuitcase">箱子大厅</button>
-              <button class="seg-btn" data-scene="storm" type="button" data-i18n="simSceneStorm">暴雨伦敦</button>
-            </div>
-            <div class="seg-group" id="cardSkinSegGroup" aria-label="Card frame skin">
-              <button class="seg-btn active" data-cardskin="classic" type="button" data-i18n="simFrameClassic">经典框</button>
-              <button class="seg-btn" data-cardskin="emerald" type="button" data-i18n="simFrameEmerald">翡翠框</button>
-              <button class="seg-btn" data-cardskin="tarot" type="button" data-i18n="simFrameTarot">塔罗框</button>
-            </div>
-            <button id="sfxToggleBtn" class="btn" type="button" title="Toggle battle SFX">🔇</button>
-            <span id="totalEnemyHpBadge" class="arena-turn-badge" style="border-color:rgba(209,88,43,0.55);color:#f09c72;">ENEMY HP -</span>
-          </div>
+      <!-- Preset Strip + Stage Scene Quick Select -->
+      <section class="prep-presets-bar">
+        <div class="preset-strip" id="presetStrip" aria-label="Squad presets" style="margin-top:0;">
+          <span class="preset-label" data-i18n="simPresetsLabel">体系预设</span>
         </div>
-
-        <div id="battleViewport" class="battle-viewport">
-          <canvas id="battleVfxCanvas" class="battle-vfx-canvas"></canvas>
-          <div id="battleFxLayer" class="battle-fx-layer"></div>
-          <span id="arenaStageStatus" class="arena-stage-pill" data-i18n="simStageTitle">实时 Spine 战斗演示舞台</span>
-          <div id="skillCallout" class="skill-callout" aria-live="polite">
-            <img id="calloutImg" class="skill-callout-img" src="" alt="">
-            <div class="skill-callout-body">
-              <div id="calloutHead" class="skill-callout-head">TURN 1 · ★</div>
-              <div id="calloutName" class="skill-callout-name">-</div>
-              <div id="calloutSub" class="skill-callout-sub">-</div>
-            </div>
-          </div>
-          <div id="cardHoverTip" class="card-hover-tip" aria-hidden="true">
-            <div class="card-hover-tip-head">
-              <span id="hoverTipTitle" class="card-hover-tip-title">-</span>
-              <span id="hoverTipMeta" class="card-hover-tip-meta">-</span>
-            </div>
-            <div id="hoverTipDesc" class="card-hover-tip-desc">-</div>
-          </div>
-        </div>
-
-        <!-- Mode A: Official Reverse: 1999 Interactive Card Hand Dock -->
-        <div id="playHandDock" class="battle-hand-dock">
-          <div class="ap-queue-bar">
-            <div class="ap-slots-group">
-              <span id="apLabel" class="ap-label">AP 4/4</span>
-              <div id="apSlotsRow" class="ap-slots-group"></div>
-            </div>
-            <div class="hand-actions-group">
-              <button id="moveModeBtn" class="btn" type="button" data-i18n="simMoveModeBtn">移卡合卡 (1 AP)</button>
-              <button id="undoQueueBtn" class="btn" type="button" data-i18n="simUndoQueueBtn">撤回</button>
-              <button id="autoQueueBtn" class="btn" type="button" data-i18n="simAutoQueueBtn">自动排卡</button>
-              <button id="actTurnBtn" class="btn-act-vermilion" type="button" data-i18n="simActBtn">开始行动 (ACT)</button>
-              <button id="restartBattleBtn" class="btn" type="button" data-i18n="simRestartBattleBtn">重开对局</button>
-            </div>
-          </div>
-          <div id="handCardsRow" class="hand-cards-row" aria-label="Incantation hand"></div>
-        </div>
-
-        <!-- Mode B: Monte Carlo Replay Controls Bar -->
-        <div id="replayControlsBar" class="arena-bottombar" style="display:none;">
-          <div class="arena-controls">
-            <button id="playDemoBtn" class="btn active" type="button" data-i18n="simPlayDemo">播放演示</button>
-            <button id="stepDemoBtn" class="btn" type="button" data-i18n="simStepDemo">单步演示</button>
-            <button id="resetDemoBtn" class="btn" type="button" data-i18n="simResetDemo">重置</button>
-            <button id="speedDemoBtn" class="btn" type="button">1×</button>
-          </div>
-          <div id="moxieStrip" class="moxie-strip" aria-label="Squad Moxie"></div>
+        <div class="seg-group" id="sceneSegGroup" aria-label="Default battleground scene">
+          <button class="seg-btn active" data-scene="nightwoods" type="button" data-i18n="simSceneNightwoods">绿湖林屋</button>
+          <button class="seg-btn" data-scene="riverside" type="button" data-i18n="simSceneRiverside">泰晤士河畔</button>
+          <button class="seg-btn" data-scene="suitcase" type="button" data-i18n="simSceneSuitcase">箱子大厅</button>
+          <button class="seg-btn" data-scene="storm" type="button" data-i18n="simSceneStorm">暴雨伦敦</button>
         </div>
       </section>
 
@@ -144,10 +74,10 @@
         </div>
       </nav>
 
-      <!-- TAB 1: Game-Style Horizontal 4-Card Formation Bench + Focused Tactile Inspector + Enemy Bench -->
+      <!-- TAB 1: Official Tall Reverse: 1999 Character Cards Formation Deck + Tactile Inspector + Enemy Bench -->
       <section id="pane-squad" class="ws-pane active">
         <div class="formation-section-head">
-          <h2 data-i18n="simSquadTitle">出战阵容布阵（右侧己方 · 点击立绘卡编辑细节）</h2>
+          <h2 data-i18n="simSquadTitle">出战阵容布阵（右侧己方 · 点击角色卡编辑养成 / 更换神秘学家）</h2>
           <div class="seg-group">
             <button id="squadSize3Btn" class="seg-btn" type="button" data-i18n="simUseSlot3">3人队 (3 AP)</button>
             <button id="squadSize4Btn" class="seg-btn active" type="button" data-i18n="simAddSlot4">4人队 (4 AP)</button>
@@ -155,18 +85,17 @@
         </div>
         <div id="formationBench" class="formation-bench"></div>
 
-        <!-- Focused Arcanist Tactile Inspector (ZERO clunky <select> dropdowns!) -->
+        <!-- Focused Arcanist Tactile Inspector (ZERO native <select> dropdowns) -->
         <div id="focusedInspector" class="inspector-card"></div>
 
         <!-- Enemy Formation Bench (523 Monsters) -->
-        <div class="panel" style="margin-top:14px;">
+        <div class="panel" style="margin-top:16px;">
           <div class="formation-section-head">
             <h2 data-i18n="simEnemyFormation">敌方阵容编队（左侧敌方 · 523 种怪物自由搭配）</h2>
             <span style="font-size:11.5px;color:var(--text-dim);" data-i18n="simEnemyHint">点击怪物卡更换或微调主目标属性</span>
           </div>
           <div id="enemyBench" class="enemy-bench"></div>
 
-          <!-- Primary Enemy Tactile Tweaker -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
             <div class="seg-group" id="enemyAffSegGroup" aria-label="Primary enemy afflatus">
               <button class="seg-btn active" data-eaff="Neutral" type="button" data-i18n="affNeutral">中性</button>
@@ -307,7 +236,10 @@
             </div>
           </section>
           <section class="panel">
-            <h2 data-i18n="simLogTitle">代表对局行动明细（点击条目在上方舞台演绎）</h2>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h2 style="margin:0;" data-i18n="simLogTitle">代表对局行动明细</h2>
+              <button id="replayFromLogBtn" class="btn active" type="button" data-i18n="simLaunchReplay">🎬 独立舞台回放对局</button>
+            </div>
             <div id="battleLog" class="battle-log"></div>
           </section>
         </div>
@@ -318,7 +250,7 @@
         <div class="panel">
           <h2 data-i18n="simOptTitle">蒙特卡洛最佳配队寻优器</h2>
           <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-muted);" data-i18n="simOptDesc">
-            针对当前敌方阵容，从全 141 位神秘学家中进行两阶段蒙特卡洛锦标赛筛选，推荐最优配队并支持一键应用到舞台。
+            针对当前敌方阵容，从全 141 位神秘学家中进行两阶段蒙特卡洛锦标赛筛选，推荐最优配队并支持一键应用或直接开战。
           </p>
 
           <div style="display:flex;flex-direction:column;gap:11px;">
@@ -375,9 +307,9 @@
       </section>
     </main>
 
-    <!-- Visual Searchable Picker Modal (141 Characters / 523 Monsters / 123 Psychubes) -->
+    <!-- Visual Official Card Gallery Picker Modal (141 Arcanist Tall Cards / 523 Monsters / 123 Psychubes) -->
     <div id="pickerModal" class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
-      <div class="picker-dialog">
+      <div class="picker-dialog picker-dialog-wide">
         <div class="picker-header">
           <h3 id="pickerTitle">选择</h3>
           <button id="pickerCloseBtn" class="btn" type="button">✕</button>

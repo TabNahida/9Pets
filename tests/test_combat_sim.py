@@ -60,6 +60,17 @@ def test_official_afflatus_dmg_and_fight_ui_assets_exist():
         "ribbon-intellect.webp",
         "clock-bg.webp",
         "clock-hand.webp",
+        "card-rar-6.webp",
+        "card-rar-5.webp",
+        "card-rar-4.webp",
+        "card-rar-3.webp",
+        "card-rar-2.webp",
+        "card-corner-6.webp",
+        "card-corner-5.webp",
+        "card-corner-4.webp",
+        "card-corner-3.webp",
+        "card-corner-2.webp",
+        "ult-script.webp",
     ]:
         p = fight_dir / name
         assert p.exists() and p.stat().st_size > 200, f"Missing battle sprite {p}"
@@ -99,10 +110,11 @@ def test_combat_registry_v2_integrity():
         assert len(c.get("portrays", [])) == 5, f"Character {c['id']} missing P1-P5 portrays"
         assert c.get("insightStats"), f"Character {c['id']} missing insightStats"
 
-    # Spot-check 37 real portrays, skins, and I3L60 stats
+    # Spot-check 37 real portrays, skins, official skill flavor quotes, and I3L60 stats
     c37 = next(c for c in chars if c["id"] == "3066")
     assert c37["stats"]["atk"] == 1199
     assert len(c37["skins"]) >= 5
+    assert c37["skills"][0].get("descArt"), "Missing official descArt quote on 37 skill"
     assert c37["portrays"][0]["passiveMods"]["critRate"] == 0.4
     assert c37["portrays"][1]["passiveTraits"]["eurekaFollowUp"]["mult"] == 1.8
     assert c37["portrays"][3]["passiveTraits"]["eurekaFollowUp"]["mult"] == 2.4

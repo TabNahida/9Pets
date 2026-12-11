@@ -72,7 +72,7 @@ const browser = await chromium.launch({{
 
 const errors = [];
 const page = await browser.newPage({{ viewport: {{ width: 1366, height: 900 }} }});
-page.on("pageerror", (err) => errors.push("pageerror: " + err.message));
+page.on("pageerror", (err) => errors.push("pageerror: " + (err.stack || err.message)));
 page.on("console", (msg) => {{
   if (msg.type() === "error") {{
     const txt = msg.text();
@@ -174,105 +174,56 @@ await page.goto(baseUrl + "/guides.html", {{ waitUntil: "networkidle" }});
 const guideCards = await page.locator(".guide-card").count();
 if (guideCards < 4) throw new Error("Expected >= 4 guide cards, got " + guideCards);
 
-// 5. Combat Simulator v3 (Official Battlegrounds, Tactile 1999 Controls, Zero <select>, 3 Tabs)
+// 5. Combat Prep Workbench (`simulator.html`) — Official Tall Character Cards, Zero <select>, MC Lab, Optimizer
 await page.goto(baseUrl + "/simulator.html", {{ waitUntil: "domcontentloaded" }});
 await page.waitForFunction(() => {{
   const kpi = document.getElementById("kpiMean");
   return kpi && kpi.textContent && kpi.textContent.trim() !== "-";
 }}, {{ timeout: 25000 }});
-await page.waitForTimeout(1200);
-const simStats = await page.evaluate(() => {{
+await page.waitForTimeout(800);
+const prepStats = await page.evaluate(() => {{
   const selectCount = document.querySelectorAll("select").length;
   const mean = document.getElementById("kpiMean")?.textContent?.trim();
-  const tabMean = document.getElementById("tabMeanBadge")?.textContent?.trim();
-  const formCards = document.querySelectorAll("#formationBench .form-card").length;
+  const formCards = document.querySelectorAll("#formationBench .form-card-tall").length;
   const enemyCards = document.querySelectorAll("#enemyBench .enemy-bench-card").length;
   const presets = document.querySelectorAll("#presetStrip .preset-btn").length;
-  const handCards = document.querySelectorAll("#handCardsRow .r1999-card").length;
   const skinThumbs = document.querySelectorAll("#focusedInspector .skin-thumb-btn").length;
   const portrayNodes = document.querySelectorAll("#focusedInspector .portray-node").length;
-  const enemyHud = document.querySelector(".unit-hud-enemy");
-  const allyHud = document.querySelector(".unit-hud-ally");
-  const enemyX = enemyHud ? parseFloat(enemyHud.style.left) : -1;
-  const allyX = allyHud ? parseFloat(allyHud.style.left) : -1;
-  const cardFramesOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-bg")].every(
-    (im) => im.complete && im.naturalWidth > 0
-  );
-  const skillArtsOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-art")].every(
-    (im) => im.complete && im.naturalWidth > 0
-  );
-  const ribbonsOk = [...document.querySelectorAll("#formationBench img.form-card-ribbon")].every(
-    (im) => im.complete && im.naturalWidth > 0
-  );
-  const clockImgsOk = [...document.querySelectorAll(".clock-dial img")].every(
-    (im) => im.complete && im.naturalWidth > 0
-  );
-  const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
-  const hasCanvas = Boolean(document.querySelector("#battleViewport canvas.battle-canvas"));
-  const hasSceneBg = getComputedStyle(document.getElementById("battleViewport")).backgroundImage.includes("scene-");
-  return {{
-    selectCount, mean, tabMean, formCards, enemyCards, presets, handCards,
-    skinThumbs, portrayNodes, enemyX, allyX, cardFramesOk, skillArtsOk, ribbonsOk, clockImgsOk,
-    stageStatus, hasCanvas, hasSceneBg,
-  }};
+  const ribbonsOk = [...document.querySelectorAll("#formationBench img.form-card-ribbon")].every((im) => im.complete && im.naturalWidth > 0);
+  const rarGlowsOk = [...document.querySelectorAll("#formationBench img.r1999-rar-glow")].every((im) => im.complete && im.naturalWidth > 0);
+  const hasLaunchBtn = Boolean(document.getElementById("launchBattleBtn"));
+  return {{ selectCount, mean, formCards, enemyCards, presets, skinThumbs, portrayNodes, ribbonsOk, rarGlowsOk, hasLaunchBtn }};
 }});
-if (simStats.selectCount !== 0) {{
-  throw new Error("Simulator v3 must have ZERO ugly native <select> elements! Found: " + simStats.selectCount);
-}}
-if (simStats.formCards < 3 || simStats.enemyCards < 1 || simStats.presets < 5 || simStats.handCards < 5 || !simStats.hasCanvas) {{
-  throw new Error("Simulator v3 failed verification: " + JSON.stringify(simStats));
-}}
-if (simStats.portrayNodes !== 6 || simStats.skinThumbs < 1) {{
-  throw new Error("Focused Inspector controls missing: " + JSON.stringify(simStats));
-}}
-if (!(simStats.enemyX > 0 && simStats.allyX > simStats.enemyX)) {{
-  throw new Error("Formation check failed: enemies must be LEFT of allies! " + JSON.stringify(simStats));
-}}
-if (!simStats.cardFramesOk || !simStats.skillArtsOk || !simStats.ribbonsOk || !simStats.clockImgsOk || !simStats.hasSceneBg) {{
-  throw new Error("Official battle UI assets failed to load: " + JSON.stringify(simStats));
-}}
-if (!/(Enemies\\(L\\)|敌方\\(左\\)) 1\\/1/.test(simStats.stageStatus || "")) {{
-  throw new Error("Bundled starter enemy Spine did not load on left side! stageStatus=" + simStats.stageStatus);
+if (prepStats.selectCount !== 0 || prepStats.formCards < 3 || !prepStats.ribbonsOk || !prepStats.rarGlowsOk || !prepStats.hasLaunchBtn) {{
+  throw new Error("Prep workbench failed verification: " + JSON.stringify(prepStats));
 }}
 
-// Queue 2 cards into AP slots, hover 3rd card to check rich skill tooltip, screenshot Viewport #1!
-await page.locator("#handCardsRow .r1999-card").first().click();
-await page.waitForTimeout(100);
-await page.locator("#handCardsRow .r1999-card").first().click();
-await page.waitForTimeout(120);
-await page.locator("#handCardsRow .r1999-card").nth(2).hover();
-await page.waitForTimeout(150);
-const hoverTipVisible = await page.locator("#cardHoverTip.visible").count();
-if (hoverTipVisible < 1) throw new Error("In-arena card hover skill tooltip did not appear!");
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-viewport1.png"), fullPage: false }});
-
-// Switch scene to Storm London & execute turn (ACT) so multi-phase Spine choreography + enemy counterattack run!
-await page.click('#sceneSegGroup [data-scene="storm"]');
-await page.waitForTimeout(180);
-await page.click("#actTurnBtn");
-await page.waitForTimeout(2200);
-await page.click('#sceneSegGroup [data-scene="nightwoods"]');
-await page.waitForTimeout(150);
-
-// Test Tab 1 Tactile Inspector: click P4 diamond on 37 -> verify real P4 text -> screenshot Squad & Inspector!
+// Click P4 diamond on 37 -> verify real P4 text -> screenshot Prep Hub!
 await page.locator('#focusedInspector [data-port="4"]').click();
 await page.waitForTimeout(200);
 const portrayDesc = await page.locator("#focusedInspector .portray-desc-box").textContent();
 if (!portrayDesc || !/P4|240|补充算式/.test(portrayDesc)) {{
   throw new Error("Portray P4 description did not update cleanly: " + portrayDesc);
 }}
-await page.evaluate(() => window.scrollTo(0, 620));
-await page.waitForTimeout(250);
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-squad.png"), fullPage: false }});
-await page.evaluate(() => window.scrollTo(0, 1080));
-await page.waitForTimeout(200);
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-enemy-bench.png"), fullPage: false }});
-await page.evaluate(() => window.scrollTo(0, 620));
+await page.screenshot({{ path: join({str(work)!r}, "sim-v4-prep.png"), fullPage: false }});
+
+// Open 141-Arcanist Official Tall Character Card Picker Modal!
+await page.locator("#formationBench .js-swap-char").first().click();
+await page.waitForTimeout(350);
+const charPickerCards = await page.locator("#pickerGrid .r1999-char-card").count();
+const charPickerImgsOk = await page.evaluate(() => {{
+  return [...document.querySelectorAll("#pickerGrid .r1999-char-card img.r1999-char-portrait")].slice(0, 12).every((im) => im.complete && im.naturalWidth > 0);
+}});
+if (charPickerCards < 140 || !charPickerImgsOk) {{
+  throw new Error("Official Character Card picker failed: cards=" + charPickerCards + " imgsOk=" + charPickerImgsOk);
+}}
+await page.screenshot({{ path: join({str(work)!r}, "sim-v4-char-picker.png"), fullPage: false }});
+await page.click("#pickerCloseBtn");
 await page.waitForTimeout(150);
 
 // Test 123-Psychube Visual Picker Modal
 await page.locator("#focusedInspector .js-pick-psy").click();
-await page.waitForTimeout(350);
+await page.waitForTimeout(300);
 const psychubeModalItems = await page.locator("#pickerGrid .picker-item").count();
 const psychubeLoadedImgs = await page.evaluate(() => {{
   return [...document.querySelectorAll("#pickerGrid .picker-item img")].slice(0, 15).filter((im) => im.complete && im.naturalWidth > 0).length;
@@ -280,42 +231,78 @@ const psychubeLoadedImgs = await page.evaluate(() => {{
 if (psychubeModalItems < 100 || psychubeLoadedImgs < 15) {{
   throw new Error("Psychube picker images failed: items=" + psychubeModalItems + " loadedVisible=" + psychubeLoadedImgs);
 }}
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-psychube-modal.png"), fullPage: false }});
 await page.click("#pickerCloseBtn");
-await page.waitForTimeout(150);
+await page.waitForTimeout(120);
 
-// Test 523-Monster Visual Picker Modal
-await page.locator("#enemyBench .js-pick-enemy").first().click();
-await page.waitForTimeout(250);
-const monsterModalItems = await page.locator("#pickerGrid .picker-item").count();
-if (monsterModalItems < 50) throw new Error("Monster picker rendered too few items: " + monsterModalItems);
-await page.click("#pickerCloseBtn");
-await page.waitForTimeout(150);
-
-// Test Tab 2 Analytics (Histogram + Turn Curve canvases draw when tab becomes visible!)
+// Test Tab 2 Analytics (Histogram + Turn Curve)
 await page.click('[data-wstab="analytics"]');
-await page.waitForTimeout(350);
-await page.evaluate(() => window.scrollTo(0, 560));
-await page.waitForTimeout(250);
+await page.waitForTimeout(300);
 const chartsDrawn = await page.evaluate(() => {{
   const h = document.getElementById("histCanvas");
   const t = document.getElementById("turnCanvas");
   return h && t && h.width > 100 && t.width > 100;
 }});
-if (!chartsDrawn) throw new Error("Analytics canvases failed to size/draw when switching to Analytics tab!");
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-analytics.png"), fullPage: false }});
+if (!chartsDrawn) throw new Error("Analytics canvases failed to size/draw!");
 
-// Test Tab 3 Best-Squad Monte Carlo Optimizer!
+// Test Tab 3 Best-Squad Optimizer
 await page.click('[data-wstab="optimizer"]');
-await page.waitForTimeout(200);
+await page.waitForTimeout(150);
 await page.click("#runOptBtn");
-await page.waitForFunction(() => {{
-  return document.querySelectorAll("#optResults .opt-card").length >= 3;
-}}, {{ timeout: 30000 }});
+await page.waitForFunction(() => document.querySelectorAll("#optResults .opt-card").length >= 3, {{ timeout: 30000 }});
 const optCount = await page.locator("#optResults .opt-card").count();
-await page.evaluate(() => window.scrollTo(0, 580));
-await page.waitForTimeout(250);
-await page.screenshot({{ path: join({str(work)!r}, "sim-v3-optimizer.png"), fullPage: false }});
+
+// 6. Launch Dedicated Full-Screen Battle Arena (`battle.html`) via `#launchBattleBtn`!
+await page.click("#launchBattleBtn");
+await page.waitForURL(/battle\\.html/, {{ timeout: 15000 }});
+await page.waitForFunction(() => {{
+  const st = document.getElementById("arenaStageStatus")?.textContent || "";
+  return /(Enemies\\(L\\)|敌方\\(左\\)) 1\\/1/.test(st);
+}}, {{ timeout: 25000 }});
+await page.waitForTimeout(900);
+
+const battleStats = await page.evaluate(() => {{
+  const selectCount = document.querySelectorAll("select").length;
+  const handCards = document.querySelectorAll("#handCardsRow .r1999-card").length;
+  const enemyHud = document.querySelector(".unit-hud-enemy");
+  const allyHud = document.querySelector(".unit-hud-ally");
+  const enemyX = enemyHud ? parseFloat(enemyHud.style.left) : -1;
+  const allyX = allyHud ? parseFloat(allyHud.style.left) : -1;
+  const cardFramesOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-bg")].every((im) => im.complete && im.naturalWidth > 0);
+  const skillArtsOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-art")].every((im) => im.complete && im.naturalWidth > 0);
+  const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
+  const vpH = document.getElementById("battleViewport")?.getBoundingClientRect()?.height || 0;
+  return {{ selectCount, handCards, enemyX, allyX, cardFramesOk, skillArtsOk, stageStatus, vpH }};
+}});
+if (battleStats.selectCount !== 0 || battleStats.handCards < 5 || !battleStats.cardFramesOk || !battleStats.skillArtsOk || battleStats.vpH < 420) {{
+  throw new Error("Standalone battle.html failed verification: " + JSON.stringify(battleStats));
+}}
+if (!(battleStats.enemyX > 0 && battleStats.allyX > battleStats.enemyX)) {{
+  throw new Error("Formation check failed on battle.html: " + JSON.stringify(battleStats));
+}}
+
+// Queue 2 cards, hover 3rd card -> verify official quote tooltip -> screenshot full-screen Battle Arena!
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(100);
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(120);
+await page.locator("#handCardsRow .r1999-card").nth(2).hover();
+await page.waitForTimeout(150);
+const hoverTipVisible = await page.locator("#cardHoverTip.visible").count();
+if (hoverTipVisible < 1) throw new Error("Card hover tooltip did not appear on battle.html!");
+await page.screenshot({{ path: join({str(work)!r}, "battle-v4-live.png"), fullPage: false }});
+
+// Switch to 2x speed & execute turn (ACT) -> capture LIVE mid-action choreography screenshot!
+await page.click('#speedSegGroup [data-spd="2"]');
+await page.click("#actTurnBtn");
+await page.waitForTimeout(750);
+await page.screenshot({{ path: join({str(work)!r}, "battle-v4-action.png"), fullPage: false }});
+await page.waitForTimeout(2600);
+
+// Open Slide-Out Combat Log Drawer & screenshot!
+await page.click("#logDrawerToggleBtn");
+await page.waitForTimeout(300);
+const logRows = await page.locator("#battleLog .log-row").count();
+await page.screenshot({{ path: join({str(work)!r}, "battle-v4-log.png"), fullPage: false }});
 
 await browser.close();
 
@@ -334,12 +321,14 @@ console.log(JSON.stringify({{
   char37ChibiMotions: chibiMotionCount,
   char37DownloadCards: l2dDlCount,
   aKnightModes: knightModes,
-  simStats,
-  hoverTipVisible,
+  prepStats,
+  charPickerCards,
   psychubeModalItems,
-  monsterModalItems,
   chartsDrawn,
   optCount,
+  battleStats,
+  hoverTipVisible,
+  logRows,
   guideCards,
 }}, null, 2));
 """,

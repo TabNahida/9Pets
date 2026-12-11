@@ -1,8 +1,9 @@
-// Authentic Reverse: 1999 Live WebGL Spine 4.2 Battle Stage (v3 — Cinematic Choreography)
+// Authentic Reverse: 1999 Live WebGL Spine 4.2 Battle Stage (v4 — Full-Duration Cinema Engine)
 // - Monsters LEFT (facing RIGHT) / Player Squad RIGHT (facing LEFT)
-// - Official battleground scenes + subtle upward-falling "Storm" raindrops
-// - Multi-phase combat choreography: Spotlight -> Dash -> Timed Impact -> Micro-Hitstop -> Layered VFX -> Recoil -> Return
-// - Optional Web Audio API procedural SFX (zero external audio files, safe offline/headless)
+// - Real full-length official Spine skill1/skill2/skill3/unique/born/hit/die choreography
+// - Smooth 2D Cinema Camera (zoom/pan focus onto caster & targets, Ultimate SceneMask, hitstop, shake)
+// - Signature 6-Afflatus multi-stage VFX, Projectile/Beam travel, multi-hit damage cascades,
+//   official "uniqueskill" Cut-In Theatre with poetic descArt chant, and upward Storm rain.
 
 const UPSTREAM_CDN_BASE = "https://cdn.jsdelivr.net/gh/myssal/Reverse-1999-CN-Asset@master";
 const UPSTREAM_RAW_BASE = "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master";
@@ -25,12 +26,33 @@ const TYPE_ICON_SRC = {
   channel: "assets/fight/type-channel.webp",
 };
 
+const AFF_THEME = {
+  Star: { primary: "#84d2ff", secondary: "#f6d98a", glow: "rgba(132, 210, 255, 0.55)", style: "star" },
+  Intellect: { primary: "#f2cd6b", secondary: "#7ec5ff", glow: "rgba(242, 205, 107, 0.55)", style: "intellect" },
+  Plant: { primary: "#7be39b", secondary: "#d8f59a", glow: "rgba(123, 227, 155, 0.50)", style: "plant" },
+  Mineral: { primary: "#e8a85c", secondary: "#fff0cb", glow: "rgba(232, 168, 92, 0.55)", style: "mineral" },
+  Beast: { primary: "#f26b4e", secondary: "#ffb969", glow: "rgba(242, 107, 78, 0.58)", style: "beast" },
+  Spirit: { primary: "#c79aff", secondary: "#e6dcff", glow: "rgba(199, 154, 255, 0.55)", style: "spirit" },
+};
+
 export const BATTLE_SCENES = {
   nightwoods: { img: "assets/fight/scene-nightwoods.webp", rain: true },
   riverside: { img: "assets/fight/scene-riverside.webp", rain: true },
   suitcase: { img: "assets/fight/scene-suitcase.webp", rain: false },
   storm: { img: "assets/fight/scene-storm.webp", rain: true },
 };
+
+function primaryAffName(afflatus) {
+  if (!afflatus) return "Mineral";
+  const raw = String(afflatus).split("&")[0].trim();
+  const norm = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  return AFF_THEME[norm] ? norm : "Mineral";
+}
+
+function localSkillIconUrl(iconFile) {
+  if (!iconFile) return "";
+  return `assets/skills/${iconFile.replace(/\.[^.]+$/, "")}.webp`;
+}
 
 // Lightweight procedural Web Audio SFX (opt-in toggle, zero external assets)
 class BattleSfx {
@@ -85,23 +107,23 @@ class BattleSfx {
       } else if (kind === "ult") {
         osc.type = "sine";
         osc.frequency.setValueAtTime(220, now);
-        osc.frequency.exponentialRampToValueAtTime(440, now + 0.18);
-        osc.frequency.exponentialRampToValueAtTime(165, now + 0.50);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.20);
+        osc.frequency.exponentialRampToValueAtTime(165, now + 0.56);
         gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
         osc.start(now);
-        osc.stop(now + 0.55);
+        osc.stop(now + 0.60);
       } else if (kind === "heal") {
         osc.type = "sine";
         osc.frequency.setValueAtTime(523, now);
-        osc.frequency.exponentialRampToValueAtTime(784, now + 0.2);
+        osc.frequency.exponentialRampToValueAtTime(784, now + 0.22);
         gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
         osc.start(now);
-        osc.stop(now + 0.24);
+        osc.stop(now + 0.26);
       }
     } catch {
-      // ignore audio context errors
+      // ignore audio errors
     }
   }
 }
@@ -178,10 +200,12 @@ function pickAnim(animNames, patterns) {
   return animNames[0] || null;
 }
 
+const BORN_PATS = [/^b_born$/i, /^born$/i, /born/i];
 const IDLE_PATS = [/^b_idle$/i, /^idle$/i, /b_idle/i, /idle/i, /stand/i];
 const SKILL1_PATS = [/^b_skill1$/i, /^skill1$/i, /skill_?1/i, /attack1/i, /attack/i, /skill/i];
 const SKILL2_PATS = [/^b_skill2$/i, /^skill2$/i, /skill_?2/i, /attack2/i, /skill1/i, /attack/i];
-const ULT_PATS = [/^b_unique$/i, /^unique$/i, /ult/i, /skill_?3/i, /big/i, /skill2/i, /skill1/i];
+const EXTRA_PATS = [/^b_skill3$/i, /^skill3$/i, /^innate1$/i, /^skill1_1$/i, /^skill2_1$/i, /^skill2$/i, /^skill1$/i];
+const ULT_PATS = [/^b_unique$/i, /^unique$/i, /ult/i, /unique_?1/i, /skill_?3/i, /big/i, /skill2/i, /skill1/i];
 const HIT_PATS = [/^b_hit$/i, /^hit$/i, /hurt/i, /damage/i];
 const DIE_PATS = [/^b_die$/i, /^die$/i, /dead/i];
 
@@ -223,7 +247,22 @@ export class BattleStage {
     this._tweens = [];
     this._particles = [];
     this._vfxEffects = [];
+    this._projectiles = [];
     this._raindrops = [];
+    this._activeTimers = new Set();
+
+    // Cinema Camera (zoom/pan focus onto caster & targets + SceneMask dim + Impact Flash)
+    this._camZoom = 1;
+    this._camX = 0;
+    this._camY = 0;
+    this._targetCamZoom = 1;
+    this._targetCamX = 0;
+    this._targetCamY = 0;
+    this._sceneDim = 0;
+    this._targetSceneDim = 0;
+    this._screenFlash = 0;
+    this._screenFlashColor = "#fff6e5";
+
     this._shake = 0;
     this._hitstop = 0;
     this._loadedAssets = new Map();
@@ -231,6 +270,26 @@ export class BattleStage {
     this._unitOverlays = [];
 
     this.setScene("nightwoods");
+  }
+
+  _sched(fn, ms) {
+    const id = setTimeout(() => {
+      this._activeTimers.delete(id);
+      fn();
+    }, Math.max(0, Math.round(ms)));
+    this._activeTimers.add(id);
+    return id;
+  }
+
+  clearPendingActions() {
+    for (const id of this._activeTimers) clearTimeout(id);
+    this._activeTimers.clear();
+    this._setSpotlight(null);
+    this._resetCamera();
+    if (this.fxLayer) {
+      this.fxLayer.classList.remove("cinematic-ult");
+      for (const b of this.fxLayer.querySelectorAll(".ult-cutin-banner")) b.remove();
+    }
   }
 
   setSfxEnabled(enabled) {
@@ -250,14 +309,14 @@ export class BattleStage {
     this._raindrops = [];
     const info = BATTLE_SCENES[this.sceneKey];
     if (!info?.rain) return;
-    const w = this.app?.screen?.width || 1100;
-    const h = this.app?.screen?.height || 390;
-    for (let i = 0; i < 34; i++) {
+    const w = this.app?.screen?.width || 1280;
+    const h = this.app?.screen?.height || 520;
+    for (let i = 0; i < 42; i++) {
       this._raindrops.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        len: 10 + Math.random() * 18,
-        vy: -(55 + Math.random() * 95), // Reverse: 1999 upward-falling "Storm" rain!
+        len: 12 + Math.random() * 20,
+        vy: -(60 + Math.random() * 105), // Reverse: 1999 upward-falling "Storm" rain
         alpha: 0.08 + Math.random() * 0.22,
       });
     }
@@ -267,8 +326,8 @@ export class BattleStage {
     if (this.app) return;
     const { Application } = await loadSpineRuntime();
     const rect = this.viewport.getBoundingClientRect();
-    const w = Math.max(460, Math.round(rect.width || 960));
-    const h = Math.max(320, Math.round(rect.height || 390));
+    const w = Math.max(480, Math.round(rect.width || 1100));
+    const h = Math.max(320, Math.round(rect.height || 500));
 
     const app = new Application();
     await app.init({
@@ -302,10 +361,10 @@ export class BattleStage {
   }
 
   resize() {
-    if (!this.app) return;
+    if (!this.app || !this.viewport) return;
     const rect = this.viewport.getBoundingClientRect();
-    const w = Math.max(380, Math.round(rect.width || 960));
-    const h = Math.max(280, Math.round(rect.height || 390));
+    const w = Math.max(480, Math.round(rect.width || 1100));
+    const h = Math.max(320, Math.round(rect.height || 500));
     this.app.renderer.resize(w, h);
     this._syncVfxCanvasSize(w, h);
     this._layoutUnits();
@@ -316,33 +375,45 @@ export class BattleStage {
     const candidates = buildSpineCandidates(spineRef);
     let lastErr = null;
 
-    for (let i = 0; i < candidates.length; i++) {
-      const { skelUrl, atlasUrl } = candidates[i];
-      const key = `sim3_${cacheKey}_${i}`;
+    for (const cand of candidates) {
       try {
-        if (!this._loadedAssets.has(key)) {
-          const [atlasRes, skelCheck] = await Promise.all([fetchOk(atlasUrl), fetchOk(skelUrl)]);
-          await skelCheck.arrayBuffer();
+        const skelKey = `${cacheKey}::skel`;
+        const atlasKey = `${cacheKey}::atlas`;
+
+        if (!this._loadedAssets.has(cacheKey)) {
+          await fetchOk(cand.skelUrl);
+          const atlasRes = await fetchOk(cand.atlasUrl);
           const atlasText = await atlasRes.text();
           const pages = parseAtlasPages(atlasText);
-          const baseDir = atlasUrl.slice(0, atlasUrl.lastIndexOf("/") + 1);
-          const imageMap = {};
           for (const page of pages) {
-            imageMap[page] = new URL(page, baseDir).href;
+            const pageUrl = new URL(page, cand.atlasUrl).href;
+            await fetchOk(pageUrl);
           }
-          Assets.add({ alias: `${key}-skel`, src: skelUrl });
-          Assets.add({ alias: `${key}-atlas`, src: atlasUrl, data: { images: imageMap } });
-          await Assets.load([`${key}-skel`, `${key}-atlas`]);
-          this._loadedAssets.set(key, true);
+
+          if (!Assets.cache.has(skelKey)) {
+            Assets.add({ alias: skelKey, src: cand.skelUrl });
+          }
+          if (!Assets.cache.has(atlasKey)) {
+            Assets.add({ alias: atlasKey, src: cand.atlasUrl });
+          }
+          await Assets.load([skelKey, atlasKey]);
+          this._loadedAssets.set(cacheKey, { skelKey, atlasKey });
         }
+
+        const keys = this._loadedAssets.get(cacheKey);
         const spine = Spine.from({
-          skeleton: `${key}-skel`,
-          atlas: `${key}-atlas`,
+          skeleton: keys.skelKey,
+          atlas: keys.atlasKey,
           scale: 1,
           autoUpdate: true,
         });
-        const anims = (spine.skeleton?.data?.animations || []).map((a) => a.name);
-        return { spine, anims };
+        const animDurations = new Map();
+        const anims = [];
+        for (const a of spine.skeleton?.data?.animations || []) {
+          anims.push(a.name);
+          animDurations.set(a.name, Number(a.duration) || 1.2);
+        }
+        return { spine, anims, animDurations };
       } catch (err) {
         lastErr = err;
       }
@@ -351,9 +422,11 @@ export class BattleStage {
   }
 
   _clearUnits() {
+    this.clearPendingActions();
     this._tweens = [];
     this._particles = [];
     this._vfxEffects = [];
+    this._projectiles = [];
     for (const el of this._unitOverlays) el.remove();
     this._unitOverlays = [];
 
@@ -444,10 +517,10 @@ export class BattleStage {
     el.className = "phase-banner";
     el.innerHTML = `<strong>${title}</strong>${subtitle ? `<span>${subtitle}</span>` : ""}`;
     this.fxLayer.appendChild(el);
-    setTimeout(() => el.remove(), 950);
+    setTimeout(() => el.remove(), 980);
   }
 
-  async loadScene(members, enemies) {
+  async loadScene(members, enemies, options = {}) {
     const token = ++this.loadToken;
     this.onStatus("loading", { alliesLoaded: 0, enemiesLoaded: 0 });
     await this.ensureApp();
@@ -503,6 +576,7 @@ export class BattleStage {
           enemy: r.enemy,
           spine: r.spine,
           anims: r.anims,
+          animDurations: r.animDurations,
           idleAnim,
           flipX: Boolean(r.enemy.spine?.flipX),
           baseX: 0,
@@ -533,6 +607,7 @@ export class BattleStage {
           enemy: r.enemy,
           spine: null,
           anims: [],
+          animDurations: new Map(),
           idleAnim: null,
           flipX: false,
           baseX: 0,
@@ -564,6 +639,7 @@ export class BattleStage {
           member: r.member,
           spine: r.spine,
           anims: r.anims,
+          animDurations: r.animDurations,
           idleAnim,
           baseX: 0,
           baseY: 0,
@@ -591,6 +667,7 @@ export class BattleStage {
           member: r.member,
           spine: null,
           anims: [],
+          animDurations: new Map(),
           idleAnim: null,
           baseX: 0,
           baseY: 0,
@@ -602,8 +679,36 @@ export class BattleStage {
       }
     }
 
+    // IMPORTANT: Measure bounds in idleAnim BEFORE optionally playing born entrance so nobody floats!
     this._layoutUnits();
+
+    if (options.playBorn) {
+      this.playBornEntrance(options.speed || 1.25);
+    }
+
     this.onStatus("ready", { alliesLoaded, enemiesLoaded });
+  }
+
+  /**
+   * Plays every fighter's official `born` Spine entrance choreography after layout is grounded.
+   */
+  playBornEntrance(speed = 1.35) {
+    for (const u of [...this.allyUnits, ...this.enemyUnits]) {
+      if (!u.spine || u.dead) continue;
+      const bornAnim = u.anims.find((n) => BORN_PATS.some((p) => p.test(n)));
+      if (bornAnim && bornAnim !== u.idleAnim) {
+        try {
+          u.spine.state.timeScale = speed;
+          u.spine.state.setAnimation(0, bornAnim, false);
+          if (u.idleAnim) {
+            const idleTrack = u.spine.state.addAnimation(0, u.idleAnim, true, 0);
+            if (idleTrack) idleTrack.timeScale = 1;
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }
   }
 
   _placeUnit(unit, x, y, targetH, faceRight) {
@@ -617,7 +722,7 @@ export class BattleStage {
       const lb = sp.getLocalBounds();
       const bh = Math.max(80, lb.height || 300);
       const bw = Math.max(60, lb.width || 240);
-      const s = Math.min(targetH / bh, (targetH * 1.18) / bw, 0.92);
+      const s = Math.min(targetH / bh, (targetH * 1.18) / bw, 1.05);
       const dir = faceRight ? -1 : 1;
       sp.scale.set(s * dir, s);
       const bottomOffset = (lb.y + lb.height) * s;
@@ -637,25 +742,25 @@ export class BattleStage {
     if (!this.app) return;
     const w = this.app.screen.width;
     const h = this.app.screen.height;
-    const groundY = h * 0.79;
+    const groundY = h * 0.80;
 
     const nEnemies = this.enemyUnits.length;
-    const enemyTargetH = nEnemies === 1 ? Math.min(h * 0.56, 220) : Math.min(h * 0.44, 170);
+    const enemyTargetH = nEnemies === 1 ? Math.min(h * 0.58, 280) : Math.min(h * 0.45, 215);
     this.enemyUnits.forEach((u, i) => {
       const x =
         nEnemies === 1
-          ? w * 0.23
-          : w * (0.10 + (i / Math.max(1, nEnemies - 1)) * 0.29);
-      const y = groundY - (nEnemies === 1 ? 6 : i % 2 === 0 ? 22 : -10);
+          ? w * 0.24
+          : w * (0.11 + (i / Math.max(1, nEnemies - 1)) * 0.28);
+      const y = groundY - (nEnemies === 1 ? 8 : i % 2 === 0 ? 28 : -10);
       this._placeUnit(u, x, y, enemyTargetH, !u.flipX);
     });
 
     const nAllies = this.allyUnits.length;
-    const allyTargetH = Math.min(h * 0.48, 184);
+    const allyTargetH = Math.min(h * 0.50, 238);
     this.allyUnits.forEach((u, i) => {
       const t = nAllies > 1 ? i / (nAllies - 1) : 0.5;
       const x = w * (0.57 + t * 0.34);
-      const y = groundY - (i % 2 === 0 ? 20 : -10);
+      const y = groundY - (i % 2 === 0 ? 24 : -10);
       this._placeUnit(u, x, y, allyTargetH, false);
     });
 
@@ -711,6 +816,7 @@ export class BattleStage {
         const dieAnim = unit.anims.find((n) => DIE_PATS.some((p) => p.test(n)));
         if (dieAnim) {
           try {
+            unit.spine.state.timeScale = 1;
             unit.spine.state.setAnimation(0, dieAnim, false);
           } catch {
             // ignore
@@ -721,6 +827,7 @@ export class BattleStage {
         unit.spine.alpha = 1;
         if (unit.idleAnim) {
           try {
+            unit.spine.state.timeScale = 1;
             unit.spine.state.setAnimation(0, unit.idleAnim, true);
           } catch {
             // ignore
@@ -730,25 +837,43 @@ export class BattleStage {
     }
   }
 
-  _setSpotlight(activeUnit) {
+  _setSpotlight(activeUnit, dimOthers = 0.65) {
     for (const u of [...this.allyUnits, ...this.enemyUnits]) {
       if (!u.spine || u.dead) continue;
       if (!activeUnit) u.spine.alpha = 1;
-      else u.spine.alpha = u === activeUnit ? 1 : 0.72;
+      else u.spine.alpha = u === activeUnit ? 1 : dimOthers;
     }
   }
 
+  _focusCamera(focusX, focusY, zoom, dim = 0) {
+    if (!this.app) return;
+    const w = this.app.screen.width;
+    const h = this.app.screen.height;
+    this._targetCamZoom = zoom;
+    this._targetCamX = (w * 0.5 - focusX) * (zoom - 1) * 0.62;
+    this._targetCamY = (h * 0.55 - focusY) * (zoom - 1) * 0.52;
+    this._targetSceneDim = dim;
+  }
+
+  _resetCamera() {
+    this._targetCamZoom = 1;
+    this._targetCamX = 0;
+    this._targetCamY = 0;
+    this._targetSceneDim = 0;
+  }
+
   /**
-   * Dramatic multi-phase Reverse: 1999 combat choreography:
-   * 1) Spotlight + Ultimate Cut-In -> 2) Dash toward target + Spine Skill Anim
-   * 3) Timed Impact Frame (VFX + Hitstop + Enemy Hit/Flash + Damage Numbers) -> 4) Return Dash
+   * Full-Duration Official Spine + Cinema Camera + Signature Afflatus VFX Choreography.
+   * Returns `{ totalMs, impactMs }` based on the REAL loaded Spine `animation.duration`!
    */
   playAction(event, speed = 1) {
-    if (!this.app) return;
+    if (!this.app) return { totalMs: 900, impactMs: 300 };
     const isEnemyAct = event.side === "enemy";
-    const w = this.app.screen.width || 960;
-    const h = this.app.screen.height || 390;
-    const impactDelay = Math.round((event.skillSlot === "ult" ? 360 : 210) / speed);
+    const isUlt = event.skillSlot === "ult";
+    const isExtra = event.skillSlot === "extra" || Boolean(event.isExtra);
+    const w = this.app.screen.width || 1100;
+    const h = this.app.screen.height || 500;
+    const effSpeed = Math.max(0.75, Math.min(3, Number(speed) || 1));
 
     if (!isEnemyAct) {
       const ally = this.allyUnits.find((u) => u.memberIdx === event.actorIdx);
@@ -758,121 +883,250 @@ export class BattleStage {
         .filter(Boolean);
       const primaryTarget = targets[0] || this.enemyUnits.find((e) => !e.dead) || this.enemyUnits[0];
 
-      if (ally) {
-        this._setSpotlight(ally);
-        setTimeout(() => this._setSpotlight(null), Math.round(720 / speed));
-      }
+      const affKey = primaryAffName(event.actorAfflatus || ally?.member?.afflatus);
+      const theme = AFF_THEME[affKey] || AFF_THEME.Mineral;
 
-      if (event.skillSlot === "ult") {
-        this.sfx.play("ult");
-        this._triggerUltCutIn(event, ally?.member);
-      }
-
+      // 1. Pick real official Spine animation & read its TRUE duration!
+      let rawAnimDur = isUlt ? 2.8 : isExtra ? 1.7 : 1.9;
+      let chosenAnim = null;
       if (ally?.spine) {
-        const pats =
-          event.skillSlot === "ult"
-            ? ULT_PATS
+        const pats = isUlt
+          ? ULT_PATS
+          : isExtra
+            ? EXTRA_PATS
             : event.skillSlot === "s2"
               ? SKILL2_PATS
               : SKILL1_PATS;
-        const actAnim = pickAnim(ally.anims, pats);
-        if (actAnim && actAnim !== ally.idleAnim) {
+        chosenAnim = pickAnim(ally.anims, pats);
+        if (chosenAnim && chosenAnim !== ally.idleAnim) {
+          const d = ally.animDurations?.get(chosenAnim) || rawAnimDur;
+          // Play full real animation (clamp rare 7-9s cinematic loops smoothly to 4.2s at 1x so combat stays snappy!)
+          rawAnimDur = isUlt ? Math.max(2.1, Math.min(4.2, d)) : Math.max(1.25, Math.min(2.85, d));
           try {
-            ally.spine.state.setAnimation(0, actAnim, false);
-            if (ally.idleAnim) ally.spine.state.addAnimation(0, ally.idleAnim, true, 0);
+            ally.spine.state.timeScale = effSpeed;
+            ally.spine.state.setAnimation(0, chosenAnim, false);
+            if (ally.idleAnim) {
+              const idleEntry = ally.spine.state.addAnimation(0, ally.idleAnim, true, 0);
+              if (idleEntry) idleEntry.timeScale = 1;
+            }
           } catch {
             // ignore
           }
         }
-        // Dash smoothly toward enemy (melee dashes further, mental/support steps forward with cast sigil)
-        const distToEnemy = primaryTarget ? (primaryTarget.visualX - ally.visualX) : -240;
+      }
+
+      const totalMs = Math.round((rawAnimDur * 1000) / effSpeed);
+      const impactRatio = isUlt ? 0.56 : 0.48;
+      const impactMs = Math.round(totalMs * impactRatio);
+
+      // 2. Cinema Camera Focus + Spotlight + SceneMask!
+      if (ally) {
+        this._setSpotlight(ally, isUlt ? 0.35 : 0.68);
+        if (isUlt) {
+          this.sfx.play("ult");
+          if (this.fxLayer) this.fxLayer.classList.add("cinematic-ult");
+          this._focusCamera(ally.visualX, ally.visualY - 90, 1.24, 0.55);
+          this._triggerUltCutIn(event, ally.member, theme, Math.min(1850, Math.round(totalMs * 0.62)));
+          // Sweep camera toward target just before climax hit!
+          if (primaryTarget && event.dmgTotal > 0) {
+            this._sched(() => {
+              this._focusCamera(
+                (ally.visualX + primaryTarget.visualX) * 0.48,
+                primaryTarget.visualY - 80,
+                1.14,
+                0.42
+              );
+            }, Math.round(impactMs * 0.72));
+          }
+        } else {
+          const midX = primaryTarget && event.dmgTotal > 0 ? (ally.visualX * 0.45 + primaryTarget.visualX * 0.55) : ally.visualX;
+          this._focusCamera(midX, ally.visualY - 80, 1.08, 0.22);
+        }
+
+        // Dash toward enemy for melee / step forward with cast halo for mental & support!
+        const distToEnemy = primaryTarget ? primaryTarget.visualX - ally.visualX : -260;
         const dashDx =
           event.dmgTotal > 0
             ? event.dmgType === "reality"
-              ? Math.max(-210, Math.min(-70, distToEnemy * 0.42))
-              : -58
-            : -18;
+              ? Math.max(-250, Math.min(-85, distToEnemy * 0.44))
+              : -64
+            : -24;
         this._tweens.push({
           unit: ally,
           t: 0,
-          dur: 0.66 / speed,
+          dur: Math.min(rawAnimDur * 0.88, 2.2) / effSpeed,
           dx: dashDx,
           dy: event.dmgTotal > 0 ? -12 : -6,
           curve: "dash",
         });
-        if (event.dmgType === "mental" || event.dmgTotal === 0) {
-          this._spawnSupportVfx(ally.visualX, ally.visualY - 12, event.healTotal > 0 ? "heal" : "cast");
+
+        // Casting aura sigil at caster's feet on windup!
+        this._spawnCastSigil(ally.visualX, ally.visualY - 14, theme, isUlt ? 1.55 : 1.0);
+
+        // Launch traveling Projectile / Energy Beam (`FightTLEventAtkFlyEffect`) right before impact!
+        if (event.dmgTotal > 0 && (event.dmgType === "mental" || isUlt) && primaryTarget) {
+          const launchDelay = Math.max(80, impactMs - Math.round(280 / effSpeed));
+          const hitTargets = targets.length ? targets : [primaryTarget];
+          this._sched(() => {
+            for (const eu of hitTargets) {
+              this._projectiles.push({
+                x0: ally.visualX - 30,
+                y0: Math.max(70, ally.visualY - 115),
+                x1: eu.visualX || w * 0.24,
+                y1: Math.max(70, (eu.visualY || h * 0.74) - 108),
+                t: 0,
+                dur: 0.26 / effSpeed,
+                color: theme.primary,
+                secondary: theme.secondary,
+                isUlt,
+              });
+            }
+          }, launchDelay);
         }
       }
 
-      // Synchronized Impact Frame!
-      setTimeout(() => {
+      // 3. Synchronized Impact Climax (multi-hit cascade for Ultimates & multi-target hits!)
+      this._sched(() => {
         if (!this.app) return;
         if (event.dmgTotal > 0) {
-          this.sfx.play(event.isCrit ? "crit" : "hit");
           const hitTargets = targets.length ? targets : primaryTarget ? [primaryTarget] : [];
-          for (const eu of hitTargets) {
-            if (eu.spine && !eu.dead) {
-              const hitAnim = pickAnim(eu.anims, HIT_PATS);
-              if (hitAnim && hitAnim !== eu.idleAnim) {
-                try {
-                  eu.spine.state.setAnimation(0, hitAnim, false);
-                  if (eu.idleAnim) eu.spine.state.addAnimation(0, eu.idleAnim, true, 0);
-                } catch {
-                  // ignore
+          const hitWaves = isUlt ? 3 : event.rank >= 2 || event.genesisDmg > 0 ? 2 : 1;
+          const waveWeights = hitWaves === 3 ? [0.25, 0.30, 0.45] : hitWaves === 2 ? [0.42, 0.58] : [1.0];
+
+          waveWeights.forEach((weight, waveIdx) => {
+            const subDelay = waveIdx * Math.round(135 / effSpeed);
+            this._sched(() => {
+              if (!this.app) return;
+              const isFinalHit = waveIdx === waveWeights.length - 1;
+              this.sfx.play(isFinalHit && (event.isCrit || isUlt) ? "crit" : "hit");
+
+              for (const eu of hitTargets) {
+                if (eu.spine && !eu.dead) {
+                  const hitAnim = pickAnim(eu.anims, HIT_PATS);
+                  if (hitAnim && hitAnim !== eu.idleAnim) {
+                    try {
+                      eu.spine.state.timeScale = effSpeed;
+                      eu.spine.state.setAnimation(0, hitAnim, false);
+                      if (eu.idleAnim) {
+                        const it = eu.spine.state.addAnimation(0, eu.idleAnim, true, 0);
+                        if (it) it.timeScale = 1;
+                      }
+                    } catch {
+                      // ignore
+                    }
+                  }
+                  this._tweens.push({
+                    unit: eu,
+                    t: 0,
+                    dur: 0.28 / effSpeed,
+                    dx: isFinalHit ? -24 : -14,
+                    dy: -5,
+                    flash: true,
+                    curve: "recoil",
+                  });
+                }
+                const tx = eu.visualX || w * 0.24;
+                const ty = Math.max(70, (eu.visualY || h * 0.74) - 110);
+                this._spawnSignatureVfx(
+                  tx,
+                  ty,
+                  theme,
+                  event.dmgType,
+                  isFinalHit && event.genesisDmg > 0,
+                  isUlt && isFinalHit
+                );
+              }
+
+              if (isFinalHit) {
+                if (event.isCrit || isUlt) {
+                  this._shake = isUlt ? 14 : 6.5;
+                  this._hitstop = isUlt ? 0.075 : 0.042;
+                }
+                if (isUlt) {
+                  this._screenFlash = 0.42;
+                  this._screenFlashColor = theme.primary;
                 }
               }
-              this._tweens.push({ unit: eu, t: 0, dur: 0.30, dx: -18, dy: -5, flash: true, curve: "recoil" });
-            }
-            const tx = eu.visualX || w * 0.24;
-            const ty = Math.max(64, (eu.visualY || h * 0.74) - 108);
-            this._spawnSkillVfx(tx, ty, event.dmgType, event.genesisDmg > 0, event.skillSlot === "ult");
-          }
-          if (event.isCrit || event.skillSlot === "ult") {
-            this._shake = event.skillSlot === "ult" ? 11 : 5.5;
-            this._hitstop = event.skillSlot === "ult" ? 0.065 : 0.04;
-          }
-          const fxTarget = hitTargets[0];
-          const ex = (fxTarget?.visualX || w * 0.24) + (Math.random() - 0.5) * 32;
-          const ey = Math.max(52, (fxTarget?.visualY || h * 0.74) - 128);
-          this._spawnFloatDom(ex, ey, event);
+
+              // Spawn crisp damage numbers per target (split cleanly across hit waves & targets!)
+              const perTargetTotal = event.dmgTotal / Math.max(1, hitTargets.length);
+              const subEv = {
+                ...event,
+                dmgTotal: Math.max(1, Math.round(perTargetTotal * weight)),
+                directDmg: Math.round((event.directDmg / Math.max(1, hitTargets.length)) * weight),
+                genesisDmg: isFinalHit ? Math.round(event.genesisDmg / Math.max(1, hitTargets.length)) : 0,
+                isCrit: isFinalHit && event.isCrit,
+              };
+              const fxTarget = hitTargets[waveIdx % hitTargets.length] || hitTargets[0];
+              const ex = (fxTarget?.visualX || w * 0.24) + (waveIdx - (hitWaves - 1) * 0.5) * 26 + (Math.random() - 0.5) * 18;
+              const ey = Math.max(58, (fxTarget?.visualY || h * 0.74) - 135 - waveIdx * 24);
+              this._spawnFloatDom(ex, ey, subEv, isFinalHit);
+            }, subDelay);
+          });
         } else if (event.healTotal > 0) {
           this.sfx.play("heal");
+          for (const au of this.allyUnits) {
+            if (au.dead) continue;
+            this._spawnSupportVfx(au.visualX, au.visualY - 95, "heal", theme);
+          }
           const ax = ally?.visualX || w * 0.74;
-          const ay = Math.max(58, (ally?.visualY || h * 0.74) - 105);
-          this._spawnSupportVfx(ax, ay, "heal");
-          this._spawnSupportDom(ax, ay - 22, `+${Math.round(event.healTotal).toLocaleString()} HP`, "heal");
+          const ay = Math.max(60, (ally?.visualY || h * 0.74) - 125);
+          this._spawnSupportDom(ax, ay, `+${Math.round(event.healTotal).toLocaleString()} HP`, "heal");
         } else if (event.buffs?.length) {
           this.sfx.play("heal");
+          for (const au of this.allyUnits) {
+            if (au.dead) continue;
+            this._spawnSupportVfx(au.visualX, au.visualY - 95, "buff", theme);
+          }
           const ax = ally?.visualX || w * 0.74;
-          const ay = Math.max(58, (ally?.visualY || h * 0.74) - 105);
-          this._spawnSupportVfx(ax, ay, "buff");
-          this._spawnSupportDom(ax, ay - 22, `✦ ${event.buffs[0]}`, "buff");
+          const ay = Math.max(60, (ally?.visualY || h * 0.74) - 125);
+          this._spawnSupportDom(ax, ay, `✦ ${event.buffs[0]}`, "buff");
         }
-      }, impactDelay);
+      }, impactMs);
+
+      // 4. Clean camera & spotlight release at end of Spine animation!
+      this._sched(() => {
+        this._setSpotlight(null);
+        this._resetCamera();
+        if (this.fxLayer) this.fxLayer.classList.remove("cinematic-ult");
+      }, Math.max(impactMs + 340, totalMs - 140));
+
+      return { totalMs, impactMs };
     } else {
-      // ENEMY (LEFT) dashes RIGHT toward Ally (RIGHT)!
+      // ENEMY (LEFT) executes full Spine attack RIGHT toward Ally (RIGHT)!
       const enemyUnit = this.enemyUnits.find((e) => e.idx === event.actorIdx);
       const targetIdxs = event.targetIdxs?.length ? event.targetIdxs : [0];
       const targets = targetIdxs
         .map((ti) => this.allyUnits.find((a) => a.memberIdx === ti))
         .filter(Boolean);
 
+      let rawAnimDur = isUlt ? 2.2 : 1.5;
       if (enemyUnit?.spine && !enemyUnit.dead) {
-        const pats = event.skillSlot === "ult" ? ULT_PATS : event.skillSlot === "s2" ? SKILL2_PATS : SKILL1_PATS;
+        const pats = isUlt ? ULT_PATS : event.skillSlot === "s2" ? SKILL2_PATS : SKILL1_PATS;
         const actAnim = pickAnim(enemyUnit.anims, pats);
         if (actAnim && actAnim !== enemyUnit.idleAnim) {
+          const d = enemyUnit.animDurations?.get(actAnim) || rawAnimDur;
+          rawAnimDur = Math.max(1.05, Math.min(2.4, d));
           try {
+            enemyUnit.spine.state.timeScale = effSpeed;
             enemyUnit.spine.state.setAnimation(0, actAnim, false);
-            if (enemyUnit.idleAnim) enemyUnit.spine.state.addAnimation(0, enemyUnit.idleAnim, true, 0);
+            if (enemyUnit.idleAnim) {
+              const it = enemyUnit.spine.state.addAnimation(0, enemyUnit.idleAnim, true, 0);
+              if (it) it.timeScale = 1;
+            }
           } catch {
             // ignore
           }
         }
-        this._tweens.push({ unit: enemyUnit, t: 0, dur: 0.56 / speed, dx: 92, dy: -8, curve: "dash" });
+        this._setSpotlight(enemyUnit, 0.72);
+        this._focusCamera(enemyUnit.visualX + 120, enemyUnit.visualY - 75, 1.07, 0.2);
+        this._tweens.push({ unit: enemyUnit, t: 0, dur: (rawAnimDur * 0.75) / effSpeed, dx: 112, dy: -8, curve: "dash" });
       }
 
-      setTimeout(() => {
+      const totalMs = Math.round((rawAnimDur * 1000) / effSpeed);
+      const impactMs = Math.round(totalMs * 0.44);
+
+      this._sched(() => {
         if (!this.app) return;
         this.sfx.play("hit");
         for (const au of targets) {
@@ -880,114 +1134,145 @@ export class BattleStage {
             const hitAnim = pickAnim(au.anims, HIT_PATS);
             if (hitAnim && hitAnim !== au.idleAnim) {
               try {
+                au.spine.state.timeScale = effSpeed;
                 au.spine.state.setAnimation(0, hitAnim, false);
-                if (au.idleAnim) au.spine.state.addAnimation(0, au.idleAnim, true, 0);
+                if (au.idleAnim) {
+                  const it = au.spine.state.addAnimation(0, au.idleAnim, true, 0);
+                  if (it) it.timeScale = 1;
+                }
               } catch {
                 // ignore
               }
             }
-            this._tweens.push({ unit: au, t: 0, dur: 0.28, dx: 16, dy: -4, flash: true, curve: "recoil" });
+            this._tweens.push({ unit: au, t: 0, dur: 0.28 / effSpeed, dx: 18, dy: -4, flash: true, curve: "recoil" });
           }
           const tx = au.visualX || w * 0.70;
-          const ty = Math.max(60, (au.visualY || h * 0.74) - 102);
-          this._spawnSkillVfx(tx, ty, "enemy", false, event.skillSlot === "ult");
+          const ty = Math.max(66, (au.visualY || h * 0.74) - 108);
+          this._spawnSignatureVfx(tx, ty, { primary: "#f05e48", secondary: "#ffb394", style: "enemy" }, "enemy", false, isUlt);
         }
         if (event.dmgTotal > 0 && targets[0]) {
-          this._shake = 4.2;
+          this._shake = isUlt ? 7.5 : 4.5;
           this._spawnSupportDom(
             targets[0].visualX,
-            Math.max(50, targets[0].visualY - 124),
+            Math.max(54, targets[0].visualY - 128),
             `-${Math.round(event.dmgTotal / Math.max(1, targets.length)).toLocaleString()}`,
             "enemy-dmg"
           );
         }
-      }, Math.round(190 / speed));
+      }, impactMs);
+
+      this._sched(() => {
+        this._setSpotlight(null);
+        this._resetCamera();
+      }, Math.max(impactMs + 280, totalMs - 100));
+
+      return { totalMs, impactMs };
     }
   }
 
-  _triggerUltCutIn(event, member) {
+  _triggerUltCutIn(event, member, theme, durationMs = 1500) {
     if (!this.fxLayer) return;
+    for (const old of this.fxLayer.querySelectorAll(".ult-cutin-banner")) old.remove();
     const banner = document.createElement("div");
     banner.className = "ult-cutin-banner";
-    const portrait = member?.thumb ? `<img class="ult-cutin-portrait" src="${member.thumb}" alt="">` : "";
-    const cardUrl = event.skillIcon
-      ? `${UPSTREAM_CDN_BASE}/singlebg/fight/skill/${event.skillIcon}`
-      : "";
+    banner.style.setProperty("--ult-glow", theme?.primary || "#dbb468");
+
+    const portraitSrc = member?.thumb || event.actorThumb || "";
+    const portrait = portraitSrc ? `<img class="ult-cutin-portrait" src="${portraitSrc}" alt="">` : "";
+    const cardUrl = localSkillIconUrl(event.skillIcon);
     const cardHtml = cardUrl
       ? `<div class="ult-cutin-card"><img src="${cardUrl}" alt="" onerror="this.style.display='none'"><img class="ult-cutin-frame" src="assets/fight/card-ult.webp" alt=""></div>`
       : "";
+    const quoteHtml = event.skillDescArt ? `<div class="ult-cutin-quote">“${event.skillDescArt}”</div>` : "";
+
     banner.innerHTML = `
       <img class="ult-cutin-clock" src="assets/fight/clock-bg.webp" alt="">
       ${portrait}
       <div class="ult-cutin-text">
-        <span class="ult-cutin-eyebrow">UNIQUE SKILL ▸ 至终的仪式</span>
+        <div class="ult-cutin-script-row">
+          <img class="ult-cutin-script" src="assets/fight/ult-script.webp" alt="UNIQUE SKILL">
+          <span class="ult-cutin-eyebrow">至终的仪式</span>
+        </div>
         <strong>${event.actorNameZh} · ${event.skillNameZh}</strong>
+        ${quoteHtml}
       </div>
       ${cardHtml}
     `;
     this.fxLayer.appendChild(banner);
-    setTimeout(() => banner.remove(), 1100);
+    this._sched(() => banner.remove(), durationMs);
   }
 
-  _spawnSkillVfx(x, y, dmgType, hasGenesis, isUlt) {
+  _spawnCastSigil(x, y, theme, scale = 1) {
     this._vfxEffects.push({
-      type: dmgType === "mental" ? "mental" : dmgType === "enemy" ? "enemy" : "reality",
+      style: "castSigil",
       x,
       y,
       t: 0,
-      dur: isUlt ? 0.72 : 0.48,
-      scale: isUlt ? 1.55 : 1.05,
-      hasGenesis,
-    });
-    const count = isUlt ? 28 : 15;
-    const color =
-      dmgType === "mental"
-        ? "#8ec9ff"
-        : dmgType === "enemy"
-          ? "#eb5d48"
-          : hasGenesis
-            ? "#d9b4ff"
-            : "#f6cb72";
-    for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const spd = (90 + Math.random() * 170) * (isUlt ? 1.4 : 1);
-      this._particles.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 24,
-        r: 2 + Math.random() * 3,
-        t: 0,
-        dur: 0.36 + Math.random() * 0.32,
-        color,
-      });
-    }
-  }
-
-  _spawnSupportVfx(x, y, kind) {
-    this._vfxEffects.push({
-      type: kind,
-      x,
-      y,
-      t: 0,
-      dur: 0.56,
-      scale: 1.05,
+      dur: 0.65,
+      scale,
+      color: theme.primary,
+      secondary: theme.secondary,
       hasGenesis: false,
     });
   }
 
-  _spawnFloatDom(x, y, event) {
+  _spawnSignatureVfx(x, y, theme, dmgType, hasGenesis, isUlt) {
+    this._vfxEffects.push({
+      style: theme.style || (dmgType === "mental" ? "star" : "mineral"),
+      x,
+      y,
+      t: 0,
+      dur: isUlt ? 0.88 : 0.56,
+      scale: isUlt ? 1.7 : 1.12,
+      color: theme.primary,
+      secondary: theme.secondary,
+      hasGenesis,
+      isUlt,
+    });
+    const count = isUlt ? 34 : 18;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const spd = (95 + Math.random() * 195) * (isUlt ? 1.45 : 1);
+      this._particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 30,
+        r: 2 + Math.random() * 3.2,
+        t: 0,
+        dur: 0.38 + Math.random() * 0.36,
+        color: i % 3 === 0 ? theme.secondary : theme.primary,
+      });
+    }
+  }
+
+  _spawnSupportVfx(x, y, kind, theme) {
+    this._vfxEffects.push({
+      style: kind,
+      x,
+      y,
+      t: 0,
+      dur: 0.68,
+      scale: 1.15,
+      color: kind === "heal" ? "#7ee09b" : theme?.primary || "#dbb468",
+      secondary: "#fff8df",
+      hasGenesis: false,
+    });
+  }
+
+  _spawnFloatDom(x, y, event, emphasize = true) {
     if (!this.fxLayer) return;
     const el = document.createElement("div");
     const cls = ["float-dmg"];
     if (event.isCrit) cls.push("crit");
     if (event.dmgType === "mental") cls.push("mental");
     if (event.genesisDmg > event.directDmg) cls.push("genesis");
+    if (!emphasize) cls.push("sub-hit");
     el.className = cls.join(" ");
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
 
-    const affTag = event.affState === "strong" ? " ▲" : event.affState === "weak" ? " ▼" : "";
+    const affTag = emphasize ? (event.affState === "strong" ? " ▲" : event.affState === "weak" ? " ▼" : "") : "";
     const mainVal = Math.round(event.dmgTotal).toLocaleString();
     let html = `${event.isCrit ? '<span class="crit-tag">CRIT</span>' : ""}<span>${mainVal}${affTag}</span>`;
     if (event.genesisDmg > 0 && event.directDmg > 0) {
@@ -995,7 +1280,7 @@ export class BattleStage {
     }
     el.innerHTML = html;
     this.fxLayer.appendChild(el);
-    setTimeout(() => el.remove(), 1120);
+    setTimeout(() => el.remove(), 1160);
   }
 
   _spawnSupportDom(x, y, text, clsName) {
@@ -1006,7 +1291,7 @@ export class BattleStage {
     el.style.top = `${y}px`;
     el.textContent = text;
     this.fxLayer.appendChild(el);
-    setTimeout(() => el.remove(), 1080);
+    setTimeout(() => el.remove(), 1120);
   }
 
   _update(dt) {
@@ -1021,17 +1306,16 @@ export class BattleStage {
       const tw = this._tweens[i];
       tw.t += dt;
       const p = Math.min(1, tw.t / tw.dur);
-      // Dash curve holds briefly at peak strike (0.28..0.62) before gliding back!
       let ease = Math.sin(p * Math.PI);
       if (tw.curve === "dash") {
-        if (p < 0.28) ease = Math.sin((p / 0.28) * (Math.PI / 2));
-        else if (p < 0.64) ease = 1.0;
-        else ease = Math.cos(((p - 0.64) / 0.36) * (Math.PI / 2));
+        if (p < 0.22) ease = Math.sin((p / 0.22) * (Math.PI / 2));
+        else if (p < 0.70) ease = 1.0;
+        else ease = Math.cos(((p - 0.70) / 0.30) * (Math.PI / 2));
       }
       const sp = tw.unit.spine;
       if (sp) {
         sp.position.set(tw.unit.baseX + tw.dx * ease, tw.unit.baseY + tw.dy * ease);
-        if (tw.flash && !tw.unit.dead) sp.alpha = p < 0.45 ? 0.52 : 1;
+        if (tw.flash && !tw.unit.dead) sp.alpha = p < 0.42 ? 0.50 : 1;
       }
       if (p >= 1) {
         if (sp) {
@@ -1042,25 +1326,49 @@ export class BattleStage {
       }
     }
 
-    // 2. Camera shake decay
-    if (this._shake > 0.1 && this.app?.stage) {
-      const ox = (Math.random() - 0.5) * this._shake;
-      const oy = (Math.random() - 0.5) * this._shake * 0.7;
-      this.app.stage.position.set(ox, oy);
-      this._shake *= Math.pow(0.03, dt);
-    } else if (this.app?.stage && (this.app.stage.x !== 0 || this.app.stage.y !== 0)) {
-      this.app.stage.position.set(0, 0);
+    // 2. Smooth Cinema Camera Spring + Shake!
+    const lerp = 1 - Math.exp(-7.5 * dt);
+    this._camZoom += (this._targetCamZoom - this._camZoom) * lerp;
+    this._camX += (this._targetCamX - this._camX) * lerp;
+    this._camY += (this._targetCamY - this._camY) * lerp;
+    this._sceneDim += (this._targetSceneDim - this._sceneDim) * lerp;
+    if (this._screenFlash > 0) this._screenFlash = Math.max(0, this._screenFlash - dt * 1.9);
+
+    let shakeX = 0;
+    let shakeY = 0;
+    if (this._shake > 0.1) {
+      shakeX = (Math.random() - 0.5) * this._shake;
+      shakeY = (Math.random() - 0.5) * this._shake * 0.72;
+      this._shake *= Math.pow(0.025, dt);
+    } else {
       this._shake = 0;
     }
 
-    // 3. Render ambient upward "Storm" rain + Synchronized 2D Canvas Skill VFX
+    if (this.app?.stage) {
+      const w = this.app.screen.width;
+      const h = this.app.screen.height;
+      this.app.stage.pivot.set(w * 0.5, h * 0.5);
+      this.app.stage.scale.set(this._camZoom, this._camZoom);
+      this.app.stage.position.set(w * 0.5 + this._camX + shakeX, h * 0.5 + this._camY + shakeY);
+    }
+
+    // 3. Render SceneMask dim + Upward Storm Rain + Projectiles + Signature 6-Afflatus VFX!
     if (!this.vfxCtx || !this.app) return;
     const w = this.app.screen.width;
     const h = this.app.screen.height;
     const ctx = this.vfxCtx;
     ctx.clearRect(0, 0, w, h);
 
-    // Upward-falling Reverse: 1999 Storm Rain!
+    // SceneMask dramatic vignette during skill / Ultimate focus
+    if (this._sceneDim > 0.01) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.55, w * 0.12, w * 0.5, h * 0.55, w * 0.65);
+      grad.addColorStop(0, `rgba(10, 8, 12, ${(this._sceneDim * 0.25).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(6, 5, 8, ${(this._sceneDim * 0.88).toFixed(3)})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Upward-falling Reverse: 1999 Storm Rain
     if (this._raindrops.length) {
       ctx.save();
       ctx.lineWidth = 1;
@@ -1079,6 +1387,40 @@ export class BattleStage {
       ctx.restore();
     }
 
+    // Traveling Projectiles / Beams (`FightTLEventAtkFlyEffect`)
+    for (let i = this._projectiles.length - 1; i >= 0; i--) {
+      const pr = this._projectiles[i];
+      pr.t += dt;
+      const p = pr.t / pr.dur;
+      if (p >= 1) {
+        this._projectiles.splice(i, 1);
+        continue;
+      }
+      const x = pr.x0 + (pr.x1 - pr.x0) * p;
+      const y = pr.y0 + (pr.y1 - pr.y0) * p - Math.sin(p * Math.PI) * 28;
+      const tx = pr.x0 + (pr.x1 - pr.x0) * Math.max(0, p - 0.22);
+      const ty = pr.y0 + (pr.y1 - pr.y0) * Math.max(0, p - 0.22) - Math.sin(Math.max(0, p - 0.22) * Math.PI) * 28;
+      ctx.save();
+      const grad = ctx.createLinearGradient(tx, ty, x, y);
+      grad.addColorStop(0, "rgba(255,255,255,0)");
+      grad.addColorStop(0.6, pr.color);
+      grad.addColorStop(1, "#ffffff");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = pr.isUlt ? 7 : 4.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(x, y, pr.isUlt ? 7 : 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Signature Afflatus & Skill Multi-Stage VFX
     for (let i = this._vfxEffects.length - 1; i >= 0; i--) {
       const fx = this._vfxEffects[i];
       fx.t += dt;
@@ -1091,60 +1433,159 @@ export class BattleStage {
       ctx.save();
       ctx.translate(fx.x, fx.y);
       ctx.scale(fx.scale, fx.scale);
-      ctx.globalAlpha = Math.min(1, alpha * 1.2);
+      ctx.globalAlpha = Math.min(1, alpha * 1.25);
 
-      if (fx.type === "reality" || fx.type === "enemy") {
-        const col = fx.type === "enemy" ? "#f05e48" : "#f6cc74";
-        // Dual crescent blade ribbons + shockwave
-        ctx.strokeStyle = col;
-        ctx.lineWidth = (1 - p) * 8 + 1.5;
+      if (fx.style === "castSigil") {
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, 0, 24 + p * 58, -Math.PI * 0.9, -Math.PI * 0.9 + Math.PI * 1.25 * Math.min(1, p * 1.9));
+        ctx.ellipse(0, 0, 34 + p * 34, 10 + p * 8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(0, -14 * p, 22 + p * 22, 6 + p * 5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (fx.style === "star") {
+        // Sacred Geometry Equilateral Triangle + Rotating Astrolabe + Starlight Prism Rays!
+        const r = 20 + p * 68;
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.rotate(p * 1.6);
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI * 2) / 3 - Math.PI / 2;
+          const px = Math.cos(a) * r * 0.92;
+          const py = Math.sin(a) * r * 0.92;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.rotate(Math.PI);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI * 2) / 3 - Math.PI / 2;
+          const px = Math.cos(a) * r * 0.65;
+          const py = Math.sin(a) * r * 0.65;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      } else if (fx.style === "intellect") {
+        // Electric Dynamo Lightning Arcs + Kinetic Gear Halo!
+        const r = 18 + p * 64;
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([8, 6]);
+        ctx.rotate(p * 2.4);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = 2.6;
+        for (let b = 0; b < 3; b++) {
+          ctx.beginPath();
+          const a0 = b * 2.1 + p * 3;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a0) * r * 0.5 + 8, Math.sin(a0) * r * 0.5 - 10);
+          ctx.lineTo(Math.cos(a0) * r * 1.15, Math.sin(a0) * r * 1.15);
+          ctx.stroke();
+        }
+      } else if (fx.style === "plant") {
+        // Alchemical Emerald Sigil + Spiraling Leaf Petals!
+        const r = 18 + p * 60;
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3 + p * 2.2;
+          ctx.fillStyle = k % 2 === 0 ? fx.color : fx.secondary;
+          ctx.beginPath();
+          ctx.ellipse(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72, 9, 4, a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (fx.style === "beast" || fx.style === "enemy") {
+        // Blazing Crimson Flame Pillar + Dual Sweeping Claw/Crescent Arcs!
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = (1 - p) * 9 + 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 26 + p * 62, -Math.PI * 0.92, -Math.PI * 0.92 + Math.PI * 1.35 * Math.min(1, p * 1.9));
+        ctx.stroke();
+
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = (1 - p) * 5 + 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, 16 + p * 46, Math.PI * 0.15, Math.PI * 0.15 + Math.PI * 1.15 * Math.min(1, p * 2));
+        ctx.stroke();
+      } else if (fx.style === "spirit") {
+        // Violet-Silver Spectral Cross Cleave + Ghostly Ring!
+        const r = 24 + p * 64;
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = (1 - p) * 7 + 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-r, -r * 0.65);
+        ctx.lineTo(r, r * 0.65);
+        ctx.moveTo(r * 0.85, -r * 0.75);
+        ctx.lineTo(-r * 0.85, r * 0.75);
+        ctx.stroke();
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (fx.style === "heal" || fx.style === "buff") {
+        // Radiant Rising Pillar + Twin Arcanum Halos!
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 34 - p * 68, 44 + p * 22, 13 + p * 5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = fx.secondary;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 50 - p * 46, 30 + p * 16, 9 + p * 4, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // Mineral / Reality: Heavy Golden Crescent Slash + Ground Monolith Shockwave!
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = (1 - p) * 8.5 + 1.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 24 + p * 60, -Math.PI * 0.9, -Math.PI * 0.9 + Math.PI * 1.3 * Math.min(1, p * 1.9));
         ctx.stroke();
 
         ctx.strokeStyle = "#fff8e6";
-        ctx.lineWidth = (1 - p) * 4;
+        ctx.lineWidth = (1 - p) * 4.2;
         ctx.beginPath();
-        ctx.moveTo(-54 * (1 - p * 0.25), -38);
-        ctx.lineTo(58 * Math.min(1, p * 2.2), 40);
+        ctx.moveTo(-58 * (1 - p * 0.2), -42);
+        ctx.lineTo(62 * Math.min(1, p * 2.2), 44);
         ctx.stroke();
 
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = fx.color;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.ellipse(0, 44, 24 + p * 48, 7 + p * 10, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (fx.type === "mental") {
-        // Rotating Arcanum Astrolabe + Cross Rays
-        ctx.strokeStyle = "#8ec9ff";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.arc(0, 0, 14 + p * 74, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = "#dec0ff";
-        ctx.lineWidth = 1.6;
-        ctx.rotate(p * 1.8);
-        const r = 18 + p * 50;
-        ctx.strokeRect(-r * 0.7, -r * 0.7, r * 1.4, r * 1.4);
-        ctx.rotate(Math.PI / 4);
-        ctx.strokeRect(-r * 0.55, -r * 0.55, r * 1.1, r * 1.1);
-      } else {
-        // Rising Heal / Buff / Cast Arcanum Sigil
-        ctx.strokeStyle = fx.type === "heal" ? "#7ee09b" : "#dbb468";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.ellipse(0, 34 - p * 60, 42 + p * 20, 13 + p * 5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(0, 46 - p * 38, 30 + p * 14, 9 + p * 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 48, 26 + p * 56, 8 + p * 12, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
       if (fx.hasGenesis) {
         ctx.strokeStyle = "#e6c4ff";
-        ctx.lineWidth = 2.2;
-        const gr = 16 + p * 52;
+        ctx.lineWidth = 2.4;
+        const gr = 18 + p * 58;
         ctx.beginPath();
         ctx.moveTo(0, -gr);
         ctx.lineTo(gr * 0.68, 0);
@@ -1166,23 +1607,29 @@ export class BattleStage {
       }
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
-      pt.vy += 280 * dt;
+      pt.vy += 290 * dt;
       ctx.globalAlpha = 1 - p;
       ctx.fillStyle = pt.color;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, pt.r * (1 - p * 0.5), 0, Math.PI * 2);
       ctx.fill();
     }
+
+    // Brief Ultimate Impact Chromatic Screen Flash
+    if (this._screenFlash > 0.01) {
+      ctx.globalAlpha = this._screenFlash * 0.45;
+      ctx.fillStyle = this._screenFlashColor;
+      ctx.fillRect(0, 0, w, h);
+    }
     ctx.globalAlpha = 1;
   }
 
   destroy() {
-    this.loadToken += 1;
-    this._ro?.disconnect();
-    this._clearUnits();
+    this.clearPendingActions();
+    if (this._ro) this._ro.disconnect();
     if (this.app) {
       if (this._tickerFn) this.app.ticker.remove(this._tickerFn);
-      this.app.destroy(true);
+      this.app.destroy(true, { children: true });
       this.app = null;
     }
   }

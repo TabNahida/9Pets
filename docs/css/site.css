@@ -3936,3 +3936,515 @@ body.embed-mode .canvas-viewport {
     height: 300px;
   }
 }
+
+/* =====================================================================
+   v4: Dedicated Prep Workbench, Official Tall Character Cards & Full-Screen Battle Page
+   ===================================================================== */
+
+.prep-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prep-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.prep-hero-left h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--text);
+}
+
+.prep-hero-left p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.prep-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-launch-battle {
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 200, 140, 0.72);
+  background: linear-gradient(135deg, #b8421b 0%, #d95d2b 52%, #b03a18 100%);
+  color: #fffaf0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(201, 90, 43, 0.38), inset 0 1px 0 rgba(255, 240, 210, 0.3);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-launch-battle:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(217, 93, 43, 0.52);
+}
+
+.prep-presets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0 4px;
+}
+
+/* Official Tall Character Cards (Formation Bench + 141-Arcanist Picker Modal) */
+.form-card-tall {
+  height: 288px;
+}
+
+.r1999-rar-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: 0.48;
+  -webkit-mask-image: linear-gradient(180deg, transparent 22%, rgba(0, 0, 0, 0.72) 66%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 22%, rgba(0, 0, 0, 0.72) 66%, #000 100%);
+}
+
+.r1999-rar-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+.picker-dialog-wide {
+  width: min(1160px, 95vw);
+  max-height: 88vh;
+}
+
+.picker-grid-charcards {
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)) !important;
+  grid-auto-rows: 228px;
+  align-content: start;
+  gap: 12px !important;
+}
+
+.r1999-char-card {
+  position: relative;
+  height: 228px;
+  border: 1px solid var(--border);
+  background: #13100e;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.r1999-char-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68);
+}
+
+.r1999-char-card.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent), 0 10px 26px rgba(219, 180, 104, 0.25);
+}
+
+.r1999-char-card.in-squad {
+  border-color: rgba(219, 180, 104, 0.65);
+}
+
+.r1999-char-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.25s ease;
+}
+
+.r1999-char-card:hover .r1999-char-portrait {
+  transform: scale(1.04);
+}
+
+.r1999-char-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 8, 7, 0.22) 0%, rgba(10, 8, 7, 0.04) 44%, rgba(10, 8, 7, 0.88) 84%, rgba(8, 7, 6, 0.96) 100%);
+}
+
+.r1999-char-ribbon {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  width: 24px;
+  height: 38px;
+  object-fit: contain;
+  z-index: 3;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+.r1999-char-top-right {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.in-squad-stamp {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 5px;
+  background: rgba(18, 14, 11, 0.88);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.r1999-char-bottom {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 8px;
+  z-index: 3;
+}
+
+.r1999-char-stars {
+  font-size: 9.5px;
+  color: #f2a252;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.r1999-char-name {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff6e5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.r1999-char-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(235, 224, 204, 0.78);
+  margin-top: 3px;
+}
+
+.skill-art-quote,
+.card-hover-tip-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  color: rgba(219, 180, 104, 0.86);
+  margin: 2px 0 4px;
+}
+
+/* =====================================================================
+   Dedicated Full-Screen Battle Arena (`battle.html`)
+   ===================================================================== */
+
+.battle-standalone-body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #090807;
+}
+
+.battle-hud-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(12, 10, 9, 0.94);
+  border-bottom: 1px solid rgba(219, 180, 104, 0.28);
+  z-index: 20;
+}
+
+.battle-hud-left,
+.battle-hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.battle-hud-bar .btn,
+.battle-hud-bar .seg-btn,
+.battle-hud-bar .lang-btn {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+.battle-hud-center {
+  flex: 1 1 220px;
+  max-width: 340px;
+  min-width: 180px;
+}
+
+.hud-enemy-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hud-enemy-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #f09c72;
+}
+
+.hud-dmg-counter {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hud-enemy-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(209, 88, 43, 0.45);
+  overflow: hidden;
+}
+
+.hud-enemy-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9d301d, #d85a32, #ee9452);
+  transition: width 0.25s ease;
+}
+
+.battle-stage-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.battle-viewport-full {
+  flex: 1 1 auto;
+  height: 100% !important;
+  min-height: 0;
+}
+
+.skip-anim-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 12;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(219, 180, 104, 0.55);
+  background: rgba(12, 10, 9, 0.82);
+  color: var(--accent);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.skip-anim-btn:hover {
+  background: rgba(219, 180, 104, 0.22);
+  color: #fff;
+}
+
+.battle-bottom-dock {
+  flex: 0 0 auto;
+  background: rgba(11, 9, 8, 0.96);
+  border-top: 1px solid rgba(219, 180, 104, 0.28);
+  z-index: 15;
+}
+
+.battle-bottom-dock .battle-hand-dock {
+  padding: 8px 18px 10px;
+}
+
+.battle-log-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(370px, 90vw);
+  background: rgba(13, 11, 10, 0.96);
+  border-left: 1px solid rgba(219, 180, 104, 0.42);
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+}
+
+.battle-log-drawer.open {
+  transform: translateX(0);
+}
+
+.log-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif);
+  color: var(--accent);
+}
+
+.battle-log-tall {
+  flex: 1;
+  max-height: none;
+  padding: 8px 10px;
+}
+
+/* Cinematic Ultimate Cut-In Theatre + HUD Fade */
+.cinematic-ult .unit-hud {
+  opacity: 0.25;
+  transition: opacity 0.24s ease;
+}
+
+.ult-cutin-script-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.ult-cutin-script {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(219, 180, 104, 0.7));
+}
+
+.ult-cutin-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: rgba(246, 224, 178, 0.9);
+  margin-top: 4px;
+}
+
+.float-dmg.sub-hit {
+  font-size: 16px;
+  opacity: 0.88;
+}
+
+/* Victory / Defeat Result Theater Overlay */
+.battle-result-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 6, 5, 0.80);
+  backdrop-filter: blur(6px);
+}
+
+.battle-result-overlay.open {
+  display: flex;
+}
+
+.battle-result-card {
+  width: min(520px, 92%);
+  padding: 24px 26px;
+  background: rgba(16, 13, 11, 0.96);
+  border: 1px solid rgba(219, 180, 104, 0.62);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.result-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.battle-result-card h2 {
+  margin: 6px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: #fff6e0;
+}
+
+.result-summary-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.result-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.res-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.res-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.res-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b8421b, #dbb468);
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
