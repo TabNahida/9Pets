@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>配队模拟 & 蒙特卡洛计算器 - 9Pets</title>
-    <meta name="description" content="Reverse: 1999 squad theorycraft, Monte Carlo combat simulator, and live Spine battle stage with official character, Psychube, and monster models.">
+    <title>核心战斗复刻 & 蒙特卡洛配队寻优 - 9Pets</title>
+    <meta name="description" content="Complete Reverse: 1999 core battle recreation with official card frames, all 142 characters (P0-P5, 436 skins, Euphoria), all 523 monsters, Monte Carlo simulator, and Best-Squad Optimizer.">
     <link rel="stylesheet" href="css/site.css">
   </head>
   <body>
@@ -34,11 +34,11 @@
             <span class="telemetry-tri">▸</span>
             <span>1999</span>
             <span class="telemetry-tri">▸</span>
-            <span data-i18n="simEyebrowSub">MONTE CARLO SIMULATOR</span>
+            <span data-i18n="simEyebrowSub">CORE COMBAT &amp; MONTE CARLO</span>
           </p>
           <h1 data-i18n="simTitle">配队研究与蒙特卡洛战斗模拟</h1>
           <p class="hero-desc" data-i18n="simDesc">
-            基于《重返未来：1999》官方角色面板、技能倍率、心相与怪物配置表，结合蒙特卡洛随机抽牌/暴击模拟与真实 Spine 战斗小人/Boss 舞台演示，量化验证配队输出期望与波动区间。
+            完整复刻《重返未来：1999》核心回合制手牌战斗（怪物在左、己方在右、官方卡牌边框与星级、移卡合卡、激情仪式与敌方反击），覆盖全 142 位神秘学家（436 套皮肤 / 真实 P0–P5 塑造 / 狂想）与全部 523 种怪物，支持蒙特卡洛模拟与全角色最佳配队寻优。
           </p>
           <div class="preset-strip" id="presetStrip" aria-label="Squad presets">
             <span class="preset-label" data-i18n="simPresetsLabel">热门体系预设</span>
@@ -46,28 +46,29 @@
         </div>
       </section>
 
-      <!-- Live WebGL Spine Battle Demonstration Stage -->
-      <section class="arena-panel" aria-label="Live Spine Battle Stage">
+      <!-- Live WebGL Spine Battle Arena (Monsters LEFT, Allies RIGHT) -->
+      <section class="arena-panel" aria-label="Live Reverse: 1999 Battle Arena">
         <div class="arena-topbar">
           <div class="arena-title-group">
-            <span id="arenaTurnBadge" class="arena-turn-badge">TURN 00 / 12</span>
+            <div class="arena-mode-tabs">
+              <button id="modePlayBtn" class="btn active" type="button" data-i18n="simModePlay">⚔️ 实操手牌战斗</button>
+              <button id="modeReplayBtn" class="btn" type="button" data-i18n="simModeReplay">🎬 模拟录像回放</button>
+            </div>
+            <span id="arenaTurnBadge" class="arena-turn-badge">TURN 01 / 12</span>
             <span id="arenaStageStatus" class="arena-stage-status" data-i18n="simStageTitle">实时 Spine 战斗演示舞台</span>
           </div>
-          <div class="boss-hud">
-            <img id="bossHudAvatar" class="boss-hud-avatar" src="" alt="">
-            <div class="boss-hud-meta">
-              <div class="boss-hud-row">
-                <span id="bossHudName" class="boss-hud-name">-</span>
-                <span id="bossHudHpText" class="boss-hud-hp-text">HP - / -</span>
-              </div>
-              <div class="boss-hp-track">
-                <div id="bossHpFill" class="boss-hp-fill"></div>
-              </div>
-            </div>
+          <div class="arena-controls">
+            <select id="cardSkinSelect" class="sim-select" style="width:auto;height:30px;font-size:11.5px;" aria-label="Card frame skin">
+              <option value="classic" data-i18n="simCardSkinClassic">卡框：经典仪式</option>
+              <option value="emerald" data-i18n="simCardSkinEmerald">卡框：翡翠仪式</option>
+              <option value="tarot" data-i18n="simCardSkinTarot">卡框：秘仪塔罗</option>
+            </select>
+            <span id="totalEnemyHpBadge" class="arena-turn-badge" style="border-color:rgba(209,88,43,0.55);color:#f09c72;">ENEMY HP -</span>
           </div>
         </div>
 
         <div id="battleViewport" class="battle-viewport">
+          <canvas id="battleVfxCanvas" class="battle-vfx-canvas"></canvas>
           <div id="battleFxLayer" class="battle-fx-layer"></div>
           <div id="skillCallout" class="skill-callout" aria-live="polite">
             <img id="calloutImg" class="skill-callout-img" src="" alt="">
@@ -79,7 +80,26 @@
           </div>
         </div>
 
-        <div class="arena-bottombar">
+        <!-- Mode A: Interactive Reverse: 1999 Card Hand Dock -->
+        <div id="playHandDock" class="battle-hand-dock">
+          <div class="ap-queue-bar">
+            <div class="ap-slots-group">
+              <span id="apLabel" class="ap-label">AP 4/4</span>
+              <div id="apSlotsRow" class="ap-slots-group"></div>
+            </div>
+            <div class="hand-actions-group">
+              <button id="moveModeBtn" class="btn" type="button" data-i18n="simMoveModeBtn">移卡合卡 (1 AP)</button>
+              <button id="undoQueueBtn" class="btn" type="button" data-i18n="simUndoQueueBtn">撤回</button>
+              <button id="autoQueueBtn" class="btn" type="button" data-i18n="simAutoQueueBtn">自动排卡</button>
+              <button id="actTurnBtn" class="btn-act-vermilion" type="button" data-i18n="simActBtn">开始行动 (ACT)</button>
+              <button id="restartBattleBtn" class="btn" type="button" data-i18n="simRestartBattleBtn">重开对局</button>
+            </div>
+          </div>
+          <div id="handCardsRow" class="hand-cards-row" aria-label="Incantation hand"></div>
+        </div>
+
+        <!-- Mode B: Monte Carlo Replay Controls Bar -->
+        <div id="replayControlsBar" class="arena-bottombar" style="display:none;">
           <div class="arena-controls">
             <button id="playDemoBtn" class="btn active" type="button" data-i18n="simPlayDemo">播放演示</button>
             <button id="stepDemoBtn" class="btn" type="button" data-i18n="simStepDemo">单步演示</button>
@@ -90,30 +110,29 @@
         </div>
       </section>
 
-      <!-- 2-Column Theorycraft & Monte Carlo Workbench -->
+      <!-- 2-Column Theorycraft, Optimizer & Monte Carlo Workbench -->
       <div class="sim-grid">
-        <!-- Left Column: Squad & Enemy Setup -->
+        <!-- Left Column: Full Squad Builder (142 chars, 436 skins, P0-P5, Euphoria) & Custom 1-4 Enemy Builder (523 monsters) -->
         <div class="sim-col">
           <section class="panel">
             <div class="panel-head-row">
-              <h2 data-i18n="simSquadTitle">出战阵容配置</h2>
+              <h2 data-i18n="simSquadTitle">出战阵容配置（右侧己方）</h2>
               <button id="toggleSlot4Btn" class="btn" type="button" data-i18n="simUseSlot3">3人队 (3 AP)</button>
             </div>
             <div id="squadSlots" class="squad-slots"></div>
           </section>
 
           <section class="panel">
-            <h2 data-i18n="simEnemyTitle">敌方首领与环境参数</h2>
-            <div class="enemy-header-row">
-              <img id="enemyAvatar" class="enemy-avatar-lg" src="" alt="">
-              <div class="slot-selects">
-                <select id="enemySelect" class="sim-select" aria-label="Select enemy boss"></select>
-                <div id="enemyDesc" style="font-size: 11.5px; color: var(--text-dim);"></div>
-              </div>
+            <div class="panel-head-row">
+              <h2 data-i18n="simEnemyFormation">敌方阵容编队（左侧敌方 · 523 种怪物可选）</h2>
+              <button id="addEnemySlotBtn" class="btn" type="button" data-i18n="simAddEnemy">+ 添加怪物 (最多4)</button>
             </div>
+            <div id="enemyFormationList" class="enemy-formation-list"></div>
+
+            <!-- Primary Enemy Stat Tweaker -->
             <div class="enemy-params-grid">
               <div class="mini-field">
-                <label for="enemyAffSelect" data-i18n="affAll">灵感</label>
+                <label for="enemyAffSelect" data-i18n="affAll">主目标灵感</label>
                 <select id="enemyAffSelect" class="sim-select">
                   <option value="Neutral">Neutral / 中性</option>
                   <option value="Mineral">Mineral / 岩</option>
@@ -125,12 +144,12 @@
                 </select>
               </div>
               <div class="mini-field">
-                <label for="enemyCountInput" data-i18n="simEnemyCount">敌方数量</label>
-                <input id="enemyCountInput" class="sim-input" type="number" min="1" max="4" value="1">
+                <label for="enemyHpInput" data-i18n="simEnemyHp">主目标生命</label>
+                <input id="enemyHpInput" class="sim-input" type="number" min="10000" step="10000" value="150000">
               </div>
               <div class="mini-field">
-                <label for="enemyHpInput" data-i18n="simEnemyHp">单体生命</label>
-                <input id="enemyHpInput" class="sim-input" type="number" min="10000" step="10000" value="500000">
+                <label for="enemyAtkInput">主目标攻击</label>
+                <input id="enemyAtkInput" class="sim-input" type="number" min="100" step="50" value="1150">
               </div>
               <div class="mini-field">
                 <label for="enemyDefInput" data-i18n="simEnemyDef">现实防御</label>
@@ -152,15 +171,69 @@
           </section>
         </div>
 
-        <!-- Right Column: Monte Carlo Runner, Charts & Logs -->
+        <!-- Right Column: Best-Squad Optimizer, Monte Carlo Controls, Charts & Logs -->
         <div class="sim-col">
+          <!-- Best-Squad Monte Carlo Optimizer -->
+          <section class="panel">
+            <h2 data-i18n="simOptTitle">蒙特卡洛最佳配队寻优器</h2>
+            <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted);" data-i18n="simOptDesc">
+              针对当前敌方阵容，从全 142 位神秘学家中进行两阶段蒙特卡洛锦标赛筛选，推荐最优配队并支持一键应用。
+            </p>
+            <div style="margin-bottom:8px;">
+              <div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;" data-i18n="simOptLockLabel">锁定核心角色（点击下方当前队员锁定，留空则全角色寻优）</div>
+              <div id="optLockStrip" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            </div>
+            <div class="sim-controls-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+              <div class="mini-field">
+                <label data-i18n="simOptGoalLabel">优化目标</label>
+                <select id="optGoalSelect" class="sim-select">
+                  <option value="balanced" data-i18n="simOptGoalBalanced">输出与生存兼顾</option>
+                  <option value="dps" data-i18n="simOptGoalDps">极限总输出</option>
+                  <option value="clear" data-i18n="simOptGoalClear">最高斩杀率</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <label data-i18n="simOptAffLabel">灵感限定</label>
+                <select id="optAffSelect" class="sim-select">
+                  <option value="all" data-i18n="affAll">全部灵感</option>
+                  <option value="Mineral">岩 / Mineral</option>
+                  <option value="Star">星 / Star</option>
+                  <option value="Plant">木 / Plant</option>
+                  <option value="Beast">兽 / Beast</option>
+                  <option value="Spirit">灵 / Spirit</option>
+                  <option value="Intellect">智 / Intellect</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <label data-i18n="simOptTierLabel">统一塑造 / 共鸣</label>
+                <select id="optPortraySelect" class="sim-select">
+                  <option value="0" selected>P0 · R10</option>
+                  <option value="2">P2 · R10</option>
+                  <option value="5">P5 · R15</option>
+                </select>
+              </div>
+            </div>
+            <div class="sim-action-row">
+              <button id="runOptBtn" class="btn-primary-brass" type="button" data-i18n="simOptRunBtn">✦ 蒙特卡洛寻优最佳配队</button>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+                <input id="optRequireSustain" type="checkbox" checked>
+                <span data-i18n="simOptRequireSustain">必须含续航(治疗/护盾)</span>
+              </label>
+            </div>
+            <div id="optProgressTrack" class="sim-progress-track">
+              <div id="optProgressFill" class="sim-progress-fill"></div>
+            </div>
+            <div id="optResults" class="opt-results"></div>
+          </section>
+
+          <!-- Monte Carlo Simulation Settings -->
           <section class="panel">
             <h2 data-i18n="simControlsTitle">蒙特卡洛模拟参数</h2>
             <div class="sim-controls-grid">
               <div class="mini-field">
                 <label for="iterSelect" data-i18n="simIterations">模拟次数</label>
                 <select id="iterSelect" class="sim-select">
-                  <option value="500">500</option>
+                  <option value="300">300</option>
                   <option value="1000" selected>1,000</option>
                   <option value="3000">3,000</option>
                   <option value="5000">5,000</option>
@@ -188,9 +261,13 @@
             <div class="sim-action-row">
               <button id="runSimBtn" class="btn-primary-brass" type="button" data-i18n="simRunBtn">运行蒙特卡洛模拟</button>
               <button id="pinBaselineBtn" class="btn" type="button" data-i18n="simPinBtn">锁定对比基准</button>
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+                <input id="enemyAttacksCheck" type="checkbox" checked>
+                <span data-i18n="simEnemyAttacksToggle">启用敌方反击</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);cursor:pointer;">
                 <input id="stopOnKillCheck" type="checkbox">
-                <span data-i18n="simStopOnKill">击杀后停止计数</span>
+                <span data-i18n="simStopOnKill">击杀后停止</span>
               </label>
             </div>
             <div id="simProgressTrack" class="sim-progress-track">
@@ -216,13 +293,13 @@
               <div id="kpiRangeSub" class="sim-kpi-sub">CV: -</div>
             </div>
             <div class="sim-kpi">
-              <div class="sim-kpi-label" data-i18n="simKpiClear">斩杀率 / 均回合</div>
+              <div class="sim-kpi-label" data-i18n="simKpiClear">斩杀率 / 存活率</div>
               <div id="kpiClear" class="sim-kpi-val">-</div>
               <div id="kpiClearSub" class="sim-kpi-sub">-</div>
             </div>
           </section>
 
-          <!-- Histogram Chart -->
+          <!-- Charts -->
           <section class="panel">
             <h2 data-i18n="simChartHist">伤害分布直方图（蒙特卡洛概率密度）</h2>
             <div class="chart-canvas-wrap">
@@ -230,7 +307,6 @@
             </div>
           </section>
 
-          <!-- Turn-by-Turn DPT Curve -->
           <section class="panel">
             <h2 data-i18n="simChartTurn">分回合输出与累计伤害曲线</h2>
             <div class="chart-canvas-wrap">
@@ -263,8 +339,8 @@
               <div class="formula-box" style="margin-top:8px;">
                 <code>DMG = max(0.10·ATK, ATK − DEF·(1−Pen)) × (1 + DmgBonus − EnemyDmgRed) × (1 + Might) × Skill% × Afflatus(1.3/1.0/0.7) × CritMult + GenesisDMG</code>
                 <p style="margin:6px 0 0;">
-                  • <strong>官方数据来源</strong>：全 142 名角色 3洞60级/2洞50级基础面板、技能 1~3 阶倍率与机制、123 个心相数值与 23 个首领/怪物模型均提取自 <code>St-Pavlov-Foundation/re1999-data</code>、<code>windbow27/kornblume</code> 与 <code>myssal/Reverse-1999-CN-Asset</code>。<br>
-                  • <strong>模拟范围说明</strong>：支持随机发牌、相邻同阶自动合卡 (+1 激情)、3/4 AP 行动点、5 激情至终仪式、灵光/追击/乳牙/溢出暴伤等核心机制；复杂角色独有特殊牌机制可在角色「自定义倍率」中微调以贴合特定环境。
+                  • <strong>官方数据全量接入</strong>：全 142 名角色（436 套衣着战斗小人、洞悉 0~3 属性、官方 <code>skill_ex_level</code> 真实 P0–P5 塑造替换、48 名角色官方狂想）、123 个心相、全部 523 种怪物 Spine 与敌方技能表，均提取自 <code>St-Pavlov-Foundation/re1999-data</code> 与 <code>myssal/Reverse-1999-CN-Asset</code>。<br>
+                  • <strong>美术与动画还原</strong>：卡牌 1~3 阶边框、至终仪式拱门框、星级宝石、类型徽章、敌方意图环与脚底双环均提取自游戏原包；技能骨骼动作直接播放角色/怪物官方 <code>*_fight.skel</code> 内的 <code>born / idle / skill1 / skill2 / unique / hit / die</code> 动画，并叠加与伤害类型同步的 Canvas 打击特效与仪式 Cut-In（原包不含 Unity 粒子 Prefab，故由同步特效画布补齐）。
                 </p>
               </div>
             </details>
@@ -272,6 +348,18 @@
         </div>
       </div>
     </main>
+
+    <!-- Visual Searchable Picker Modal (shared for all 142 Characters & all 523 Monsters) -->
+    <div id="pickerModal" class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-dialog">
+        <div class="picker-header">
+          <h3 id="pickerTitle">选择角色</h3>
+          <button id="pickerCloseBtn" class="btn" type="button">✕</button>
+        </div>
+        <div class="picker-filters" id="pickerFilters"></div>
+        <div class="picker-grid" id="pickerGrid"></div>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <p>

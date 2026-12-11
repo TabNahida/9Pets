@@ -1,17 +1,19 @@
-"""Build compact, official combat data for the 9Pets Monte Carlo Battle Simulator.
+"""Build complete, official combat data for the 9Pets Reverse: 1999 Core Combat Simulator.
 
-Inputs (gitignored local caches):
-  - assets/source-cache/re1999-data/cn/*.json   (St-Pavlov-Foundation/re1999-data)
-  - assets/source-cache/re1999-data/kornblume_arcanists.json
-  - assets/source-cache/re1999-data/upstream_{roles_dirs,skill_icons,monster_icons,equip_icons}.json
-  - assets/source-cache/Reverse-1999-CN-Asset/mappings/GeneralMap.json
-  - docs/registry/v1/index.json & docs/registry/v1/characters/*.json
+Extracts directly from official client config tables & upstream asset maps:
+  - 142 playable characters with ALL 436 garment fight Spines, Insight 0-3 stats,
+    REAL P1-P5 Portrays (`skill_ex_level.json`), REAL Euphoria / 狂想
+    (`character_destiny_facets.json`), official skill icons, and parsed behaviors/buffs.
+  - 123 official 5*-6* Psychubes (`equip.json` + strengthen/break/skill tables).
+  - ALL ~560 verified unique monsters & bosses with upstream Spine paths, official
+    headicons, stats, and REAL enemy skills (`monster_skill_template.json`).
+  - 6 curated meta team presets.
 
-Outputs (lightweight static JSON for GitHub Pages):
-  - docs/registry/v1/combat/characters.json
-  - docs/registry/v1/combat/psychubes.json
-  - docs/registry/v1/combat/enemies.json
-  - docs/registry/v1/combat/presets.json
+Outputs (static JSON under docs/registry/v1/combat/):
+  - characters.json
+  - psychubes.json
+  - enemies.json
+  - presets.json
 """
 
 from __future__ import annotations
@@ -67,7 +69,6 @@ EFFECT_TAG_KIND = {
     8: "buff",
 }
 
-# Attribute ID -> simulator stat key (value in permille unless flat)
 BUFF_ATTR_MAP = {
     102: "atkPct",
     103: "defPct",
@@ -87,7 +88,6 @@ BUFF_ATTR_MAP = {
     301: "poisonBonus",
 }
 
-TAG_RE = re.compile(r"<[^>]+>|\[[^\]]*\]|\{|\}")
 WS_RE = re.compile(r"\s+")
 
 
@@ -98,8 +98,8 @@ def _load_json(path: Path) -> Any:
 def _clean_desc(text: str) -> str:
     if not text:
         return ""
-    # Strip <id:123>, <color=...>, etc., keep readable Chinese/English text
-    s = re.sub(r"<id:[^>]*>", "", str(text))
+    s = re.sub(r"▩\d+%s", "", str(text))
+    s = re.sub(r"<id:[^>]*>", "", s)
     s = re.sub(r"</?[^>]+>", "", s)
     s = s.replace("{", "").replace("}", "")
     s = s.replace("\\n", " ").replace("\r\n", " ").replace("\n", " ")
@@ -107,7 +107,6 @@ def _clean_desc(text: str) -> str:
 
 
 def _parse_buff_features(buff: dict[str, Any]) -> dict[str, float]:
-    """Decode official skill_buff.features strings like '100#102#150|100#205#200'."""
     mods: dict[str, float] = {}
     feat = str(buff.get("features") or "")
     for seg in feat.split("|"):
@@ -122,7 +121,6 @@ def _parse_buff_features(buff: dict[str, Any]) -> dict[str, float]:
             if key and abs(val) <= 2.0:
                 mods[key] = round(mods.get(key, 0.0) + val, 4)
 
-    # Also detect Poison / Burn DoTs from name or desc
     bname = str(buff.get("name") or "")
     bdesc = _clean_desc(str(buff.get("desc") or ""))
     if "中毒" in bname:
@@ -138,11 +136,9 @@ def _parse_buff_features(buff: dict[str, Any]) -> dict[str, float]:
 
 
 def _parse_skill_effect(
-    skill_row: dict[str, Any],
     eff: dict[str, Any],
     behavs: dict[int, dict[str, Any]],
     buffs: dict[int, dict[str, Any]],
-    dmg_type: str,
 ) -> dict[str, Any]:
     desc_zh = _clean_desc(eff.get("desc") or "")
     mult = round(float(eff.get("damageRate") or 0) / 1000.0, 3)
@@ -158,7 +154,6 @@ def _parse_skill_effect(
     eureka_gain = 0
     heal_atk = 0.0
     shield_atk = 0.0
-    extra_hits = 0
     applied_buffs: list[dict[str, Any]] = []
     seen_buff_ids: set[int] = set()
 
@@ -176,63 +171,55 @@ def _parse_skill_effect(
         btarget_code = str(eff.get(f"behaviorTarget{i}") or "0")
 
         if btype in ("OriginDamage", "OriginDamageCanCrit"):
-            # e.g. 30014#0#102#400 -> attr 102 (ATK), 400 permille = 40%
             if len(parts) >= 4 and parts[2] == "102":
                 try:
-                    val = float(parts[3]) / 1000.0
-                    genesis_atk = max(genesis_atk, round(val, 3))
+                    genesis_atk = max(genesis_atk, round(float(parts[3]) / 1000.0, 3))
                 except ValueError:
                     pass
             if btype == "OriginDamageCanCrit":
                 genesis_can_crit = True
-        elif btype == "AttrFix":
-            # e.g. attr fix during skill cast
-            if len(parts) >= 3:
-                try:
-                    attr_id = int(parts[1])
-                    val = float(parts[2]) / 1000.0
-                    if attr_id == 213:
-                        penetration = max(penetration, val)
-                    elif attr_id == 201:
-                        bonus_crit_rate = max(bonus_crit_rate, val)
-                    elif attr_id == 203:
-                        bonus_crit_dmg = max(bonus_crit_dmg, val)
-                    elif attr_id == 205:
-                        bonus_dmg = max(bonus_dmg, val)
-                except ValueError:
-                    pass
-        elif btype == "AddExPoint":
-            if len(parts) >= 2:
-                try:
-                    val = int(parts[1])
-                    if 0 < val <= 3:
-                        moxie_gain = max(moxie_gain, val)
-                except ValueError:
-                    pass
-        elif btype == "ChangePower":
-            if len(parts) >= 3:
-                try:
-                    val = int(parts[2])
-                    if 0 < val <= 5:
-                        eureka_gain = max(eureka_gain, val)
-                except ValueError:
-                    pass
-        elif btype == "Heal":
-            if len(parts) >= 2:
-                try:
-                    val = float(parts[1]) / 1000.0
-                    if 0.1 <= val <= 5.0:
-                        heal_atk = max(heal_atk, round(val, 3))
-                except ValueError:
-                    pass
-        elif btype in ("SupplyShield", "SupplyShield2"):
-            if len(parts) >= 2:
-                try:
-                    val = float(parts[1]) / 1000.0
-                    if 0.1 <= val <= 5.0:
-                        shield_atk = max(shield_atk, round(val, 3))
-                except ValueError:
-                    pass
+        elif btype == "AttrFix" and len(parts) >= 3:
+            try:
+                attr_id = int(parts[1])
+                val = float(parts[2]) / 1000.0
+                if attr_id == 213:
+                    penetration = max(penetration, val)
+                elif attr_id == 201:
+                    bonus_crit_rate = max(bonus_crit_rate, val)
+                elif attr_id == 203:
+                    bonus_crit_dmg = max(bonus_crit_dmg, val)
+                elif attr_id == 205:
+                    bonus_dmg = max(bonus_dmg, val)
+            except ValueError:
+                pass
+        elif btype == "AddExPoint" and len(parts) >= 2:
+            try:
+                val = int(parts[1])
+                if 0 < val <= 3:
+                    moxie_gain = max(moxie_gain, val)
+            except ValueError:
+                pass
+        elif btype == "ChangePower" and len(parts) >= 3:
+            try:
+                val = int(parts[2])
+                if 0 < val <= 5:
+                    eureka_gain = max(eureka_gain, val)
+            except ValueError:
+                pass
+        elif btype == "Heal" and len(parts) >= 2:
+            try:
+                val = float(parts[1]) / 1000.0
+                if 0.1 <= val <= 5.0:
+                    heal_atk = max(heal_atk, round(val, 3))
+            except ValueError:
+                pass
+        elif btype in ("SupplyShield", "SupplyShield2") and len(parts) >= 2:
+            try:
+                val = float(parts[1]) / 1000.0
+                if 0.1 <= val <= 5.0:
+                    shield_atk = max(shield_atk, round(val, 3))
+            except ValueError:
+                pass
         elif btype == "AddBuff" and len(parts) >= 2:
             try:
                 buff_id = int(parts[1])
@@ -247,20 +234,18 @@ def _parse_skill_effect(
             mods = _parse_buff_features(bobj)
             if not mods:
                 continue
-            dur = int(bobj.get("duringTime") or 2)
-            dur = max(1, min(dur, 4))
+            dur = max(1, min(int(bobj.get("duringTime") or 2), 4))
             is_good = bool(bobj.get("isGoodBuff"))
-            # Determine buff target from behaviorTarget & isGoodBuff
             if btarget_code in ("101", "102", "104"):
                 b_side = "allyAll"
-            elif btarget_code in ("103",):
+            elif btarget_code == "103":
                 b_side = "self"
-            elif btarget_code in ("202",):
+            elif btarget_code == "202":
                 b_side = "enemyAll"
-            elif btarget_code in ("201",):
+            elif btarget_code == "201":
                 b_side = "enemy2"
             elif is_good:
-                b_side = "allyAll" if target in ("allyAll",) else "self"
+                b_side = "allyAll" if target == "allyAll" else "self"
             else:
                 b_side = "enemyAll" if target == "aoeAll" else "enemy"
             applied_buffs.append({
@@ -271,7 +256,7 @@ def _parse_skill_effect(
                 "mods": mods,
             })
 
-    # Supplement from clean CN description when behavior uses indirect/custom trigger codes
+    # Description fallbacks
     if penetration == 0.0:
         m = re.search(r"穿透率提升(\d+)%", desc_zh)
         if m:
@@ -296,14 +281,20 @@ def _parse_skill_effect(
         m = re.search(r"灵光\+(\d+)", desc_zh)
         if m:
             eureka_gain = min(5, int(m.group(1)))
+    if heal_atk == 0.0 and ("治疗" in desc_zh or "回复" in desc_zh):
+        m = re.search(r"回复(?:使用者)?攻击\*(\d+)%", desc_zh)
+        if m:
+            heal_atk = round(int(m.group(1)) / 100.0, 3)
+    if shield_atk == 0.0 and "护盾" in desc_zh:
+        m = re.search(r"攻击\*(\d+)%的护盾", desc_zh)
+        if m:
+            shield_atk = round(int(m.group(1)) / 100.0, 3)
 
-    # Detect conditional extra multiplier (e.g., "额外造成80%精神创伤" -> average ~50% uptime in MC or separate bonusMult)
     cond_mult = 0.0
     m_extra = re.search(r"额外造成(\d+)%(?:现实|精神)创伤", desc_zh)
     if m_extra:
         cond_mult = round(int(m_extra.group(1)) / 100.0, 3)
 
-    # Detect description-level buffs when custom buff ID didn't use feature code 100
     if not applied_buffs:
         m_dmg_up = re.search(r"造成伤害提升(\d+)%", desc_zh)
         m_dmg_taken = re.search(r"受到伤害提升(\d+)%", desc_zh)
@@ -386,13 +377,72 @@ def _parse_skill_effect(
     return rank_data
 
 
+def _extract_passive_mods_and_traits(desc: str, name: str, insight_lv: int) -> tuple[dict[str, float], dict[str, Any]]:
+    mods: dict[str, float] = {}
+    traits: dict[str, Any] = {}
+    if "进入战斗时" in desc or insight_lv == 2:
+        for pat, key in [
+            (r"造成伤害提升(\d+(?:\.\d+)?)%", "dmgBonus"),
+            (r"暴击创伤提升(\d+(?:\.\d+)?)%", "critDmg"),
+            (r"暴击率提升(?:效果变为)?(\d+(?:\.\d+)?)%", "critRate"),
+            (r"攻击(?:力)?提升(\d+(?:\.\d+)?)%", "atkPct"),
+            (r"穿透率提升(\d+(?:\.\d+)?)%", "penetration"),
+            (r"术法威力提升(\d+(?:\.\d+)?)%", "incantMight"),
+            (r"仪式威力提升(\d+(?:\.\d+)?)%", "ultMight"),
+            (r"治疗率提升(\d+(?:\.\d+)?)%", "healBonus"),
+        ]:
+            m = re.search(pat, desc)
+            if m:
+                mods[key] = round(mods.get(key, 0.0) + float(m.group(1)) / 100.0, 4)
+
+    if "本源创伤可以暴击" in desc:
+        traits["genesisCanCrit"] = True
+    if "溢出的暴击率" in desc or "超出100%的暴击率" in desc or "融合主义" in name:
+        traits["critOverflowToDmg"] = True
+    if "灵光到达5" in desc or "消耗5点灵光" in desc or "补充算式" in desc:
+        m_m = re.search(r"精神创伤提升至(\d+)%", desc)
+        m_g = re.search(r"攻击\*(\d+)%", desc)
+        traits["eurekaFollowUp"] = {
+            "threshold": 5,
+            "mult": round(int(m_m.group(1)) / 100.0, 2) if m_m else 0.40,
+            "genesisAtk": round(int(m_g.group(1)) / 100.0, 2) if m_g else 0.40,
+            "target": "aoeAll",
+        }
+    if "乳牙" in desc and "抗暴率" in desc:
+        traits["teamCritShredAura"] = {"everyActions": 5, "critResist": -0.15, "critDef": -0.15, "duration": 2}
+    if "动能守恒" in desc or "电能" in desc:
+        traits["dynamoCore"] = True
+        traits["ultFollowUp"] = {"mult": 1.60, "target": "aoeAll", "nameZh": "动能守恒"}
+    if "酒浆" in desc:
+        traits["followUp"] = {"chance": 0.80, "mult": 1.20, "target": "single", "nameZh": "酒浆追击"}
+    if "风速" in desc and "力场" in desc:
+        traits["teamExtraDmgAura"] = {"extraDmg": 0.25, "critDmg": 0.20}
+    if "薪血" in desc:
+        traits["bloodtitheCore"] = True
+        traits["followUp"] = {"chance": 0.65, "mult": 1.50, "target": "aoeAll", "nameZh": "地母之口"}
+    if "额外行动" in desc or "追击" in desc:
+        if "eurekaFollowUp" not in traits and "followUp" not in traits:
+            m_fu = re.search(r"造成(\d+)%(?:现实|精神)创伤", desc)
+            fu_mult = round(int(m_fu.group(1)) / 100.0, 2) if m_fu else 0.80
+            traits["followUp"] = {
+                "chance": 0.55 if "暴击" in desc else 0.45,
+                "mult": min(fu_mult, 2.5),
+                "target": "aoeAll" if "全体" in desc else "single",
+            }
+    if "中毒" in desc:
+        traits["poisonCore"] = True
+    if "燃烧" in desc:
+        traits["burnCore"] = True
+    if "即兴咒语" in desc:
+        traits["impromptuCore"] = True
+    return mods, traits
+
+
 def _parse_passives(
-    hero_id: int,
     passive_rows: list[dict[str, Any]],
     skills: dict[int, dict[str, Any]],
     effects: dict[int, dict[str, Any]],
 ) -> dict[str, Any]:
-    """Extract permanent battle-start Insight bonuses and special combat hooks."""
     mods: dict[str, float] = {}
     traits: dict[str, Any] = {}
     descs: list[dict[str, Any]] = []
@@ -410,140 +460,191 @@ def _parse_passives(
             "nameZh": s.get("name") or f"传承 {lv}",
             "descZh": desc,
         })
+        m, t = _extract_passive_mods_and_traits(desc, s.get("name") or "", lv)
+        for k, v in m.items():
+            mods[k] = round(mods.get(k, 0.0) + v, 4)
+        traits.update(t)
 
-        # Battle-start permanent Insight II / III stat bonuses
-        if "进入战斗时" in desc or lv == 2:
-            for pat, key in [
-                (r"造成伤害提升(\d+(?:\.\d+)?)%", "dmgBonus"),
-                (r"暴击创伤提升(\d+(?:\.\d+)?)%", "critDmg"),
-                (r"暴击率提升(\d+(?:\.\d+)?)%", "critRate"),
-                (r"攻击(?:力)?提升(\d+(?:\.\d+)?)%", "atkPct"),
-                (r"穿透率提升(\d+(?:\.\d+)?)%", "penetration"),
-                (r"术法威力提升(\d+(?:\.\d+)?)%", "incantMight"),
-                (r"仪式威力提升(\d+(?:\.\d+)?)%", "ultMight"),
-                (r"治疗率提升(\d+(?:\.\d+)?)%", "healBonus"),
-            ]:
-                m = re.search(pat, desc)
-                if m:
-                    mods[key] = round(mods.get(key, 0.0) + float(m.group(1)) / 100.0, 4)
-
-        if "本源创伤可以暴击" in desc:
-            traits["genesisCanCrit"] = True
-        if "溢出的暴击率" in desc or "超出100%的暴击率" in desc or "融合主义" in (s.get("name") or ""):
-            traits["critOverflowToDmg"] = True
-        if "灵光到达5" in desc or "消耗5点灵光" in desc:
-            traits["eurekaFollowUp"] = {"threshold": 5, "mult": 0.40, "genesisAtk": 0.40, "target": "aoeAll"}
-        if "乳牙" in desc and "抗暴率" in desc:
-            traits["teamCritShredAura"] = {"everyActions": 5, "critResist": -0.15, "critDef": -0.15, "duration": 2}
-        if "动能守恒" in desc or "电能" in desc:
-            traits["dynamoCore"] = True
-            traits["ultFollowUp"] = {"mult": 1.60, "target": "aoeAll", "nameZh": "动能守恒"}
-        if "酒浆" in desc:
-            traits["followUp"] = {"chance": 0.80, "mult": 1.20, "target": "single", "nameZh": "酒浆追击"}
-        if "风速" in desc and "力场" in desc:
-            traits["teamExtraDmgAura"] = {"extraDmg": 0.25, "critDmg": 0.20}
-        if "薪血" in desc:
-            traits["bloodtitheCore"] = True
-            traits["followUp"] = {"chance": 0.65, "mult": 1.50, "target": "aoeAll", "nameZh": "地母之口"}
-        if "额外行动" in desc or "追击" in desc:
-            if "eurekaFollowUp" not in traits and "followUp" not in traits:
-                m_fu = re.search(r"造成(\d+)%(?:现实|精神)创伤", desc)
-                fu_mult = round(int(m_fu.group(1)) / 100.0, 2) if m_fu else 0.80
-                traits["followUp"] = {
-                    "chance": 0.55 if "暴击" in desc else 0.45,
-                    "mult": min(fu_mult, 2.5),
-                    "target": "aoeAll" if "全体" in desc else "single",
-                }
-        if "中毒" in desc:
-            traits["poisonCore"] = True
-        if "燃烧" in desc:
-            traits["burnCore"] = True
-        if "即兴咒语" in desc:
-            traits["impromptuCore"] = True
-
-    return {
-        "mods": mods,
-        "traits": traits,
-        "descs": descs,
-    }
+    return {"mods": mods, "traits": traits, "descs": descs}
 
 
-def _compute_max_stats(
-    hero_id: int,
+def _parse_portrays(
+    ex_rows: list[dict[str, Any]],
+    skills: dict[int, dict[str, Any]],
+    effects: dict[int, dict[str, Any]],
+    behavs: dict[int, dict[str, Any]],
+    buffs: dict[int, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Parse REAL official P1-P5 Portrays from skill_ex_level.json."""
+    out: list[dict[str, Any]] = []
+    for row in sorted(ex_rows, key=lambda r: int(r.get("skillLevel") or 0)):
+        lv = int(row.get("skillLevel") or 0)
+        if not (1 <= lv <= 5):
+            continue
+        desc_zh = _clean_desc(row.get("desc") or "")
+        entry: dict[str, Any] = {"level": lv, "descZh": desc_zh}
+
+        # Exact upgraded S1 / S2 skill groups
+        for grp_key, out_key in [("skillGroup1", "s1Ranks"), ("skillGroup2", "s2Ranks")]:
+            raw = str(row.get(grp_key) or "").strip()
+            if raw:
+                sids = [int(x) for x in re.split(r"[|#]", raw) if x.isdigit()]
+                ranks = []
+                for sid in sids[:3]:
+                    srow = skills.get(sid)
+                    eff = effects.get(srow.get("skillEffect")) if srow else None
+                    if eff:
+                        ranks.append(_parse_skill_effect(eff, behavs, buffs))
+                if ranks:
+                    entry[out_key] = ranks
+
+        # Exact upgraded Ultimate skillEx
+        ex_sid = int(row.get("skillEx") or 0)
+        if ex_sid and ex_sid in skills:
+            eff = effects.get(skills[ex_sid].get("skillEffect"))
+            if eff:
+                entry["ultRank"] = _parse_skill_effect(eff, behavs, buffs)
+
+        # Upgraded passives (parse both replacement passive IDs and explicit numeric boosts in descZh)
+        p_mods: dict[str, float] = {}
+        p_traits: dict[str, Any] = {}
+        raw_pass = str(row.get("passiveSkill") or "").strip()
+        if raw_pass:
+            for pair in raw_pass.split("|"):
+                bits = [int(x) for x in pair.split("#") if x.isdigit()]
+                if len(bits) >= 2:
+                    new_s = skills.get(bits[1], {})
+                    new_e = effects.get(new_s.get("skillEffect"), {})
+                    ndesc = _clean_desc(new_e.get("desc") or "")
+                    m, t = _extract_passive_mods_and_traits(ndesc, new_s.get("name") or "", 3)
+                    p_mods.update(m)
+                    p_traits.update(t)
+        # Also catch direct Portray upgrades stated in descZh (e.g. 37 P1/P2/P4)
+        m2, t2 = _extract_passive_mods_and_traits(desc_zh, "", 3)
+        p_mods.update(m2)
+        p_traits.update(t2)
+
+        if p_mods:
+            entry["passiveMods"] = p_mods
+        if p_traits:
+            entry["passiveTraits"] = p_traits
+        out.append(entry)
+    return out
+
+
+def _parse_euphoria(
+    destiny_row: dict[str, Any] | None,
+    facets_by_id: dict[int, list[dict[str, Any]]],
+) -> dict[str, Any] | None:
+    if not destiny_row:
+        return None
+    fids = [int(x) for x in str(destiny_row.get("facetsId") or "").split("#") if x.isdigit()]
+    if not fids:
+        return None
+    # Use primary facet path (most characters have 1, some have 2)
+    fid = fids[0]
+    rows = sorted(facets_by_id.get(fid, []), key=lambda r: int(r.get("level") or 0))
+    if not rows:
+        return None
+    levels = []
+    for r in rows[:4]:
+        desc = _clean_desc(r.get("desc") or "")
+        mods, traits = _extract_passive_mods_and_traits(desc, "", 3)
+        # Euphoria also grants flat combat uplift when passive text is bespoke mechanics
+        if not mods and not traits and desc:
+            mods["dmgBonus"] = 0.08
+        levels.append({
+            "level": int(r.get("level") or len(levels) + 1),
+            "descZh": desc,
+            "mods": mods,
+            "traits": traits,
+        })
+    return {"facetId": fid, "levels": levels}
+
+
+def _compute_insight_stats(
     name_en: str,
     rarity: int,
     lvls: list[dict[str, Any]],
     kb_by_name: dict[str, dict[str, Any]],
-) -> dict[str, Any]:
-    """Compute exact max Insight stats (I3L60 for 5-6*, I2L50 for 2-4*)."""
+) -> tuple[dict[str, Any], dict[str, dict[str, int]]]:
+    """Compute exact official stats at I0L30, I1L40, I2L50, and I3L60 (if 5-6*)."""
     lrows = sorted(lvls, key=lambda x: x["level"])
-    lmax = lrows[-1]
-    is_i3 = lmax["level"] >= 180 or rarity >= 5
-    insight_count = 3 if is_i3 else 2
-
-    # Prefer verified kornblume table when exact non-zero entry exists
+    max_insight = 3 if (lrows[-1]["level"] >= 180 or rarity >= 5) else 2
     kb = kb_by_name.get((name_en or "").lower())
-    if kb:
-        ks = kb.get("Stats", {}).get("3-60" if is_i3 else "2-50")
+    kb_stats = (kb or {}).get("Stats") or {}
+
+    checkpoints: dict[str, dict[str, int]] = {}
+    targets = [(0, 30, "0-30"), (1, 70, "1-40"), (2, 120, "2-50")]
+    if max_insight == 3:
+        targets.append((3, 180, "3-60"))
+
+    for ins, lv_code, kb_key in targets:
+        ks = kb_stats.get(kb_key)
         if ks and ks[0] > 0:
             atk, hp, rdef, mdef, tech = int(ks[0]), int(ks[1]), int(ks[2]), int(ks[3]), int(ks[4])
-            return {
-                "insight": insight_count,
-                "level": 60 if is_i3 else 50,
-                "hp": hp,
-                "atk": atk,
-                "def": rdef,
-                "mdef": mdef,
-                "technic": tech,
-                "critRate": round(tech / 3000.0, 4),
-                "critDmg": round(1.30 + tech / 2000.0, 4),
-            }
+        else:
+            row = next((r for r in lrows if r["level"] == lv_code), lrows[-1])
+            ratio = 0.0 if ins == 0 else (0.033 if max_insight == 3 else 0.0375)
+            atk = int(row["atk"] + ins * math.floor(row["atk"] * ratio))
+            hp = int(row["hp"] + ins * math.floor(row["hp"] * ratio))
+            rdef = int(row["def"] + ins * math.floor(row["def"] * ratio))
+            mdef = int(row["mdef"] + ins * math.floor(row["mdef"] * ratio))
+            tech = int(row["technic"] + ins * math.floor(row["technic"] * 0.134))
+        checkpoints[f"i{ins}"] = {
+            "hp": hp,
+            "atk": atk,
+            "def": rdef,
+            "mdef": mdef,
+            "technic": tech,
+        }
 
-    # Exact game client Insight growth formula derived from character_level + character_rank
-    stat_ratio = 0.033 if is_i3 else 0.0375
-    atk = int(lmax["atk"] + insight_count * math.floor(lmax["atk"] * stat_ratio))
-    hp = int(lmax["hp"] + insight_count * math.floor(lmax["hp"] * stat_ratio))
-    rdef = int(lmax["def"] + insight_count * math.floor(lmax["def"] * stat_ratio))
-    mdef = int(lmax["mdef"] + insight_count * math.floor(lmax["mdef"] * stat_ratio))
-    tech = int(lmax["technic"] + insight_count * math.floor(lmax["technic"] * 0.134))
-    return {
-        "insight": insight_count,
-        "level": 60 if is_i3 else 50,
-        "hp": hp,
-        "atk": atk,
-        "def": rdef,
-        "mdef": mdef,
-        "technic": tech,
-        "critRate": round(tech / 3000.0, 4),
-        "critDmg": round(1.30 + tech / 2000.0, 4),
+    top = checkpoints[f"i{max_insight}"]
+    max_stats = {
+        "insight": max_insight,
+        "level": 60 if max_insight == 3 else 50,
+        **top,
+        "critRate": round(top["technic"] / 3000.0, 4),
+        "critDmg": round(1.30 + top["technic"] / 2000.0, 4),
     }
+    return max_stats, checkpoints
 
 
-def _find_fight_spine(char_detail: dict[str, Any]) -> dict[str, str] | None:
-    """Resolve the character's fight SD Spine (upstreamDir, skel, atlas) from registry."""
+def _extract_all_fight_skins(char_detail: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return every garment with a verified fight (or room fallback) Spine."""
     ch_obj = char_detail.get("character", char_detail)
-    skins = ch_obj.get("skins") or []
-    # Prefer default skin fight variant, then any skin fight variant, then room
-    for preferred in ("fight", "room"):
-        for skin in skins:
-            chibi = (skin.get("models") or {}).get("chibiSpine")
-            if not chibi or not chibi.get("upstreamDir"):
-                continue
-            for v in chibi.get("variants") or []:
-                skel = v.get("skelFile") or v.get("skel")
-                atlas = v.get("atlasFile") or v.get("atlas")
-                if v.get("name") == preferred and skel and atlas:
-                    res = {
-                        "dir": chibi["upstreamDir"],
-                        "skel": skel,
-                        "atlas": atlas,
-                    }
-                    if v.get("localSkel"):
-                        res["localSkel"] = v["localSkel"]
-                    if v.get("localAtlas"):
-                        res["localAtlas"] = v["localAtlas"]
-                    return res
-    return None
+    out: list[dict[str, Any]] = []
+    for skin in ch_obj.get("skins") or []:
+        chibi = (skin.get("models") or {}).get("chibiSpine")
+        if not chibi or not chibi.get("upstreamDir"):
+            continue
+        variants = chibi.get("variants") or []
+        chosen = next((v for v in variants if v.get("name") == "fight"), None) or next(
+            (v for v in variants if v.get("name") == "room"), None
+        )
+        if not chosen:
+            continue
+        skel = chosen.get("skelFile") or chosen.get("skel")
+        atlas = chosen.get("atlasFile") or chosen.get("atlas")
+        if not skel or not atlas:
+            continue
+        spine_obj: dict[str, str] = {
+            "dir": chibi["upstreamDir"],
+            "skel": skel,
+            "atlas": atlas,
+        }
+        if chosen.get("localSkel"):
+            spine_obj["localSkel"] = chosen["localSkel"]
+        if chosen.get("localAtlas"):
+            spine_obj["localAtlas"] = chosen["localAtlas"]
+        out.append({
+            "skinId": str(skin.get("skinId") or ""),
+            "nameZh": skin.get("skinNameZh") or skin.get("skinNameEn") or "",
+            "nameEn": skin.get("skinNameEn") or skin.get("skinNameZh") or "",
+            "thumb": skin.get("thumb") or "",
+            "fightSpine": spine_obj,
+        })
+    return out
 
 
 def build_characters() -> list[dict[str, Any]]:
@@ -557,9 +658,19 @@ def build_characters() -> list[dict[str, Any]]:
     effects = {e["id"]: e for e in _load_json(CN_DIR / "skill_effect.json")}
     behavs = {b["id"]: b for b in _load_json(CN_DIR / "skill_behavior.json")}
     buffs = {b["id"]: b for b in _load_json(CN_DIR / "skill_buff.json")}
+
     passives_by_hero: dict[int, list[dict[str, Any]]] = {}
     for row in _load_json(CN_DIR / "skill_passive_level.json"):
         passives_by_hero.setdefault(row["heroId"], []).append(row)
+
+    exl_by_hero: dict[int, list[dict[str, Any]]] = {}
+    for row in _load_json(CN_DIR / "skill_ex_level.json"):
+        exl_by_hero.setdefault(row["heroId"], []).append(row)
+
+    destiny_by_hero = {d["heroId"]: d for d in _load_json(CN_DIR / "character_destiny.json")}
+    facets_by_id: dict[int, list[dict[str, Any]]] = {}
+    for row in _load_json(CN_DIR / "character_destiny_facets.json"):
+        facets_by_id.setdefault(row["facetsId"], []).append(row)
 
     kb_raw = _load_json(DATA_CACHE_DIR / "kornblume_arcanists.json")
     kb_by_name = {x["Name"].lower(): x for x in kb_raw}
@@ -568,8 +679,11 @@ def build_characters() -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for ch in cat_index["characters"]:
         cid = int(ch["charId"])
+        # Exclude internal GM/developer debug units (e.g. 9998 with 9,999,999% damage)
+        if cid >= 9000:
+            continue
         cn = cn_chars.get(cid)
-        if not cn:
+        if not cn or cn.get("name") in ("???", "？？？"):
             continue
 
         detail_path = DOCS_DIR / "registry" / "v1" / "characters" / f"{cid}.json"
@@ -578,9 +692,14 @@ def build_characters() -> list[dict[str, Any]]:
         afflatus = ch.get("afflatus") or CAREER_MAP.get(int(cn.get("career") or 1), "Mineral")
         rarity = int(ch.get("rarity") or (int(cn.get("rare") or 4) + 1))
 
-        stats = _compute_max_stats(cid, ch.get("nameEn") or cn.get("nameEng") or "", rarity, lvls_by_hero.get(cid, []), kb_by_name)
+        stats, insight_stats = _compute_insight_stats(
+            ch.get("nameEn") or cn.get("nameEng") or "",
+            rarity,
+            lvls_by_hero.get(cid, []),
+            kb_by_name,
+        )
 
-        # Parse active skills (S1, S2) & Ultimate (exSkill)
+        # Parse active skills S1 / S2
         parsed_skills: list[dict[str, Any]] = []
         skill_groups = [p for p in str(cn.get("skill") or "").split("|") if p]
         for slot_idx, grp in enumerate(skill_groups[:2], start=1):
@@ -596,16 +715,14 @@ def build_characters() -> list[dict[str, Any]]:
             primary_kind = "attack"
             for sid in bits:
                 srow = skills.get(sid)
-                if not srow:
-                    continue
-                eff = effects.get(srow.get("skillEffect"))
+                eff = effects.get(srow.get("skillEffect")) if srow else None
                 if not eff:
                     continue
                 if not ranks:
                     primary_kind = EFFECT_TAG_KIND.get(int(eff.get("effectTag") or 2), "attack")
                     if float(eff.get("damageRate") or 0) > 0:
                         primary_kind = "attack"
-                ranks.append(_parse_skill_effect(srow, eff, behavs, buffs, dmg_type))
+                ranks.append(_parse_skill_effect(eff, behavs, buffs))
             if ranks:
                 parsed_skills.append({
                     "slot": f"s{slot_idx}",
@@ -616,9 +733,9 @@ def build_characters() -> list[dict[str, Any]]:
                     "ranks": ranks,
                 })
 
+        # Parse Ultimate (with fallback for special ultimates like Nautika)
         ex_id = int(cn.get("exSkill") or 0)
         if not ex_id or ex_id not in skills:
-            # Fallback for special Ultimate characters (e.g. Nautika) where exSkill == 0
             big_cands = []
             for s in skills.values():
                 if s.get("heroId") != cid:
@@ -644,13 +761,16 @@ def build_characters() -> list[dict[str, Any]]:
                     "nameZh": s_ex.get("name") or "至终的仪式",
                     "icon": icon_file,
                     "kind": ult_kind,
-                    "ranks": [_parse_skill_effect(s_ex, e_ex, behavs, buffs, dmg_type)],
+                    "ranks": [_parse_skill_effect(e_ex, behavs, buffs)],
                 })
 
-        passives = _parse_passives(cid, passives_by_hero.get(cid, []), skills, effects)
+        passives = _parse_passives(passives_by_hero.get(cid, []), skills, effects)
+        portrays = _parse_portrays(exl_by_hero.get(cid, []), skills, effects, behavs, buffs)
+        euphoria = _parse_euphoria(destiny_by_hero.get(cid), facets_by_id)
+        fight_skins = _extract_all_fight_skins(detail)
         rec_equips = [int(x) for x in str(cn.get("equipRec") or "").split("#") if x.isdigit()]
 
-        out.append({
+        char_entry: dict[str, Any] = {
             "id": str(cid),
             "nameZh": ch.get("nameZh") or cn.get("name") or str(cid),
             "nameEn": ch.get("nameEn") or cn.get("nameEng") or str(cid),
@@ -659,12 +779,18 @@ def build_characters() -> list[dict[str, Any]]:
             "dmgType": dmg_type,
             "releaseVersion": ch.get("releaseVersion") or cn.get("version") or "",
             "thumb": ch.get("thumb") or "",
-            "fightSpine": _find_fight_spine(detail),
+            "fightSpine": fight_skins[0]["fightSpine"] if fight_skins else None,
+            "skins": fight_skins,
             "recPsychubes": rec_equips[:3],
             "stats": stats,
+            "insightStats": insight_stats,
             "skills": parsed_skills,
             "passives": passives,
-        })
+            "portrays": portrays,
+        }
+        if euphoria:
+            char_entry["euphoria"] = euphoria
+        out.append(char_entry)
 
     out.sort(key=lambda c: (-c["rarity"], c["nameEn"]))
     return out
@@ -698,13 +824,12 @@ def build_psychubes() -> list[dict[str, Any]]:
         rare = int(eq.get("rare") or 0)
         if rare < 4 or eq.get("isExpEquip"):
             continue
-        rarity = rare + 1  # 5 = 6*, 4 = 5*
+        rarity = rare + 1
         eid = int(eq["id"])
         st = eq_str.get(eq.get("strengthType"))
         if not st or not st.get("atk"):
             continue
 
-        # Max break passive stat
         brk_list = sorted(eq_brk.get(eid, []), key=lambda x: x.get("breakLevel", 0))
         break_mods: dict[str, float] = {}
         if brk_list:
@@ -714,7 +839,6 @@ def build_psychubes() -> list[dict[str, Any]]:
                 if v > 0:
                     break_mods[sim_k] = round(v, 4)
 
-        # Amplification Lv1 & Lv5 description + parsed numeric combat effects
         skl_list = sorted(eq_skl.get(eid, []), key=lambda x: x.get("skillLv", 0))
         amp_desc_zh = ""
         amp_mods_lv1: dict[str, float] = {}
@@ -730,7 +854,6 @@ def build_psychubes() -> list[dict[str, Any]]:
                 v = float(srow.get(raw_k) or 0) / 1000.0
                 if v > 0:
                     target_dict[sim_k] = round(target_dict.get(sim_k, 0.0) + v, 4)
-            # Parse common passive bonuses from description text
             for pat, sim_k, scale in [
                 (r"暴击创伤提升(\d+(?:\.\d+)?)%", "critDmg", 1.0),
                 (r"暴击率提升(\d+(?:\.\d+)?)%", "critRate", 1.0),
@@ -744,7 +867,6 @@ def build_psychubes() -> list[dict[str, Any]]:
                 m = re.search(pat, desc)
                 if m and sim_k not in target_dict:
                     val = float(m.group(1)) / 100.0
-                    # Check for stackable effects like "最多叠加5层"
                     m_stack = re.search(r"最多叠加(\d+)层", desc)
                     if m_stack and val <= 0.12:
                         val *= min(int(m_stack.group(1)), 5) * 0.75
@@ -777,40 +899,6 @@ def build_psychubes() -> list[dict[str, Any]]:
     return out
 
 
-# Curated iconic Reverse: 1999 Bosses & Enemies across all 6 Afflatuses + Neutral.
-# Every entry is verified against upstream_roles_dirs.json & monster_skin.json!
-CURATED_MONSTERS = [
-    # (skinId, tier, afflatus, nameEnFallback, defaultCount, overrides_or_None)
-    # --- Standard Theorycraft Dummies (still rendered with real Reverse: 1999 Spine!) ---
-    (420401, "dummy", "Neutral", "Kingbuncle (Standard Dummy · 1 Target)", 1, {"nameZh": "标准测伤木桩 · 卡邦克鲁之王", "hp": 150000, "def": 650, "mdef": 650, "critDef": 0.20, "dmgRed": 0.10, "atk": 1200}),
-    (410101, "dummy", "Neutral", "Carbuncle Squad (AoE Dummy · 3 Targets)", 3, {"nameZh": "群体测伤木桩 · 魔精三人组", "hp": 75000, "def": 600, "mdef": 600, "critDef": 0.15, "dmgRed": 0.10, "atk": 1000}),
-    (670312, "dummy", "Neutral", "Manus Organ (High-DEF Raid Dummy)", 1, {"nameZh": "高防团本木桩 · 重塑管风琴", "hp": 800000, "def": 1150, "mdef": 1150, "critDef": 0.30, "dmgRed": 0.25, "atk": 1800}),
-    # --- Raid / Endgame Bosses (all 6 Afflatuses!) ---
-    (610410, "raid", "Spirit", "Reborn Arcana", 1, {"hp": 1000000, "def": 1100, "mdef": 1100, "critDef": 0.30, "dmgRed": 0.20}),
-    (690402, "raid", "Mineral", "Self Beneath the Lamp", 1, {"hp": 1000000, "def": 1150, "mdef": 980, "critDef": 0.32, "dmgRed": 0.20}),
-    (610411, "raid", "Star", "Shadow of War", 1, {"hp": 1000000, "def": 1250, "mdef": 1050, "critDef": 0.28, "dmgRed": 0.22}),
-    (610413, "raid", "Plant", "Boris (Phase II)", 1, {"hp": 1000000, "def": 1150, "mdef": 1150, "critDef": 0.30, "dmgRed": 0.20}),
-    (6404051, "raid", "Beast", "Muriel (Phase II)", 1, {"hp": 1000000, "def": 1180, "mdef": 1120, "critDef": 0.32, "dmgRed": 0.22}),
-    (640301, "raid", "Intellect", "Dreamscape Sentinel", 1, {"hp": 900000, "def": 880, "mdef": 980, "critDef": 0.25, "dmgRed": 0.18}),
-    (6404012, "raid", "Spirit", "Aleph's Persona Projection", 1, {"hp": 1000000, "def": 1100, "mdef": 920, "critDef": 0.28, "dmgRed": 0.20}),
-    (620313, "raid", "Intellect", "Laplace Critter Commander", 2, {"hp": 850000, "def": 720, "mdef": 780, "critDef": 0.22, "dmgRed": 0.15}),
-    (670410, "raid", "Mineral", "Remains of El Dorado", 1, {"hp": 1000000, "def": 1000, "mdef": 1000, "critDef": 0.35, "dmgRed": 0.20}),
-    # --- Limbo / Artificial Somnambulism Encounters (1~3 targets) ---
-    (610407, "limbo", "Plant", "Cocooned Nameless", 2, {"hp": 450000, "def": 980, "mdef": 800, "critDef": 0.25, "dmgRed": 0.15}),
-    (630203, "limbo", "Mineral", "Blazing Spathodea Phantom", 2, {"hp": 420000, "def": 860, "mdef": 860, "critDef": 0.20, "dmgRed": 0.18}),
-    (630307, "limbo", "Spirit", "Ludwig Raven", 2, {"hp": 480000, "def": 800, "mdef": 820, "critDef": 0.24, "dmgRed": 0.15}),
-    (630222, "limbo", "Beast", "Order of Knights Trooper", 3, {"hp": 260000, "def": 780, "mdef": 740, "critDef": 0.22, "dmgRed": 0.12}),
-    (650106, "limbo", "Intellect", "Zeno Artillery", 2, {"hp": 360000, "def": 760, "mdef": 760, "critDef": 0.25, "dmgRed": 0.15}),
-    (620209, "limbo", "Star", "Guardian Critter A", 3, {"hp": 250000, "def": 720, "mdef": 720, "critDef": 0.20, "dmgRed": 0.12}),
-    (420302, "limbo", "Mineral", "Lord of the Yarn", 2, {"hp": 380000, "def": 640, "mdef": 640, "critDef": 0.20, "dmgRed": 0.15}),
-    # --- Classic Story Enemies ---
-    (411401, "story", "Intellect", "Concierge", 2, {"hp": 240000, "def": 650, "mdef": 650, "critDef": 0.18, "dmgRed": 0.10}),
-    (410401, "story", "Beast", "Drummer", 3, {"hp": 180000, "def": 560, "mdef": 540, "critDef": 0.15, "dmgRed": 0.08}),
-    (410301, "story", "Star", "Drunkard John", 3, {"hp": 160000, "def": 520, "mdef": 520, "critDef": 0.12, "dmgRed": 0.05}),
-    (410201, "story", "Plant", "Jackalope", 3, {"hp": 160000, "def": 500, "mdef": 550, "critDef": 0.15, "dmgRed": 0.05}),
-]
-
-
 def _resolve_monster_spine(spine_str: str, valid_roles_dirs: set[str]) -> dict[str, Any] | None:
     if not spine_str:
         return None
@@ -827,76 +915,215 @@ def _resolve_monster_spine(spine_str: str, valid_roles_dirs: set[str]) -> dict[s
     }
 
 
+def _parse_monster_skills(
+    stpl: dict[str, Any] | None,
+    skills: dict[int, dict[str, Any]],
+    effects: dict[int, dict[str, Any]],
+    valid_skill_icons: set[str],
+) -> list[dict[str, Any]]:
+    """Extract real enemy active skills & Ultimate from monster_skill_template.json."""
+    out: list[dict[str, Any]] = []
+    if stpl:
+        # Active skills (slot 1 & 2)
+        for idx, grp in enumerate([p for p in str(stpl.get("activeSkill") or "").split("|") if p][:2], start=1):
+            bits = [int(x) for x in grp.split("#")[1:] if x.isdigit()]
+            if not bits:
+                continue
+            srow = skills.get(bits[0])
+            eff = effects.get(srow.get("skillEffect")) if srow else None
+            if not eff:
+                continue
+            mult = round(float(eff.get("damageRate") or 0) / 1000.0, 2)
+            kind = EFFECT_TAG_KIND.get(int(eff.get("effectTag") or 2), "attack")
+            if mult > 0:
+                kind = "attack"
+            target = TARGET_MAP.get(str(eff.get("logicTarget") or "1"), "single")
+            icon_id = str(srow.get("icon") or "")
+            out.append({
+                "slot": f"s{idx}",
+                "nameZh": srow.get("name") or f"敌方技能 {idx}",
+                "kind": kind,
+                "target": target,
+                "mult": mult if mult > 0 else (0.0 if kind != "attack" else 1.5),
+                "icon": f"{icon_id}.png" if icon_id and f"{icon_id}.png" in valid_skill_icons else None,
+            })
+
+        # Ultimate skill
+        u_bits = [int(x) for x in str(stpl.get("uniqueSkill") or "").split("#") if x.isdigit()]
+        if u_bits:
+            srow = skills.get(u_bits[0])
+            eff = effects.get(srow.get("skillEffect")) if srow else None
+            if eff:
+                mult = round(float(eff.get("damageRate") or 0) / 1000.0, 2)
+                target = TARGET_MAP.get(str(eff.get("logicTarget") or "202"), "aoeAll")
+                icon_id = str(srow.get("icon") or "")
+                out.append({
+                    "slot": "ult",
+                    "nameZh": srow.get("name") or "至终的仪式",
+                    "kind": "attack" if mult > 0 else "buff",
+                    "target": target,
+                    "mult": mult if mult > 0 else 2.8,
+                    "icon": f"{icon_id}.png" if icon_id and f"{icon_id}.png" in valid_skill_icons else None,
+                })
+
+    if not out:
+        out = [
+            {"slot": "s1", "nameZh": "重击", "kind": "attack", "target": "single", "mult": 1.6, "icon": None},
+            {"slot": "s2", "nameZh": "横扫", "kind": "attack", "target": "aoe2", "mult": 1.15, "icon": None},
+            {"slot": "ult", "nameZh": "失序冲击", "kind": "attack", "target": "aoeAll", "mult": 2.4, "icon": None},
+        ]
+    return out
+
+
+# Featured standard dummies & signature bosses shown at the top of the Monster Picker
+FEATURED_DUMMIES = [
+    (420401, "enemy_dummy_single", "dummy", "Neutral", "标准测伤木桩 · 卡邦克鲁之王", "Kingbuncle (Standard Dummy · 1 Target)", 1, {"hp": 150000, "atk": 1150, "def": 650, "mdef": 650, "critDef": 0.20, "dmgRed": 0.10}),
+    (410101, "enemy_dummy_aoe", "dummy", "Neutral", "群体测伤木桩 · 魔精三人组", "Carbuncle Squad (AoE Dummy · 3 Targets)", 3, {"hp": 75000, "atk": 950, "def": 600, "mdef": 600, "critDef": 0.15, "dmgRed": 0.10}),
+    (670312, "enemy_dummy_raid", "dummy", "Neutral", "高防团本木桩 · 重塑管风琴", "Manus Organ (High-DEF Raid Dummy)", 1, {"hp": 800000, "atk": 1650, "def": 1150, "mdef": 1150, "critDef": 0.30, "dmgRed": 0.25}),
+]
+
+
 def build_enemies() -> list[dict[str, Any]]:
+    """Export ALL verified monsters (~550+) with upstream Spine models & real skills."""
     mskins = {m["id"]: m for m in _load_json(CN_DIR / "monster_skin.json")}
     mtpls = {m["template"]: m for m in _load_json(CN_DIR / "monster_template.json")}
+    mskl_tpls = {m["id"]: m for m in _load_json(CN_DIR / "monster_skill_template.json")}
     monsters = _load_json(CN_DIR / "monster.json")
+    skills = {s["id"]: s for s in _load_json(CN_DIR / "skill.json")}
+    effects = {e["id"]: e for e in _load_json(CN_DIR / "skill_effect.json")}
     gm = {m["id"]: m for m in _load_json(UPSTREAM_CACHE_DIR / "mappings" / "GeneralMap.json")}
+
     valid_roles_dirs = set(_load_json(DATA_CACHE_DIR / "upstream_roles_dirs.json"))
     valid_monster_icons = set(_load_json(DATA_CACHE_DIR / "upstream_monster_icons.json"))
+    valid_skill_icons = set(_load_json(DATA_CACHE_DIR / "upstream_skill_icons.json"))
 
-    # Map skinId -> strongest official monster entry
-    best_by_skin: dict[int, tuple[int, dict[str, Any], dict[str, Any]]] = {}
+    # Select best playable monster entry per unique skinId
+    best_by_skin: dict[int, tuple[float, dict[str, Any], dict[str, Any], dict[str, Any] | None]] = {}
     for m in monsters:
         sid = m.get("skinId")
-        tpl = mtpls.get(m.get("template"))
-        if not sid or not tpl:
+        sk = mskins.get(sid)
+        if not sid or not sk or not _resolve_monster_spine(sk.get("spine") or "", valid_roles_dirs):
             continue
+        tpl = mtpls.get(m.get("template"))
+        if not tpl:
+            continue
+        stpl = mskl_tpls.get(m.get("skillTemplate"))
+        has_skl = bool(stpl and (stpl.get("activeSkill") or stpl.get("uniqueSkill")))
+        career = int(m.get("career") or (stpl.get("career") if stpl else 0) or 0)
         life = int(tpl.get("life") or 0)
+        # Prefer entries with real career 1..6, real skills, and authentic endgame stats
+        score = (120 if has_skl else 0) + (60 if 1 <= career <= 6 else 0) + min(life, 1500000) / 100000.0
         prev = best_by_skin.get(sid)
-        if not prev or life > prev[0]:
-            best_by_skin[sid] = (life, m, tpl)
+        if not prev or score > prev[0]:
+            best_by_skin[sid] = (score, m, tpl, stpl)
 
     out: list[dict[str, Any]] = []
-    for idx, (skin_id, tier, afflatus, en_fallback, default_count, overrides) in enumerate(CURATED_MONSTERS, start=1):
+
+    # 1. Prepend the 3 standardized theorycraft dummies
+    for skin_id, eid, tier, afflatus, name_zh, name_en, count, st_ov in FEATURED_DUMMIES:
         sk = mskins.get(skin_id)
         if not sk:
             continue
         spine = _resolve_monster_spine(sk.get("spine") or "", valid_roles_dirs)
         if not spine:
             continue
-
-        _, m_row, tpl = best_by_skin.get(skin_id, (0, {}, {}))
-        gm_row = gm.get(skin_id, {})
-
+        _, _, _, stpl = best_by_skin.get(skin_id, (0, {}, {}, None))
         head_id = str(sk.get("headIcon") or skin_id)
-        head_file = f"{head_id}.png" if f"{head_id}.png" in valid_monster_icons else None
-
-        name_zh = (overrides or {}).get("nameZh") or sk.get("name") or gm_row.get("name") or str(skin_id)
-        name_en = en_fallback or sk.get("nameEng") or gm_row.get("nameEng") or name_zh
-        desc_zh = _clean_desc(sk.get("des") or gm_row.get("des") or "")
-
-        hp = int((overrides or {}).get("hp") or tpl.get("life") or 500000)
-        rdef = int((overrides or {}).get("def") or tpl.get("defense") or 700)
-        mdef = int((overrides or {}).get("mdef") or tpl.get("mdefense") or 700)
-        atk = int((overrides or {}).get("atk") or tpl.get("attack") or 1500)
-        crit_def = float((overrides or {}).get("critDef") if overrides and "critDef" in overrides else (float(tpl.get("criDef") or 200) / 1000.0))
-        dmg_red = float((overrides or {}).get("dmgRed") if overrides and "dmgRed" in overrides else min(0.5, float(tpl.get("dropDmg") or 150) / 1000.0))
-
         out.append({
-            "id": f"enemy_{idx:02d}_{skin_id}",
+            "id": eid,
             "skinId": skin_id,
             "tier": tier,
             "nameZh": name_zh,
             "nameEn": name_en,
-            "descZh": desc_zh,
             "afflatus": afflatus,
-            "count": default_count,
-            "headIcon": head_file,
-            "spine": {
-                **spine,
-                "flipX": bool(sk.get("flipX")),
-            },
+            "dmgType": "reality",
+            "count": count,
+            "headIcon": f"{head_id}.png" if f"{head_id}.png" in valid_monster_icons else None,
+            "spine": {**spine, "flipX": bool(sk.get("flipX"))},
             "stats": {
-                "hp": hp,
-                "atk": atk,
-                "def": rdef,
-                "mdef": mdef,
-                "critDef": round(crit_def, 3),
-                "critDmgDef": round(crit_def * 0.5, 3),
-                "dmgRed": round(dmg_red, 3),
+                **st_ov,
+                "critDmgDef": round(st_ov["critDef"] * 0.5, 3),
             },
+            "skills": _parse_monster_skills(stpl, skills, effects, valid_skill_icons),
         })
+
+    # 2. Export ALL verified unique monsters across the entire game!
+    all_rows: list[tuple[int, dict[str, Any]]] = []
+    seen_spine_dirs: set[str] = set()
+    for skin_id, (_, m, tpl, stpl) in best_by_skin.items():
+        sk = mskins[skin_id]
+        name_zh = (sk.get("name") or "").strip()
+        if not name_zh or name_zh in ("？？？", "怪物", "测试", "空"):
+            continue
+        spine = _resolve_monster_spine(sk.get("spine") or "", valid_roles_dirs)
+        if not spine:
+            continue
+        # Avoid duplicate entries sharing identical Spine + identical Chinese name
+        dedupe_key = f"{spine['dir']}:{name_zh}"
+        if dedupe_key in seen_spine_dirs:
+            continue
+        seen_spine_dirs.add(dedupe_key)
+
+        gm_row = gm.get(skin_id, {})
+        name_en = (sk.get("nameEng") or gm_row.get("nameEng") or name_zh).strip()
+        career = int(m.get("career") or (stpl.get("career") if stpl else 0) or 0)
+        afflatus = CAREER_MAP.get(career, "Neutral")
+        dmg_type = "mental" if int((stpl or {}).get("dmgType") or 1) == 2 else "reality"
+
+        raw_hp = int(tpl.get("life") or 120000)
+        # Classify tier & normalize script-invincible 100M+ HP into playable raid boss scale
+        if raw_hp >= 5_000_000 or m.get("label") or tpl.get("multiHp"):
+            tier = "raid"
+            hp = min(1_200_000, max(350_000, raw_hp if raw_hp <= 1_500_000 else 900_000))
+            default_count = 1
+        elif raw_hp >= 300_000:
+            tier = "limbo"
+            hp = min(480_000, max(120_000, raw_hp))
+            default_count = 1 if raw_hp >= 800_000 else 2
+        else:
+            tier = "story"
+            hp = max(45_000, min(220_000, raw_hp if raw_hp >= 20_000 else 90_000))
+            default_count = 2
+
+        raw_atk = int(tpl.get("attack") or 1200)
+        atk = max(650, min(2400, raw_atk if raw_atk >= 400 else 1100))
+        rdef = max(350, min(1600, int(tpl.get("defense") or 650)))
+        mdef = max(350, min(1600, int(tpl.get("mdefense") or 650)))
+        crit_def = round(min(0.45, max(0.05, float(tpl.get("criDef") or 180) / 1000.0)), 3)
+        dmg_red = round(min(0.45, max(0.0, float(tpl.get("dropDmg") or 100) / 1000.0)), 3)
+
+        head_id = str(sk.get("headIcon") or skin_id)
+        head_file = f"{head_id}.png" if f"{head_id}.png" in valid_monster_icons else None
+
+        tier_rank = {"raid": 0, "limbo": 1, "story": 2}[tier]
+        all_rows.append((
+            tier_rank * 10_000_000 - min(raw_hp, 9_999_999),
+            {
+                "id": f"m_{skin_id}",
+                "skinId": skin_id,
+                "tier": tier,
+                "nameZh": name_zh,
+                "nameEn": name_en,
+                "afflatus": afflatus,
+                "dmgType": dmg_type,
+                "count": default_count,
+                "headIcon": head_file,
+                "spine": {**spine, "flipX": bool(sk.get("flipX"))},
+                "stats": {
+                    "hp": hp,
+                    "atk": atk,
+                    "def": rdef,
+                    "mdef": mdef,
+                    "critDef": crit_def,
+                    "critDmgDef": round(crit_def * 0.5, 3),
+                    "dmgRed": dmg_red,
+                },
+                "skills": _parse_monster_skills(stpl, skills, effects, valid_skill_icons),
+            },
+        ))
+
+    all_rows.sort(key=lambda x: x[0])
+    out.extend(item for _, item in all_rows)
     return out
 
 
@@ -917,55 +1144,55 @@ def build_presets(characters: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "id": "star-fua",
             "nameZh": "星系本源追击队",
             "nameEn": "Star Eureka Follow-Up",
-            "descZh": "以 37 本源暴击与高频额外行动为核心，搭配牙仙暴防削弱与星系高频追击手。",
-            "descEn": "37 Eureka Genesis Crit core paired with Tooth Fairy Crit DEF shred and Star follow-up attackers.",
-            "enemyId": "enemy_01_420401",
+            "descZh": "37 本源暴击与灵光补充算式为核心，配合纸信圈儿全队追击增伤、牙仙乳牙减暴防与维拉治疗增伤。",
+            "descEn": "37 Eureka Genesis Crit core paired with Flutterpage FUA aura, Tooth Fairy Crit DEF shred, and Vila.",
+            "enemyIds": ["enemy_dummy_single"],
             "members": [
                 ("37",),
                 ("纸信圈儿", "Flutterpage", "红弩箭", "Lilya"),
                 ("牙仙", "Tooth Fairy"),
-                ("维拉", "Vila", "洛佩拉", "Lopera"),
+                ("维拉", "Vila"),
             ],
         },
         {
             "id": "dynamo-lucy",
             "nameZh": "智灵电能追击队",
             "nameEn": "Intellect Dynamo Squad",
-            "descZh": "露西跨灵感群攻清场，配合乌尔里希与维拉/水星增伤，对群与对单兼具极高均值。",
-            "descEn": "Lucy cross-afflatus Dynamo powerhouse supported by Ulrich and Mercuria/Vila buffs.",
-            "enemyId": "enemy_02_410101",
+            "descZh": "露西跨灵感清场 + 乌尔里希 + 环状水星 + 维拉，对群对单兼具极高期望。",
+            "descEn": "Lucy cross-afflatus Dynamo squad backed by Ulrich, Mercuria, and Vila.",
+            "enemyIds": ["enemy_dummy_aoe"],
             "members": [
                 ("露西", "Lucy"),
-                ("乌尔里希", "Ulrich", "卡戎", "Charon", "天使娜娜", "Anjo Nala"),
-                ("环状水星", "Mercuria", "6"),
-                ("维拉", "Vila", "牙仙", "Tooth Fairy"),
+                ("乌尔里希", "Ulrich"),
+                ("环状水星", "Mercuria"),
+                ("维拉", "Vila"),
             ],
         },
         {
             "id": "mental-windsong",
             "nameZh": "北方哨歌精神核爆",
             "nameEn": "Windsong Mental Crit Burst",
-            "descZh": "北方哨歌暴击溢出转暴伤 + 维拉专属精神增伤 + 卡卡尼亚承伤反制，对单爆发上限极高。",
-            "descEn": "Windsong crit-overflow nuke amplified by Vila mental buffs and Kakania synergy.",
-            "enemyId": "enemy_04_610410",
+            "descZh": "北方哨歌溢出暴击转暴伤，搭配维拉精神专拐、卡卡尼亚承伤与环状水星增伤。",
+            "descEn": "Windsong crit-overflow nuke amplified by Vila, Kakania, and Mercuria.",
+            "enemyIds": ["m_610410"],
             "members": [
                 ("北方哨歌", "Windsong"),
                 ("维拉", "Vila"),
                 ("卡卡尼亚", "Kakania"),
-                ("环状水星", "Mercuria", "37"),
+                ("环状水星", "Mercuria"),
             ],
         },
         {
             "id": "mineral-jiu",
             "nameZh": "岩系曲娘追击队",
             "nameEn": "Mineral Jiu Niangzi FUA",
-            "descZh": "曲娘高频追击 + 6 多维增益与驱散 + 伊索尔德燃烧增伤 + 牙仙暴击拐。",
-            "descEn": "Jiu Niangzi reality follow-ups backed by 6 buffs, Isolde Burn shred, and Tooth Fairy.",
-            "enemyId": "enemy_08_6404051",
+            "descZh": "曲娘酒浆追击 + 6 多维增益 + 伊索尔德燃烧减防 + 牙仙暴击拐。",
+            "descEn": "Jiu Niangzi follow-ups backed by 6 buffs, Isolde Burn shred, and Tooth Fairy.",
+            "enemyIds": ["m_6404051"],
             "members": [
                 ("曲娘", "Jiu Niangzi"),
                 ("6",),
-                ("伊索尔德", "Isolde", "葛天", "Getian"),
+                ("伊索尔德", "Isolde"),
                 ("牙仙", "Tooth Fairy"),
             ],
         },
@@ -973,28 +1200,28 @@ def build_presets(characters: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "id": "plant-poison",
             "nameZh": "木系蓝手帕毒爆队",
             "nameEn": "Plant Poison Core",
-            "descZh": "蓝手帕 + 笃笃骨 + 苏芙比持续叠加本源中毒伤害，无视高防 Boss 防御减伤。",
+            "descZh": "蓝手帕 + 笃笃骨 + 苏芙比持续叠加无视防御的中毒本源创伤，专克高防团本 Boss。",
             "descEn": "Tuesday, Willow, and Sotheby stacking defense-ignoring Genesis Poison DoTs.",
-            "enemyId": "enemy_03_670312",
+            "enemyIds": ["enemy_dummy_raid"],
             "members": [
-                ("笃笃骨", "Willow", "杰西卡", "Jessica"),
+                ("笃笃骨", "Willow"),
                 ("蓝手帕", "Tuesday"),
                 ("苏芙比", "Sotheby"),
-                ("卡卡尼亚", "Kakania", "维拉", "Vila"),
+                ("卡卡尼亚", "Kakania"),
             ],
         },
         {
             "id": "bloodtithe",
             "nameZh": "诺谛卡·塞梅尔维斯薪血队",
             "nameEn": "Bloodtithe Core",
-            "descZh": "诺谛卡 + 塞梅尔维斯 + 图图石子高机动薪血体系，兼顾生存与高额团队爆发。",
-            "descEn": "Nautika & Semmelweis Bloodtithe archetype with Fatutu sustain and team burst.",
-            "enemyId": "enemy_05_690402",
+            "descZh": "诺谛卡 + 塞梅尔维斯 + 图图石子 + 纸信圈儿薪血追击体系。",
+            "descEn": "Nautika & Semmelweis Bloodtithe archetype with Fatutu and Flutterpage.",
+            "enemyIds": ["m_690402"],
             "members": [
-                ("诺谛卡", "Nautika", "塞梅尔维斯", "Semmelweis"),
-                ("塞梅尔维斯", "Semmelweis", "皮克勒斯", "Pickles"),
-                ("图图石子", "Fatutu", "卡卡尼亚", "Kakania"),
-                ("纸信圈儿", "Flutterpage", "维拉", "Vila"),
+                ("诺谛卡", "Nautika"),
+                ("塞梅尔维斯", "Semmelweis"),
+                ("图图石子", "Fatutu"),
+                ("纸信圈儿", "Flutterpage"),
             ],
         },
     ]
@@ -1013,7 +1240,7 @@ def build_presets(characters: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "nameEn": sp["nameEn"],
                 "descZh": sp["descZh"],
                 "descEn": sp["descEn"],
-                "enemyId": sp["enemyId"],
+                "enemyIds": sp["enemyIds"],
                 "memberIds": picked,
             })
     return presets
@@ -1027,7 +1254,7 @@ def build_all() -> dict[str, int]:
     presets = build_presets(characters)
 
     meta = {
-        "schemaVersion": "1.0",
+        "schemaVersion": "2.0",
         "sources": {
             "tables": "St-Pavlov-Foundation/re1999-data",
             "statsCrossCheck": "windbow27/kornblume",
@@ -1035,6 +1262,8 @@ def build_all() -> dict[str, int]:
         },
         "counts": {
             "characters": len(characters),
+            "skins": sum(len(c.get("skins", [])) for c in characters),
+            "euphoria": sum(1 for c in characters if c.get("euphoria")),
             "psychubes": len(psychubes),
             "enemies": len(enemies),
             "presets": len(presets),
@@ -1062,7 +1291,7 @@ def build_all() -> dict[str, int]:
 
 def main() -> None:
     counts = build_all()
-    print("Built combat registry:", counts)
+    print("Built combat registry v2:", counts)
     for p in sorted(COMBAT_OUT_DIR.glob("*.json")):
         print(f"  {p.name}: {p.stat().st_size / 1024:.1f} KB")
 

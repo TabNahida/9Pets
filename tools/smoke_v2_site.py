@@ -172,42 +172,67 @@ await page.goto(baseUrl + "/guides.html", {{ waitUntil: "networkidle" }});
 const guideCards = await page.locator(".guide-card").count();
 if (guideCards < 4) throw new Error("Expected >= 4 guide cards, got " + guideCards);
 
-// 5. Combat Simulator & Monte Carlo page
+// 5. Combat Simulator v2 (Monsters LEFT, Allies RIGHT, Official Card Hand, 523-Monster Picker, Optimizer)
 await page.goto(baseUrl + "/simulator.html", {{ waitUntil: "domcontentloaded" }});
 await page.waitForFunction(() => {{
   const kpi = document.getElementById("kpiMean");
   return kpi && kpi.textContent && kpi.textContent.trim() !== "-";
 }}, {{ timeout: 25000 }});
-await page.waitForTimeout(1200);
+await page.waitForTimeout(1100);
 const simStats = await page.evaluate(() => {{
   const mean = document.getElementById("kpiMean")?.textContent?.trim();
   const dpt = document.getElementById("kpiDpt")?.textContent?.trim();
   const slots = document.querySelectorAll("#squadSlots .slot-card").length;
   const presets = document.querySelectorAll("#presetStrip .preset-btn").length;
-  const logs = document.querySelectorAll("#battleLog .log-row").length;
+  const handCards = document.querySelectorAll("#handCardsRow .r1999-card").length;
+  const enemyHud = document.querySelector(".unit-hud-enemy");
+  const allyHud = document.querySelector(".unit-hud-ally");
+  const enemyX = enemyHud ? parseFloat(enemyHud.style.left) : -1;
+  const allyX = allyHud ? parseFloat(allyHud.style.left) : -1;
+  const cardFramesOk = [...document.querySelectorAll("#handCardsRow .r1999-card img.r1999-card-bg")].every(
+    (im) => im.complete && im.naturalWidth > 0
+  );
   const stageStatus = document.getElementById("arenaStageStatus")?.textContent?.trim();
-  const hasCanvas = Boolean(document.querySelector("#battleViewport canvas"));
-  return {{ mean, dpt, slots, presets, logs, stageStatus, hasCanvas }};
+  const hasCanvas = Boolean(document.querySelector("#battleViewport canvas.battle-canvas"));
+  return {{ mean, dpt, slots, presets, handCards, enemyX, allyX, cardFramesOk, stageStatus, hasCanvas }};
 }});
-if (simStats.slots < 3 || simStats.presets < 5 || simStats.logs < 10 || !simStats.hasCanvas) {{
-  throw new Error("Simulator failed verification: " + JSON.stringify(simStats));
+if (simStats.slots < 3 || simStats.presets < 5 || simStats.handCards < 5 || !simStats.hasCanvas) {{
+  throw new Error("Simulator v2 failed verification: " + JSON.stringify(simStats));
 }}
-// Step demo to trigger Spine animation + Skill Callout + Floating Damage
-await page.click("#stepDemoBtn");
-await page.waitForTimeout(250);
-await page.click("#stepDemoBtn");
-await page.waitForTimeout(300);
-const calloutVisible = await page.locator("#skillCallout.visible").count();
-if (calloutVisible < 1) throw new Error("Skill callout did not appear on demo step");
+if (!(simStats.enemyX > 0 && simStats.allyX > simStats.enemyX)) {{
+  throw new Error("Formation check failed: enemies must be LEFT of allies! " + JSON.stringify(simStats));
+}}
+if (!simStats.cardFramesOk) {{
+  throw new Error("Official card frame images did not load cleanly!");
+}}
+
+// Queue 2 cards into AP slots & screenshot the Playable Card Hand Arena!
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(120);
+await page.locator("#handCardsRow .r1999-card").first().click();
+await page.waitForTimeout(180);
 await page.screenshot({{ path: join({str(work)!r}, "simulator-top.png"), fullPage: false }});
 
-// Pin A/B baseline and switch preset to verify comparison delta
-await page.click("#pinBaselineBtn");
-await page.locator("#presetStrip .preset-btn").nth(1).click();
-await page.waitForTimeout(900);
-const hasDelta = await page.locator("#kpiMean .delta-pos, #kpiMean .delta-neg").count();
-if (hasDelta < 1) throw new Error("A/B baseline comparison delta did not render");
-await page.evaluate(() => window.scrollTo(0, 560));
+// Execute turn (ACT) so Spine attacks + enemy counterattack run cleanly!
+await page.click("#actTurnBtn");
+await page.waitForTimeout(1600);
+
+// Test Visual 523-Monster Picker Modal
+await page.locator("#enemyFormationList .js-pick-enemy").first().click();
+await page.waitForTimeout(250);
+const monsterModalItems = await page.locator("#pickerGrid .picker-item").count();
+if (monsterModalItems < 50) throw new Error("Monster picker rendered too few items: " + monsterModalItems);
+await page.screenshot({{ path: join({str(work)!r}, "simulator-picker.png"), fullPage: false }});
+await page.click("#pickerCloseBtn");
+await page.waitForTimeout(150);
+
+// Run Best-Squad Monte Carlo Optimizer!
+await page.click("#runOptBtn");
+await page.waitForFunction(() => {{
+  return document.querySelectorAll("#optResults .opt-card").length >= 3;
+}}, {{ timeout: 30000 }});
+const optCount = await page.locator("#optResults .opt-card").count();
+await page.evaluate(() => window.scrollTo(0, 720));
 await page.waitForTimeout(300);
 await page.screenshot({{ path: join({str(work)!r}, "simulator-charts.png"), fullPage: false }});
 
@@ -229,6 +254,8 @@ console.log(JSON.stringify({{
   char37DownloadCards: l2dDlCount,
   aKnightModes: knightModes,
   simStats,
+  monsterModalItems,
+  optCount,
   guideCards,
 }}, null, 2));
 """,

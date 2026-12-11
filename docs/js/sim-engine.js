@@ -1,9 +1,8 @@
-// Reverse: 1999 Combat Theorycraft & Monte Carlo Engine (Pure Vanilla ES Module)
-// Zero TypeScript, zero bundler. Deterministic via seeded mulberry32 PRNG.
+// Reverse: 1999 Core Combat Engine, Interactive Card Battle Session, Monte Carlo Runner & Best-Squad Optimizer
+// Pure Vanilla ES Module — zero TypeScript, zero bundler.
 
 export const AFFLATUS_LIST = ["Mineral", "Star", "Plant", "Beast", "Spirit", "Intellect"];
 
-// Reverse: 1999 official Afflatus advantage cycle (+30% / -30%)
 const ADVANTAGE_MAP = {
   Mineral: "Beast",
   Beast: "Plant",
@@ -13,15 +12,11 @@ const ADVANTAGE_MAP = {
   Intellect: "Spirit",
 };
 
-// Resonance profile bonuses at Resonance Lv10 (scales cleanly 0..15)
 const RESONANCE_PROFILES = {
   crit: { atkPct: 0.20, hpPct: 0.16, critRate: 0.24, critDmg: 0.26, dmgBonus: 0.10 },
   atk: { atkPct: 0.28, hpPct: 0.16, critRate: 0.14, critDmg: 0.16, dmgBonus: 0.14 },
   balanced: { atkPct: 0.22, hpPct: 0.22, critRate: 0.18, critDmg: 0.20, dmgBonus: 0.10 },
 };
-
-// Portray multiplier uplift (P0..P5 approximate standard scaling)
-const PORTRAY_MULT_SCALE = [1.0, 1.07, 1.14, 1.21, 1.28, 1.38];
 
 export function mulberry32(seed) {
   let a = (Number(seed) >>> 0) || 19990101;
@@ -38,10 +33,22 @@ export function getAfflatusRelation(attackerAff, defenderAff) {
   if (!attackerAff || !defenderAff || defenderAff === "Neutral") {
     return { mult: 1.0, state: "neutral" };
   }
+  // Support dual-afflatus arcanists like "Mineral & star" (The Twins)
+  if (attackerAff.includes("&")) {
+    const parts = attackerAff.split("&").map((s) => {
+      const t = s.trim();
+      return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+    });
+    let best = { mult: 0.7, state: "weak" };
+    for (const p of parts) {
+      const r = getAfflatusRelation(p, defenderAff);
+      if (r.mult > best.mult) best = r;
+    }
+    return best;
+  }
   if (ADVANTAGE_MAP[attackerAff] === defenderAff) {
     return { mult: 1.3, state: "strong" };
   }
-  // Spirit <-> Intellect are mutually strong; the 4 main cycle has weak reverse
   if (ADVANTAGE_MAP[defenderAff] === attackerAff) {
     return { mult: 0.7, state: "weak" };
   }
@@ -51,7 +58,6 @@ export function getAfflatusRelation(attackerAff, defenderAff) {
 export function computeResonanceBonus(level = 10, profile = "crit") {
   const lv = Math.max(0, Math.min(15, Number(level) || 0));
   const base = RESONANCE_PROFILES[profile] || RESONANCE_PROFILES.crit;
-  // R10 = 1.0x reference; R15 = ~1.28x; R0 = 0
   const factor = lv <= 10 ? lv / 10 : 1 + (lv - 10) * 0.056;
   return {
     atkPct: base.atkPct * factor,
@@ -78,20 +84,102 @@ function interpolatePsychubeAmp(psychube, ampLevel = 1) {
   return out;
 }
 
+function cloneSkill(sk) {
+  if (!sk) return null;
+  return {
+    ...sk,
+    ranks: (sk.ranks || []).map((r) => ({
+      ...r,
+      buffs: r.buffs ? r.buffs.map((b) => ({ ...b, mods: { ...(b.mods || {}) } })) : undefined,
+    })),
+  };
+}
+
+/**
+ * Build a full combatant applying exact Insight 0-3 stats, Garment skin, Psychube,
+ * Resonance, REAL official P0-P5 Portray replacements (`skill_ex_level`), and Euphoria (狂想).
+ */
 export function buildMemberCombatant(slotCfg, charData, psychubeData) {
+  const maxInsight = charData.stats?.insight ?? 3;
+  const insight = Math.max(0, Math.min(maxInsight, slotCfg.insight ?? maxInsight));
+  const insCheckpoint = charData.insightStats?.[`i${insight}`] || charData.stats;
+
   const res = computeResonanceBonus(slotCfg.resonance ?? 10, slotCfg.resProfile || "crit");
   const portray = Math.max(0, Math.min(5, Number(slotCfg.portray) || 0));
-  const portrayScale = PORTRAY_MULT_SCALE[portray] || 1.0;
+  const euphoriaLv = Math.max(0, Math.min(4, Number(slotCfg.euphoriaLevel) || 0));
 
   const pStats = psychubeData?.stats || { atk: 0, hp: 0, def: 0, mdef: 0 };
   const pBreak = psychubeData?.breakMods || {};
   const pAmp = interpolatePsychubeAmp(psychubeData, slotCfg.psychubeAmp ?? 1);
-  const passiveMods = charData.passives?.mods || {};
-  const traits = charData.passives?.traits || {};
-  const custom = slotCfg.overrides || {};
 
-  const baseAtk = (charData.stats?.atk || 1000) + (pStats.atk || 0) + (Number(custom.flatAtk) || 0);
-  const baseHp = (charData.stats?.hp || 5000) + (pStats.hp || 0);
+  const passiveMods = { ...(charData.passives?.mods || {}) };
+  const traits = JSON.parse(JSON.stringify(charData.passives?.traits || {}));
+
+  // Deep-clone skills so real P1-P5 portray replacements never mutate source data
+  const s1 = cloneSkill(charData.skills?.find((s) => s.slot === "s1"));
+  const s2 = cloneSkill(charData.skills?.find((s) => s.slot === "s2"));
+  const ult = cloneSkill(charData.skills?.find((s) => s.slot === "ult"));
+
+  // Apply REAL official P1..P5 Portrays from skill_ex_level.json!
+  let implicitPortrayMult = 1.0;
+  for (const pRow of charData.portrays || []) {
+    if (pRow.level > portray) break;
+    let appliedExplicit = false;
+    if (pRow.s1Ranks && s1) {
+      s1.ranks = pRow.s1Ranks.map((r) => ({ ...r }));
+      appliedExplicit = true;
+    }
+    if (pRow.s2Ranks && s2) {
+      s2.ranks = pRow.s2Ranks.map((r) => ({ ...r }));
+      appliedExplicit = true;
+    }
+    if (pRow.ultRank && ult) {
+      ult.ranks = [{ ...pRow.ultRank }];
+      appliedExplicit = true;
+    }
+    if (pRow.passiveMods) {
+      for (const [k, v] of Object.entries(pRow.passiveMods)) {
+        // Portray passive upgrades typically replace a lower tier value (e.g. 20% -> 40% critRate)
+        passiveMods[k] = Math.max(passiveMods[k] || 0, v);
+      }
+      appliedExplicit = true;
+    }
+    if (pRow.passiveTraits) {
+      Object.assign(traits, JSON.parse(JSON.stringify(pRow.passiveTraits)));
+      appliedExplicit = true;
+    }
+    if (!appliedExplicit) {
+      // Modest calibrated uplift for bespoke portray effects not expressed as simple damageRate
+      implicitPortrayMult += 0.055;
+    }
+  }
+
+  // Apply REAL official Euphoria / 狂想 levels (if unlocked on character)
+  if (euphoriaLv > 0 && charData.euphoria?.levels) {
+    for (const elv of charData.euphoria.levels) {
+      if (elv.level > euphoriaLv) break;
+      for (const [k, v] of Object.entries(elv.mods || {})) {
+        passiveMods[k] = (passiveMods[k] || 0) + v;
+      }
+      if (elv.traits) Object.assign(traits, elv.traits);
+    }
+  }
+
+  // Selected Garment skin fight Spine
+  const chosenSkin =
+    (charData.skins || []).find((sk) => sk.skinId === slotCfg.skinId) ||
+    (charData.skins || [])[0] ||
+    null;
+
+  const custom = slotCfg.overrides || {};
+  const technic = insCheckpoint.technic || charData.stats?.technic || 300;
+  const baseCritRate = technic / 3000.0;
+  const baseCritDmg = 1.30 + technic / 2000.0;
+
+  const baseAtk = (insCheckpoint.atk || 1000) + (pStats.atk || 0) + (Number(custom.flatAtk) || 0);
+  const baseHp = Math.round(((insCheckpoint.hp || 5000) + (pStats.hp || 0)) * (1 + res.hpPct));
+  const baseDef = (insCheckpoint.def || 450) + (pStats.def || 0);
+  const baseMdef = (insCheckpoint.mdef || 450) + (pStats.mdef || 0);
 
   const staticAtkPct =
     res.atkPct +
@@ -101,7 +189,7 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     (Number(custom.atkPct) || 0);
 
   const staticCritRate =
-    (charData.stats?.critRate || 0.12) +
+    baseCritRate +
     res.critRate +
     (pBreak.critRate || 0) +
     (pAmp.critRate || 0) +
@@ -109,7 +197,7 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     (Number(custom.critRate) || 0);
 
   const staticCritDmg =
-    (charData.stats?.critDmg || 1.45) +
+    baseCritDmg +
     res.critDmg +
     (pBreak.critDmg || 0) +
     (pAmp.critDmg || 0) +
@@ -129,11 +217,16 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     (pBreak.ultMight || 0) + (pAmp.ultMight || 0) + (passiveMods.ultMight || 0);
   const staticPenetration =
     (pBreak.penetration || 0) + (pAmp.penetration || 0) + (passiveMods.penetration || 0);
+  const staticHealBonus = (pBreak.healBonus || 0) + (passiveMods.healBonus || 0);
   const staticExtraDmg = pAmp.extraDmg || 0;
 
-  const s1 = charData.skills?.find((s) => s.slot === "s1") || null;
-  const s2 = charData.skills?.find((s) => s.slot === "s2") || null;
-  const ult = charData.skills?.find((s) => s.slot === "ult") || null;
+  // Classify role for Best-Squad Optimizer
+  const hasHealOrShield = [s1, s2, ult].some(
+    (sk) => sk && (sk.kind === "heal" || sk.ranks.some((r) => (r.healAtk || 0) > 0 || (r.shieldAtk || 0) > 0))
+  );
+  const hasTeamBuff = [s1, s2, ult].some(
+    (sk) => sk && sk.ranks.some((r) => (r.buffs || []).some((b) => b.side === "allyAll" || b.side === "enemyAll"))
+  );
 
   return {
     id: charData.id,
@@ -142,17 +235,24 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     afflatus: charData.afflatus,
     dmgType: charData.dmgType,
     rarity: charData.rarity,
-    thumb: charData.thumb,
+    thumb: chosenSkin?.thumb || charData.thumb,
+    skinId: chosenSkin?.skinId || "",
+    skinNameZh: chosenSkin?.nameZh || "",
     fightSpine: charData.fightSpine,
+    skinFightSpine: chosenSkin?.fightSpine || charData.fightSpine,
     psychubeId: psychubeData?.id || null,
     psychubeNameZh: psychubeData?.nameZh || "",
     psychubeNameEn: psychubeData?.nameEn || "",
+    insight,
     resonance: slotCfg.resonance ?? 10,
     portray,
-    portrayScale,
+    euphoriaLevel: euphoriaLv,
+    portrayScale: implicitPortrayMult,
     multOverride: Number(custom.multScale) || 1.0,
     baseAtk,
     baseHp,
+    baseDef,
+    baseMdef,
     staticAtkPct,
     staticCritRate,
     staticCritDmg,
@@ -160,7 +260,10 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     staticIncantMight,
     staticUltMight,
     staticPenetration,
+    staticHealBonus,
     staticExtraDmg,
+    hasHealOrShield,
+    hasTeamBuff,
     traits,
     skills: { s1, s2, ult },
   };
@@ -194,7 +297,6 @@ function sumActiveMods(buffList) {
 }
 
 function addOrRefreshBuff(list, buffEntry) {
-  // Stack poison/burn; refresh named stat buffs
   if (buffEntry.mods?.poisonAtk || buffEntry.mods?.burnStacks) {
     if (list.length < 18) list.push({ ...buffEntry });
     return;
@@ -214,65 +316,62 @@ function tickBuffs(list) {
   }
 }
 
-function resolveHitCount(targetType, enemyCount) {
-  if (targetType === "aoeAll") return Math.max(1, enemyCount);
-  if (targetType === "aoe2") return Math.min(2, Math.max(1, enemyCount));
-  if (targetType === "single") return 1;
-  return 0;
+function selectLivingEnemyIndices(enemyStates, targetType, primaryIdx = 0) {
+  const living = [];
+  for (let i = 0; i < enemyStates.length; i++) {
+    if (enemyStates[i].hp > 0) living.push(i);
+  }
+  if (!living.length) return [];
+  if (targetType === "aoeAll") return living;
+  const primary = living.includes(primaryIdx) ? primaryIdx : living[0];
+  if (targetType === "aoe2") {
+    const others = living.filter((i) => i !== primary);
+    return others.length ? [primary, others[0]] : [primary];
+  }
+  if (targetType === "single") return [primary];
+  return [];
 }
 
 /**
- * Exact Reverse: 1999 damage resolution for one skill execution.
+ * Exact Reverse: 1999 single-target damage resolution (ally -> one enemy).
  */
-export function computeSkillDamage({
+export function computeSingleTargetDamage({
   actor,
   actorBuffs,
   teamAura,
   enemy,
   enemyBuffs,
-  enemyCount,
   rankInfo,
   isUlt,
   isExtra,
   rng,
 }) {
-  const hitCount = resolveHitCount(rankInfo.target || "single", enemyCount);
   const mult = (Number(rankInfo.mult) || 0) * actor.portrayScale * actor.multOverride;
   const condMult = (Number(rankInfo.condMult) || 0) * 0.5 * actor.portrayScale * actor.multOverride;
   const genesisAtk = (Number(rankInfo.genesisAtk) || 0) * actor.portrayScale * actor.multOverride;
 
-  if (hitCount === 0 || (mult <= 0 && condMult <= 0 && genesisAtk <= 0)) {
-    return {
-      total: 0,
-      direct: 0,
-      genesis: 0,
-      crits: 0,
-      hits: 0,
-      affState: "neutral",
-    };
+  if (mult <= 0 && condMult <= 0 && genesisAtk <= 0) {
+    return { total: 0, direct: 0, genesis: 0, isCrit: false, affState: "neutral" };
   }
 
   const aMods = sumActiveMods(actorBuffs);
   const eMods = sumActiveMods(enemyBuffs);
 
   const effAtk = actor.baseAtk * Math.max(0.4, 1 + actor.staticAtkPct + aMods.atkPct);
-
   const rawEnemyDef = actor.dmgType === "reality" ? enemy.stats.def : enemy.stats.mdef;
   const defModKey = actor.dmgType === "reality" ? "defPct" : "mdefPct";
   const defPctDelta = eMods[defModKey] + eMods.allDefPct;
   const totalPen = Math.min(0.85, actor.staticPenetration + aMods.penetration + (rankInfo.penetration || 0));
   const effDef = Math.max(0, rawEnemyDef * Math.max(0.2, 1 + defPctDelta) * (1 - totalPen));
 
-  // Reverse: 1999 minimum damage protection floor (~10% of Effective ATK)
+  // Official Reverse: 1999 minimum damage protection floor (~10% ATK)
   const basePool = Math.max(effAtk * 0.10, effAtk - effDef);
 
-  // DMG Bonus & Enemy DMG Reduction bucket
   const totalDmgBonus =
     actor.staticDmgBonus + aMods.dmgBonus + aMods.finalDmgBonus + (rankInfo.bonusDmg || 0);
   const effEnemyDmgRed = Math.max(-0.6, (enemy.stats.dmgRed || 0) + eMods.dmgRed);
   const dmgBucket = Math.max(0.30, 1 + totalDmgBonus - effEnemyDmgRed);
 
-  // Incantation Might / Ultimate Might / Extra Action bucket
   const mightBucket = isUlt
     ? 1 + actor.staticUltMight + aMods.ultMight
     : 1 +
@@ -280,20 +379,13 @@ export function computeSkillDamage({
       aMods.incantMight +
       (isExtra ? actor.staticExtraDmg + (teamAura.extraDmg || 0) : 0);
 
-  // Afflatus advantage
   const aff = getAfflatusRelation(actor.afflatus, enemy.afflatus);
 
-  // Critical hit stats
   const enemyCritResist = Math.max(0, (enemy.stats.critDef || 0) + eMods.critResist + eMods.critDef);
   const rawCritRate =
-    actor.staticCritRate +
-    aMods.critRate +
-    (rankInfo.bonusCritRate || 0) -
-    enemyCritResist;
+    actor.staticCritRate + aMods.critRate + (rankInfo.bonusCritRate || 0) - enemyCritResist;
   const critRate = Math.max(0, Math.min(1, rawCritRate));
-
-  const overflowCritDmg =
-    actor.traits?.critOverflowToDmg && rawCritRate > 1 ? rawCritRate - 1 : 0;
+  const overflowCritDmg = actor.traits?.critOverflowToDmg && rawCritRate > 1 ? rawCritRate - 1 : 0;
   const enemyCritDmgDef = Math.max(0, (enemy.stats.critDmgDef || 0) + eMods.critDef * 0.5);
   const critDmgMult = Math.max(
     1.10,
@@ -305,38 +397,92 @@ export function computeSkillDamage({
       enemyCritDmgDef
   );
 
+  const isCrit = rng() < critRate;
+  const cMult = isCrit ? critDmgMult : 1.0;
   const genesisCanCrit = Boolean(rankInfo.genesisCanCrit || actor.traits?.genesisCanCrit);
 
-  let totalDirect = 0;
-  let totalGenesis = 0;
-  let critCount = 0;
-
-  for (let h = 0; h < hitCount; h++) {
-    const isCrit = rng() < critRate;
-    if (isCrit) critCount += 1;
-    const cMult = isCrit ? critDmgMult : 1.0;
-
-    if (mult + condMult > 0) {
-      const hitDmg = basePool * dmgBucket * mightBucket * (mult + condMult) * aff.mult * cMult;
-      totalDirect += Math.round(hitDmg);
-    }
-    if (genesisAtk > 0) {
-      const gCrit = genesisCanCrit ? (isCrit ? critDmgMult : 1.0) : 1.0;
-      totalGenesis += Math.round(effAtk * genesisAtk * gCrit);
-    }
+  let direct = 0;
+  let genesis = 0;
+  if (mult + condMult > 0) {
+    direct = Math.round(basePool * dmgBucket * mightBucket * (mult + condMult) * aff.mult * cMult);
+  }
+  if (genesisAtk > 0) {
+    const gCrit = genesisCanCrit ? cMult : 1.0;
+    genesis = Math.round(effAtk * genesisAtk * gCrit);
   }
 
-  return {
-    total: totalDirect + totalGenesis,
-    direct: totalDirect,
-    genesis: totalGenesis,
-    crits: critCount,
-    hits: hitCount,
-    affState: aff.state,
-  };
+  return { total: direct + genesis, direct, genesis, isCrit, affState: aff.state };
 }
 
-function autoMergeHand(hand, moxieArr) {
+/**
+ * Backward-compatible helper used by unit tests (aggregates across enemyCount).
+ */
+export function computeSkillDamage({
+  actor,
+  actorBuffs,
+  teamAura,
+  enemy,
+  enemyBuffs,
+  enemyCount = 1,
+  rankInfo,
+  isUlt,
+  isExtra,
+  rng,
+}) {
+  const hits =
+    rankInfo.target === "aoeAll"
+      ? Math.max(1, enemyCount)
+      : rankInfo.target === "aoe2"
+        ? Math.min(2, Math.max(1, enemyCount))
+        : rankInfo.target === "single"
+          ? 1
+          : 0;
+  let total = 0;
+  let direct = 0;
+  let genesis = 0;
+  let crits = 0;
+  let affState = "neutral";
+  for (let i = 0; i < hits; i++) {
+    const r = computeSingleTargetDamage({
+      actor,
+      actorBuffs,
+      teamAura,
+      enemy,
+      enemyBuffs,
+      rankInfo,
+      isUlt,
+      isExtra,
+      rng,
+    });
+    total += r.total;
+    direct += r.direct;
+    genesis += r.genesis;
+    if (r.isCrit) crits += 1;
+    affState = r.affState;
+  }
+  return { total, direct, genesis, crits, hits, affState };
+}
+
+/**
+ * Enemy counterattack damage onto one ally (mitigated by ally DEF/MDEF & DMG Reduction).
+ */
+function computeEnemyAttackOnAlly(enemy, enemySkill, ally, allyBuffs, rng) {
+  const mult = Number(enemySkill.mult) || 0;
+  if (mult <= 0) return 0;
+  const aMods = sumActiveMods(allyBuffs);
+  const atk = enemy.stats?.atk || 1100;
+  const allyDef =
+    (enemy.dmgType === "mental" ? ally.baseMdef : ally.baseDef) *
+    Math.max(0.3, 1 + (enemy.dmgType === "mental" ? aMods.mdefPct : aMods.defPct));
+  const basePool = Math.max(atk * 0.12, atk - allyDef);
+  const aff = getAfflatusRelation(enemy.afflatus, ally.afflatus);
+  const dmgRed = Math.max(-0.3, Math.min(0.7, aMods.dmgRed || 0));
+  const crit = rng() < 0.12 ? 1.25 : 1.0;
+  // Balanced scaling so endgame bosses genuinely threaten non-healer teams over 10-12 turns
+  return Math.round(basePool * mult * aff.mult * (1 - dmgRed) * crit * 0.62);
+}
+
+function autoMergeHand(hand, allyStates) {
   let mergedAny = true;
   let merges = 0;
   while (mergedAny) {
@@ -344,14 +490,25 @@ function autoMergeHand(hand, moxieArr) {
     for (let i = 0; i < hand.length - 1; i++) {
       const a = hand[i];
       const b = hand[i + 1];
-      if (!a.isUlt && !b.isUlt && a.memberIdx === b.memberIdx && a.slot === b.slot && a.rank === b.rank && a.rank < 3) {
+      if (
+        !a.isUlt &&
+        !b.isUlt &&
+        a.memberIdx === b.memberIdx &&
+        a.slot === b.slot &&
+        a.rank === b.rank &&
+        a.rank < 3
+      ) {
         hand.splice(i, 2, {
+          uid: a.uid,
           memberIdx: a.memberIdx,
           slot: a.slot,
           rank: a.rank + 1,
           isUlt: false,
+          justMerged: true,
         });
-        moxieArr[a.memberIdx] = Math.min(5, moxieArr[a.memberIdx] + 1);
+        if (allyStates[a.memberIdx] && allyStates[a.memberIdx].hp > 0) {
+          allyStates[a.memberIdx].moxie = Math.min(5, allyStates[a.memberIdx].moxie + 1);
+        }
         merges += 1;
         mergedAny = true;
         break;
@@ -361,113 +518,361 @@ function autoMergeHand(hand, moxieArr) {
   return merges;
 }
 
-function estimateCardScore(card, members, enemy, enemyCount, actorBuffs, enemyBuffs, policy, moxieArr) {
-  const m = members[card.memberIdx];
+function normalizeEnemies(config) {
+  if (Array.isArray(config.enemies) && config.enemies.length > 0) {
+    return config.enemies;
+  }
+  const base = config.enemy;
+  const cnt = Math.max(1, Math.min(4, Number(base?.count) || 1));
+  return Array.from({ length: cnt }, () => base);
+}
+
+function scoreCardForAI(card, session, policy) {
+  const m = session.members[card.memberIdx];
+  const st = session.allyStates[card.memberIdx];
+  if (!st || st.hp <= 0) return -999;
   const sk = m.skills[card.slot];
-  if (!sk) return -1;
+  if (!sk) return -999;
   const rInfo = sk.ranks[Math.min(card.rank - 1, sk.ranks.length - 1)] || sk.ranks[0];
-  const hitCount = resolveHitCount(rInfo.target || "single", enemyCount);
-  const rawMult = ((rInfo.mult || 0) + (rInfo.genesisAtk || 0) * 1.15) * Math.max(1, hitCount);
+  const livingEnemies = session.enemyStates.filter((e) => e.hp > 0).length;
+  const hitCount =
+    rInfo.target === "aoeAll"
+      ? livingEnemies
+      : rInfo.target === "aoe2"
+        ? Math.min(2, livingEnemies)
+        : rInfo.target === "single"
+          ? 1
+          : 0;
 
-  if (policy === "random") return 1;
+  if (policy === "random") return 1 + session.rng();
 
-  // Support buffs / debuffs value when not already active on team/enemy
-  let utilityScore = 0;
-  if (rInfo.buffs && rInfo.buffs.length) {
-    for (const bf of rInfo.buffs) {
-      const key = `${m.id}_${bf.nameZh}`;
-      const targetPool = bf.good ? actorBuffs[0] : enemyBuffs;
-      const alreadyUp = targetPool.some((x) => x.key === key && x.remaining >= 1);
-      if (!alreadyUp) {
-        utilityScore += bf.side === "allyAll" || bf.side === "enemyAll" ? 4.2 : 2.1;
-      }
-    }
+  // Emergency healing priority when an ally drops below 65% HP!
+  let sustainScore = 0;
+  const minAllyHpRatio = Math.min(
+    ...session.allyStates.filter((a) => a.hp > 0).map((a) => a.hp / Math.max(1, a.maxHp))
+  );
+  if ((rInfo.healAtk || 0) > 0 || sk.kind === "heal") {
+    sustainScore = minAllyHpRatio < 0.55 ? 16.0 : minAllyHpRatio < 0.78 ? 6.5 : 0.4;
+  } else if ((rInfo.shieldAtk || 0) > 0) {
+    sustainScore = minAllyHpRatio < 0.72 ? 8.0 : 1.5;
   }
 
-  let score = rawMult * (m.baseAtk / 1100) + utilityScore;
+  let utilityScore = 0;
+  for (const bf of rInfo.buffs || []) {
+    const key = `${m.id}_${bf.nameZh}`;
+    const pool = bf.good ? session.allyStates[0].buffs : session.enemyStates[0]?.buffs || [];
+    const alreadyUp = pool.some((x) => x.key === key && x.remaining >= 1);
+    if (!alreadyUp) utilityScore += bf.side === "allyAll" || bf.side === "enemyAll" ? 4.4 : 2.0;
+  }
+
+  const rawMult = ((rInfo.mult || 0) + (rInfo.genesisAtk || 0) * 1.15) * Math.max(1, hitCount);
+  let score = rawMult * (m.baseAtk / 1100) + utilityScore + sustainScore;
 
   if (card.isUlt) {
-    // Cast Ultimates with high priority; buff/debuff Ults go BEFORE attack Ults!
-    score += rInfo.mult > 0 ? 12.0 : 14.5;
+    score += rInfo.mult > 0 ? 12.5 : 14.5;
     if (policy === "ult-rush") score += 6.0;
   } else {
-    // Prefer higher rank incantations
-    score += (card.rank - 1) * 1.4;
-    // Slight preference to push a 4-moxie unit to 5 moxie for next turn Ult
-    if (moxieArr[card.memberIdx] === 4) score += 2.2;
+    score += (card.rank - 1) * 1.45;
+    if (st.moxie === 4) score += 2.3;
     if (rInfo.moxieGain) score += rInfo.moxieGain * (policy === "ult-rush" ? 2.8 : 1.1);
   }
-
-  if (policy === "dps-carry" && card.memberIdx === 0) {
-    score *= 1.55;
-  }
+  if (policy === "dps-carry" && card.memberIdx === 0) score *= 1.55;
   return score;
 }
 
 /**
- * Simulate one complete battle run (fixed turns or until boss HP reaches 0).
+ * Full Interactive Reverse: 1999 Turn-by-Turn Battle State Machine.
+ * Powers BOTH Manual Playable Mode AND Automated Monte Carlo Battles!
  */
-export function runSingleBattle(config, seed = 1999, recordEvents = false) {
-  const rng = mulberry32(seed);
-  const { members, enemy, turns = 12, policy = "smart", stopOnKill = false } = config;
-  const nMembers = members.length;
-  const apPerTurn = nMembers >= 4 ? 4 : 3;
-  const handCap = nMembers >= 4 ? 8 : 7;
-  const enemyCount = Math.max(1, Number(enemy.count) || 1);
+export class InteractiveBattleSession {
+  constructor(config, seed = 1999) {
+    this.rng = mulberry32(seed);
+    this.seed = seed;
+    this.members = config.members;
+    this.enemies = normalizeEnemies(config);
+    this.maxTurns = Math.max(3, Math.min(30, Number(config.turns) || 12));
+    this.policy = config.policy || "smart";
+    this.stopOnKill = Boolean(config.stopOnKill);
+    this.enemyAttacksEnabled = config.enemyAttacks !== false;
 
-  const maxEnemyHp = (enemy.stats?.hp || 500000) * enemyCount;
-  let enemyHp = maxEnemyHp;
-  let killTurn = null;
+    this.nMembers = this.members.length;
+    this.apMax = this.nMembers >= 4 ? 4 : 3;
+    this.handCap = this.nMembers >= 4 ? 8 : 7;
+    this.turn = 0;
+    this.uidCounter = 1;
+    this.selectedEnemyIdx = 0;
+    this.status = "playing"; // "playing" | "victory" | "defeat" | "ended"
 
-  const moxie = new Array(nMembers).fill(0);
-  const eureka = new Array(nMembers).fill(0);
-  const memberBuffs = Array.from({ length: nMembers }, () => []);
-  const enemyBuffs = [];
+    this.allyStates = this.members.map((m) => ({
+      hp: m.baseHp,
+      maxHp: m.baseHp,
+      shield: 0,
+      moxie: 0,
+      eureka: 0,
+      buffs: [],
+    }));
 
-  // Team passive auras (e.g., Flutterpage Wind Speed aura, Tooth Fairy Baby Teeth counter)
-  const teamAura = { extraDmg: 0, critDmg: 0 };
-  let toothFairyIdx = -1;
-  let babyTeeth = 3;
-  for (let i = 0; i < nMembers; i++) {
-    const tr = members[i].traits || {};
-    if (tr.teamExtraDmgAura) {
-      teamAura.extraDmg += tr.teamExtraDmgAura.extraDmg || 0;
-      teamAura.critDmg += tr.teamExtraDmgAura.critDmg || 0;
+    this.enemyStates = this.enemies.map((e) => ({
+      hp: e.stats?.hp || 150000,
+      maxHp: e.stats?.hp || 150000,
+      moxie: 0,
+      buffs: [],
+      intent: null,
+    }));
+
+    // Team passive auras
+    this.teamAura = { extraDmg: 0, critDmg: 0 };
+    this.toothFairyIdx = -1;
+    this.babyTeeth = 3;
+    for (let i = 0; i < this.nMembers; i++) {
+      const tr = this.members[i].traits || {};
+      if (tr.teamExtraDmgAura) {
+        this.teamAura.extraDmg += tr.teamExtraDmgAura.extraDmg || 0;
+        this.teamAura.critDmg += tr.teamExtraDmgAura.critDmg || 0;
+      }
+      if (tr.teamCritShredAura) {
+        this.toothFairyIdx = i;
+        this.babyTeeth = 5;
+      }
     }
-    if (tr.teamCritShredAura) {
-      toothFairyIdx = i;
-      babyTeeth = 5; // Insight III starts with 5 teeth!
+
+    this.hand = [];
+    this.queue = []; // queued actions for current turn: { type: "card", card } | { type: "move", memberIdx }
+    this.apLeft = this.apMax;
+
+    // Telemetry accumulators
+    this.totalDamage = 0;
+    this.killTurn = null;
+    this.turnDamage = new Array(this.maxTurns).fill(0);
+    this.turnCumulative = new Array(this.maxTurns).fill(0);
+    this.perMember = this.members.map((m) => ({
+      id: m.id,
+      nameZh: m.nameZh,
+      nameEn: m.nameEn,
+      afflatus: m.afflatus,
+      dmgType: m.dmgType,
+      thumb: m.thumb,
+      totalDmg: 0,
+      directDmg: 0,
+      genesisDmg: 0,
+      extraDmg: 0,
+      ultDmg: 0,
+      healTotal: 0,
+      casts: 0,
+      ults: 0,
+      crits: 0,
+      hits: 0,
+    }));
+    this.allEvents = [];
+
+    this.startNextTurn();
+  }
+
+  getLivingAllyCount() {
+    return this.allyStates.filter((a) => a.hp > 0).length;
+  }
+
+  getLivingEnemyCount() {
+    return this.enemyStates.filter((e) => e.hp > 0).length;
+  }
+
+  getTotalEnemyHp() {
+    let cur = 0;
+    let max = 0;
+    for (const e of this.enemyStates) {
+      cur += Math.max(0, e.hp);
+      max += e.maxHp;
+    }
+    return { cur, max };
+  }
+
+  setSelectedEnemy(idx) {
+    if (idx >= 0 && idx < this.enemyStates.length && this.enemyStates[idx].hp > 0) {
+      this.selectedEnemyIdx = idx;
     }
   }
 
-  // Per-member stats
-  const perMember = members.map((m) => ({
-    id: m.id,
-    nameZh: m.nameZh,
-    nameEn: m.nameEn,
-    afflatus: m.afflatus,
-    dmgType: m.dmgType,
-    thumb: m.thumb,
-    totalDmg: 0,
-    directDmg: 0,
-    genesisDmg: 0,
-    extraDmg: 0,
-    ultDmg: 0,
-    casts: 0,
-    ults: 0,
-    crits: 0,
-    hits: 0,
-  }));
+  _rollEnemyIntents() {
+    for (let i = 0; i < this.enemyStates.length; i++) {
+      const es = this.enemyStates[i];
+      if (es.hp <= 0) {
+        es.intent = null;
+        continue;
+      }
+      const skills = this.enemies[i].skills || [];
+      const ult = skills.find((s) => s.slot === "ult");
+      const normals = skills.filter((s) => s.slot !== "ult");
+      if (es.moxie >= 5 && ult) {
+        es.intent = ult;
+      } else if (normals.length) {
+        es.intent = normals[Math.floor(this.rng() * normals.length)];
+      } else {
+        es.intent = skills[0] || { slot: "s1", nameZh: "攻击", kind: "attack", target: "single", mult: 1.5 };
+      }
+    }
+  }
 
-  const turnDamage = new Array(turns).fill(0);
-  const turnCumulative = new Array(turns).fill(0);
-  const events = recordEvents ? [] : null;
-  const hand = [];
-  let totalDamage = 0;
+  startNextTurn() {
+    if (this.status !== "playing") return;
+    if (this.turn >= this.maxTurns) {
+      this.status = this.getLivingEnemyCount() === 0 ? "victory" : "ended";
+      return;
+    }
+    this.turn += 1;
+    this.queue = [];
+    this.apMax = Math.min(4, Math.max(1, this.getLivingAllyCount() >= 4 ? 4 : Math.min(3, this.getLivingAllyCount())));
+    this.apLeft = this.apMax;
 
-  function applySkillBuffs(actorIdx, rankInfo) {
-    if (!rankInfo.buffs || !rankInfo.buffs.length) return [];
-    const actor = members[actorIdx];
+    // Clear justMerged animation flags
+    for (const c of this.hand) c.justMerged = false;
+
+    // 1. Tooth Fairy start-of-turn passive debuff trigger
+    if (this.toothFairyIdx >= 0 && this.allyStates[this.toothFairyIdx].hp > 0 && this.babyTeeth >= 5) {
+      this.babyTeeth -= 5;
+      for (const es of this.enemyStates) {
+        if (es.hp > 0) {
+          addOrRefreshBuff(es.buffs, {
+            key: "tf_baby_teeth",
+            nameZh: "乳牙削弱",
+            remaining: 2,
+            mods: { critResist: -0.15, critDef: -0.15 },
+          });
+        }
+      }
+    }
+
+    // 2. Remove cards belonging to KO'd allies
+    this.hand = this.hand.filter((c) => this.allyStates[c.memberIdx]?.hp > 0);
+
+    // 3. Spawn ready Ultimates for living allies with 5 Moxie
+    for (let i = 0; i < this.nMembers; i++) {
+      if (
+        this.allyStates[i].hp > 0 &&
+        this.allyStates[i].moxie >= 5 &&
+        this.members[i].skills.ult &&
+        !this.hand.some((c) => c.memberIdx === i && c.isUlt)
+      ) {
+        this.hand.unshift({
+          uid: this.uidCounter++,
+          memberIdx: i,
+          slot: "ult",
+          rank: 1,
+          isUlt: true,
+        });
+      }
+    }
+
+    // 4. Draw normal incantations up to handCap from living allies
+    const livingAllies = [];
+    for (let i = 0; i < this.nMembers; i++) {
+      if (this.allyStates[i].hp > 0) livingAllies.push(i);
+    }
+    if (livingAllies.length) {
+      let guard = 0;
+      while (this.hand.filter((c) => !c.isUlt).length < this.handCap && guard++ < 40) {
+        const mIdx = livingAllies[Math.floor(this.rng() * livingAllies.length)];
+        const slot = this.rng() < 0.5 ? "s1" : "s2";
+        if (!this.members[mIdx].skills[slot]) continue;
+        this.hand.push({
+          uid: this.uidCounter++,
+          memberIdx: mIdx,
+          slot,
+          rank: 1,
+          isUlt: false,
+        });
+      }
+    }
+    autoMergeHand(this.hand, this.allyStates);
+
+    // Ensure target points to a living enemy
+    if (!this.enemyStates[this.selectedEnemyIdx] || this.enemyStates[this.selectedEnemyIdx].hp <= 0) {
+      const firstAlive = this.enemyStates.findIndex((e) => e.hp > 0);
+      if (firstAlive >= 0) this.selectedEnemyIdx = firstAlive;
+    }
+
+    this._rollEnemyIntents();
+  }
+
+  /**
+   * Queue a card from hand into the turn's Action Slots (costs 1 AP).
+   * Immediately triggers Reverse: 1999 adjacent auto-merge on the remaining hand!
+   */
+  queueCard(handIndex) {
+    if (this.status !== "playing" || this.apLeft <= 0) return false;
+    if (handIndex < 0 || handIndex >= this.hand.length) return false;
+    const [card] = this.hand.splice(handIndex, 1);
+    this.queue.push({ type: "card", card });
+    this.apLeft -= 1;
+    autoMergeHand(this.hand, this.allyStates);
+    return true;
+  }
+
+  /**
+   * Undo last queued card back to hand (only card items, before turn executes).
+   */
+  unqueueCard(queueIndex) {
+    if (queueIndex < 0 || queueIndex >= this.queue.length) return false;
+    const item = this.queue[queueIndex];
+    if (item.type !== "card") return false;
+    this.queue.splice(queueIndex, 1);
+    this.hand.push(item.card);
+    this.apLeft += 1;
+    autoMergeHand(this.hand, this.allyStates);
+    return true;
+  }
+
+  /**
+   * Manual card move/swap in hand (costs 1 AP, grants +1 Moxie, triggers merge if adjacent match!).
+   */
+  moveCard(fromIdx, toIdx) {
+    if (this.status !== "playing" || this.apLeft <= 0) return false;
+    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= this.hand.length || toIdx >= this.hand.length) {
+      return false;
+    }
+    const [moved] = this.hand.splice(fromIdx, 1);
+    this.hand.splice(toIdx, 0, moved);
+    this.apLeft -= 1;
+    if (this.allyStates[moved.memberIdx]?.hp > 0) {
+      this.allyStates[moved.memberIdx].moxie = Math.min(5, this.allyStates[moved.memberIdx].moxie + 1);
+    }
+    this.queue.push({ type: "move", memberIdx: moved.memberIdx, card: moved });
+    autoMergeHand(this.hand, this.allyStates);
+    return true;
+  }
+
+  autoFillQueue(policy = this.policy) {
+    while (this.apLeft > 0 && this.hand.length > 0) {
+      // Optional 1-slot merge move for ult-rush policy
+      if (policy === "ult-rush" && this.apLeft >= 2) {
+        let didMove = false;
+        for (let i = 0; i < this.hand.length - 2; i++) {
+          const a = this.hand[i];
+          const c = this.hand[i + 2];
+          if (!a.isUlt && !c.isUlt && a.memberIdx === c.memberIdx && a.slot === c.slot && a.rank === c.rank && a.rank < 3) {
+            this.moveCard(i, i + 1);
+            didMove = true;
+            break;
+          }
+        }
+        if (didMove) continue;
+      }
+
+      let bestIdx = 0;
+      let bestScore = -1e9;
+      for (let i = 0; i < this.hand.length; i++) {
+        const sc = scoreCardForAI(this.hand[i], this, policy);
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestIdx = i;
+        }
+      }
+      if (!this.queueCard(bestIdx)) break;
+    }
+  }
+
+  _applySkillBuffs(actorIdx, rankInfo, targetIdxs) {
+    if (!rankInfo.buffs?.length) return [];
+    const actor = this.members[actorIdx];
     const appliedNames = [];
     for (const bf of rankInfo.buffs) {
       const entry = {
@@ -478,46 +883,74 @@ export function runSingleBattle(config, seed = 1999, recordEvents = false) {
         sourceAtk: actor.baseAtk * (1 + actor.staticAtkPct),
       };
       if (bf.side === "allyAll") {
-        for (let j = 0; j < nMembers; j++) addOrRefreshBuff(memberBuffs[j], entry);
+        for (const as of this.allyStates) {
+          if (as.hp > 0) addOrRefreshBuff(as.buffs, entry);
+        }
       } else if (bf.side === "self") {
-        addOrRefreshBuff(memberBuffs[actorIdx], entry);
+        addOrRefreshBuff(this.allyStates[actorIdx].buffs, entry);
+      } else if (bf.side === "enemyAll") {
+        for (const es of this.enemyStates) {
+          if (es.hp > 0) addOrRefreshBuff(es.buffs, entry);
+        }
       } else {
-        addOrRefreshBuff(enemyBuffs, entry);
+        for (const ti of targetIdxs) {
+          if (this.enemyStates[ti]?.hp > 0) addOrRefreshBuff(this.enemyStates[ti].buffs, entry);
+        }
       }
       if (bf.nameZh) appliedNames.push(bf.nameZh);
     }
     return appliedNames;
   }
 
-  function triggerExtraAction(actorIdx, labelZh, mult, genesisAtk, targetType, turnNum) {
-    const actor = members[actorIdx];
-    const res = computeSkillDamage({
-      actor,
-      actorBuffs: memberBuffs[actorIdx],
-      teamAura,
-      enemy,
-      enemyBuffs,
-      enemyCount,
-      rankInfo: { mult, genesisAtk, target: targetType },
-      isUlt: false,
-      isExtra: true,
-      rng,
-    });
-    if (res.total <= 0) return;
+  _triggerExtraAction(actorIdx, labelZh, mult, genesisAtk, targetType, turnEvents, record) {
+    const actor = this.members[actorIdx];
+    const as = this.allyStates[actorIdx];
+    if (!as || as.hp <= 0) return;
 
-    enemyHp = Math.max(0, enemyHp - res.total);
-    totalDamage += res.total;
-    turnDamage[turnNum - 1] += res.total;
-    perMember[actorIdx].totalDmg += res.total;
-    perMember[actorIdx].directDmg += res.direct;
-    perMember[actorIdx].genesisDmg += res.genesis;
-    perMember[actorIdx].extraDmg += res.total;
-    perMember[actorIdx].crits += res.crits;
-    perMember[actorIdx].hits += res.hits;
+    const targetIdxs = selectLivingEnemyIndices(this.enemyStates, targetType, this.selectedEnemyIdx);
+    if (!targetIdxs.length) return;
 
-    if (recordEvents) {
-      events.push({
-        turn: turnNum,
+    let dmgTotal = 0;
+    let directDmg = 0;
+    let genesisDmg = 0;
+    let crits = 0;
+    let affState = "neutral";
+
+    for (const ti of targetIdxs) {
+      const res = computeSingleTargetDamage({
+        actor,
+        actorBuffs: as.buffs,
+        teamAura: this.teamAura,
+        enemy: this.enemies[ti],
+        enemyBuffs: this.enemyStates[ti].buffs,
+        rankInfo: { mult, genesisAtk, target: "single" },
+        isUlt: false,
+        isExtra: true,
+        rng: this.rng,
+      });
+      this.enemyStates[ti].hp = Math.max(0, this.enemyStates[ti].hp - res.total);
+      dmgTotal += res.total;
+      directDmg += res.direct;
+      genesisDmg += res.genesis;
+      if (res.isCrit) crits += 1;
+      affState = res.affState;
+    }
+
+    if (dmgTotal <= 0) return;
+    this.totalDamage += dmgTotal;
+    this.turnDamage[this.turn - 1] += dmgTotal;
+    this.perMember[actorIdx].totalDmg += dmgTotal;
+    this.perMember[actorIdx].directDmg += directDmg;
+    this.perMember[actorIdx].genesisDmg += genesisDmg;
+    this.perMember[actorIdx].extraDmg += dmgTotal;
+    this.perMember[actorIdx].crits += crits;
+    this.perMember[actorIdx].hits += targetIdxs.length;
+
+    if (record) {
+      const { cur, max } = this.getTotalEnemyHp();
+      const ev = {
+        side: "ally",
+        turn: this.turn,
         actorIdx,
         actorId: actor.id,
         actorNameZh: actor.nameZh,
@@ -529,165 +962,168 @@ export function runSingleBattle(config, seed = 1999, recordEvents = false) {
         isExtra: true,
         kind: "attack",
         dmgType: actor.dmgType,
-        dmgTotal: res.total,
-        directDmg: res.direct,
-        genesisDmg: res.genesis,
-        isCrit: res.crits > 0,
-        affState: res.affState,
-        enemyHpAfter: enemyHp,
-        enemyMaxHp: maxEnemyHp,
-        moxieAfter: moxie[actorIdx],
-        eurekaAfter: eureka[actorIdx],
+        targetIdxs,
+        dmgTotal,
+        directDmg,
+        genesisDmg,
+        healTotal: 0,
+        isCrit: crits > 0,
+        affState,
+        enemyHpAfter: cur,
+        enemyMaxHp: max,
+        moxieAfter: as.moxie,
+        eurekaAfter: as.eureka,
         buffs: [],
-      });
+        snapshotAllies: this._snapshotAllies(),
+        snapshotEnemies: this._snapshotEnemies(),
+      };
+      turnEvents.push(ev);
+      this.allEvents.push(ev);
     }
 
-    // Feed ally Eureka (e.g., 37 gains +1 Eureka whenever another ally performs an extra action!)
-    for (let j = 0; j < nMembers; j++) {
-      if (j === actorIdx) continue;
-      const efu = members[j].traits?.eurekaFollowUp;
+    // Feed ally Eureka (e.g. 37 gains +1 Eureka whenever another ally performs an extra action!)
+    for (let j = 0; j < this.nMembers; j++) {
+      if (j === actorIdx || this.allyStates[j].hp <= 0) continue;
+      const efu = this.members[j].traits?.eurekaFollowUp;
       if (efu) {
-        eureka[j] += 1;
-        if (eureka[j] >= efu.threshold) {
-          eureka[j] -= efu.threshold;
-          triggerExtraAction(j, "补充算式", efu.mult, efu.genesisAtk, efu.target, turnNum);
+        this.allyStates[j].eureka += 1;
+        if (this.allyStates[j].eureka >= efu.threshold) {
+          this.allyStates[j].eureka -= efu.threshold;
+          this._triggerExtraAction(j, "补充算式", efu.mult, efu.genesisAtk, efu.target, turnEvents, record);
         }
       }
     }
   }
 
-  for (let turn = 1; turn <= turns; turn++) {
-    // 1. Tooth Fairy start-of-turn passive debuff trigger
-    if (toothFairyIdx >= 0 && babyTeeth >= 5) {
-      babyTeeth -= 5;
-      addOrRefreshBuff(enemyBuffs, {
-        key: "tf_baby_teeth",
-        nameZh: "乳牙削弱",
-        remaining: 2,
-        mods: { critResist: -0.15, critDef: -0.15 },
-      });
-    }
+  _snapshotAllies() {
+    return this.allyStates.map((a) => ({
+      hp: a.hp,
+      maxHp: a.maxHp,
+      shield: a.shield,
+      moxie: a.moxie,
+      eureka: a.eureka,
+    }));
+  }
 
-    // 2. Generate ready Ultimate cards for members at 5 Moxie
-    for (let i = 0; i < nMembers; i++) {
-      if (moxie[i] >= 5 && members[i].skills.ult && !hand.some((c) => c.memberIdx === i && c.isUlt)) {
-        hand.unshift({ memberIdx: i, slot: "ult", rank: 1, isUlt: true });
-      }
-    }
+  _snapshotEnemies() {
+    return this.enemyStates.map((e) => ({
+      hp: e.hp,
+      maxHp: e.maxHp,
+      moxie: e.moxie,
+      intent: e.intent,
+    }));
+  }
 
-    // 3. Draw normal incantations up to handCap
-    while (hand.filter((c) => !c.isUlt).length < handCap) {
-      const mIdx = Math.floor(rng() * nMembers);
-      const slot = rng() < 0.5 ? "s1" : "s2";
-      if (!members[mIdx].skills[slot]) continue;
-      hand.push({ memberIdx: mIdx, slot, rank: 1, isUlt: false });
-    }
-    autoMergeHand(hand, moxie);
+  /**
+   * Execute all queued player actions + DoTs + Enemy Intent counterattacks for the current turn.
+   * Returns `turnEvents[]` for step-by-step animation on BattleStage.
+   */
+  executeTurn(record = true) {
+    if (this.status !== "playing") return [];
+    const turnEvents = [];
 
-    // 4. Spend AP for this turn
-    let apLeft = apPerTurn;
-    while (apLeft > 0 && hand.length > 0) {
-      if (stopOnKill && enemyHp <= 0) break;
-
-      // Optional smart merge move: if 2 non-adjacent Rank 1 DPS cards are 1 slot apart & policy allows
-      let didMerge = false;
-      if (policy === "ult-rush" && apLeft >= 2) {
-        for (let i = 0; i < hand.length - 2; i++) {
-          const a = hand[i];
-          const c = hand[i + 2];
-          if (!a.isUlt && !c.isUlt && a.memberIdx === c.memberIdx && a.slot === c.slot && a.rank === c.rank && a.rank < 3) {
-            // Move card i next to i+2
-            const [moved] = hand.splice(i, 1);
-            hand.splice(i + 1, 0, moved);
-            moxie[moved.memberIdx] = Math.min(5, moxie[moved.memberIdx] + 1);
-            autoMergeHand(hand, moxie);
-            apLeft -= 1;
-            didMerge = true;
-            break;
-          }
-        }
-      }
-      if (didMerge) continue;
-
-      // Pick best card according to policy
-      let bestIdx = 0;
-      if (policy === "random") {
-        bestIdx = Math.floor(rng() * hand.length);
-      } else {
-        let bestScore = -1e9;
-        for (let i = 0; i < hand.length; i++) {
-          const sc = estimateCardScore(
-            hand[i],
-            members,
-            enemy,
-            enemyCount,
-            memberBuffs,
-            enemyBuffs,
-            policy,
-            moxie
-          );
-          if (sc > bestScore) {
-            bestScore = sc;
-            bestIdx = i;
-          }
-        }
-      }
-
-      const card = hand.splice(bestIdx, 1)[0];
-      apLeft -= 1;
-
+    // 1. Resolve queued player cards
+    for (const item of this.queue) {
+      if (item.type !== "card") continue;
+      const card = item.card;
       const actorIdx = card.memberIdx;
-      const actor = members[actorIdx];
+      const actor = this.members[actorIdx];
+      const as = this.allyStates[actorIdx];
+      if (!as || as.hp <= 0) continue;
+      if (this.stopOnKill && this.getLivingEnemyCount() === 0) break;
+
       const sk = actor.skills[card.slot];
       if (!sk) continue;
       const rankInfo = sk.ranks[Math.min(card.rank - 1, sk.ranks.length - 1)] || sk.ranks[0];
 
       // Update Moxie
       if (card.isUlt) {
-        moxie[actorIdx] = 0;
-        perMember[actorIdx].ults += 1;
+        as.moxie = 0;
+        this.perMember[actorIdx].ults += 1;
       } else {
-        moxie[actorIdx] = Math.min(5, moxie[actorIdx] + 1 + (rankInfo.moxieGain || 0));
+        as.moxie = Math.min(5, as.moxie + 1 + (rankInfo.moxieGain || 0));
       }
-      perMember[actorIdx].casts += 1;
-      if (toothFairyIdx >= 0) babyTeeth += 1;
+      this.perMember[actorIdx].casts += 1;
+      if (this.toothFairyIdx >= 0 && this.allyStates[this.toothFairyIdx].hp > 0) this.babyTeeth += 1;
 
-      // Apply skill buffs BEFORE damage if buff-type, or alongside attack
-      const appliedBuffNames = applySkillBuffs(actorIdx, rankInfo);
+      const targetIdxs = selectLivingEnemyIndices(
+        this.enemyStates,
+        rankInfo.target || "single",
+        this.selectedEnemyIdx
+      );
 
-      // Compute skill damage
-      const res = computeSkillDamage({
-        actor,
-        actorBuffs: memberBuffs[actorIdx],
-        teamAura,
-        enemy,
-        enemyBuffs,
-        enemyCount,
-        rankInfo,
-        isUlt: card.isUlt,
-        isExtra: false,
-        rng,
-      });
+      // Apply buffs/debuffs
+      const appliedBuffNames = this._applySkillBuffs(actorIdx, rankInfo, targetIdxs);
 
-      enemyHp = Math.max(0, enemyHp - res.total);
-      totalDamage += res.total;
-      turnDamage[turn - 1] += res.total;
-      perMember[actorIdx].totalDmg += res.total;
-      perMember[actorIdx].directDmg += res.direct;
-      perMember[actorIdx].genesisDmg += res.genesis;
-      if (card.isUlt) perMember[actorIdx].ultDmg += res.total;
-      perMember[actorIdx].crits += res.crits;
-      perMember[actorIdx].hits += res.hits;
+      // Apply heal / shield
+      let healTotal = 0;
+      const effAtk = actor.baseAtk * (1 + actor.staticAtkPct + sumActiveMods(as.buffs).atkPct);
+      if ((rankInfo.healAtk || 0) > 0 || sk.kind === "heal") {
+        const healScale = (rankInfo.healAtk || 0.8) * (1 + actor.staticHealBonus);
+        const healAmt = Math.round(effAtk * healScale);
+        for (const allySt of this.allyStates) {
+          if (allySt.hp > 0) {
+            const before = allySt.hp;
+            allySt.hp = Math.min(allySt.maxHp, allySt.hp + healAmt);
+            healTotal += allySt.hp - before;
+          }
+        }
+        this.perMember[actorIdx].healTotal += healTotal;
+      }
+      if ((rankInfo.shieldAtk || 0) > 0) {
+        const shAmt = Math.round(effAtk * rankInfo.shieldAtk);
+        for (const allySt of this.allyStates) {
+          if (allySt.hp > 0) allySt.shield = Math.max(allySt.shield, shAmt);
+        }
+      }
+
+      // Compute damage against targeted enemies
+      let dmgTotal = 0;
+      let directDmg = 0;
+      let genesisDmg = 0;
+      let crits = 0;
+      let affState = "neutral";
+
+      if (targetIdxs.length && ((rankInfo.mult || 0) > 0 || (rankInfo.genesisAtk || 0) > 0)) {
+        for (const ti of targetIdxs) {
+          const res = computeSingleTargetDamage({
+            actor,
+            actorBuffs: as.buffs,
+            teamAura: this.teamAura,
+            enemy: this.enemies[ti],
+            enemyBuffs: this.enemyStates[ti].buffs,
+            rankInfo,
+            isUlt: card.isUlt,
+            isExtra: false,
+            rng: this.rng,
+          });
+          this.enemyStates[ti].hp = Math.max(0, this.enemyStates[ti].hp - res.total);
+          dmgTotal += res.total;
+          directDmg += res.direct;
+          genesisDmg += res.genesis;
+          if (res.isCrit) crits += 1;
+          affState = res.affState;
+        }
+      }
+
+      this.totalDamage += dmgTotal;
+      this.turnDamage[this.turn - 1] += dmgTotal;
+      this.perMember[actorIdx].totalDmg += dmgTotal;
+      this.perMember[actorIdx].directDmg += directDmg;
+      this.perMember[actorIdx].genesisDmg += genesisDmg;
+      if (card.isUlt) this.perMember[actorIdx].ultDmg += dmgTotal;
+      this.perMember[actorIdx].crits += crits;
+      this.perMember[actorIdx].hits += dmgTotal > 0 ? targetIdxs.length : 0;
 
       // Update Eureka on cast
       const efu = actor.traits?.eurekaFollowUp;
-      if (efu) {
-        eureka[actorIdx] += 1 + (rankInfo.eurekaGain || 0);
-      }
+      if (efu) as.eureka += 1 + (rankInfo.eurekaGain || 0);
 
-      if (recordEvents) {
-        events.push({
-          turn,
+      if (record) {
+        const { cur, max } = this.getTotalEnemyHp();
+        const ev = {
+          side: "ally",
+          turn: this.turn,
           actorIdx,
           actorId: actor.id,
           actorNameZh: actor.nameZh,
@@ -699,109 +1135,215 @@ export function runSingleBattle(config, seed = 1999, recordEvents = false) {
           isExtra: false,
           kind: sk.kind,
           dmgType: actor.dmgType,
-          dmgTotal: res.total,
-          directDmg: res.direct,
-          genesisDmg: res.genesis,
-          isCrit: res.crits > 0,
-          affState: res.affState,
-          enemyHpAfter: enemyHp,
-          enemyMaxHp: maxEnemyHp,
-          moxieAfter: moxie[actorIdx],
-          eurekaAfter: eureka[actorIdx],
+          targetIdxs,
+          dmgTotal,
+          directDmg,
+          genesisDmg,
+          healTotal,
+          isCrit: crits > 0,
+          affState,
+          enemyHpAfter: cur,
+          enemyMaxHp: max,
+          moxieAfter: as.moxie,
+          eurekaAfter: as.eureka,
           buffs: appliedBuffNames,
-        });
+          snapshotAllies: this._snapshotAllies(),
+          snapshotEnemies: this._snapshotEnemies(),
+        };
+        turnEvents.push(ev);
+        this.allEvents.push(ev);
       }
 
-      // Check Eureka follow-up (e.g., 37 补充算式)
-      if (efu && eureka[actorIdx] >= efu.threshold) {
-        eureka[actorIdx] -= efu.threshold;
-        triggerExtraAction(actorIdx, "补充算式", efu.mult, efu.genesisAtk, efu.target, turn);
+      // Check Eureka follow-up (37 补充算式)
+      if (efu && as.eureka >= efu.threshold) {
+        as.eureka -= efu.threshold;
+        this._triggerExtraAction(actorIdx, "补充算式", efu.mult, efu.genesisAtk, efu.target, turnEvents, record);
       }
 
-      // Check Ultimate Follow-Up (e.g., Lucy 动能守恒)
+      // Check Ultimate Follow-Up (Lucy 动能守恒)
       if (card.isUlt && actor.traits?.ultFollowUp) {
         const ufu = actor.traits.ultFollowUp;
-        triggerExtraAction(actorIdx, ufu.nameZh || "追击", ufu.mult, 0, ufu.target, turn);
+        this._triggerExtraAction(actorIdx, ufu.nameZh || "追击", ufu.mult, 0, ufu.target, turnEvents, record);
       }
 
-      // Check Standard Follow-Up / Extra Action (e.g., Jiu Niangzi, Lilya, Nautika)
-      if (!card.isUlt && res.total > 0 && actor.traits?.followUp) {
+      // Check Follow-Up extra actions (Jiu Niangzi / Nautika / Lilya / etc.)
+      if (!card.isUlt && dmgTotal > 0 && actor.traits?.followUp) {
         const fu = actor.traits.followUp;
-        if (rng() < (fu.chance || 0.5)) {
-          triggerExtraAction(actorIdx, fu.nameZh || "额外行动", fu.mult, 0, fu.target, turn);
+        if (this.rng() < (fu.chance || 0.5)) {
+          this._triggerExtraAction(actorIdx, fu.nameZh || "额外行动", fu.mult, 0, fu.target, turnEvents, record);
         }
       }
 
-      // Re-merge any newly adjacent cards after removal!
-      autoMergeHand(hand, moxie);
-
-      if (enemyHp <= 0 && killTurn === null) {
-        killTurn = turn;
-        if (stopOnKill) break;
+      if (this.getLivingEnemyCount() === 0 && this.killTurn === null) {
+        this.killTurn = this.turn;
+        if (this.stopOnKill) break;
       }
     }
 
-    // 5. End of Turn: Poison / Burn Genesis DoT ticks on enemy!
+    // 2. End-of-Player-Phase Poison / Burn Genesis DoT ticks on living enemies
     let dotTotal = 0;
-    for (const eb of enemyBuffs) {
-      if (eb.mods?.poisonAtk) {
-        dotTotal += Math.round((eb.sourceAtk || 1100) * eb.mods.poisonAtk) * enemyCount;
-      }
-      if (eb.mods?.burnStacks) {
-        dotTotal += Math.round((eb.sourceAtk || 1100) * 0.18) * enemyCount;
+    for (const es of this.enemyStates) {
+      if (es.hp <= 0) continue;
+      for (const eb of es.buffs) {
+        let tick = 0;
+        if (eb.mods?.poisonAtk) tick += Math.round((eb.sourceAtk || 1100) * eb.mods.poisonAtk);
+        if (eb.mods?.burnStacks) tick += Math.round((eb.sourceAtk || 1100) * 0.18);
+        if (tick > 0) {
+          es.hp = Math.max(0, es.hp - tick);
+          dotTotal += tick;
+        }
       }
     }
     if (dotTotal > 0) {
-      enemyHp = Math.max(0, enemyHp - dotTotal);
-      totalDamage += dotTotal;
-      turnDamage[turn - 1] += dotTotal;
-      // Attribute DoT to poison/burn core unit or slot 0
-      const dotOwner = Math.max(
-        0,
-        members.findIndex((m) => m.traits?.poisonCore || m.traits?.burnCore)
-      );
-      perMember[dotOwner].totalDmg += dotTotal;
-      perMember[dotOwner].genesisDmg += dotTotal;
-      if (enemyHp <= 0 && killTurn === null) killTurn = turn;
+      this.totalDamage += dotTotal;
+      this.turnDamage[this.turn - 1] += dotTotal;
+      const dotOwner = Math.max(0, this.members.findIndex((m) => m.traits?.poisonCore || m.traits?.burnCore));
+      this.perMember[dotOwner].totalDmg += dotTotal;
+      this.perMember[dotOwner].genesisDmg += dotTotal;
+      if (this.getLivingEnemyCount() === 0 && this.killTurn === null) this.killTurn = this.turn;
     }
 
-    turnCumulative[turn - 1] = totalDamage;
+    this.turnCumulative[this.turn - 1] = this.totalDamage;
 
-    // 6. Tick buff durations
-    for (let i = 0; i < nMembers; i++) tickBuffs(memberBuffs[i]);
-    tickBuffs(enemyBuffs);
+    // 3. ENEMY PHASE — surviving enemies cast their declared Intent skills back at our team!
+    if (this.enemyAttacksEnabled && this.getLivingEnemyCount() > 0 && this.getLivingAllyCount() > 0) {
+      for (let ei = 0; ei < this.enemyStates.length; ei++) {
+        const es = this.enemyStates[ei];
+        if (es.hp <= 0 || !es.intent) continue;
+        const livingAllies = [];
+        for (let ai = 0; ai < this.nMembers; ai++) {
+          if (this.allyStates[ai].hp > 0) livingAllies.push(ai);
+        }
+        if (!livingAllies.length) break;
 
-    if (stopOnKill && enemyHp <= 0) {
-      for (let rest = turn; rest < turns; rest++) {
-        turnCumulative[rest] = totalDamage;
+        const eSkill = es.intent;
+        if (eSkill.slot === "ult") es.moxie = 0;
+        else es.moxie = Math.min(5, es.moxie + 1);
+
+        let targetAllies = [];
+        if (eSkill.target === "aoeAll") targetAllies = livingAllies;
+        else if (eSkill.target === "aoe2") targetAllies = livingAllies.slice(0, Math.min(2, livingAllies.length));
+        else targetAllies = [livingAllies[Math.floor(this.rng() * livingAllies.length)]];
+
+        let totalDealt = 0;
+        for (const ai of targetAllies) {
+          const dmg = computeEnemyAttackOnAlly(
+            this.enemies[ei],
+            eSkill,
+            this.members[ai],
+            this.allyStates[ai].buffs,
+            this.rng
+          );
+          if (dmg > 0) {
+            const as = this.allyStates[ai];
+            const absorbed = Math.min(as.shield, dmg);
+            as.shield -= absorbed;
+            const rem = dmg - absorbed;
+            as.hp = Math.max(0, as.hp - rem);
+            totalDealt += dmg;
+          }
+        }
+
+        if (record) {
+          const { cur, max } = this.getTotalEnemyHp();
+          const ev = {
+            side: "enemy",
+            turn: this.turn,
+            actorIdx: ei,
+            actorId: this.enemies[ei].id,
+            actorNameZh: this.enemies[ei].nameZh,
+            actorNameEn: this.enemies[ei].nameEn,
+            skillSlot: eSkill.slot,
+            skillNameZh: eSkill.nameZh,
+            skillIcon: eSkill.icon || null,
+            rank: 1,
+            isExtra: false,
+            kind: eSkill.kind,
+            dmgType: this.enemies[ei].dmgType || "reality",
+            targetIdxs: targetAllies,
+            dmgTotal: totalDealt,
+            directDmg: totalDealt,
+            genesisDmg: 0,
+            healTotal: 0,
+            isCrit: false,
+            affState: "neutral",
+            enemyHpAfter: cur,
+            enemyMaxHp: max,
+            moxieAfter: es.moxie,
+            buffs: [],
+            snapshotAllies: this._snapshotAllies(),
+            snapshotEnemies: this._snapshotEnemies(),
+          };
+          turnEvents.push(ev);
+          this.allEvents.push(ev);
+        }
       }
-      break;
     }
+
+    // 4. Tick buff durations & decay shields
+    for (const as of this.allyStates) {
+      tickBuffs(as.buffs);
+      as.shield = Math.round(as.shield * 0.5);
+    }
+    for (const es of this.enemyStates) tickBuffs(es.buffs);
+
+    // 5. Check victory / defeat / turn cap
+    if (this.getLivingAllyCount() === 0) {
+      this.status = "defeat";
+    } else if (this.stopOnKill && this.getLivingEnemyCount() === 0) {
+      this.status = "victory";
+      for (let rest = this.turn; rest < this.maxTurns; rest++) {
+        this.turnCumulative[rest] = this.totalDamage;
+      }
+    } else if (this.turn >= this.maxTurns) {
+      this.status = this.getLivingEnemyCount() === 0 ? "victory" : "ended";
+    }
+
+    this.queue = [];
+    return turnEvents;
   }
 
-  return {
-    seed,
-    totalDamage,
-    meanDpt: totalDamage / turns,
-    cleared: enemyHp <= 0,
-    killTurn,
-    enemyHpRemaining: enemyHp,
-    maxEnemyHp,
-    turnDamage,
-    turnCumulative,
-    perMember,
-    events,
-  };
+  getSummary() {
+    const { cur, max } = this.getTotalEnemyHp();
+    return {
+      seed: this.seed,
+      totalDamage: this.totalDamage,
+      meanDpt: this.totalDamage / this.maxTurns,
+      cleared: cur <= 0,
+      survived: this.getLivingAllyCount() > 0,
+      survivors: this.getLivingAllyCount(),
+      killTurn: this.killTurn,
+      enemyHpRemaining: cur,
+      maxEnemyHp: max,
+      turnDamage: this.turnDamage,
+      turnCumulative: this.turnCumulative,
+      perMember: this.perMember,
+      events: this.allEvents,
+    };
+  }
 }
 
 /**
- * Asynchronous chunked Monte Carlo batch runner (keeps UI 60fps responsive).
+ * Simulate one complete automated battle run using InteractiveBattleSession.
+ */
+export function runSingleBattle(config, seed = 1999, recordEvents = false) {
+  const session = new InteractiveBattleSession(config, seed);
+  while (session.status === "playing") {
+    session.autoFillQueue(config.policy || "smart");
+    session.executeTurn(recordEvents);
+    if (session.status === "playing") session.startNextTurn();
+  }
+  return session.getSummary();
+}
+
+/**
+ * Asynchronous chunked Monte Carlo batch runner.
  */
 export async function runMonteCarloAsync(config, options = {}) {
   const iterations = Math.max(10, Math.min(20000, Number(options.iterations) || 1000));
   const baseSeed = (Number(options.seed) >>> 0) || 1999;
   const onProgress = typeof options.onProgress === "function" ? options.onProgress : null;
-  const turns = config.turns || 12;
+  const turns = Math.max(3, Math.min(30, Number(config.turns) || 12));
   const nMembers = config.members.length;
 
   const totals = new Float64Array(iterations);
@@ -819,6 +1361,7 @@ export async function runMonteCarloAsync(config, options = {}) {
     genesisDmg: 0,
     extraDmg: 0,
     ultDmg: 0,
+    healTotal: 0,
     casts: 0,
     ults: 0,
     crits: 0,
@@ -826,12 +1369,13 @@ export async function runMonteCarloAsync(config, options = {}) {
   }));
 
   let clearedCount = 0;
+  let survivedCount = 0;
   let killTurnSum = 0;
   let sum = 0;
   let minVal = Infinity;
   let maxVal = -Infinity;
 
-  const CHUNK_SIZE = 200;
+  const CHUNK_SIZE = 160;
   for (let i = 0; i < iterations; i++) {
     const r = runSingleBattle(config, baseSeed + i, false);
     const dmg = r.totalDamage;
@@ -843,6 +1387,7 @@ export async function runMonteCarloAsync(config, options = {}) {
       clearedCount += 1;
       killTurnSum += r.killTurn || turns;
     }
+    if (r.survived) survivedCount += 1;
     for (let t = 0; t < turns; t++) {
       turnSums[t] += r.turnDamage[t];
       turnCumSums[t] += r.turnCumulative[t];
@@ -855,6 +1400,7 @@ export async function runMonteCarloAsync(config, options = {}) {
       dst.genesisDmg += src.genesisDmg;
       dst.extraDmg += src.extraDmg;
       dst.ultDmg += src.ultDmg;
+      dst.healTotal += src.healTotal;
       dst.casts += src.casts;
       dst.ults += src.ults;
       dst.crits += src.crits;
@@ -884,7 +1430,6 @@ export async function runMonteCarloAsync(config, options = {}) {
   const p75 = pct(0.75);
   const p90 = pct(0.90);
 
-  // Build 24-bin histogram
   const binCount = 24;
   const span = Math.max(1, maxVal - minVal);
   const bins = Array.from({ length: binCount }, (_, idx) => ({
@@ -897,10 +1442,9 @@ export async function runMonteCarloAsync(config, options = {}) {
     bins[bi].count += 1;
   }
 
-  // Pick a clean representative run closest to median for Battle Stage replay!
   let bestSeed = baseSeed;
   let bestDist = Infinity;
-  const probeCount = Math.min(iterations, 250);
+  const probeCount = Math.min(iterations, 200);
   for (let i = 0; i < probeCount; i++) {
     const dist = Math.abs(totals[i] - median);
     if (dist < bestDist) {
@@ -918,6 +1462,7 @@ export async function runMonteCarloAsync(config, options = {}) {
     meanGenesis: m.genesisDmg / iterations,
     meanExtra: m.extraDmg / iterations,
     meanUlt: m.ultDmg / iterations,
+    meanHeal: m.healTotal / iterations,
     meanCasts: m.casts / iterations,
     meanUlts: m.ults / iterations,
     critRateObserved: m.hits > 0 ? m.crits / m.hits : 0,
@@ -939,11 +1484,224 @@ export async function runMonteCarloAsync(config, options = {}) {
     p75,
     p90,
     clearRate: clearedCount / iterations,
+    survivalRate: survivedCount / iterations,
     avgClearTurn: clearedCount > 0 ? killTurnSum / clearedCount : null,
     bins,
     turnAvgDmg: Array.from(turnSums, (v) => v / iterations),
     turnAvgCum: Array.from(turnCumSums, (v) => v / iterations),
     perMember: perMemberAvg,
     sampleRun,
+  };
+}
+
+/**
+ * Best-Squad Monte Carlo Optimizer:
+ * Evaluates candidate teams across all 142 characters against the user's chosen enemy formation,
+ * honoring locked core characters, Afflatus filters, sustain requirement, and optimization objective.
+ */
+export async function optimizeBestSquadAsync({
+  allCharacters,
+  allPsychubes,
+  enemies,
+  lockedCharIds = [],
+  squadSize = 4,
+  turns = 12,
+  policy = "smart",
+  afflatusFilter = "all",
+  requireSustain = true,
+  goal = "balanced", // "dps" | "balanced" | "clear"
+  resonance = 10,
+  portray = 0,
+  seed = 1999,
+  onProgress = null,
+}) {
+  const psychById = new Map(allPsychubes.map((p) => [p.id, p]));
+  const pickPsych = (ch) => {
+    for (const rid of ch.recPsychubes || []) {
+      if (psychById.has(rid)) return psychById.get(rid);
+    }
+    return allPsychubes.find((p) => (p.sigChars || []).includes(ch.id)) || allPsychubes[0];
+  };
+
+  // Pre-build combatants for all eligible characters
+  const primaryEnemy = enemies[0];
+  const isMultiTarget = enemies.length >= 2;
+  const lockedSet = new Set(lockedCharIds.filter(Boolean));
+
+  const built = [];
+  for (const ch of allCharacters) {
+    if (!lockedSet.has(ch.id) && afflatusFilter !== "all" && ch.afflatus !== afflatusFilter) {
+      continue;
+    }
+    const psy = pickPsych(ch);
+    const comb = buildMemberCombatant(
+      { resonance, portray, psychubeAmp: 1, insight: ch.stats?.insight ?? 3 },
+      ch,
+      psy
+    );
+
+    // Fast individual screening score
+    const affMult = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus).mult;
+    let skillEv = 0;
+    for (const sk of [comb.skills.s1, comb.skills.s2, comb.skills.ult]) {
+      if (!sk) continue;
+      const r0 = sk.ranks[0];
+      const tMult = r0.target === "aoeAll" ? enemies.length : r0.target === "aoe2" ? Math.min(2, enemies.length) : 1;
+      skillEv += ((r0.mult || 0) + (r0.genesisAtk || 0) * 1.4) * tMult;
+    }
+    const tr = comb.traits || {};
+    const fuaBonus = tr.eurekaFollowUp || tr.followUp || tr.ultFollowUp ? 1.25 : 1.0;
+    const auraBonus = tr.teamExtraDmgAura || tr.teamCritShredAura ? 1.35 : 1.0;
+    const dpsScore =
+      (comb.baseAtk / 1100) *
+      (1 + comb.staticCritRate * (comb.staticCritDmg - 1)) *
+      affMult *
+      (skillEv + 1.5) *
+      fuaBonus *
+      (ch.rarity >= 6 ? 1.15 : 0.92);
+
+    built.push({
+      char: ch,
+      psych: psy,
+      combatant: comb,
+      dpsScore,
+      supportScore: (comb.hasTeamBuff ? 12 : 0) + auraBonus * 6 + (comb.hasHealOrShield ? 10 : 0) + ch.rarity,
+      sustainScore: (comb.hasHealOrShield ? 20 : 0) + (comb.hasTeamBuff ? 6 : 0) + ch.rarity * 2,
+      isSustain: comb.hasHealOrShield,
+      isSupport: comb.hasTeamBuff || Boolean(tr.teamExtraDmgAura || tr.teamCritShredAura),
+      isFua: Boolean(tr.eurekaFollowUp || tr.followUp || tr.ultFollowUp || tr.teamExtraDmgAura),
+    });
+  }
+
+  const byId = new Map(built.map((b) => [b.char.id, b]));
+  const lockedEntries = lockedCharIds.map((id) => byId.get(id)).filter(Boolean).slice(0, squadSize);
+
+  const dpsPool = [...built].sort((a, b) => b.dpsScore - a.dpsScore).slice(0, 14);
+  const supPool = [...built].filter((b) => b.isSupport).sort((a, b) => b.supportScore - a.supportScore).slice(0, 8);
+  const susPool = [...built].filter((b) => b.isSustain).sort((a, b) => b.sustainScore - a.sustainScore).slice(0, 6);
+
+  // Generate diverse candidate squads
+  const candKeySet = new Set();
+  const candidates = [];
+  const pushSquad = (arr) => {
+    const uniq = [];
+    for (const item of arr) {
+      if (item && !uniq.some((u) => u.char.id === item.char.id)) uniq.push(item);
+      if (uniq.length === squadSize) break;
+    }
+    if (uniq.length < squadSize) return;
+    if (requireSustain && !uniq.some((u) => u.isSustain)) return;
+    const key = uniq.map((u) => u.char.id).sort().join(",");
+    if (candKeySet.has(key)) return;
+    candKeySet.add(key);
+    candidates.push(uniq);
+  };
+
+  // Combinatorial archetype builder: DPS + Sub-DPS/Synergy + Buffer + Sustain
+  const slotsNeeded = squadSize - lockedEntries.length;
+  if (slotsNeeded === 0) {
+    pushSquad(lockedEntries);
+  } else {
+    for (const d1 of dpsPool.slice(0, 9)) {
+      for (const sup of supPool.slice(0, 5)) {
+        for (const sus of requireSustain ? susPool.slice(0, 4) : dpsPool.slice(1, 5)) {
+          pushSquad([...lockedEntries, d1, sup, sus, dpsPool[0]]);
+          if (candidates.length >= 42) break;
+        }
+        if (candidates.length >= 42) break;
+      }
+      if (candidates.length >= 42) break;
+    }
+    // Also seed pure Follow-Up synergy squads if 37 / Flutterpage / Jiu / Lucy exist
+    const fuaPool = built.filter((b) => b.isFua).sort((a, b) => b.dpsScore - a.dpsScore);
+    for (let i = 0; i < Math.min(4, fuaPool.length); i++) {
+      for (let j = i + 1; j < Math.min(6, fuaPool.length); j++) {
+        pushSquad([...lockedEntries, fuaPool[i], fuaPool[j], susPool[0], supPool[0]]);
+      }
+    }
+    // Fallback fill if afflatus filter restricted pool size
+    if (candidates.length < 6) {
+      for (let i = 0; i < Math.min(10, dpsPool.length); i++) {
+        pushSquad([...lockedEntries, ...dpsPool.slice(i, i + squadSize)]);
+      }
+    }
+  }
+
+  const objectiveOf = (mc) => {
+    if (goal === "dps") return mc.mean;
+    if (goal === "clear") return mc.clearRate * 1_000_000 + mc.mean * 0.5;
+    // Balanced: reward both high mean damage AND team survival
+    return mc.mean * (0.55 + 0.45 * mc.survivalRate);
+  };
+
+  // Stage 1: Fast 36-trial Monte Carlo screening across all candidates
+  const screened = [];
+  for (let i = 0; i < candidates.length; i++) {
+    const squad = candidates[i];
+    const mc = await runMonteCarloAsync(
+      {
+        members: squad.map((s) => s.combatant),
+        enemies,
+        turns,
+        policy,
+        enemyAttacks: true,
+      },
+      { iterations: 36, seed }
+    );
+    screened.push({ squad, mc, score: objectiveOf(mc) });
+    if (onProgress) onProgress(0.05 + 0.55 * ((i + 1) / Math.max(1, candidates.length)));
+  }
+
+  screened.sort((a, b) => b.score - a.score);
+
+  // Stage 2: High-precision 150-trial Monte Carlo tournament on Top 7 squads
+  const finalists = screened.slice(0, 7);
+  const ranked = [];
+  for (let i = 0; i < finalists.length; i++) {
+    const squad = finalists[i].squad;
+    const mc = await runMonteCarloAsync(
+      {
+        members: squad.map((s) => s.combatant),
+        enemies,
+        turns,
+        policy,
+        enemyAttacks: true,
+      },
+      { iterations: 150, seed: seed + 500 }
+    );
+    const tags = [];
+    if (squad.filter((s) => s.isFua).length >= 2) tags.push("追击协同");
+    if (squad.some((s) => s.isSustain)) tags.push("含续航");
+    if (squad.some((s) => getAfflatusRelation(s.char.afflatus, primaryEnemy.afflatus).state === "strong")) {
+      tags.push("灵感克制");
+    }
+    if (isMultiTarget) tags.push("对群适配");
+
+    ranked.push({
+      memberIds: squad.map((s) => s.char.id),
+      psychubeIds: squad.map((s) => s.psych?.id || null),
+      members: squad.map((s) => ({
+        id: s.char.id,
+        nameZh: s.char.nameZh,
+        nameEn: s.char.nameEn,
+        afflatus: s.char.afflatus,
+        thumb: s.char.thumb,
+      })),
+      mean: mc.mean,
+      meanDpt: mc.meanDpt,
+      p10: mc.p10,
+      p90: mc.p90,
+      clearRate: mc.clearRate,
+      survivalRate: mc.survivalRate,
+      score: objectiveOf(mc),
+      tags,
+    });
+    if (onProgress) onProgress(0.60 + 0.40 * ((i + 1) / Math.max(1, finalists.length)));
+  }
+
+  ranked.sort((a, b) => b.score - a.score);
+  return {
+    evaluatedCount: candidates.length,
+    topSquads: ranked.slice(0, 5),
   };
 }
