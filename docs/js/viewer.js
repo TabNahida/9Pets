@@ -391,9 +391,10 @@ export class ModelStage {
     const cdnBase = upstreamCdnBase || DEFAULT_CDN_BASE;
     const rawBase = upstreamRawBase || DEFAULT_RAW_BASE;
     if (upstreamDir && fileName) {
+      const spine = /\.(?:atlas|skel)$/i.test(fileName);
       return {
-        primary: `${cdnBase}/${upstreamDir}/${fileName}`,
-        fallback: `${rawBase}/${upstreamDir}/${fileName}`,
+        primary: `${spine ? rawBase : cdnBase}/${upstreamDir}/${fileName}`,
+        fallback: `${spine ? cdnBase : rawBase}/${upstreamDir}/${fileName}`,
         isLocal: false,
       };
     }

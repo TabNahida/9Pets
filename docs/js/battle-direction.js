@@ -168,7 +168,9 @@ export function blockActors(s,w,h) {
   const stride=lunge*release;
   const lean=Math.sin(Math.PI*ramp(0,Math.max(.01,launch*.88),t));
   const air=Math.sin(Math.PI*lunge)*release+Math.sin(Math.PI*release)*lunge;
-  const moveScale=reduced||dot ? 0:1;
+  // A missing actor pack leaves the available Spine animation in place.
+  // Only the practice enemies lack native movement tracks by design.
+  const moveScale=reduced||dot||!s.enemy ? 0:1;
   // In 37's second rig, the character flies in from screen right. Keep her
   // clear of the team, then pull back for the group effect when she lands.
   const entrance=theorem ? ramp(4.38,5.57,authored)*(1-ramp(8.72,9.72,authored)) : 0;

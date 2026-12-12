@@ -323,6 +323,12 @@ export function drawTimeline(ctx,s,behind) {
     let edge=1-ramp(layer.dur*.88,layer.dur,age);
     let units=scale;
     let points=anchors(layer,s,age,scale);
+    // 37's final cut lives above its underwater set. The prefab offsets the
+    // second field by (-6.16,22.8); the animated rig contains the triangle.
+    // Map the upper particles to its center, leaving the lower field intact.
+    const upper=layer.key==="v1a4_37/37_unique_01" && age>=6.8;
+    const upperUnit=upper ? s.h/(55*s.camera.zoom) : 0;
+    const upperCenter=upper && [s.source.x+6.16*upperUnit,s.source.y+23*upperUnit];
     if (layer.key==="v1a4_6/6_unique_02") {
       // This set is stacked vertically, 275 world units above the battlefield.
       // Reframe the two levels around the cuts in 6_unique_r_3_1.
@@ -344,7 +350,9 @@ export function drawTimeline(ctx,s,behind) {
         const back=layer.type===7 && layer.order<=0 ||
           layer.type!==6 && (row[6]>.5 || row[7]>9 || row[15]===2);
         if (behind!==back) continue;
-        drawn+=paintEmitter(ctx,s,row,point,units,age,edge,s.seed+1709*i,budget-drawn);
+        const high=upper && row[5]>20;
+        drawn+=paintEmitter(ctx,s,row,high?upperCenter:point,high?upperUnit:units,
+          age,high?edge*7:edge,s.seed+1709*i,budget-drawn);
       }
     }
   }

@@ -1,33 +1,35 @@
 # 在 9Pets 试听语音、阅读剧情和回放战斗
 
-Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打开 [9Pets 首页](http://127.0.0.1:8787/)。保留启动窗口，结束使用时按 Ctrl+C。重复双击会复用同一地址。也可以在终端执行 `python -m pipeline serve --open`。需要安装 Python，WebGL 预览依赖项目原有的运行库和模型，首次构建见 [README](README.md)。
+打开 [9Pets](https://9pets.tab.homes/)，在角色页点一条语音，或在剧情页点「开始演出」。网页按需载入录音和画面，无需预先下载或导入 ZIP。可以在「音频设置」切换中文和英文。未匹配到录音的剧情保留字幕。
 
 ## 直接观看
 
-- [全角色技能演出](http://127.0.0.1:8787/battle.html?mode=skills)中点「选角色」，输入角色名、编号或衣着。点击衣着后可分别播放两个技能与终结技。勾选「仅有过场视频」可筛选带影片的衣着。首次进入若浏览器阻止声音，点「从头有声播放」。
-- [37 · 泉眼深处](http://127.0.0.1:8787/battle.html?mode=skills&hero=3066&skin=306604&skill=ult)和 [3155 的短版](http://127.0.0.1:8787/battle.html?mode=skills&hero=3155&skin=315501&skill=ult&cut=short)可直接观看带配音的终结技。短版可单独播放，正常战斗使用完整版本。
-- [序章](http://127.0.0.1:8787/stories.html?story=100001)可选择「观看过场」或阅读对白。开启自动播放后会等该句录音结束再翻页。分支需要点选，试试[第一章的选项](http://127.0.0.1:8787/stories.html?story=100101)。
-- [爱丝琳](http://127.0.0.1:8787/character.html?id=3161)、[诺格青枝](http://127.0.0.1:8787/character.html?id=3162)和[波泽蒂](http://127.0.0.1:8787/character.html?id=3167)已有资料及头像。当前资源中没有三人的战斗模型与配音，诺格青枝的占位属性和空白技能已隐藏。
+- [全角色技能演出](https://9pets.tab.homes/battle.html?mode=skills)中点「选角色」，输入角色名、编号或衣着。点击衣着后可分别播放两个技能与终结技。勾选「仅有过场视频」可筛选带影片的衣着。首次进入若浏览器阻止声音，点「从头有声播放」。
+- [37 · 泉眼深处](https://9pets.tab.homes/battle.html?mode=skills&hero=3066&skin=306604&skill=ult)和 [3155 的短版](https://9pets.tab.homes/battle.html?mode=skills&hero=3155&skin=315501&skill=ult&cut=short)可直接观看带配音的终结技。短版可单独播放，正常战斗使用完整版本。
+- [序章](https://9pets.tab.homes/stories.html?story=100001)从过场开始，播放完毕后自动进入对白，也可以直接切至对白。开启自动播放后会等该句录音结束再翻页。分支需要点选，试试[第一章的选项](https://9pets.tab.homes/stories.html?story=100101)。
+- [爱丝琳](https://9pets.tab.homes/character.html?id=3161)、[诺格青枝](https://9pets.tab.homes/character.html?id=3162)和[波泽蒂](https://9pets.tab.homes/character.html?id=3167)已有资料及头像。爱丝琳有剧情 Live2D、14 个动作和 17 句中英文剧情录音。另两名角色缺少完整的立绘和录音。三人的战斗模型均未收录。
 
-## 安装素材
+## 高清下载与本机预览（可选）
 
-已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.08 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects icons video cast`。模型仍沿用原有的本地构建和在线来源。
+Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打开 [9Pets 首页](http://127.0.0.1:8787/)。保留启动窗口，结束使用时按 Ctrl+C。重复双击会复用同一地址。也可以在终端执行 `python -m pipeline serve --open`。需要安装 Python，WebGL 预览依赖项目原有的运行库和模型，首次构建见 [README](README.md)。
 
-静态网页也可从「音频设置 → 演出资源包」选择下载好的 ZIP。可一次选择多份，不需要解压。保存后刷新页面，素材仅保存在当前站点的浏览器中。各组文件按编号分卷，同组全部加载后覆盖最完整。
+已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.10 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects scenery icons video cast`。模型仍沿用原有的本地构建和在线来源。
+
+如需在网页上使用高清包，可从「音频设置 → 高清与离线下载」选择下载好的 ZIP。可一次选择多份，不需要解压。保存后刷新页面，素材仅保存在当前站点的浏览器中。各组文件按编号分卷，同组全部加载后覆盖最完整。
 
 | 资源组 | 内容 |
 | --- | --- |
 | core | 录音和音效的事件索引 |
-| battle、effects、icons、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
+| battle、effects、scenery、icons、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
 | cast | 角色档案录音、触碰、受击和结算等语音 |
 | story、lines、story-video | 剧本与背景、逐句配音、序章过场 |
-| profile、site | 4.2 头像和开源备用字体 |
+| profile、site | 4.2 头像、爱丝琳剧情立绘和开源备用字体 |
 
 ## 角色、剧情与战斗
 
-- [37 的角色页](http://127.0.0.1:8787/character.html?id=3066&skin=306601&mode=live2d) 显示当前配音语言和衣着下可播放的录音数量。点击编号统计可展开语音列表，录音可暂停、拖动进度和停止。切换衣着自动停播。点击模型仅在已匹配触碰录音时发声。灰机 Wiki 链接在新标签页打开。
-- [生日故事](http://127.0.0.1:8787/stories.html) 收录已有角色表中的 143 位角色、634 段文字。另有 [19 篇主线导读](http://127.0.0.1:8787/stories.html?chapter=1) 与来源。支持自动翻页、回看记录和续读。对白有对应录音时可调速、暂停和重播，未匹配录音时只显示文字。
-- [编队页](http://127.0.0.1:8787/simulator.html) 可以配置角色和对手。进入战斗后选牌，点「开始行动」。排满后仍能撤销，在设置里可改为自动执行。点「查看回放」可复看本局或单步播放。尚无本局记录时显示自动演示。入场、技能和结算只播放已有录音。
+- [37 的角色页](https://9pets.tab.homes/character.html?id=3066&skin=306601&mode=live2d) 显示当前配音语言和衣着下可播放的录音数量。可播放的语音列表默认展开，录音可暂停、拖动进度和停止。切换衣着自动停播。点击模型仅在已匹配触碰录音时发声。灰机 Wiki 链接在新标签页打开。
+- [生日故事](https://9pets.tab.homes/stories.html) 收录已有角色表中的 143 位角色、634 段文字。另有 [19 篇主线导读](https://9pets.tab.homes/stories.html?chapter=1) 与来源。支持自动翻页、回看记录和续读。对白有对应录音时可调速、暂停和重播，未匹配录音时只显示文字。
+- [编队页](https://9pets.tab.homes/simulator.html) 可以配置角色和对手。进入战斗后选牌，点「开始行动」。排满后仍能撤销，在设置里可改为自动执行。点「查看回放」可复看本局或单步播放。尚无本局记录时显示自动演示。入场、技能和结算只播放已有录音。
 - 中文标题、剧情和功能文字默认优先使用华文中宋，小字优先使用思源黑体，西文优先使用 Didot。缺少对应字体时自动使用备用字体。详见[字体与许可](docs/assets/fonts/README.md)。
 
 ## 不写配置也能导入
@@ -62,7 +64,7 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 
 ## 对白、动作和剧情
 
-将自己的试音文件命名为 `recording.wav`，与 [media-example.json](docs/media-example.json) 一起选中导入，配音选中文。在 [《乘法轴上的一天》](http://127.0.0.1:8787/stories.html?hero=3066) 打开条目 191701 可查看两句示例。示例会更新这个条目与编号 1306601 的中文录音。若已有自己的内容，请先修改示例编号。
+将自己的试音文件命名为 `recording.wav`，与 [media-example.json](docs/media-example.json) 一起选中导入，配音选中文。在 [《乘法轴上的一天》](https://9pets.tab.homes/stories.html?hero=3066) 打开条目 191701 可查看两句示例。示例会更新这个条目与编号 1306601 的中文录音。若已有自己的内容，请先修改示例编号。
 
 - `clips` 中每条录音需要 `audio` 和本次选择的 `file` 文件名。可附 `lang`、`skinId`、`subtitle`。同编号、语言、衣着的后续导入会更新旧记录。优先匹配专属衣着，再查通用录音。
 - `motion`、`face`、`mouth` 可分别给出身体、表情和嘴型轨道。每段使用 `at`、`name` 和可选的 `end`，单位为秒。动作名须为当前模型支持的名称。没有专用嘴型时，支持的 Live2D 模型会根据音频响度开合嘴部。Spine 立绘可显示和播放语音，未实现相同的口型驱动。
@@ -73,9 +75,9 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 
 ## 战斗演出与回放
 
-从配队页点[观看演出精选](http://127.0.0.1:8787/battle.html?mode=showcase)，可以连续看七段自动战斗动作。精选使用固定编队，不会覆盖已保存的配队。点「下个终结技」可以依次看未锈铠、6 和 37。点「暂停」可停在当前画面，继续播放会从这里接上。「单步」一次播放一整次行动。
+从配队页点[观看演出精选](https://9pets.tab.homes/battle.html?mode=showcase)，可以连续看七段自动战斗动作。精选使用固定编队，不会覆盖已保存的配队。点「下个终结技」可以依次看未锈铠、6 和 37。点「暂停」可停在当前画面，继续播放会从这里接上。「单步」一次播放一整次行动。
 
-141 个战斗条目共 435 套衣着，每套支持两个技能和一个终结技。「残留影像」复用 APPLe 的表现。动作、镜头、音效与多段伤害优先按原包时间轴播放，缺少轨道时采用模型动作和舞台效果。Unity 着色器、网格与部分镜头在浏览器里近似呈现。蓄力和释放在预览中合并为一个动作。系统开启「减少动态效果」时，镜头保持固定，技能使用柔光提示。
+技能预览列出 140 位角色和 430 套有独立战斗骨架的衣着，每套提供两个技能和一个终结技。预览中仅所选角色出场。「残留影像」使用 APPLe 的骨架与技能，在图鉴保留资料。三套重复战斗骨架的衣着也仅在图鉴展示。动作、镜头、音效与多段伤害优先按原包时间轴播放，缺少轨道时采用模型动作和舞台效果。Unity 着色器、网格与部分镜头在浏览器里近似呈现。蓄力和释放在预览中合并为一个动作。系统开启「减少动态效果」时，镜头保持固定，技能使用柔光提示。
 
 ## 战斗时间配置
 
@@ -104,3 +106,10 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 ## 维护生日故事索引
 
 使用项目已有的本地角色表运行 `python tools/build_birthday_index.py` 即可更新文字索引。
+
+## 更新在线素材
+
+1. 使用本机已生成的高清分包，核对 `docs/registry/v1/media/packs.json`。新增场景和剧情模型分别由 `tools/build_battle_scenery.py` 与 `tools/build_story_portraits.py` 生成。
+2. 运行 `python tools/build_stream_packs.py`，需要 Python 3.11 以上、PyAV、NumPy、Pillow 和带 VP9 编码器的 FFmpeg。浏览器版压缩声音、贴图与影片，保留时间轴、音频编号和模型文件。
+3. 运行 `python tools/prepare_pages.py --inventory` 对照高清分包校验文件并生成 `pipeline/stream-packs.json`。将对应的网页分包发布到 `assets-stream-v1`，高清分包与 `media.json` 发布到 `assets-media-v2`。Git 仅保存代码与清单。
+4. 将清单提交到 main。Pages 工作流校验 SHA-256 和站点体积，解包到部署目录，再发布到现有域名。安装项目的 Playwright 依赖后，可在 PowerShell 中设置 `$env:NINEPETS_TEST_URL="https://9pets.tab.homes"`，运行 `node tools/smoke_reslib.mjs` 验证线上点播。

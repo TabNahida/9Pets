@@ -18,6 +18,9 @@ const browser = await chromium.launch({headless:true,args:["--enable-unsafe-swif
 try {
   const page = await browser.newPage({locale:"zh-CN",viewport:{width:1400,height:840}});
   const errors = [];
+  const observeVoice = () => page.evaluate(async () => {
+    window.playbackHub = (await import("./js/audio-hub.js")).audioHub;
+  });
   page.on("pageerror", e=>errors.push(e.message));
   page.on("response", r=>{ if (r.status()>=400) errors.push(r.status()+" "+r.url()); });
   page.setDefaultTimeout(30000);
@@ -62,12 +65,14 @@ try {
     assert.deepEqual(errors,[]);
   }
   await page.goto(origin+"/character.html?id=3066&skin=306601&mode=live2d");
+  await observeVoice();
   await page.click(".voice-row:enabled[data-audio='1306601']");
-  await page.waitForFunction(async()=>{
-    const {audioHub:a}=await import("./js/audio-hub.js");
-    return a.current?.audio===1306601 && a.current.element.currentTime>0 && a.current.analyser;
+  await page.waitForFunction(()=>{
+    const a=window.playbackHub.current;
+    return a?.audio===1306601 && a.element.currentTime>0 && !a.element.paused && !!a.analyser;
   });
-  console.log("PASS  37 voice 1306601, real clip and Web Audio analyser");
+  await page.waitForSelector("#motionChips button");
+  console.log("PASS  37 Live2D, voice 1306601 and Web Audio analyser");
   await page.waitForSelector("#skillLink");
   await page.goto(origin+"/battle.html?mode=skills&hero=3066&skin=306604&skill=ult");
   await page.waitForSelector("[data-timeline='37_306604_unique']");
@@ -85,12 +90,14 @@ try {
   await page.waitForSelector("[data-timeline*='skill1']");
   console.log("PASS  140 characters, 430 distinct outfits, skill selector, decoded cinematic and interrupts");
   await page.goto(origin+"/battle.html?mode=showcase");
+  await observeVoice();
   await page.waitForSelector("[data-timeline]");
+  assert.equal(await page.locator("img.fallback-portrait.ally").count(),0);
   if (await page.locator("#playWithSound").isVisible()) await page.click("#playWithSound");
   else await page.click("#replaySource");
   await page.click("#nextRitual");
-  await page.waitForFunction(async()=>{
-    const {audioHub:a}=await import("./js/audio-hub.js");
+  await page.waitForFunction(()=>{
+    const a=window.playbackHub;
     return a.current?.element.currentTime>0 && a.bgm?.currentTime>0 &&
       [...a.effects].some(el=>el.currentTime>0 && el.duration>1);
   });
@@ -111,12 +118,21 @@ try {
   });
   await page.click("#watch");
   await page.waitForSelector("#pause");
-  await page.evaluate(async()=>{window.playbackHub=(await import("./js/audio-hub.js")).audioHub});
+  await observeVoice();
   await page.waitForFunction(()=>{
     const voice=window.playbackHub.current;
     return voice?.audio===610000222 && voice.element.currentTime>0 && !voice.element.paused;
   });
   console.log("PASS  prologue cinematic and recording 610000222");
+  await page.goto(origin+"/character.html?id=3161");
+  await observeVoice();
+  await page.waitForSelector(".profile-dialogue .voice-row");
+  assert.equal(await page.locator(".profile-dialogue .voice-row").count(),17);
+  await page.waitForSelector("#motionChips button");
+  assert.equal(await page.locator("#motionChips button").count(),14);
+  await page.locator(".profile-dialogue .voice-row").first().click();
+  await page.waitForFunction(()=>window.playbackHub.current?.element.currentTime>.1);
+  console.log("PASS  Aisling story model, 14 motions and playback from 17 lines");
   assert.deepEqual(errors, []);
   if (process.env.NINEPETS_TEST_URL) process.exitCode=0;
   else {

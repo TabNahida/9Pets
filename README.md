@@ -6,14 +6,20 @@ Standardized **Reverse: 1999** Live2D Cubism & Spine character model extraction,
 - **Live 60fps WebGL Preview Workbench** for Live2D Cubism 3/4, Standing Spine (`rolesstory/rolesprefab/*_p`), and Chibi Spine (`room` & `fight`)
 - **Multi-software model packages** published on **GitHub Releases** (`assets-live2d-v2`, `assets-spine-v2`, `assets-codex-v2`)
 - **Open static Registry v1 JSON API** (`docs/registry/v1/index.json` + `docs/registry/v1/characters/<charId>.json`) for third-party desktop pets and tools
-- **Recorded audio, skill previews and story performances** use [Release media packs](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2). See [语音、剧情与战斗指南](MEDIA_GUIDE.md) and [font credits](docs/assets/fonts/README.md).
+- **Recorded audio, skill previews and story performances** stream directly on [9Pets](https://9pets.tab.homes/). [Full-quality media packs](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) are optional. See [语音、剧情与战斗指南](MEDIA_GUIDE.md) and [font credits](docs/assets/fonts/README.md).
 
 ## Coverage
 
-- 145 profiles, including 3 metadata and portrait entries for 4.2. The supplied model library covers 142 profiles and 436 skins. The three new profiles have no battle models or recordings in this snapshot.
-- 141 battle entries with 435 selectable garments and 1,305 skill previews. Residual Image reuses APPLe's combat assets. The test actor is excluded.
+- 145 profiles, including 3 metadata and portrait entries for 4.2. The supplied model library covers 142 profiles and 436 skins. Aisling has a separate story Live2D model with 14 motions and 17 voiced lines in Chinese and English. All three lack battle rigs in this snapshot.
+- 140 distinct combatants, 430 distinct battle outfits and 1,290 skill previews. The gallery omits the test actor, the APPLe alias and three identical outfit rigs. It includes 226 scene backdrops, original animation timing and 24 cinematic clips.
 - 319 Live2D models, 119 standing Spine models, 436 chibi Spine models and 618 desktop pet packages in the registry.
 - 2,344 accessible story scripts, 79 branching choices, 634 birthday passages and 8 prologue films. Matched spoken lines use extracted recordings.
+
+## Streaming site
+
+Open [37's voice archive](https://9pets.tab.homes/character.html?id=3066&skin=306601&mode=live2d), [Aisling](https://9pets.tab.homes/character.html?id=3161), the [skill gallery](https://9pets.tab.homes/battle.html?mode=skills), or [Stories](https://9pets.tab.homes/stories.html). Press play to enable sound. Unvoiced lines keep their subtitles.
+
+[Pages](.github/workflows/pages.yml) deploys on changes to the web files, deployment tools or [pinned archive hashes](pipeline/stream-packs.json) on main. It pulls the smaller [streaming archives](https://github.com/TabNahida/9Pets/releases/tag/assets-stream-v1) at build time. Browsers request individual recordings, scenes and models as needed. Regular character models use the existing upstream hosts. For a media update, see the [build instructions](MEDIA_GUIDE.md).
 
 ## Commands
 

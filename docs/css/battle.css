@@ -418,6 +418,9 @@ body.is-executing .in-shot .hud-float-br { opacity:0; pointer-events:none }
 .in-ultimate.at-contact .active-cast-card-wrap, .enemy-cast .active-cast-card-wrap { display:none }
 .in-ultimate.at-contact .active-cast-name { font-size:clamp(17px,1.6vw,28px) }
 .in-ultimate .active-cast-meta { text-shadow:0 1px 4px #060509,0 0 9px #000,0 0 14px #000 }
+/* The solo viewer already labels all three skills in its transport bar.
+   Keep the space above it free for the caster, including mobile replays. */
+body.skill-preview .battle-viewport .active-cast-card-box { display:none }
 .is-replaying .in-shot .hud-float-replay:not(:hover,:focus-within) { opacity:.54 }
 .ritual-title {
   position:absolute; bottom:12%; left:4%; z-index:2; pointer-events:none;

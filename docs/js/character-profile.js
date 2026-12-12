@@ -1,7 +1,7 @@
 // Local CN records with no playable battle skin yet.
 import { getLang } from "./i18n.js";
 import { audioHub } from "./audio-hub.js";
-import { openMediaPacks, resUrl } from "./reslib.js";
+import { resUrl } from "./reslib.js";
 
 const tr = (zh, en) => getLang() === "zh" ? zh : en;
 
@@ -102,8 +102,7 @@ export async function mountProfileDialogue(state) {
     notice.replaceChildren();
     const ready = lines.filter(row => audioHub.getClip({ audio:row.audio, heroId:char.charId }));
     if (!ready.length) {
-      const button = add(notice, "button", tr("载入剧情语音包", "Load dialogue packs"), "btn");
-      button.onclick = openMediaPacks;
+      notice.textContent = tr("当前语言暂无录音，可在音频设置中切换中文或英文。", "Select Chinese or English in Audio settings to listen.");
     }
     for (const row of ready) {
       const btn = add(list, "button", "", "voice-row");
@@ -113,7 +112,7 @@ export async function mountProfileDialogue(state) {
       btn.onclick = async () => {
         if (audioHub.current?.audio === row.audio) return audioHub.stopVoice();
         const ok = await audioHub.cue({audio: row.audio, heroId: char.charId, inline:true});
-        if (!ok && !audioHub.current) notice.textContent = tr("请检查语音音量与剧情语音包。", "Check the voice volume and dialogue packs.");
+        if (!ok && !audioHub.current) notice.textContent = tr("播放失败，请检查音量和网络后重试。", "Check your volume and connection and try again.");
       };
     }
   };
@@ -148,8 +147,6 @@ export function renderProfile(ch, bio) {
   add(sidebar, "p", ch.intro, "profile-intro");
   if (ch.profileModel) {
     add(sidebar, "small", tr("可查看剧情立绘和剧情录音。尚无战斗模型与技能配音。", "Story portrait and dialogue only. No battle rig or skill voices."));
-    const button = add(sidebar, "button", tr("载入剧情立绘与录音", "Load story portrait and recordings"), "btn profile-pack");
-    button.onclick = openMediaPacks;
   } else {
     add(sidebar, "small", tr("当前资源包未收录该角色的模型和录音。", "This pack has no model or recordings for this character."));
   }

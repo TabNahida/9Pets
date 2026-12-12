@@ -178,13 +178,14 @@ function buildSpineCandidates(spineRef) {
     });
   }
   if (spineRef.dir && spineRef.skel && spineRef.atlas) {
-    list.push({
-      skelUrl: `${UPSTREAM_CDN_BASE}/${spineRef.dir}/${spineRef.skel}`,
-      atlasUrl: `${UPSTREAM_CDN_BASE}/${spineRef.dir}/${spineRef.atlas}`,
-    });
+    // Some atlas files get a 403 from the CDN even when the skeleton is cached.
     list.push({
       skelUrl: `${UPSTREAM_RAW_BASE}/${spineRef.dir}/${spineRef.skel}`,
       atlasUrl: `${UPSTREAM_RAW_BASE}/${spineRef.dir}/${spineRef.atlas}`,
+    });
+    list.push({
+      skelUrl: `${UPSTREAM_CDN_BASE}/${spineRef.dir}/${spineRef.skel}`,
+      atlasUrl: `${UPSTREAM_CDN_BASE}/${spineRef.dir}/${spineRef.atlas}`,
     });
   }
   return list;
@@ -1037,6 +1038,7 @@ export class BattleStage {
   }
 
   _partDamage(s,hit,i) {
+    hit.lastPartTime=s.t;
     if (!hit.stack) {
       hit.stack=document.createElement("div");
       hit.stack.className="hit-stack"+(hit.result.isCrit?" critical":"");
@@ -1099,10 +1101,14 @@ export class BattleStage {
     this._camX=cam.x;
     this._camY=cam.y;
     syncVideo(s,this._pausedAt!=null);
-    for (const {unit,stack} of s.stacks || []) {
+    for (const {unit,stack,lastPartTime} of s.stacks || []) {
       const p=this._project(unit.visualX+(unit.spine ? unit.spine.x-unit.baseX : 0),
         unit.visualY+(unit.spine ? unit.spine.y-unit.baseY : 0)-unit.visualHeight*.89);
       const y=clamp(p.y,h*.29,h*.65);
+      // An early hit may be followed by a long cut back to the caster.
+      // Avoid pinning detached damage numbers to the edge during the cut.
+      const stale=!stack.classList.contains("float-dmg") && (s.t-lastPartTime>.96 || unit.spine?.visible===false);
+      stack.style.visibility=stale || p.x<0 || p.x>w ? "hidden" : "";
       stack.style.left=clamp(p.x,Math.min(w*.3,100),w-Math.min(w*.3,100))+"px";
       stack.style.top=y+"px";
     }

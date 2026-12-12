@@ -4,7 +4,6 @@ import { ModelStage } from "./viewer.js";
 import { audioHub } from "./audio-hub.js";
 import { birthdayCatalog } from "./birthdays.js";
 import { renderProfile, mountProfileDialogue } from "./character-profile.js";
-import { hasLocalResource } from "./reslib.js";
 import { profileImage } from "./profile-image.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -783,21 +782,23 @@ async function init() {
     if (state.char.profileOnly) {
       const container = document.querySelector(".portrait");
       const file = state.char.profileModel;
-      const available = file && (hasLocalResource(file) || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
-      if (!available) document.body.classList.remove("embed-mode");
+      if (!file) document.body.classList.remove("embed-mode");
       container.classList.add("profile-only");
       renderHeader();
       state.bio = (await birthdayCatalog())[charId];
       renderProfile(state.char, state.bio);
-      if (available) {
+      if (file) {
         container.classList.add("has-story-model");
         els.modeTabs.textContent = "Live2D";
         state.stage = new ModelStage(els.viewport, els.overlay, {
           loadingText: t("loadingModel"), onReady: renderMotionControls,
         });
         bindStageTools();
-        await state.stage.loadProfileLive2D(file);
-        if (!isEmbed) state.updateDialogue = await mountProfileDialogue(state);
+        // Portrait and dialogue can load and play independently on a slow connection.
+        await Promise.all([
+          state.stage.loadProfileLive2D(file),
+          !isEmbed && mountProfileDialogue(state).then(update => { state.updateDialogue = update; }),
+        ]);
       }
       return;
     }
