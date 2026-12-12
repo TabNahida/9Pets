@@ -1,6 +1,14 @@
 /* Text-only CN records use the portrait workbench's identity column. */
-.profile-only .stage-panel, .profile-only .wardrobe, .profile-only .voice-archive,
+.shared-model-note { color:var(--accent); }
+.profile-only:not(.has-story-model) .stage-panel, .profile-only .wardrobe, .profile-only .voice-archive,
 .profile-only .portrait-resources { display:none; }
+.profile-only.has-story-model #profileSkills { grid-column:1/-1; order:3; max-width:820px; }
+.profile-only.has-story-model #profileSkills article:first-child { border-top:1px solid var(--border); padding-top:16px; }
+.profile-only.has-story-model .stage-panel { order:-1; }
+.profile-only.has-story-model .profile-pack, body.embed-mode #profileSkills { display:none; }
+.profile-pack { margin-top:14px; }
+.profile-dialogue .voice-row { text-align:left; line-height:1.5; }
+.profile-dialogue .voice-row small { white-space:nowrap; }
 .profile-only .char-avatar { object-fit:contain; padding:12px; }
 .profile-only .char-avatar.portrait-loaded { object-fit:cover; padding:0; }
 .profile-only .workbench { grid-template-columns:minmax(0,1.4fr) minmax(400px,1fr); }

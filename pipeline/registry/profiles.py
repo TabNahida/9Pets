@@ -16,6 +16,10 @@ from pipeline.combat.build_combat_data import CAREER_MAP, CN_DIR
 from pipeline.config import DOCS_REGISTRY_DIR
 
 STATS = ("hp", "atk", "def", "mdef", "technic")
+# A pre-release NPC model is not a battle skin. Keep it outside the skin array.
+STORY_MODELS = {
+    "3161": {"profileModel": "profile/3161/model.model3.json", "profileVoices": "profile/3161/lines.json"},
+}
 # Config level is cumulative. Keep raw attributes without resonance or equipment.
 LEVELS = {1: (0, 1), 30: (0, 30), 70: (1, 40), 120: (2, 50), 180: (3, 60)}
 
@@ -94,6 +98,7 @@ def read_profiles(source=CN_DIR):
             "releaseVersion": version, "releaseSortKey": major * 100 + minor,
             "thumb": "", "skins": [], "profileOnly": True,
             "profileImage": f"profile/{hero['id']}.png",
+            **STORY_MODELS.get(str(hero["id"]), {}),
             "huijiUrl": "https://res1999.huijiwiki.com/wiki/" + quote(hero["name"]),
             "intro": hero["desc2"], "damage": "reality" if hero["dmgType"] == 1 else "mental",
             "battleProfile": battle_profile(hero, tables),
@@ -123,7 +128,9 @@ def append_profiles(index, profiles, registry_dir):
         entry = {k: profile[k] for k in ("charId", "slug", "nameEn", "nameZh", "birthday",
                                          "rarity", "afflatus", "releaseVersion", "releaseSortKey",
                                          "thumb", "profileOnly", "profileImage")}
-        entries.append({**entry, "skinCount": 0, "skinNames": [], "hasLive2D": False,
+        if profile.get("profileModel"):
+            entry["profileModel"] = profile["profileModel"]
+        entries.append({**entry, "skinCount": 0, "skinNames": [], "hasLive2D": bool(profile.get("profileModel")),
                         "hasStandingSpine": False, "hasChibiSpine": False, "hasCodex": False,
                         "hasSkills": bool(profile["battleProfile"]), "bestGrade": None,
                         "detailUrl": f"registry/v1/characters/{cid}.json"})
@@ -132,6 +139,7 @@ def append_profiles(index, profiles, registry_dir):
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     index["characters"] = entries
     index["stats"]["characters"] = len(entries)
+    index["stats"]["storyLive2dModels"] = sum(bool(c.get("profileModel")) for c in entries)
 
 
 def refresh(registry_dir=DOCS_REGISTRY_DIR):

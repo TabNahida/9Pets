@@ -3,7 +3,8 @@ import { applyStaticI18n, bindLangToggle, formatBytes, getLang, showToast, t } f
 import { ModelStage } from "./viewer.js";
 import { audioHub } from "./audio-hub.js";
 import { birthdayCatalog } from "./birthdays.js";
-import { renderProfile } from "./character-profile.js";
+import { renderProfile, mountProfileDialogue } from "./character-profile.js";
+import { hasLocalResource } from "./reslib.js";
 import { profileImage } from "./profile-image.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -92,6 +93,8 @@ function currentSkin() {
   return state.char?.skins?.[state.skinIndex] || null;
 }
 
+import { fightSkin, isCombatRole } from "./combat-roster.js";
+
 const voice = {
   rows: [], playing: null, revision: 0, idleTimer: null,
   heading: document.getElementById("voiceHeading"),
@@ -137,13 +140,19 @@ function renderVoiceList() {
   voice.notice.textContent = !voice.rows.length
     ? localize("暂无此衣着的语音记录。", "No voice entries for this garment.")
     : !voice.rows.some(row=>row.clip)
-      ? localize("当前配音语言暂无匹配的录音。展开编号可关联文件。","No recordings in this language. Expand the list to attach files.")
+      ? localize("当前语言暂无录音，可在音频设置里切换配音。","Try another voice language in Audio settings.")
       : !result.length
       ? localize("没有匹配的语音。", "No matching voice lines.")
       : !result.some((r) => r.clip)
-        ? localize("下方是录音目录。点「添加」关联任意文件名的录音。", "Add a recording to a slot below. No file renaming needed.")
+        ? localize("此筛选下暂无可播放的配音。", "No playable clips for this selection.")
         : "";
   voice.list.replaceChildren();
+  const sequence = new Map();
+  for (const row of voice.rows) {
+    const group = sequence.get(row.type) || [];
+    group.push(row.audio);
+    sequence.set(row.type, group);
+  }
   for (const row of result) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -153,7 +162,8 @@ function renderVoiceList() {
     btn.title = row.clip?.subtitle || (row.clip ? "" : localize("当前语言未收录", "Unavailable in this language"));
     const label = document.createElement("span");
     const id = document.createElement("small");
-    label.textContent = audioHub.typeName(row.type);
+    const group = sequence.get(row.type);
+    label.textContent = audioHub.typeName(row.type) + (group.length > 1 ? " " + (1 + group.indexOf(row.audio)) : "");
     id.textContent = row.audio;
     btn.append(label, id);
     btn.addEventListener("click", () => {
@@ -201,9 +211,10 @@ async function refreshVoices() {
     if (rev !== voice.revision) return;
     const count = bios[hero]?.lines.length || 0;
     const skillLink = document.getElementById("skillLink");
-    skillLink.hidden = !currentSkin().models?.chibiSpine?.variants?.some(v=>v.name==='fight') || Number(hero)===9998;
-    skillLink.textContent = localize("观看技能演出","Skill preview");
-    skillLink.href = "battle.html?mode=skills&hero="+hero+"&skin="+currentSkin().skinId;
+    skillLink.hidden = !currentSkin().models?.chibiSpine?.variants?.some(v=>v.name==='fight') || !isCombatRole(hero);
+    const skinId=fightSkin(currentSkin().skinId);
+    skillLink.textContent = skinId===String(currentSkin().skinId) ? localize("观看技能演出","Skill preview") : localize("观看初始衣着演出","Base outfit preview");
+    skillLink.href = "battle.html?mode=skills&hero="+hero+"&skin="+skinId;
     const birthdayLink = document.getElementById("birthdayLink");
     birthdayLink.hidden = !count;
     birthdayLink.href = "stories.html?birthday=" + hero;
@@ -218,7 +229,7 @@ async function refreshVoices() {
     voice.touch.disabled = !ready.some((r) => touchTypes.includes(r.type));
     voice.idle.disabled = !ready.some((r) => idleTypes.includes(r.type));
     voice.next.hidden = !ready.length;
-    voice.count.textContent = ready.length + " / " + rows.length + localize(" 语音编号", " voice IDs");
+    voice.count.textContent = ready.length + " / " + rows.length + localize(" 条可播放", " playable");
     voice.count.disabled = !rows.length;
     showVoiceList(ready.length>0);
     voice.type.replaceChildren(new Option(localize("全部类型", "All types"), ""));
@@ -373,6 +384,13 @@ function renderHeader() {
   bits.push(`NO.${ch.charId}`);
   if (ch.birthday) bits.push(ch.birthday);
   els.meta.textContent = bits.join(" · ");
+  if (ch.charId === "3999") {
+    const shared = document.createElement("a");
+    shared.href = "character.html?id=3028";
+    shared.className = "shared-model-note";
+    shared.textContent = localize("立绘与战斗模型均复用 APPLe →", "Portrait and battle models shared with APPLe →");
+    els.meta.append(document.createElement("br"), shared);
+  }
 
   if (els.dossierTags) {
     els.dossierTags.textContent = "";
@@ -739,6 +757,7 @@ async function init() {
     if (state.char.profileOnly) {
       renderHeader();
       renderProfile(state.char, state.bio);
+      state.updateDialogue?.();
       return;
     }
     for (const b of els.bgButtons) b.title = b.textContent;
@@ -762,11 +781,24 @@ async function init() {
     state.char = payload.character;
 
     if (state.char.profileOnly) {
-      document.body.classList.remove("embed-mode");
-      document.querySelector(".portrait").classList.add("profile-only");
+      const container = document.querySelector(".portrait");
+      const file = state.char.profileModel;
+      const available = file && (hasLocalResource(file) || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
+      if (!available) document.body.classList.remove("embed-mode");
+      container.classList.add("profile-only");
       renderHeader();
       state.bio = (await birthdayCatalog())[charId];
       renderProfile(state.char, state.bio);
+      if (available) {
+        container.classList.add("has-story-model");
+        els.modeTabs.textContent = "Live2D";
+        state.stage = new ModelStage(els.viewport, els.overlay, {
+          loadingText: t("loadingModel"), onReady: renderMotionControls,
+        });
+        bindStageTools();
+        await state.stage.loadProfileLive2D(file);
+        if (!isEmbed) state.updateDialogue = await mountProfileDialogue(state);
+      }
       return;
     }
 

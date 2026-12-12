@@ -54,5 +54,5 @@ def test_model_supersedes_profile_without_overwriting_model(tmp_path):
     profile = {"charId": "3161", "profileOnly": True}
     index = {"characters": [actual, profile], "stats": {"skins": 2}}
     append_profiles(index, [profile], tmp_path)
-    assert index == {"characters": [actual], "stats": {"skins": 2, "characters": 1}}
+    assert index == {"characters": [actual], "stats": {"skins": 2, "characters": 1, "storyLive2dModels": 0}}
     assert not list(tmp_path.rglob("*.json"))

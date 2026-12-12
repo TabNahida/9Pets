@@ -31,10 +31,11 @@
         <h1 data-i18n="navStories">剧情档案</h1>
         <div class="story-row">
           <span id="audioSettings"></span>
-          <button id="mediaPacks" class="btn">演出资源包</button>
         </div>
       </div>
-      <div class="story-layout">
+      <p id="archiveStatus" role="status">正在载入剧情目录…</p>
+      <p id="archiveNotice" role="status" hidden></p>
+      <div id="storyLayout" class="story-layout" hidden>
         <aside class="story-nav">
           <div class="story-tools">
             <input id="find" type="search" autocomplete="off">
@@ -65,6 +66,7 @@
         </section>
         <p id="empty" hidden></p>
       </div>
+      <button id="mediaPacks" class="btn" hidden>离线资源包</button>
     </main>
     <footer class="site-footer">
       <p><span data-i18n="footerNote">本站为非营利学习项目，游戏素材版权归深蓝互动及相关权利人所有。如有侵权，请联系删除。</span> <a href="https://github.com/TabNahida/9Pets/issues" target="_blank" rel="noopener noreferrer" data-i18n="rightsContact">联系项目维护者 ↗</a></p>
@@ -76,8 +78,11 @@
         <button class="btn" id="editStory" hidden></button>
         <button class="btn" id="close">×</button>
       </div>
+      <div id="sceneLoad" hidden>
+        <p id="loadStatus" role="status"></p>
+        <button class="btn" id="retryScene" hidden></button>
+      </div>
       <div id="missing" hidden>
-        <button id="loadPack" class="btn" hidden>打开演出资源包</button>
         <p id="reference"></p>
         <div id="sources"></div>
         <p id="how"></p>
@@ -87,6 +92,7 @@
           <button class="btn" id="readText"></button>
         </div>
         <p id="parseStatus" role="status"></p>
+        <button id="loadPack" class="btn" hidden>离线资源包</button>
         <details id="advancedStory">
           <summary></summary>
           <a class="btn" id="template"></a>
@@ -97,6 +103,7 @@
         <div class="film">
           <video id="movie" playsinline preload="metadata"></video>
           <p id="movieCaption"></p>
+          <span id="movieMessage" hidden role="status"></span>
         </div>
         <div class="story-row reader-actions">
           <span id="movieStatus" role="status"></span>
@@ -119,6 +126,7 @@
             <strong id="speaker"></strong>
             <p id="text"></p>
             <small id="clipStatus"></small>
+            <button id="startSound" class="btn" hidden></button>
           </div>
         </div>
         <div id="options" hidden></div>

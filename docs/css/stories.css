@@ -1,4 +1,4 @@
-.story-archive [hidden], #reader [hidden] {display:none}
+.story-archive [hidden], #reader [hidden] {display:none!important}
 .story-row {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .story-heading {margin:0 0 22px}
 .story-heading h1,#volume h2,#reader h2 {margin:0;font-family:var(--font-serif);font-weight:600}
@@ -69,6 +69,19 @@
 #log button {grid-template-columns:minmax(72px,18%) 1fr;overflow-wrap:anywhere}
 #reader:has(#missing:not([hidden])) {width:min(665px,96vw)}
 #watch {color:var(--accent);border-color:var(--border-strong)}
+#mediaPacks,#loadPack {margin-top:22px;background:none;border:none;color:var(--text-muted);padding:0 3px;text-decoration:underline;text-underline-offset:4px}
+#archiveStatus,#sceneLoad {min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--text-muted);font:16px/1.8 var(--font-serif);padding:24px}
+#archiveStatus::before,#sceneLoad[aria-busy=true]::before {content:"";width:16px;height:16px;border:1px solid var(--accent);transform:rotate(45deg);margin-bottom:18px}
+#sceneLoad[aria-busy=true]::before {animation:sceneWait 2.2s linear infinite}
+@keyframes sceneWait {to{transform:rotate(405deg)}}
+#startSound,#retryScene {background:var(--accent);border-color:transparent;color:var(--accent-ink);padding-inline:18px}
+#startSound {margin-left:12px}
+#startSound::before {content:"";border-block:5px solid transparent;border-left:8px solid currentColor}
+.intertitle #startSound {position:absolute;bottom:18%;margin:0}
+#movieMessage {display:block;position:absolute;inset:5% auto auto 3%;max-width:94%;background:#111c;color:#f8e9ce;padding:6px 12px;font-size:13px}
+.performed #clipStatus[data-state=error] {color:#f7cb90}
+.performed #clipStatus[data-state=playing] {color:#bcd8bd}
+#reader:has(#sceneLoad:not([hidden])) {width:min(610px,94vw)}
 .film {position:relative;background:#020304}
 #movie {display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:contain;max-height:68dvh}
 #movieCaption {position:absolute;bottom:5%;left:5%;right:5%;margin:0;text-align:center;color:#fff8ec;font:clamp(15px,1.7vw,23px)/1.65 var(--font-serif);text-shadow:0 2px 5px black,0 0 10px black,0 0 26px black;text-wrap:balance;white-space:pre-line;pointer-events:none}
@@ -126,6 +139,7 @@
 #options {display:flex;gap:8px;padding:12px 18px;background:#101418;justify-content:center;flex-wrap:wrap}
 #options .btn {white-space:normal;min-width:30%;height:auto;padding:10px 18px;line-height:1.55}
 #options [aria-pressed=true] {border-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){#sceneLoad[aria-busy=true]::before{animation:none}}
 @media(prefers-reduced-motion:no-preference){
   #backdrop img {animation:story-reveal .44s ease-out,story-camera 22s ease-out forwards}
   .performed #cast canvas,#understudy {animation:story-reveal .35s ease-out}

@@ -110,9 +110,14 @@
     "size": 69297134
   },
   "9pets-profile-01.zip": {
-    "count": 3,
-    "sha256": "b91fbf29b08c23069b210f870855cd72fb924a7f5a403c9f8f371eac9d641170",
-    "size": 90413
+    "count": 22,
+    "sha256": "6318c4ed04884935fba03b355a8d6eb990070c24d637a4dec81ab91a12ad748c",
+    "size": 10572300
+  },
+  "9pets-scenery-01.zip": {
+    "count": 228,
+    "sha256": "a79e3cd06b73b5781b470c9d7940ccbdc7ba9c63f4da23842b58ed5f63deb155",
+    "size": 13432760
   },
   "9pets-site-01.zip": {
     "count": 6,

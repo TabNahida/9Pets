@@ -5,7 +5,7 @@ import { ModelStage } from "./viewer.js";
 import { birthdayCatalog, birthdayLines } from "./birthdays.js";
 import { parseStoryInput } from "./text-import.js";
 import { resUrl, openMediaPacks } from "./reslib.js";
-import { expandReels, extraChapters } from "./story-reel.js";
+import { expandReels, extraChapters, sceneCuts } from "./story-reel.js";
 import { moviePlayer } from "./story-video.js";
 
 const $ = id => document.getElementById(id);
@@ -33,6 +33,7 @@ let chapters=[], selected, section="all", lastRead, entries=[], entry, lines=[],
 let catalog=[], birthdayVolume, notes={}, linkedSearch=false;
 let imageUrl, templateUrl, actor="", ctrl, auto=false, timer, seq=0, awaiting=false;
 let scripts={},cast={},backgrounds={},videos={},reels,decisions={},opening=0,musicId,backdropURL;
+let loading,hasAudio=false,voiceEvents,gate=false;
 const cues=new Set();
 const reelIds = row => row.storyIds?.filter(id=>scripts[id])||[];
 const canRead = row => lookupLines(row).length || reelIds(row).length;
@@ -41,6 +42,7 @@ const readReels = () => expandReels(reels,decisions,cast,catalog,audioHub.lang);
 try { lastRead = JSON.parse(localStorage.getItem(progressKey)); } catch {}
 const stage = new ModelStage($("cast"),$("overlay"),{
   onReady(control) {
+    if(cinema.active||!actor||!$("reader").open)return;
     ctrl=control;
     $("understudy").hidden=true;
     adjustPortrait();
@@ -61,8 +63,8 @@ const add=(parent,tag,text)=>{
   parent.append(el);
   return el;
 };
-async function json(url){
-  const r=await fetch(url);
+async function json(url,signal){
+  const r=await fetch(url,{signal});
   if(!r.ok) throw Error(r.status);
   return r.json();
 }
@@ -152,7 +154,7 @@ function drawNav(reset=false){
   const cover=first&&imageFor(scripts[reelIds(first)[0]].cover);
   $("cover").style.backgroundImage=cover?'url("'+cover+'"),'+scene(c):scene(c);
   $("perform").hidden=!first;
-  $("perform").onclick=()=>launch(first);
+  $("perform").onclick=()=>launch(first,{mode:"perform"});
   const portrait=$("coverPortrait");
   const portraitId=c.heroId||story?.heroId;
   portrait.hidden=!thumbnail(portraitId);
@@ -195,7 +197,7 @@ function drawNav(reset=false){
   }
   $("help").textContent=isBirthday?tr("按生日排列。选择角色，阅读生日故事。","Listed by birthday. Choose a character to read."):
     first?tr("选择一段开始演出，可用 ← → 切换对白。","Choose a scene. Use ← and → to move between lines."):
-    tr("打开条目，查看 Wiki、粘贴对白或导入字幕。","Open an entry for Wiki links, dialogue or subtitle import.");
+    tr("选择条目查看资料。","Choose an entry to view its sources.");
   $("continue").hidden=!lastRead||!chapters.some(ch=>ch.entries.some(e=>e.id===lastRead.entry&&canRead(e)));
   $("entries").replaceChildren();
   $("entries").classList.toggle("birthday-grid",isBirthday);
@@ -226,31 +228,43 @@ function drawNav(reset=false){
     const film=scriptsReady.some(id=>videos[id]?.length)?tr(" · 含过场"," · Cutscene"):"";
     add(btn,"span",total?total+tr(" 句"," lines")+film:row.storyIds.length?"ID  "+row.storyIds.join(" · "):c.kind==="cg"?tr("插图索引","CG index"):tr("剧情组","Story group"));
     const lineCount=lookupLines(row).length;
-    const state=add(btn,"span",lineCount?lineCount+tr(" 句 · 阅读 →"," lines · Read →"):total?tr("播放演出 →","Play →"):tr("资料与导入 →","Sources & import →"));
+    const state=add(btn,"span",lineCount?lineCount+tr(" 句 · 阅读 →"," lines · Read →"):total?tr("播放对白 →","Play dialogue →"):tr("查看资料 →","View sources →"));
     if(lineCount||total)state.className="ready";
     btn.onclick=()=>launch(row);
   }
 }
 
-async function launch(row,start=0,choices={},script=null) {
+async function launch(row,{start=0,choices={},script=null,mode="line"}={}) {
   const all=reelIds(row);
   const ids=all.slice(Math.max(0,all.indexOf(Number(script))));
   if(!ids.length||lookupLines(row).length)return openEntry(row,start);
+  if(mode==="perform"&&ids.some(id=>videos[id]?.length))cinema.unlock();
   const ticket=++opening;
-  $("volume").setAttribute("aria-busy","true");
+  loading?.abort();
+  loading=new AbortController();
+  setAuto(false);stopLine();releaseScene();audioHub.music(null);
+  cinema.close();
+  $("entryTitle").textContent=row.name;
+  for(const id of ["missing","playback","watch","editStory","retryScene"])$(id).hidden=true;
+  $("sceneLoad").hidden=false;
+  $("sceneLoad").setAttribute("aria-busy","true");
+  $("loadStatus").textContent=tr("正在载入剧情和配音…","Loading scene and audio…");
+  if(!$("reader").open)$("reader").showModal();
+  $("close").focus({preventScroll:true});
   try {
-    const [parts]=await Promise.all([
-      Promise.all(ids.map(async id=>({id,...await json(resUrl("story/steps/"+id+".json"))}))),
+    const [parts,ready]=await Promise.all([
+      Promise.all(ids.map(async id=>({id,...await json(resUrl("story/steps/"+id+".json"),loading.signal)}))),
       audioHub.loadResAudio()
     ]);
-    if(ticket!==opening)return;
-    openEntry(row,start,false,parts,choices);
+    if(ticket!==opening||!$("reader").open)return;
+    hasAudio=ready;
+    openEntry(row,start,false,{parts,choices,mode});
   } catch {
     if(ticket!==opening)return;
-    openEntry(row);
-    $("how").textContent=tr("本段暂未加载。可以挂载完整演出包，或在下方添加自己的对白。","This scene couldn't load. Open a performance pack or paste your own dialogue below.");
-  } finally {
-    $("volume").removeAttribute("aria-busy");
+    $("sceneLoad").setAttribute("aria-busy","false");
+    $("loadStatus").textContent=tr("未能载入这段剧情。请检查网络后重试。","Could not load this scene. Check your connection and try again.");
+    $("retryScene").hidden=false;
+    $("retryScene").onclick=()=>launch(row,{start,choices,script,mode});
   }
 }
 function nextEntry(){
@@ -279,9 +293,20 @@ async function setActor(line) {
     portrait.hidden=false;
   }
   try {
-    if(!characters.has(line.heroId))characters.set(line.heroId,await json("registry/v1/characters/"+line.heroId+".json"));
-    if(ticket!==stage.loadToken)return;
-    const skins=characters.get(line.heroId).character.skins;
+    const card=portraits.get(String(line.heroId));
+    if(card?.profileModel&&stage.loadProfileLive2D){
+      await stage.loadProfileLive2D(card.profileModel);
+      return;
+    }
+    if(card?.profileOnly)return;
+    if(!characters.has(line.heroId)){
+      const request=json("registry/v1/characters/"+line.heroId+".json");
+      characters.set(line.heroId,request);
+      request.catch(()=>characters.delete(line.heroId));
+    }
+    const info=await characters.get(line.heroId);
+    if(ticket!==stage.loadToken||!$("reader").open)return;
+    const skins=info.character.skins;
     const skin=(line.skinId?skins.find(s=>Number(s.skinId)===line.skinId):skins[0]);
     const model=skin?.models;
     if(model?.live2d)await stage.loadLive2D(model.live2d);
@@ -297,7 +322,8 @@ function setBackdrop(line) {
   if(url===backdropURL)return;
   backdropURL=url;
   const layer=$("backdrop");
-  if(!url){layer.replaceChildren();return}
+  layer.replaceChildren();
+  if(!url)return;
   const img=new Image();
   img.alt="";
   img.onload=()=>{if(backdropURL===url)layer.replaceChildren(img)};
@@ -330,6 +356,9 @@ function soundStage(line){
 }
 function stopLine() {
   seq++;
+  voiceEvents?.abort();
+  gate=false;
+  $("startSound").hidden=true;
   clearTimeout(timer);
   for(const timeout of cues)clearTimeout(timeout);
   cues.clear();
@@ -350,7 +379,7 @@ function advance(token,delay){
   if(token!==seq||!auto)return;
   if(lines[cursor]?.options?.length>1)return;
   if(cursor+1===lines.length){setAuto(false);return}
-  timer=setTimeout(()=>{if(token===seq&&auto)showLine(cursor+1)},delay);
+  timer=setTimeout(()=>{if(token===seq&&auto)showLine(cursor+1,true)},delay);
 }
 function lineText(line) {
   const lang=$("subtitles").value||getLang();
@@ -390,7 +419,36 @@ function drawChoices(line){
     };
   });
 }
-function showLine(i) {
+function status(text,state=""){
+  $("clipStatus").textContent=text;
+  $("clipStatus").dataset.state=state;
+}
+function noVoice(line){
+  if(!line.audio)return tr("文字","Text only");
+  if(!audioHub.settings.voice)return tr("配音已静音","Voice muted");
+  if(reels&&!hasAudio)return tr("声音索引未载入，请刷新后重试","Audio index unavailable. Reload to try again.");
+  if(audioHub.events?.[line.audio]?.[audioHub.lang])return tr("这句录音暂不可用","This recording is unavailable");
+  return tr("当前语言暂无这句配音","No recording in this language");
+}
+function stopMovie(){
+  cinema.close();
+  $("watch").textContent=tr("观看过场","Watch cutscene");
+}
+function playMovie(cuts,next){
+  const resumeAuto=auto;
+  setAuto(false);stopLine();releaseScene();audioHub.music(null);
+  musicId=null;
+  $("watch").textContent=tr("返回对白","Dialogue");
+  cinema.show(cuts,()=>{
+    stopMovie();
+    if(next<lines.length){
+      setAuto(resumeAuto);
+      showLine(next,true);
+    }else if(nextEntry())launch(nextEntry(),{mode:resumeAuto?"perform":"line"});
+    else showLine(lines.length-1);
+  });
+}
+function showLine(i,perform=false,direct=false) {
   if(!lines[i])return;
   stopLine();
   const token=seq;
@@ -399,6 +457,13 @@ function showLine(i) {
   if(entry.id) {
     lastRead={entry:entry.id,index:i,decisions,script:reels?.[0]?.id};
     try {localStorage.setItem(progressKey,JSON.stringify(lastRead))} catch {}
+  }
+  const sequence=reels?sceneCuts(reels,videos,lines,i):null;
+  const film=!!sequence?.cuts.length;
+  const needsGesture=!!reels&&(direct||(navigator.userActivation&&!navigator.userActivation.hasBeenActive));
+  if(perform&&film&&!needsGesture){
+    playMovie(sequence.cuts,sequence.next);
+    return;
   }
   $("position").textContent=(i+1)+" / "+lines.length;
   $("cueSeek").max=lines.length-1;
@@ -416,29 +481,44 @@ function showLine(i) {
   $("forward").textContent=sequel?tr("下一段","Next scene"):tr("下一句","Next");
   if(line.image)imageUrl=URL.createObjectURL(line.image);
   setBackdrop(line);
-  if(reels)soundStage(line);
   setActor(line);
   const clip=audioHub.getClip(line);
-  $("replay").hidden=!clip;
-  $("clipStatus").textContent=clip?tr("录音","Recording"):line.audio?tr("当前语言暂无对应录音","No recording in this language"):tr("文字","Text");
-  $("rate").hidden=!clip;
+  const muted=!audioHub.settings.voice;
+  $("replay").hidden=!clip||muted;
+  $("rate").hidden=!clip||muted;
+  if(needsGesture&&(direct||film||(clip&&!muted))){
+    gate=true;
+    $("replay").hidden=true;
+    $("startSound").hidden=false;
+    $("startSound").textContent=film?tr("播放过场","Play cutscene"):clip&&!muted?tr("播放原声","Play voice"):tr("开始演出","Play scene");
+    const track={zh:tr("中文配音","Chinese voice"),en:tr("英文配音","English voice"),ja:tr("日文配音","Japanese voice"),ko:tr("韩文配音","Korean voice")};
+    status(clip&&!muted?track[audioHub.lang]:noVoice(line));
+    return;
+  }
+  if(reels&&!needsGesture)soundStage(line);
   const readMs=Math.max(2300, Math.min(13000, 1000+lineText(line).length*115));
-  if(!clip){advance(token,readMs);return}
+  if(!clip||muted){
+    const unavailable=!!line.audio&&reels&&!hasAudio;
+    status(noVoice(line),unavailable?"error":"");
+    advance(token,readMs);
+    return;
+  }
   awaiting=true;
+  status(line.delay?tr("等待配音","Voice queued"):tr("正在载入配音…","Loading voice…"));
   const play=async()=>{
     if(token!==seq)return;
-    const started=await audioHub.cue({...line,inline:true});
+    const started=await audioHub.cue({...line,inline:true,speed:Number($("rate").value)});
     if(token!==seq)return;
     if(!started){
       awaiting=false;
-      $("clipStatus").textContent=tr("未播放录音，可点重播","Recording paused. Tap Replay.");
-      advance(token,readMs);
+      setAuto(false);
+      status(tr("配音未能播放，可点重播","Could not play voice. Try Replay."),"error");
     }
   };
   if(line.delay)timer=setTimeout(play,line.delay*1000);
   else play();
 }
-function openEntry(row,start=0,editing=false,parts=null,choices={}){
+function openEntry(row,start=0,editing=false,{parts=null,choices={},mode="line"}={}){
   opening++;
   cinema.close();
   stopLine();
@@ -450,6 +530,7 @@ function openEntry(row,start=0,editing=false,parts=null,choices={}){
   entry=row;
   lines=editing?[]:reels?readReels():row.lines||lookupLines(row);
   $("reader").classList.toggle("performed",!!reels);
+  $("sceneLoad").hidden=true;
   $("watch").hidden=!reels?.some(part=>videos[part.id]?.length);
   $("watch").textContent=tr("观看过场","Watch cutscene");
   $("cueSeek").hidden=!reels||lines.length<2;
@@ -465,10 +546,10 @@ function openEntry(row,start=0,editing=false,parts=null,choices={}){
   templateUrl=null;
   if(lines.length){
     $("close").focus({preventScroll:true});
-    setAuto(false);
+    setAuto(mode==="perform");
     $("history").open=false;
     if(!reels)audioHub.music("story");
-    showLine(Math.max(0,Math.min(Number(start)||0,lines.length-1)));
+    showLine(Math.max(0,Math.min(Number(start)||0,lines.length-1)),mode==="perform",mode==="direct");
   } else {
     $("how").textContent=editing?
       tr("修改后点「保存并阅读」更新本条对白。关闭窗口会保留上次保存的版本。","Save & read updates this entry. Close to keep your previous version."):
@@ -486,13 +567,15 @@ function openEntry(row,start=0,editing=false,parts=null,choices={}){
 }
 function translate(){
   applyStaticI18n();
+  $("archiveNotice").textContent=tr("剧情演出目录暂时无法载入，仍可浏览章节资料和生日故事。","Performances are temporarily unavailable. Chapter notes and birthday stories remain accessible.");
   birthdayVolume.title=tr("生日故事","Birthday stories");
   const strings={
     continue:tr("继续上次阅读","Resume"),
     perform:tr("开始演出","Play chapter"),
-    mediaPacks:tr("演出资源包","Performance packs"),
-    moviePacks:tr("演出资源包","Performance packs"),
-    loadPack:tr("打开演出资源包","Open performance packs"),
+    mediaPacks:tr("管理离线资源","Manage offline media"),
+    moviePacks:tr("离线资源","Offline media"),
+    loadPack:tr("离线资源","Offline media"),
+    retryScene:tr("重新载入","Try again"),
     editStory:tr("编辑对白","Edit text"),
     readText:tr("保存并阅读","Save & read"),
     template:tr("下载本条模板","Get template"),import:tr("导入文件","Import files"),
@@ -515,6 +598,7 @@ function translate(){
   drawNav();
 }
 async function start(){
+  $("archiveStatus").textContent=tr("正在载入剧情目录…","Loading story archive…");
   const [data,bios,index,reading,library,images,films]=await Promise.all([json("registry/v1/media/stories.json"),birthdayCatalog(),
     json("registry/v1/index.json"),json("registry/v1/media/reading-notes.json").catch(()=>({})),
     json(resUrl("story/index.json")).catch(()=>({})),json(resUrl("story/backgrounds.json")).catch(()=>({})),
@@ -555,26 +639,36 @@ async function start(){
     drawText();
   };
   bindLangToggle(translate);
+  $("archiveStatus").hidden=true;
+  $("archiveNotice").hidden=Object.keys(scripts).length>0;
+  $("storyLayout").hidden=false;
+  $("mediaPacks").hidden=false;
   translate();
   $("find").oninput=()=>{linkedSearch=false;drawNav(true)};
   $("mobileChapter").onchange=e=>{selected=chapters.find(c=>String(c.id)===e.target.value);drawNav()};
   $("continue").onclick=()=>{
     const c=chapters.find(ch=>ch.entries.some(e=>e.id===lastRead.entry));
     selected=c;section="all";linkedSearch=false;$("find").value="";drawNav();
-    launch(c.entries.find(e=>e.id===lastRead.entry),lastRead.index,lastRead.decisions,lastRead.script);
+    launch(c.entries.find(e=>e.id===lastRead.entry),{start:lastRead.index,choices:lastRead.decisions,script:lastRead.script});
   };
   $("loadPack").onclick=$("moviePacks").onclick=$("mediaPacks").onclick=openMediaPacks;
+  $("startSound").onclick=()=>{
+    if(!gate)return;
+    setAuto(true);
+    showLine(cursor,true);
+  };
   $("watch").onclick=()=>{
     if(cinema.active){
-      cinema.close();
-      $("watch").textContent=tr("观看过场","Watch cutscene");
+      stopMovie();
       showLine(cursor);
       return;
     }
-    setAuto(false);stopLine();releaseScene();audioHub.music(null);
-    musicId=null;
-    $("watch").textContent=tr("返回对白","Dialogue");
-    cinema.show(reels,videos);
+    const current=sceneCuts(reels,videos,lines,cursor);
+    if(current.cuts.length)playMovie(current.cuts,current.next);
+    else {
+      const cuts=reels.flatMap(r=>(videos[r.id]||[]).map(c=>({...c,frames:r.frames})));
+      playMovie(cuts,cursor);
+    }
   };
   $("close").onclick=()=>$("reader").close();
   $("editStory").onclick=()=>{
@@ -583,6 +677,7 @@ async function start(){
     $("pastedStory").focus();
   };
   $("reader").onkeydown=e=>{
+    if(!$("sceneLoad").hidden)return;
     if(cinema.active){
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
         e.preventDefault();
@@ -598,6 +693,7 @@ async function start(){
   };
   $("reader").onclose=()=>{
     opening++;
+    loading?.abort();
     cinema.close();
     setAuto(false);stopLine();releaseScene();audioHub.music(null);
     reels=null;
@@ -630,7 +726,7 @@ async function start(){
   };
   $("cueSeek").onchange=()=>showLine(Number($("cueSeek").value));
   $("forward").onclick=()=>{
-    if(cursor+1<lines.length)showLine(cursor+1);
+    if(cursor+1<lines.length)showLine(cursor+1,true);
     else if(nextEntry())launch(nextEntry());
   };
   $("back").onclick=()=>showLine(cursor-1);
@@ -641,8 +737,10 @@ async function start(){
     if(el.paused)await el.play().catch(()=>{});
     else el.pause();
     $("pause").textContent=el.paused?tr("继续","Resume"):tr("暂停","Pause");
+    status(el.paused?tr("已暂停","Paused"):tr("配音播放中","Playing"),el.paused?"":"playing");
   };
   $("auto").onclick=()=>{
+    if(gate){$("startSound").click();return}
     setAuto(!auto);
     if(auto&&!awaiting)advance(seq,1800);
   };
@@ -661,15 +759,34 @@ async function start(){
     event.element.playbackRate=Number($("rate").value);
     $("pause").hidden=false;
     $("pause").textContent=tr("暂停","Pause");
+    const token=seq;
+    voiceEvents=new AbortController();
+    const playing=()=>{
+      if(token===seq)status(tr("配音播放中","Playing"),"playing");
+    };
+    event.element.addEventListener("playing",playing,{signal:voiceEvents.signal});
+    event.element.addEventListener("waiting",()=>{
+      if(token===seq)status(tr("正在缓冲配音…","Buffering voice…"));
+    },{signal:voiceEvents.signal});
+    playing();
     stage.followVoice(event,ctrl);
   });
   audioHub.on("stop",active=>{
     $("pause").hidden=true;
     stage.stopVoice();
-    if(awaiting&&active.started){awaiting=false;advance(seq,500)}
+    if(awaiting&&active.started){
+      awaiting=false;
+      if(active.element.error){
+        setAuto(false);
+        status(tr("录音中断，可点重播","Playback interrupted. Try Replay."),"error");
+      }else{
+        status(tr("播放完毕","Finished"));
+        advance(seq,500);
+      }
+    }
   });
   window.addEventListener("pagehide",()=>{stopLine();releaseScene()});
   const first=selected?.entries.find(wanted);
-  if(first)launch(first,0,{},target);
+  if(first)launch(first,{script:target,mode:"direct"});
 }
-start().catch(err=>{ $("empty").hidden=false;$("empty").textContent=tr("无法加载剧情目录","Story index unavailable")+" · "+err.message; });
+start().catch(()=>{ $("archiveStatus").textContent=tr("剧情目录未能载入，请刷新后重试。","Could not load the archive. Reload to try again."); });

@@ -1,0 +1,43 @@
+name: Publish 9Pets with streaming media
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'pipeline/stream-packs.json'
+      - 'tools/prepare_pages.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ninepets-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Get web recordings and stage assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download assets-stream-v1 --repo "$GITHUB_REPOSITORY" --pattern 'web-*.zip' --dir "$RUNNER_TEMP/9pets"
+      - name: Verify every archive and build the site
+        run: python3 tools/prepare_pages.py --source "$RUNNER_TEMP/9pets" --site docs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

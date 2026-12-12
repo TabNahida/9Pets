@@ -37,13 +37,16 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
       }
       if(frame.text){
         const speaker=frame.names?.zh||"";
-        const slot=frame.cast?.find(a=>normalize(cast[a[0]])===normalize(speaker)) ||
+        // This character's name is withheld for the first meeting. Keep the
+        // subtitle as written even when the story file identifies the rig.
+        const masked=id===101435&&frame.cast?.find(a=>[4020,4030].includes(a[0]));
+        const slot=masked||frame.cast?.find(a=>normalize(cast[a[0]])===normalize(speaker)) ||
           frame.cast?.find(a=>a[2]?.[lang]&&!cast[a[0]]);
         // Full-screen illustrations already include the actors.
         const solo=!frame.cast&&!frame.title&&!/(?:cg\/|\/at_|heiping)/.test(bg);
-        const heroId=slot||solo ? byName.get(normalize(speaker)) : undefined;
+        const heroId=masked?"3161":slot||solo?byName.get(normalize(speaker)):undefined;
         const animation=slot?{mouth:track(slot[2],lang),motion:track(slot[3],lang),face:track(slot[4],lang)}:null;
-        lines.push({speaker,names:frame.names,text:frame.text,title:!!frame.title,heroId,
+        lines.push({script:id,step,speaker,names:frame.names,text:frame.text,title:!!frame.title,heroId,
           animation,position:slot?.[1]??1,audio:frame.audio,delay:cueDelay(frame.delay,lang),bg,fx,music});
         fx=[];
       }
@@ -61,6 +64,25 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
     }
   }
   return lines;
+}
+
+// Only fold clips into a continuous performance when their frames belong to
+// the selected story path. Stop before the next uncovered line or branch.
+export function sceneCuts(reels,library,lines,from) {
+  const positions=new Map(lines.map((l,n)=>[l.script+"-"+l.step,n]));
+  let next=from;
+  const cuts=[];
+  for(const {id,frames} of reels){
+    for(const cut of library[id]||[]){
+      const indices=cut.cues.map(([step])=>positions.get(id+"-"+step)).filter(Number.isInteger);
+      if(!indices.length||indices[0]!==next)continue;
+      const end=indices.at(-1);
+      if(end-next+1!==indices.length||indices.some(n=>lines[n].options?.length>1))continue;
+      cuts.push({...cut,frames});
+      next=end+1;
+    }
+  }
+  return {cuts,next};
 }
 
 // Group the additional scenario files by their editorial title without

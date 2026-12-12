@@ -30,14 +30,30 @@ class AudioHub {
       for (const row of rows) this.items.set(row.key, row);
     }).catch(() => { this.unavailable = true; });
     const unlock = () => {
-      if (this.context?.state === "suspended") this.context.resume().catch(()=>{});
+      this.unlockVoice();
       if (this.bgm?.paused && this.settings.music) this.bgm.play().catch(()=>{});
       if (this.pendingEntrance) this.cue(this.pendingEntrance);
     };
     window.addEventListener("pointerdown", unlock);
+    window.addEventListener("click", unlock);
     window.addEventListener("keydown", unlock);
     window.addEventListener("pagehide", () => this.stopAll());
     window.addEventListener("pageshow", e => { if(e.persisted) this.music(this.scene); });
+  }
+
+  // A cutscene may last longer than the browser's transient user activation.
+  // Prime the dialogue element during the gesture with 1 ms of silent PCM.
+  unlockVoice() {
+    if (!this.settings.voice) return;
+    if (window.AudioContext) {
+      this.context ??= new AudioContext();
+      if (this.context.state === "suspended") this.context.resume().catch(()=>{});
+    }
+    if (this.current || this.voiceUnlocked) return;
+    const element = this.voiceElement ??= new Audio();
+    this.voiceUnlocked = true;
+    element.src = "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    element.play().catch(() => { if (!this.current) this.voiceUnlocked = false; });
   }
 
   get lang() { return this.settings.lang; }
@@ -202,7 +218,8 @@ class AudioHub {
     const clip = this.getClip({...request,audio});
     if (!clip || ticket!==this.version) return false;
     this.releaseVoice();
-    const element = new Audio(clip.url);
+    const element = this.voiceElement ??= new Audio();
+    element.src = clip.url;
     const active = {clip,element,heroId,skinId,type,audio,analyser:null};
     this.current = active;
     this.lastAudio = audio;
@@ -225,7 +242,7 @@ class AudioHub {
       if (this.current!==active) return false;
       active.analyser = this.context.createAnalyser();
       active.analyser.fftSize = 512;
-      active.source = this.context.createMediaElementSource(element);
+      active.source = this.voiceSource ??= this.context.createMediaElementSource(element);
       active.source.connect(active.analyser);
       active.analyser.connect(this.context.destination);
     } catch { active.analyser = null; }
@@ -234,6 +251,7 @@ class AudioHub {
       await element.play();
       if (this.current!==active) return false;
       active.started=true;
+      this.voiceUnlocked=true;
       if (this.caption && this.settings.captions && clip.subtitle && !request.inline) {
         this.caption.textContent = clip.subtitle;
         this.caption.hidden = false;
@@ -379,7 +397,7 @@ class AudioHub {
     locale.value=this.lang;
     const save=()=>{ try { localStorage.setItem(prefsKey,JSON.stringify(this.settings)); } catch {} };
     locale.onchange=()=>{this.stopVoice();this.settings.lang=locale.value;save();emit("change");};
-    const packs=make("button",tr("演出资源包","Performance packs"));
+    const packs=make("button",tr("高清与离线下载","High-quality & offline downloads"));
     packs.className="btn";packs.onclick=openMediaPacks;
     for(const [key,title] of [["voice",tr("角色语音","Voice")],["music",tr("背景音乐","Music")],["effects",tr("技能与界面音效","Skill and interface effects")]]) {
       const label=make("label",title);

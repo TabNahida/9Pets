@@ -13,11 +13,13 @@ const cache=path.join(homedir(),"AppData","Local","ms-playwright");
 if(process.platform==="win32"&&existsSync(cache))process.env.PLAYWRIGHT_BROWSERS_PATH??=cache;
 
 const origin="http://127.0.0.1:9127";
-const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--autoplay-policy=user-gesture-required"]});
 try {
   const page=await browser.newPage({locale:"zh-CN",serviceWorkers:"block",viewport:{width:1440,height:930}});
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(30000);
   const errors=[];
+  const media=[];
+  page.on("request",r=>{if(r.url().includes("/reslib/audio/"))media.push(r.url())});
   page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/*",route=>{
     const url=new URL(route.request().url());
@@ -44,7 +46,13 @@ try {
   const script=id=>JSON.parse(readFileSync(path.join(root,"dist/reslib/story/steps",id+".json"),"utf8")).frames;
   const opening=script(100001)[67];
   await page.goto(story);
+  await page.waitForSelector("#perform");
+  assert.ok(await page.isHidden("#archiveStatus"));
+  await capture("catalog");
   await page.click("#perform");
+  await page.waitForFunction(()=>document.querySelector("#movie").currentTime>.15);
+  assert.equal(await playback(),null);
+  await page.click("#watch");
   await page.waitForSelector("#pause");
   assert.equal(await page.textContent("#text"),opening.text.zh);
   const intro=await playback();
@@ -64,21 +72,39 @@ try {
   await page.selectOption("#subtitles","zh");
   await page.evaluate(()=>{
     window.movieTracks=[];
-    const play=HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play=function(){
-      if(this instanceof HTMLAudioElement&&!window.movieTracks.includes(this))window.movieTracks.push(this);
-      return play.call(this);
+    const start=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      const record={time:document.querySelector("#movie").currentTime,ended:false,duration:this.buffer?.duration,running:this.context.state==="running"};
+      window.movieTracks.push(record);
+      this.onended=()=>{record.ended=true};
+      return start.apply(this,args);
     };
   });
+  media.length=0;
+  let releaseVoice;
+  const slowClip=new Promise(resolve=>{releaseVoice=resolve});
+  await page.route("**/660804898.ogg",async route=>{
+    await slowClip;
+    return route.fallback();
+  },{times:1});
   await page.click("#watch");
   await page.waitForFunction(()=>document.querySelector("#movie").currentTime>.1);
   assert.equal(await playback(),null);
-  await page.locator("#movie").evaluate(el=>{el.currentTime=10.85});
+  assert.ok(!media.some(url=>url.includes("660804898.ogg")),"Fetched later dialogue at the start");
+  // Wait in real time beyond browser gesture expiry. A fresh Audio.play()
+  // inside a delayed callback used to fail silently on the first cue.
+  await page.waitForFunction(()=>{
+    const v=document.querySelector("#movie");
+    return v.paused&&v.currentTime>=11&&document.querySelector("#moviePause").disabled;
+  });
+  assert.match(await page.textContent("#movieMessage"),/缓冲|Buffering/);
+  releaseVoice();
   await page.waitForFunction(()=>document.querySelector("#movieCaption").textContent);
   assert.equal(await page.textContent("#movieCaption"),opening.text.zh);
-  await page.waitForFunction(()=>window.movieTracks.some(t=>!t.paused&&t.src.includes("660804898.ogg")));
+  assert.ok(media.some(url=>url.includes("660804898.ogg")));
+  await page.waitForFunction(()=>window.movieTracks.some(t=>t.running&&t.time>=11&&t.time<11.3&&t.duration>1&&t.duration<2));
   await page.click("#moviePause");
-  assert.ok(await page.evaluate(()=>document.querySelector("#movie").paused&&window.movieTracks.every(t=>t.paused)));
+  await page.waitForFunction(()=>document.querySelector("#movie").paused&&window.movieTracks.every(t=>t.ended));
   await capture("movie");
   await page.click("#moviePause");
   await page.click("#movieNext");
@@ -86,13 +112,15 @@ try {
     const v=document.querySelector("#movie");
     return v.currentTime>0&&v.src.includes("zh-xuzhangkaichangpv2.webm");
   });
-  await page.click("#watch");
+  await page.click("#movieNext");
   await page.waitForSelector("#pause");
   assert.ok(await page.isHidden("#cinema"));
+  assert.equal((await playback()).id,610000593);
   await page.click("#close");
   await page.waitForFunction(async()=>!(await import("./js/audio-hub.js")).audioHub.current);
   await page.goto(story+"?story=100101");
   await page.waitForSelector("#cueSeek");
+  await page.click("#forward");
   await seek(19);
   await page.waitForSelector("#pause");
   assert.equal((await playback()).id,610001434);
@@ -116,17 +144,69 @@ try {
   await capture("mobile");
   await page.click("#close");
   await page.goto(story+"?story=306612");
-  await page.click("#replay");
+  await page.waitForSelector("#startSound");
+  assert.equal(await playback(),null);
+  await capture("direct");
+  await page.click("#startSound");
   await page.waitForSelector("#pause");
   assert.equal((await playback()).id,7208793);
+  await page.click("#close");
+  // Masked names should still use the original profile rig. Change speakers
+  // rapidly during loading and check that only the final actor survives.
+  await page.setViewportSize({width:1280,height:850});
+  const profileRequests=[];
+  page.on("request",r=>{if(r.url().includes("/profile/3161/"))profileRequests.push(r.url())});
+  await page.goto(story+"?story=101435");
+  await page.waitForSelector("#cueSeek");
+  await page.click("#forward");
+  await seek(83);
+  await seek(0);
+  await seek(83);
+  await page.waitForSelector("#pause");
+  assert.equal((await playback()).id,614001978);
+  assert.equal(await page.textContent("#speaker"),script(101435)[87].names.zh);
+  await page.waitForSelector("#cast canvas");
+  await page.waitForSelector("#understudy",{state:"hidden"});
+  assert.equal(await page.locator("#cast canvas").count(),1);
+  assert.ok(profileRequests.some(p=>p.includes("model.model3.json")));
+  await capture("profile");
+  await page.click("#close");
+  // One gesture, two videos, then two different speaking roles. Accelerate
+  // only the video clock so each transition still outlasts user activation.
+  await page.goto(story);
+  await page.waitForSelector("#perform");
+  await page.locator("#movie").evaluate(async v=>{
+    v.addEventListener("playing",()=>{v.playbackRate=5});
+    window.playbackHub=(await import("./js/audio-hub.js")).audioHub;
+  });
+  await page.click("#perform");
+  for(const expected of [610000593,610001175]){
+    await page.waitForFunction(id=>{
+      const voice=window.playbackHub.current;
+      return voice?.audio===id&&voice.element.currentTime>0&&!voice.element.paused;
+    },expected,{timeout:45000});
+  }
+  assert.equal(await page.getAttribute("#auto","aria-pressed"),"true");
   await page.click("#close");
   await page.click("#audioSettings button");
   await page.selectOption(".audio-dialog select","en");
   await page.click(".audio-dialog form button");
   await page.goto(story+"?chapter=1");
-  await page.click("#perform");
+  await page.locator("#entries button").first().click();
   await page.waitForSelector("#pause");
   assert.equal((await playback()).lang,"en");
+  assert.equal((await playback()).id,610000222);
+  await seek(22);
+  assert.ok(await page.isHidden("#replay"));
+  assert.equal(await playback(),null);
+  assert.match(await page.textContent("#clipStatus"),/暂无|No recording/);
+  await page.click("#close");
+  await page.route("**/reslib/story/steps/100001.json",r=>r.fulfill({status:503}),{times:1});
+  await page.locator("#entries button").first().click();
+  await page.waitForSelector("#retryScene");
+  assert.ok(await page.isHidden("#missing"));
+  await page.click("#retryScene");
+  await page.waitForSelector("#pause");
   assert.equal((await playback()).id,610000222);
   await page.click("#close");
   await page.route("**/reslib/story/index.json",route=>route.fulfill({status:404}));
@@ -135,5 +215,5 @@ try {
   assert.ok(await page.isHidden("#playback"));
   await page.click("#close");
   assert.deepEqual(errors,[]);
-  console.log("PASS  story recordings, VP9 cutscene and audio clock, backgrounds, auto advance, pause, subtitles, choices, motion cues, mobile resume, character episode, English voice, missing pack");
+  console.log("PASS  direct stories, delayed VP9 audio sync, dialogue handoff, pause, choices, profile models, mobile resume, English voice, missing clips, retry and offline fallback");
 } finally { await browser.close(); }

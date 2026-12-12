@@ -420,20 +420,12 @@ body.is-executing .in-shot .hud-float-br { opacity:0; pointer-events:none }
 .in-ultimate .active-cast-meta { text-shadow:0 1px 4px #060509,0 0 9px #000,0 0 14px #000 }
 .is-replaying .in-shot .hud-float-replay:not(:hover,:focus-within) { opacity:.54 }
 .ritual-title {
-  position:absolute; top:46%; left:9%; transform:translateY(-50%); max-width:36%;
-  font-family:var(--font-serif); color:#fff7e1; text-shadow:0 2px 14px #070710,0 0 32px #11111e;
-  letter-spacing:.21em; pointer-events:none; text-align:left;
+  position:absolute; bottom:12%; left:4%; z-index:2; pointer-events:none;
+  color:#fff6e7; font:14px/1.45 var(--font-serif); letter-spacing:.06em;
+  text-align:left; text-shadow:0 2px 5px #000,0 0 12px #0b0905;
 }
-.enemy-cast .ritual-title { left:auto; right:9%; text-align:right }
-.ritual-title div { font-size:clamp(12px,1.15vw,18px); color:var(--cast-tint) }
-.ritual-title strong {
-  display:block; padding:12px 0 18px; font-size:clamp(28px,3.4vw,56px); font-weight:400;
-  line-height:1.36; text-wrap:balance;
-}
-.ritual-title::after {
-  content:""; display:block; height:1px;width:100%;
-  background:linear-gradient(to right,#ffe5af,var(--cast-tint),transparent);
-}
+.ritual-title div { font-size:12px; color:#e9c995 }
+.ritual-title strong { font-size:clamp(16px,1.55vw,23px); font-weight:400 }
 .battle-fx-layer .float-dmg {
   font:400 clamp(26px,3.45vw,62px)/1.04 var(--font-serif); letter-spacing:.015em;
   text-shadow:0 2px 2px #0d090a,0 1px 9px #0e0a0a,0 0 20px #000b;
@@ -466,10 +458,10 @@ body.is-executing .in-shot .hud-float-br { opacity:0; pointer-events:none }
   .battle-fx-layer .float-dmg small { font-size:9px }
 }
 @media (max-aspect-ratio:1/1) {
-  .battle-viewport .ritual-title { left:9%; top:24%; max-width:82%; text-align:left }
+  .battle-viewport .ritual-title { left:4%; bottom:21%; max-width:72% }
   .is-replaying .in-shot .active-cast-card-box { bottom:17vh }
   .in-ultimate.at-contact .active-cast-card-box { max-width:80vw }
-  .ritual-title strong { font-size:clamp(19px,5.2vw,32px); padding:5px 0 }
+  .ritual-title strong { font-size:clamp(15px,4vw,20px) }
 }
 @media (max-width:640px) {
   .battle-viewport-edge .hud-float-replay .btn { font-size:12px; padding:4px 7px; min-height:34px }

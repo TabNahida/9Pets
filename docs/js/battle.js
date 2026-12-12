@@ -1,3 +1,4 @@
+import { combatRoster, distinctSlots } from "./combat-roster.js";
 import { skillIconUrl } from "./reslib.js";
 // Interactive battle and replay share a single presentation path.
 import { focusUltimate, isSkillReel, mountSkillMenu, practiceConfig, skillEvents } from "./skill-reel.js";
@@ -233,7 +234,7 @@ function refreshBattleLabels() {
   const zh = getLang() === "zh";
   const replay = state.arenaMode === "replay";
   const ended = state.battleSession && state.battleSession.status !== "playing";
-  els.modeTogglePill.textContent = !replay ? (zh ? "查看回放" : "Replay")
+  els.modeTogglePill.textContent = isSkillReel ? (zh ? "切换角色" : "Change role") : !replay ? (zh ? "查看回放" : "Replay")
     : ended ? (zh ? "返回结算" : "Results") : (zh ? "返回实操" : "Back to play");
   els.replaySource.textContent = state.battleSession?.allEvents.length
     ? (zh ? "本局回放" : "Your battle") : isSkillReel && state.members?.length ? charDisplayName(state.members[0]) : showcase ? (zh ? "演出精选" : "Highlights") : (zh ? "自动演示" : "Auto demo");
@@ -289,9 +290,10 @@ function loadConfigOrPreset() {
   let enemyOverrides = {};
   let squadSize = 4;
 
-  if (cfg && Array.isArray(cfg.slots) && cfg.slots.length >= 3 && Array.isArray(cfg.enemySlots) && cfg.enemySlots.length >= 1) {
+  const minimum = isSkillReel ? 1 : 3;
+  if (cfg && Array.isArray(cfg.slots) && cfg.slots.length >= minimum && Array.isArray(cfg.enemySlots) && cfg.enemySlots.length >= 1) {
     squadSize = Math.min(4, Math.max(3, Number(cfg.squadSize) || cfg.slots.length));
-    slots = cfg.slots.slice(0, squadSize).filter((s) => state.charById.has(s.charId));
+    slots = distinctSlots(cfg.slots.slice(0, squadSize),state.charById);
     enemySlots = cfg.enemySlots.slice(0, 4).filter((eid) => state.enemyById.has(eid));
     enemyOverrides = cfg.enemyOverrides || {};
     state.turns = Math.max(3, Math.min(30, Number(cfg.turns) || 12));
@@ -304,7 +306,7 @@ function loadConfigOrPreset() {
     state.cardSkin = cfg.cardSkin || "classic";
   }
 
-  if (slots.length < 3 || !enemySlots.length) {
+  if (slots.length < minimum || !enemySlots.length) {
     const pr = state.presets[0];
     const ids = pr ? pr.memberIds : state.characters.slice(0, 4).map((c) => c.id);
     slots = ids.map((cid) => {
@@ -1179,6 +1181,7 @@ function bindEvents() {
     if (state.arenaMode === "play" && state.battleSession) els.turnHint.textContent = turnHint(state.battleSession);
   });
   els.modeTogglePill.addEventListener("click", () => {
+    if (isSkillReel) return document.getElementById("skillPicker")?.click();
     setArenaMode(state.arenaMode === "play" ? "replay" : "play");
   });
 
@@ -1357,7 +1360,7 @@ async function boot() {
     audioHub.loadResAudio(),
   ]);
 
-  state.characters = charsPayload.characters || [];
+  state.characters = combatRoster(charsPayload.characters || []);
   state.charById = new Map(state.characters.map((c) => [c.id, c]));
   state.psychubes = psychsPayload.psychubes || [];
   state.psychById = new Map(state.psychubes.map((p) => [p.id, p]));
@@ -1365,6 +1368,13 @@ async function boot() {
   state.enemyById = new Map(state.enemies.map((e) => [e.id, e]));
   state.presets = presetsPayload.presets || [];
 
+  const requested = new URLSearchParams(location.search).get("hero");
+  if (isSkillReel && requested && !state.charById.has(requested)) {
+    if (/^\d+$/.test(requested)) {
+      location.replace("character.html?id="+requested);
+      return;
+    }
+  }
   loadConfigOrPreset();
   audioHub.mount(document.getElementById("battleAudio"));
 

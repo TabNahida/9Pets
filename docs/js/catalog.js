@@ -145,7 +145,7 @@ function createCard(ch) {
   }
   const count = document.createElement("span");
   count.className = "garment-count";
-  count.textContent = ch.profileOnly
+  count.textContent = ch.profileModel ? (lang === "zh" ? "剧情 Live2D" : "Story Live2D") : ch.profileOnly
     ? (lang === "zh" ? "暂无模型" : "No model") : t("skinsBadge", ch.skinCount);
   topMeta.appendChild(count);
 
@@ -171,6 +171,13 @@ function createCard(ch) {
   const badges = document.createElement("div");
   badges.className = "badge-row";
 
+  if (ch.charId === "3999") {
+    const shared = document.createElement("span");
+    shared.className = "badge";
+    shared.textContent = lang === "zh" ? "复用 APPLe 模型" : "APPLe models";
+    badges.append(shared);
+  }
+
   if (ch.profileOnly) {
     const badge = document.createElement("span");
     badge.className = "badge";
@@ -180,7 +187,7 @@ function createCard(ch) {
     badges.appendChild(badge);
   }
 
-  if (ch.hasLive2D) {
+  if (ch.hasLive2D && !ch.profileModel) {
     const b = document.createElement("span");
     b.className = "badge badge-live2d";
     b.textContent = lang === "zh" ? "Live2D 立绘" : "Live2D";
@@ -262,7 +269,7 @@ function renderStats() {
   if (!state.stats) return;
   els.statChars.textContent = state.stats.characters ?? 0;
   els.statSkins.textContent = state.stats.skins ?? 0;
-  els.statLive2d.textContent = state.stats.live2dModels ?? 0;
+  els.statLive2d.textContent = (state.stats.live2dModels ?? 0) + (state.stats.storyLive2dModels ?? 0);
   els.statSpine.textContent = (state.stats.standingSpineModels ?? 0) + (state.stats.chibiSpineModels ?? 0);
 }
 

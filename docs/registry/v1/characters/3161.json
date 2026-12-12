@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T18:12:33Z",
+  "generatedAt": "2026-12-12T18:53:38Z",
   "character": {
     "charId": "3161",
     "slug": "Aisling",
@@ -15,6 +15,8 @@
     "skins": [],
     "profileOnly": true,
     "profileImage": "profile/3161.png",
+    "profileModel": "profile/3161/model.model3.json",
+    "profileVoices": "profile/3161/lines.json",
     "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E7%88%B1%E4%B8%9D%E7%90%B3",
     "intro": "享受自由的梦魇，双生子中更渴望触碰世界的那个，你最乐于把玩“现实”的朋友之一。",
     "damage": "reality",

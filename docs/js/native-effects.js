@@ -3,6 +3,7 @@
 // We keep one atlas per party member. A scene change drops unused images.
 import { resUrl } from "./reslib.js";
 import { clamp, mix, ramp } from "./battle-direction.js";
+import { loadStageTables, primeSet, staging } from "./ritual-sets.js";
 
 // Some materials repeat a texture under a shader-supplied mask. Projecting
 // those directly as a quad produces bright square borders. Estimate the
@@ -42,6 +43,7 @@ async function loadAtlas(hero) {
     if (!response.ok) return null;
     const pack = await response.json();
     const atlas = new Image();
+    atlas.crossOrigin="anonymous";
     atlas.src = resUrl(path+".webp");
     await atlas.decode();
     return {...pack,atlas:softenEdges(atlas,pack.sprites)};
@@ -55,13 +57,19 @@ export function effectActor(hero) {
   return String(hero)==="3999" ? "3028" : String(hero);
 }
 
-export async function loadEffects(hero) {
+export async function loadEffects(hero,skinId) {
   hero=effectActor(hero);
   if (!/^3\d{3}$/.test(hero)) return null;
   cueRequest ??= fetch(resUrl("video/cues.json"))
     .then(r=>r.ok?r.json():null).catch(()=>null);
-  const [pack,cues]=await Promise.all([loadAtlas(hero),cueRequest]);
-  if (pack) return {...pack,cues};
+  const [pack,cues,tables]=await Promise.all([loadAtlas(hero),cueRequest,loadStageTables()]);
+  if (pack) {
+    Object.assign(pack,tables,{cues,art:new Map()});
+    const available=Object.keys(pack.timelines);
+    const skin=available.some(key=>key.includes("_"+skinId+"_")) ? skinId : hero+"01";
+    for (const key of available) if (key.includes("_"+skin+"_")) primeSet(pack,key);
+    return pack;
+  }
   const timelines=cues?.actors?.[hero];
   return timelines ? {timelines,cues,systems:{}} : null;
 }
@@ -89,7 +97,7 @@ export function resolveTimeline(pack,event) {
   // channel and its release on that same clock (one damage callback).
   const next=/^(?:tsnn|alaifu)_\d+_unique$/.test(name) ? name+"_1" :
     /^ndk_\d+_unique_1ex$/.test(name) ? name.slice(0,-3)+"2" : null;
-  const follow=next && pack.timelines[next];
+  const split=duration,follow=next && pack.timelines[next];
   let movie=pack.cues?.videos?.[name];
   let damage=pack.cues?.damage?.[name];
   if (follow) {
@@ -125,7 +133,7 @@ export function resolveTimeline(pack,event) {
       // For a single stage actor we seek it to the cut on the same clock.
       const previous = animations[animations.length-1];
       const at = previous ? Math.max(previous.start+previous.dur,start) : start;
-      if (at < start+dur) animations.push({start:at,name:a,seek:at-start,dur:dur-(at-start)});
+      if (at < start+dur) animations.push({start:at,name:a,seek:at-start,dur:dur-(at-start),secondary:true});
     } else if (type===3 && hits.at(-1)!==start) {
       hits.push(start);
     } else if (type>=5 && type<=8 && pack.systems[key]) {
@@ -144,7 +152,8 @@ export function resolveTimeline(pack,event) {
   const launch = Math.min(flight?.start ?? first*(ult ? .69 : .56), first);
   const cue = {durationMs:length*1000,impactMs:impact*1000,launchMs:launch*1000,
     recoverMs:(impact+(length-impact)*.42)*1000,animation:animations[0]?.name};
-  return {name,length,cue,pack,sounds,hits,layers,animations,cameras,video,damage};
+  return {name,length,cue,pack,sounds,hits,layers,animations,cameras,video,damage,
+    ...staging(pack,name,offset,next,split)};
 }
 
 // Allocate whole damage points by rounding cumulative shares. The displayed

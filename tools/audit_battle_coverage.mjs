@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { combatRoster } from "../docs/js/combat-roster.js";
 import { effectActor, resolveTimeline } from "../docs/js/native-effects.js";
 import { buildMemberCombatant } from "../docs/js/sim-engine.js";
 
@@ -15,7 +16,7 @@ const fx = join(media, "effects");
 const json = (...parts) => JSON.parse(readFileSync(join(...parts), "utf8"));
 const present = (...parts) => statSync(join(...parts), { throwIfNoEntry: false })?.size > 0;
 const catalog = json(registry, "index.json").characters;
-const { characters } = json(registry, "combat/characters.json");
+const characters = combatRoster(json(registry, "combat/characters.json").characters);
 const runReels = process.argv.includes("--reels");
 const byId = new Map(characters.map(c => [c.id, c]));
 const enemies = json(registry, "combat/enemies.json").enemies;
@@ -42,6 +43,7 @@ async function checkReel(ch, skin, pack) {
   globalThis.location = new URL("https://example.invalid/battle.html?" + query);
   const { practiceConfig, skillEvents } = await import("../docs/js/skill-reel.js?" + query);
   const cfg = practiceConfig(byId);
+  if(cfg.slots.length!==1)reelErrors.push([ch.id,skin.skinId,"non-solo preview"]);
   const members = cfg.slots.map(slot => buildMemberCombatant(slot, byId.get(slot.charId), null));
   const targets = cfg.enemySlots.map(id => {
     const base = enemies.find(row => row.id === id);

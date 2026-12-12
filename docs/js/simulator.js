@@ -1,7 +1,8 @@
+import { combatRoster, distinctSlots } from "./combat-roster.js";
 import { skillIconUrl } from "./reslib.js";
 // Reverse: 1999 Pre-Battle Formation Deck & Monte Carlo Theorycraft Workbench (Pure Vanilla ES Module)
 // - Authentic tall Reverse: 1999 Character Cards (official 2*-6* rarity frames & Afflatus ribbons)
-//   for both the 4-Unit Formation Deck and the 141-Character Selection Gallery Modal.
+//   for both the 4-Unit Formation Deck and the 140-Character Selection Gallery Modal.
 // - Zero native <select> dropdowns; seamless config sync to the dedicated full-screen `battle.html`.
 
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
@@ -289,12 +290,12 @@ function tryLoadSavedConfig() {
     if (!Array.isArray(cfg.slots) || cfg.slots.length < 3 || !Array.isArray(cfg.enemySlots) || !cfg.enemySlots.length) {
       return false;
     }
-    const validSlots = cfg.slots.filter((s) => state.charById.has(s.charId));
+    const validSlots = distinctSlots(cfg.slots,state.charById);
     const validEnemies = cfg.enemySlots.filter((eid) => state.enemyById.has(eid));
     if (validSlots.length < 3 || !validEnemies.length) return false;
     state.squadSize = Math.min(4, Math.max(3, Number(cfg.squadSize) || validSlots.length));
     state.slots = validSlots;
-    while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters[state.slots.length]?.id));
+    while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
     state.enemySlots = validEnemies.slice(0, 4);
     state.enemyOverrides = cfg.enemyOverrides || {};
     state.turns = Math.max(3, Math.min(30, Number(cfg.turns) || 12));
@@ -394,7 +395,7 @@ function applyPreset(presetId) {
   state.focusedSlotIdx = 0;
   state.slots = preset.memberIds.map((cid) => makeDefaultSlot(cid));
   while (state.slots.length < 4) {
-    state.slots.push(makeDefaultSlot(state.characters[state.slots.length]?.id));
+    state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
   }
 
   const firstE = state.enemyById.get(preset.enemyIds?.[0]) || state.enemies[0];
@@ -809,7 +810,11 @@ function confirmCharSelection(charId) {
   const cid = charId || state.pickerPreviewCharId;
   if (!cid || !state.charById.has(cid)) return;
   state.activePresetId = null;
-  state.slots[state.pickerTargetSlot] = makeDefaultSlot(cid);
+  const previous = state.slots.findIndex(slot=>slot.charId===cid);
+  if (previous>=0) {
+    const dest=state.pickerTargetSlot;
+    [state.slots[dest],state.slots[previous]]=[state.slots[previous],state.slots[dest]];
+  } else state.slots[state.pickerTargetSlot] = makeDefaultSlot(cid);
   audioHub.cue({heroId:cid,skinId:state.slots[state.pickerTargetSlot].skinId,type:1});
   state.focusedSlotIdx = state.pickerTargetSlot;
   saveBattleConfig();
@@ -977,7 +982,7 @@ function renderPickerGrid() {
       const torsoBanner = isSlotCurrent
         ? `<div class="r1999-torso-ribbon is-current">${lang === "zh" ? "当前角色" : "Current"}</div>`
         : inSquad
-          ? `<div class="r1999-torso-ribbon">${lang === "zh" ? "出战中" : "-In Use"}</div>`
+          ? `<div class="r1999-torso-ribbon">${lang === "zh" ? "点击换位" : "Swap"}</div>`
           : "";
 
       const card = document.createElement("button");
@@ -1606,7 +1611,7 @@ async function boot() {
     fetch("registry/v1/combat/presets.json").then((r) => r.json()),
   ]);
 
-  state.characters = charsPayload.characters || [];
+  state.characters = combatRoster(charsPayload.characters || []);
   state.charById = new Map(state.characters.map((c) => [c.id, c]));
   state.psychubes = psychsPayload.psychubes || [];
   state.psychById = new Map(state.psychubes.map((p) => [p.id, p]));

@@ -1,5 +1,7 @@
-// Local CN records that currently have no portrait or playable Spine.
+// Local CN records with no playable battle skin yet.
 import { getLang } from "./i18n.js";
+import { audioHub } from "./audio-hub.js";
+import { openMediaPacks, resUrl } from "./reslib.js";
 
 const tr = (zh, en) => getLang() === "zh" ? zh : en;
 
@@ -73,6 +75,67 @@ function details(parent, title, rows) {
   }
 }
 
+function track(source, lang) {
+  return String(source?.[lang] || "").split("|").flatMap(part => {
+    const [name, at, end] = part.split("#");
+    if (!name || !Number.isFinite(Number(at))) return [];
+    return [{name, at: Number(at), end: end ? Number(end) : undefined}];
+  });
+}
+
+export async function mountProfileDialogue(state) {
+  const { char, stage } = state;
+  if (!char.profileVoices) return;
+  const response = await fetch(resUrl(char.profileVoices));
+  if (!response.ok) return;
+  const lines = await response.json();
+  await Promise.all([audioHub.ready, audioHub.loadResAudio()]);
+  const panel = add(document.querySelector(".side-stack"), "section", "", "panel profile-dialogue");
+  const header = add(panel, "div", "", "voice-heading");
+  const title = add(header, "h2");
+  audioHub.mount(add(header, "div"));
+  const list = add(panel, "div", "", "voice-list");
+  const notice = add(panel, "div", "", "voice-notice");
+  const update = () => {
+    title.textContent = tr("第十四章 · 剧情录音", "Chapter 14 · Dialogue");
+    list.replaceChildren();
+    notice.replaceChildren();
+    const ready = lines.filter(row => audioHub.getClip({ audio:row.audio, heroId:char.charId }));
+    if (!ready.length) {
+      const button = add(notice, "button", tr("载入剧情语音包", "Load dialogue packs"), "btn");
+      button.onclick = openMediaPacks;
+    }
+    for (const row of ready) {
+      const btn = add(list, "button", "", "voice-row");
+      btn.dataset.audio = row.audio;
+      add(btn, "span", row.text);
+      btn.setAttribute("aria-pressed", String(audioHub.current?.audio === row.audio));
+      btn.onclick = async () => {
+        if (audioHub.current?.audio === row.audio) return audioHub.stopVoice();
+        const ok = await audioHub.cue({audio: row.audio, heroId: char.charId, inline:true});
+        if (!ok && !audioHub.current) notice.textContent = tr("请检查语音音量与剧情语音包。", "Check the voice volume and dialogue packs.");
+      };
+    }
+  };
+  audioHub.on("change", update);
+  audioHub.on("voice", event => {
+    const row = lines.find(line => line.audio === event.audio);
+    if (!row) return;
+    notice.textContent = "";
+    list.querySelector('[data-audio="'+event.audio+'"]')?.setAttribute("aria-pressed","true");
+    const [mouth, body] = row.tracks || [];
+    const clip = {...event.clip, motion:track(body, audioHub.lang), mouth:track(mouth, audioHub.lang)};
+    stage.followVoice({...event, clip}, state.currentControls);
+  });
+  audioHub.on("stop", () => {
+    stage.stopVoice();
+    list.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+  });
+  window.addEventListener("pagehide", () => audioHub.stopVoice());
+  update();
+  return update;
+}
+
 export function renderProfile(ch, bio) {
   const sidebar = document.getElementById("profileStats");
   const main = document.getElementById("profileSkills");
@@ -83,7 +146,13 @@ export function renderProfile(ch, bio) {
   const damage = ch.damage === "mental" ? tr("精神创伤", "Mental DMG") : tr("现实创伤", "Reality DMG");
   add(document.getElementById("dossierTags"), "span", damage, "dossier-pill");
   add(sidebar, "p", ch.intro, "profile-intro");
-  add(sidebar, "small", tr("当前资源包未收录该角色的模型和录音。", "This pack has no model or recordings for this character."));
+  if (ch.profileModel) {
+    add(sidebar, "small", tr("可查看剧情立绘和剧情录音。尚无战斗模型与技能配音。", "Story portrait and dialogue only. No battle rig or skill voices."));
+    const button = add(sidebar, "button", tr("载入剧情立绘与录音", "Load story portrait and recordings"), "btn profile-pack");
+    button.onclick = openMediaPacks;
+  } else {
+    add(sidebar, "small", tr("当前资源包未收录该角色的模型和录音。", "This pack has no model or recordings for this character."));
+  }
   if (data) {
     attributes(sidebar, data.stats);
     for (const [i, ranks] of data.skills.entries()) spell(main, ranks, i);

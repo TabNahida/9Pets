@@ -4,7 +4,7 @@ const release = "https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2
 const packs = new Map(), files = new Map(), urls = new Map();
 const types = {json:"application/json", webp:"image/webp", png:"image/png",
   woff2:"font/woff2",ttf:"font/ttf",txt:"text/plain",
-  ogg:"audio/ogg", wav:"audio/wav", jpg:"image/jpeg", mp4:"video/mp4", webm:"video/webm"};
+  ogg:"audio/ogg", wav:"audio/wav", jpg:"image/jpeg", mp4:"video/mp4", webm:"video/webm",moc3:"application/octet-stream"};
 const zh = () => !document.documentElement.lang.startsWith("en");
 const db = () => new Promise((resolve,reject)=>{
   const q = indexedDB.open("9pets-release-packs",1);
@@ -73,8 +73,7 @@ export function skillIconUrl(iconFile) {
   const key=iconFile.replace(/\.[^.]+$/, "");
   if (["30060121","30610121","30770131"].includes(key)) {
     const file="icons/"+key+".webp";
-    if (hasLocalResource(file) || ["localhost","127.0.0.1","[::1]"].includes(location.hostname)) return resUrl(file);
-    return "assets/fight/card-empty.webp";
+    return resUrl(file);
   }
   return "assets/skills/"+key+".webp";
 }
@@ -87,17 +86,17 @@ export function openMediaPacks() {
     d.append(el);
     return el;
   };
-  add("h2",zh()?"演出资源包":"Performance packs");
-  add("p",zh()?"每种演出都需要 core 声音索引。可以按需下载各组文件。":"Include core for sound. Pick the packs you need below.");
+  add("h2",zh()?"高清下载与离线包":"High quality and offline packs");
+  add("p",zh()?"在线播放无需下载。离线使用时请同时选择 core 声音索引与所需分包。":"Streaming requires no download. For offline use, include core with the packs below.");
   const groups = add("div","");
   groups.style.cssText="margin:14px 0;max-height:34vh;overflow-y:auto";
   fetch(new URL("../registry/v1/media/packs.json",import.meta.url)).then(r=>r.json()).then(index=>{
     for (const [key,cn,en] of [
       ["core","声音索引","Audio index"], ["battle","技能语音和音效","Battle audio"],
-      ["effects","技能特效","Skill effects"], ["icons","补充技能卡图","Skill card art"], ["video","镜头和终结技影片","Cameras and cinematics"],
+      ["effects","技能特效","Skill effects"], ["scenery","专属布景与走位","Scenes and blocking"], ["icons","补充技能卡图","Skill card art"], ["video","镜头和终结技影片","Cameras and cinematics"],
       ["cast","角色语音","Character voices"], ["story","剧情和背景","Scripts and backgrounds"],
       ["lines","剧情配音","Dialogue"], ["story-video","序章过场","Prologue scenes"],
-      ["profile","4.2 头像","4.2 portraits"], ["site","字体","Fonts"]
+      ["profile","头像与剧情立绘","Portraits and story models"], ["site","字体","Fonts"]
     ]){
       const items=Object.entries(index).filter(([n])=>n.startsWith("9pets-"+key+"-") && n.length===key.length+13);
       if(!items.length)continue;

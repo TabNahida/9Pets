@@ -1,6 +1,7 @@
 // Skill previews run in an isolated practice session, never in a saved formation.
 import { InteractiveBattleSession } from "./sim-engine.js";
 import { getLang } from "./i18n.js";
+import { fightSkin } from "./combat-roster.js";
 import { resUrl, openMediaPacks } from "./reslib.js";
 const params = new URLSearchParams(globalThis.location?.search);
 const tr = (zh,en) => getLang()==="zh" ? zh : en;
@@ -11,11 +12,11 @@ const name = ch => tr(ch.nameZh||ch.nameEn,ch.nameEn||ch.nameZh);
 
 export function practiceConfig(index){
   const hero = index.get(params.get("hero")) || index.get("3066") || index.values().next().value;
-  const skin = hero.skins.find(s=>s.skinId===params.get("skin")) ||
+  const skin = hero.skins.find(s=>s.skinId===fightSkin(params.get("skin"))) ||
     (params.has("hero") ? hero.skins[0] : hero.skins.find(s=>s.skinId==="306604") || hero.skins[0]);
-  const members = [hero.id,...["3066","3079","3007"].filter(id=>id!==hero.id)].slice(0,3);
+
   return {
-    slots:members.map((charId,i)=>({charId,skinId:i ? index.get(charId)?.skins[0]?.skinId : skin.skinId})),
+    slots:[{charId:hero.id,skinId:skin.skinId}],
     enemySlots:["enemy_dummy_single","enemy_dummy_aoe"],enemyAttacks:false,seed:1999,turns:3
   };
 }
@@ -44,8 +45,8 @@ export function mountSkillMenu(state,{pause,resume,jump}){
   if(!state.stage?._effects?.[0]?.atlas){
     const load=document.createElement("button");
     load.className="btn active";load.type="button";
-    load.textContent=tr("载入演出包","Load packs");
-    load.onclick=openMediaPacks;
+    load.textContent=tr("无法载入 · 重试","Retry scene");
+    load.onclick=()=>location.reload();
     bar.prepend(load);
   }
   bar.prepend(btn);
@@ -72,7 +73,7 @@ export function mountSkillMenu(state,{pause,resume,jump}){
   const cuts=add(options,"button",tr("仅有过场视频","Cinematic cuts"),"btn");
   cuts.hidden=true;
   cuts.setAttribute("aria-pressed","false");
-  add(options,"button",tr("演出资源包","Media packs"),"btn").onclick=openMediaPacks;
+  add(options,"button",tr("高清与离线下载","Downloads"),"btn").onclick=openMediaPacks;
   const count=add(options,"small","");
   const list=add(d,"div","","reel-list");
   let onlyVideo=false, wasPlaying=false;

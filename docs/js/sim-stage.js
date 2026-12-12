@@ -567,7 +567,7 @@ export class BattleStage {
     const [enemyRes, allyRes, effects] = await Promise.all([
       Promise.all(enemyPromises),
       Promise.all(allyPromises),
-      Promise.all(members.map(m=>loadEffects(m.id))),
+      Promise.all(members.map(m=>loadEffects(m.id,m.skinId))),
     ]);
     if (token !== this.loadToken) return;
     this._effects = effects;
@@ -717,7 +717,9 @@ export class BattleStage {
       this.playBornEntrance(options.speed || 1.25);
     }
 
-    this.onStatus("ready", { alliesLoaded, enemiesLoaded });
+    const effectsLoaded=effects.filter(pack=>pack?.atlas).length;
+    this.viewport.dataset.effectActors=String(effectsLoaded);
+    this.onStatus("ready", { alliesLoaded, enemiesLoaded, effectsLoaded });
   }
 
   // Apply the entrance speed to its own track, keeping idle at normal speed.
@@ -790,7 +792,9 @@ export class BattleStage {
     const allyMaxH = Math.min(h * 0.38, 290);
     // Authentic Reverse: 1999 staggered diagonal perspective on right ground plane
     const allyCoords =
-      nAllies === 3
+      nAllies === 1 ? [[.72,0]]
+        : nAllies === 2 ? [[.65,-8],[.815,12]]
+        : nAllies === 3
         ? [
             [0.62, -6],
             [0.74, -24],
@@ -1050,8 +1054,8 @@ export class BattleStage {
     targets.forEach((target,i) => {
       const {result,unit,parts}=target;
       if(!s.dot) this._playOnce(unit,pickAnim(unit.anims || [], HIT_PATS),s.rate);
-      const x = unit.visualX;
-      const y = unit.visualY - unit.visualHeight*1.035 - 8 - (i%2)*34;
+      const x = unit.visualX+(unit.spine ? unit.spine.x-unit.baseX : 0);
+      const y = unit.visualY+(unit.spine ? unit.spine.y-unit.baseY : 0)-unit.visualHeight*1.035-8-(i%2)*34;
       if (s.enemy) {
         const absorbed = result.absorbed ? " · 护盾 " + result.absorbed.toLocaleString() : "";
         const actual = result.hpLoss ?? result.damage;
@@ -1079,7 +1083,7 @@ export class BattleStage {
     el.className="ritual-title";
     const byline=document.createElement("div"), name=document.createElement("strong");
     const en=document.documentElement.lang.startsWith("en");
-    byline.textContent=(en ? event.actorNameEn || event.actorNameZh : event.actorNameZh)+"   /   "+(en?"ULTIMATE":"至终的仪式");
+    byline.textContent=en ? event.actorNameEn || event.actorNameZh : event.actorNameZh;
     name.textContent=event.skillNameZh;
     el.append(byline,name);
     this.fxLayer.append(el);
@@ -1096,28 +1100,41 @@ export class BattleStage {
     this._camY=cam.y;
     syncVideo(s,this._pausedAt!=null);
     for (const {unit,stack} of s.stacks || []) {
-      const p=this._project(unit.visualX,unit.visualY-unit.visualHeight*.89);
+      const p=this._project(unit.visualX+(unit.spine ? unit.spine.x-unit.baseX : 0),
+        unit.visualY+(unit.spine ? unit.spine.y-unit.baseY : 0)-unit.visualHeight*.89);
       const y=clamp(p.y,h*.29,h*.65);
       stack.style.left=clamp(p.x,Math.min(w*.3,100),w-Math.min(w*.3,100))+"px";
       stack.style.top=y+"px";
     }
     if (s.title) {
-      const titleEnd=s.native ? Math.min(s.hit*.94,3.3) : s.hit*.94;
-      const progress=ramp(.01,Math.min(.46,s.launch*.34),s.t)*(1-ramp(Math.min(s.launch*.8,titleEnd*.75),titleEnd,s.t));
-      s.title.style.opacity=progress;
-      if(!s.reduced) s.title.style.translate=(1-progress)*(s.enemy?24:-24)+"px 0";
+      const titleEnd=Math.min(1.74,s.hit);
+      s.title.style.opacity=ramp(0,.13,s.t)*(1-ramp(titleEnd*.71,titleEnd,s.t));
     }
     for(const u of this._units) {
       const sp=u.spine;
       if (!sp) continue;
       const participant=u===s.caster || s.units.includes(u);
       if(!u.dead){
-        const dim=u===s.caster ? 0 : !participant ? (s.ult?1:.68)
-          : (s.ult?1:.26)*(1-s.travel);
+        const dim=u===s.caster ? 0 : !participant ? (s.ult ? 1 : .22) : .18*(1-s.travel);
         // Alpha on a Spine rig exposes covered face parts. Light each rig
         // as a solid silhouette, then cut it out of the solo shot entirely.
-        const shade=s.dot || s.reduced ? 0 : dim*s.intensity;
+        let shade=s.dot || s.reduced ? 0 : dim*s.intensity;
         sp.visible=shade<.98;
+        if (s.mask && !s.reduced && !s.dot) {
+          const ally=!!u.member;
+          const mode=ally ? s.mask.allies : s.mask.opponents;
+          const replacement=u===s.caster && s.native.animations.some(a=>a.secondary &&
+            s.clock>=a.start && s.clock<a.start+a.dur && u.anims.includes(a.name));
+          // Type 13 selects the full team, caster, marked targets or a
+          // separate animated rig. A missing replacement keeps its caster.
+          sp.visible=!!replacement || mode===1 || (mode===2 && (ally ? u===s.caster : participant))
+            || (mode===4 && participant) || (mode===3 && u!==s.caster);
+          if (u===s.caster && mode===0 && s.mask.opponents===0 &&
+              !s.native.plates?.length && !s.native.layers.some(l=>l.type===7 && s.clock>=l.start && s.clock<l.start+l.dur)) {
+            sp.visible=true;
+          }
+          shade=0;
+        }
         sp.tint=Math.round(255-218*shade)*0x010101;
       }
       if(delta>0) sp.update(delta);
@@ -1244,12 +1261,7 @@ export class BattleStage {
         layer.translate(w/2+this._camX,h/2+this._camY);
         layer.scale(z,z);
         layer.translate(-w/2,-h/2);
-        if (layer===ctx) {
-          layer.save();
-          if (s.native?.layers.length && !s.reduced) layer.globalAlpha=(s.ult ? .56 : .7)*(1-s.ascent);
-          drawSkillEffects(ctx,s);
-          layer.restore();
-        }
+        if (layer===ctx) drawSkillEffects(ctx,s);
         drawTimeline(layer,s,layer!==ctx);
         layer.restore();
       }

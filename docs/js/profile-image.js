@@ -2,8 +2,7 @@
 export async function profileImage(image, character) {
   const file = character.profileImage;
   if (!file) return;
-  const { hasLocalResource, resUrl } = await import("./reslib.js");
-  if (!hasLocalResource(file) && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
+  const { resUrl } = await import("./reslib.js");
   const portrait = new Image();
   portrait.src = resUrl(file);
   try {

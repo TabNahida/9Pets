@@ -460,6 +460,14 @@ export class ModelStage {
     };
   }
 
+  async loadProfileLive2D(file) {
+    const { resUrl } = await import("./reslib.js");
+    // An imported ZIP exposes independent blob URLs, without a common
+    // directory. Resolve each model reference by its path in the archive.
+    const dir = file.slice(0, file.lastIndexOf("/") + 1);
+    return this.loadLive2D({ profileFile: file, resolveFile: rel => resUrl(dir + rel) });
+  }
+
   async loadLive2D(info, upstreamRawBase, upstreamCdnBase) {
     const token = ++this.loadToken;
     this.destroyCurrent();
@@ -468,7 +476,9 @@ export class ModelStage {
 
     const [{ Live2DCubismModel }, resolved] = await Promise.all([
       loadLive2DRuntime(),
-      this._resolveBaseUrls(info.localPath, info.upstreamDir, info.entryFile, upstreamRawBase, upstreamCdnBase),
+      info.resolveFile
+        ? { primary: info.resolveFile(info.profileFile.split("/").pop()), fallback: "", isLocal: true }
+        : this._resolveBaseUrls(info.localPath, info.upstreamDir, info.entryFile, upstreamRawBase, upstreamCdnBase),
     ]);
     if (token !== this.loadToken) return;
     if (!resolved.primary) {
@@ -481,6 +491,7 @@ export class ModelStage {
     const modelJson = await m3Res.json();
     const primaryDir = resolved.primary.slice(0, resolved.primary.lastIndexOf("/") + 1);
     const fallbackDir = resolved.fallback.slice(0, resolved.fallback.lastIndexOf("/") + 1);
+    const resolve = info.resolveFile || ((rel, base) => new URL(rel, base).href);
 
     const fr = modelJson.FileReferences || {};
     const motionList = [];
@@ -495,8 +506,8 @@ export class ModelStage {
             label: fname || `${grp || "Motion"} #${idx + 1}`,
             group: grp,
             index: idx,
-            primaryUrl: new URL(relFile, primaryDir).href,
-            fallbackUrl: new URL(relFile, fallbackDir).href,
+            primaryUrl: resolve(relFile, primaryDir),
+            fallbackUrl: resolve(relFile, fallbackDir),
           });
         });
       }
@@ -505,8 +516,8 @@ export class ModelStage {
       fr.Expressions.forEach((e) => {
         expressionList.push({
           name: e.Name || e.File,
-          primaryUrl: new URL(e.File, primaryDir).href,
-          fallbackUrl: new URL(e.File, fallbackDir).href,
+          primaryUrl: resolve(e.File, primaryDir),
+          fallbackUrl: resolve(e.File, fallbackDir),
         });
       });
     }
@@ -540,8 +551,8 @@ export class ModelStage {
     const fetchBlobUrl = async (relPath) => {
       try {
         const { res } = await fetchWithFallback(
-          new URL(relPath, primaryDir).href,
-          new URL(relPath, fallbackDir).href
+          resolve(relPath, primaryDir),
+          resolve(relPath, fallbackDir)
         );
         const blob = await res.blob();
         bumpProgress();
@@ -575,8 +586,8 @@ export class ModelStage {
       FileReferences: {
         Moc: mocBlobUrl,
         Textures: texUrls,
-        Physics: fr.Physics ? new URL(fr.Physics, primaryDir).href : null,
-        Pose: fr.Pose ? new URL(fr.Pose, primaryDir).href : null,
+        Physics: fr.Physics ? resolve(fr.Physics, primaryDir) : null,
+        Pose: fr.Pose ? resolve(fr.Pose, primaryDir) : null,
         // Put 2 entries pointing to the same RAM idleBlobUrl because live2d-renderer's
         // MotionController.update() hardcodes `startMotion("Idle", 1, ...)` on idle loop!
         Motions: idleBlobUrl ? { Idle: [{ File: idleBlobUrl }, { File: idleBlobUrl }] } : {},

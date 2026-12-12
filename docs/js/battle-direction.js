@@ -99,6 +99,49 @@ function cameraKey(s) {
   return keys.at(-1).slice(1);
 }
 
+function motionProgress(key,value) {
+  const x=clamp(value);
+  const shape=key?.toLowerCase().replace(/^ease/,"");
+  if (shape==="outcubic") return 1-(1-x)**3;
+  if (shape==="outquint") return 1-(1-x)**5;
+  if (shape==="outexpo") return x===1 ? 1 : 1-2**(-10*x);
+  if (shape==="outsine") return Math.sin(x*Math.PI*.5);
+  if (shape==="insine") return 1-Math.cos(x*Math.PI*.5);
+  if (shape==="inoutsine") return .5-.5*Math.cos(x*Math.PI);
+  return x;
+}
+
+// Translate the original stage coordinates into this formation's ground
+// plane. The rig already contains the character's own steps, jumps and turns.
+// A stationary cast has no additional root motion.
+function actorPath(s,u,isCaster) {
+  if (!s.native?.poses?.length || s.reduced) return [0,0];
+  const unit=s.stageScale;
+  let dx=0,dy=0;
+  for (const action of s.native.poses) {
+    const {who,start,d,mode,x,y,z,ease}=action;
+    if (s.clock<start || isCaster!==(who===1)) continue;
+    let tx=0,ty=0;
+    if (mode===0 || mode===4) {
+      // Absolute art coordinates on the mirrored player side.
+      tx=s.w*.5 + (isCaster && mode===0 ? -x : x)*unit-u.visualX;
+      ty=s.h*.672-u.visualY-(y+.15*z)*unit;
+      if (!isCaster && who===6) tx+=(u.visualX-s.groupX)*.83;
+    } else if (mode===2 && s.units.length) {
+      const target=s.units[0];
+      tx=target.visualX+Math.max(x*unit,.36*(target.visualHeight+u.visualHeight))-u.visualX;
+      ty=target.visualY-u.visualY-(y+.15*z)*unit;
+    } else if (mode===1) {
+      tx=x*unit;
+      ty=-(y+.15*z)*unit;
+    } else if (mode!==3) continue;
+    const p=motionProgress(ease,(s.clock-start)/Math.max(.01,d));
+    dx=mix(dx,clamp(tx,s.w*.075-u.visualX,s.w*.925-u.visualX),p);
+    dy=mix(dy,clamp(ty,-s.h*.23,s.h*.18),p);
+  }
+  return [dx,dy];
+}
+
 export function blockActors(s,w,h) {
   s.w=w; s.h=h;
   const {caster, facing, t, hit, launch, end, kind, reduced, dot}=s;
@@ -107,7 +150,10 @@ export function blockActors(s,w,h) {
   if(!from) return;
   const body=from.visualHeight;
   const film=s.native && s.ult && !reduced;
-  const authored=film ? t/end*s.native.length : 0;
+  const authored=s.clock=s.native ? t/end*s.native.length : t;
+  s.mask=s.native?.masks?.findLast(m=>authored>=m.start && authored<m.end);
+  s.stageScale=Math.min(w/22,h/11.6);
+  s.groupX=s.units.reduce((v,u)=>v+u.visualX,0)/Math.max(1,s.units.length);
   const theorem=film && s.heroId==="3066";
   s.rig=cameraKey(s);
   s.ascent=film && s.heroId==="3079" ? ramp(3.7,5.03,authored)*(1-ramp(7.31,7.57,authored)) : 0;
@@ -126,14 +172,24 @@ export function blockActors(s,w,h) {
   // In 37's second rig, the character flies in from screen right. Keep her
   // clear of the team, then pull back for the group effect when she lands.
   const entrance=theorem ? ramp(4.38,5.57,authored)*(1-ramp(8.72,9.72,authored)) : 0;
-  const dx=facing*(move*stride-body*.042*lean+body*.86*entrance)*moveScale;
-  const dy=((melee?(first.visualY-from.visualY)*.67*stride:0)
-    -body*(melee ? .105 : .035)*air-body*(s.ult&&!melee ? .105 : 0)*stride)*moveScale;
+  const [rootX,rootY]=actorPath(s,from,true);
+  const dx=s.native ? rootX+facing*body*.86*entrance :
+    facing*(move*stride-body*.042*lean)*moveScale;
+  const dy=s.native ? rootY : ((melee?(first.visualY-from.visualY)*.67*stride:0)
+    -body*(melee ? .105 : .035)*air)*moveScale;
   s.source=point(from,dx,dy);
-  s.targets=s.units.map(u=>u===from?s.source:point(u));
+  s.targets=s.units.map(u=>u===from?s.source:point(u,...actorPath(s,u,false)));
   s.intensity=ramp(0,Math.min(.24,hit*.58),t)*(1-ramp(Math.max(hit,Math.min(s.recover,end*.85)),end,t));
   s.travel=theorem ? ramp(8.74,9.75,authored)
     : s.ascent ? ramp(7.27,7.57,authored) : ramp(launch*.84,arrival,t);
+  if (s.native && !theorem && !s.ascent) {
+    const [x]=s.rig;
+    const pan=ramp(.4,5.5,-x);
+    const casting=s.mask?.opponents===0 && s.mask?.allies===2;
+    const attacking=s.mask?.allies===0 && s.mask?.opponents>0;
+    s.travel=casting ? 0 : attacking ? 1 : s.native.cameras?.length ?
+      Math.max(pan,s.travel*(x>1 ? .18 : .57)) : s.travel;
+  }
   const lastBeat=s.beats?.findLast(beat=>beat<=t);
   s.contact=t>=hit ? hit : lastBeat ?? hit;
   const age=t-s.contact;
@@ -143,9 +199,14 @@ export function blockActors(s,w,h) {
     if(!sp) continue;
     let x=0,y=0;
     if(u===from) {x=dx;y=dy}
-    else if(!s.support && kind!=="debuff" && !dot && !reduced) {
-      x=facing*push*u.visualHeight*(s.ult ? .21 : s.critical ? .144 : .093);
-      y=-push*u.visualHeight*(s.ult ? .064 : .028);
+    else {
+      const target=s.targets[s.units.indexOf(u)];
+      x=target.x-u.visualX;
+      y=target.feet-u.visualY;
+      if(!s.support && kind!=="debuff" && !dot && !reduced) {
+        x+=facing*push*u.visualHeight*(s.ult ? .107 : s.critical ? .076 : .048);
+        y-=push*u.visualHeight*(s.ult ? .034 : .014);
+      }
     }
     sp.position.set(u.baseX+x,u.baseY+y);
   }
@@ -167,24 +228,29 @@ export function shotCamera(s) {
   const startZoom=enemy?Math.min(1.26,close):close;
   const span=right-left+height*.94;
   const endZoom=clamp(Math.min(w*.80/span,h*.54/height),1.06,enemy ? 1.24 : ult ? 1.76 : s.extra ? 1.58 : 1.42);
-  const drift=s.native && ult ? Math.sin(Math.PI*ramp(0,s.launch,t)) : 0;
-  const castZoom=startZoom+drift*.25;
+  const [pan,tilt,dolly]=s.rig;
+  const native=!!s.native;
+  const solo=s.mask?.opponents===0 && s.mask?.allies===2;
+  const focus=ramp(.3,5.5,Math.abs(pan));
+  const castZoom=native ? clamp(mix(ult?1.22:1.045,startZoom,
+    Math.max(solo ? .69 : 0,focus*.84)) + clamp(dolly,-3,8)*.07,1.01,ult?2.38:1.52) : startZoom;
   const fullZoom=mix(castZoom,endZoom,travel);
   const age=t-(s.contact??s.hit);
   const vibrate=age>=0 && !support && s.kind!=="debuff" ? Math.exp(-12*age)*(ult ? 11:s.critical ? 7:4)*Math.min(1,w/900)*(t<s.hit ? .62 : 1):0;
-  const [pan,tilt,dolly]=s.rig;
-  const zoom=1+intensity*(fullZoom-1+vibrate*.005+clamp(dolly,-6,6)*.014);
+  const zoom=1+intensity*(fullZoom-1+vibrate*.005);
   const bias=enemy?-1:1;
   const margin=w<640 ? .055 : targets.length>1 ? .065 : .12;
-  const castX=w*(.5+bias*(ult ? .15 : margin));
+  const castX=w*(.5+bias*(native ? (solo ? .034 : .115) : margin));
   const aimX=w*(.5-bias*(s.support?-.055 : margin));
   const offset=ult && s.native && s.heroId==="3066" ? source.height*.83*ramp(.39,.48,t/s.end) : 0;
-  const x=mix(castX-w*(.5+drift*.13)-(source.x+offset-w*.5)*castZoom,aimX-w*.5-(center-w*.5)*endZoom,travel);
+  const castPos=castX-w*.5-(source.x+offset-w*.5)*castZoom;
+  const castStrength=native && !solo && !offset ? (ult ? .59+.41*focus : .18+.68*focus) : 1;
+  const x=mix(castPos*castStrength,aimX-w*.5-(center-w*.5)*endZoom,travel);
   const lift=elevated && s.native ? ramp(2.34,3.1,t)*(1-ramp(5.95,6.35,t)) : 0;
-  const castY=(h*.5-source.y)*castZoom+(elevated?h*(.075+.17*lift) : 0)+drift*h*.032;
+  const castY=(h*.5-source.y)*castZoom+(elevated?h*(.075+.13*lift) : 0);
   const endY=(h*.5-(tallestY+lowestY)*.5)*endZoom+(enemy?h*.045 : 0);
   const y=mix(castY,endY,travel)+s.ascent*h;
-  const horizontal=clamp(pan,-6,6)*w*.009;
-  const vertical=clamp(tilt,-3,3)*h*.017;
+  const horizontal=clamp(pan,-7,7)*w*.011;
+  const vertical=clamp(tilt,-3,3)*h*.036;
   return { zoom, x:(x-horizontal)*intensity+Math.cos(106*age)*vibrate, y:(y+vertical)*intensity+Math.sin(153*age)*vibrate*.63 };
 }

@@ -1,5 +1,6 @@
 // Run against python -m pipeline serve after building local models and media.
 import assert from "node:assert/strict";
+import { combatRoster } from "../docs/js/combat-roster.js";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -23,7 +24,7 @@ try {
   if(process.argv.includes("--roster")){
     const roster=await (await page.request.get(origin+"/registry/v1/combat/characters.json")).json();
     const ids=process.argv.filter(x=>/^3\d{3}$/.test(x));
-    const people=roster.characters.filter(ch=>!ids.length||ids.includes(ch.id));
+    const people=combatRoster(roster.characters).filter(ch=>!ids.length||ids.includes(ch.id));
     assert.ok(people.length);
     const results=[];
     for(const hero of people){
@@ -73,8 +74,8 @@ try {
   if (await page.locator("#playWithSound").isVisible()) await page.click("#playWithSound");
   await page.waitForFunction(()=>[...document.querySelectorAll("video")].some(v=>v.currentTime>0.2 && v.videoWidth>0));
   await page.click("#skillPicker");
-  assert.equal(await page.locator(".reel-list section").count(),141);
-  assert.equal(await page.locator(".reel-list a[data-skin]").count(),435);
+  assert.equal(await page.locator(".reel-list section").count(),140);
+  assert.equal(await page.locator(".reel-list a[data-skin]").count(),430);
   await page.locator(".reel-picker input").fill("306604");
   assert.equal(await page.locator(".reel-list a[data-skin]").count(),1);
   await page.click(".reel-picker header button");
@@ -82,7 +83,7 @@ try {
   await page.waitForSelector("[data-timeline*='skill2']");
   await page.click(".reel-skills [data-slot='s1']");
   await page.waitForSelector("[data-timeline*='skill1']");
-  console.log("PASS  141 characters, 435 outfits, skill selector, decoded cinematic and interrupts");
+  console.log("PASS  140 characters, 430 distinct outfits, skill selector, decoded cinematic and interrupts");
   await page.goto(origin+"/battle.html?mode=showcase");
   await page.waitForSelector("[data-timeline]");
   if (await page.locator("#playWithSound").isVisible()) await page.click("#playWithSound");
@@ -104,12 +105,18 @@ try {
   assert.deepEqual(errors, []);
   await page.goto(origin+"/stories.html");
   await page.click("#perform");
-  await page.waitForSelector("#pause");
-  await page.waitForFunction(async()=>{
-    const {audioHub:a}=await import("./js/audio-hub.js");
-    return a.current?.audio===610000222 && a.current.element.currentTime>0;
+  await page.waitForFunction(()=>{
+    const v=document.querySelector("#movie");
+    return v.currentTime>.15&&v.videoWidth>0&&!v.paused;
   });
-  console.log("PASS  prologue recording 610000222");
+  await page.click("#watch");
+  await page.waitForSelector("#pause");
+  await page.evaluate(async()=>{window.playbackHub=(await import("./js/audio-hub.js")).audioHub});
+  await page.waitForFunction(()=>{
+    const voice=window.playbackHub.current;
+    return voice?.audio===610000222 && voice.element.currentTime>0 && !voice.element.paused;
+  });
+  console.log("PASS  prologue cinematic and recording 610000222");
   assert.deepEqual(errors, []);
   if (process.env.NINEPETS_TEST_URL) process.exitCode=0;
   else {
