@@ -119,6 +119,96 @@ async function fetchWithFallback(primaryUrl, fallbackUrl) {
   throw new Error(`Failed to fetch ${primaryUrl}`);
 }
 
+function trackName(name) {
+  return String(name || "").split("/").pop().replace(/\.(motion3|exp3)\.json$/i, "").toLowerCase();
+}
+
+// A separate Cubism queue per channel keeps the user's preview motion intact.
+// Resolve filenames strictly against the loaded model, never against the import path.
+function createVoiceTrack(model, cues, entries, prefix, load) {
+  if (!cues.length) return null;
+  const byName = new Map(entries.map((entry) => [trackName(entry.label || entry.name), entry]));
+  const timeline = cues.map((cue) => {
+    const name = trackName(cue.name);
+    const entry = byName.get(name) || byName.get(prefix + name);
+    return { ...cue, entry };
+  }).filter((cue) => cue.entry).sort((a, b) => a.at - b.at);
+  if (!timeline.length) return null;
+
+  const isFace = prefix === "e_";
+  const Manager = (isFace ? model.expressionManager : model.motionManager).constructor;
+  const manager = new Manager();
+  // Some motion files contain an empty event at t=0. Cubism calls its handler unconditionally.
+  manager.setEventCallback(() => {});
+  let active;
+  let previous = 0;
+  let disposed = false;
+  // Start fetching this clip's referenced files together. Later cues can then
+  // start on the audio clock even when previewing a model over a slow connection.
+  const buffers = new Map();
+  for (const { entry } of timeline) {
+    if (!buffers.has(entry)) buffers.set(entry, load(entry).catch(() => null));
+  }
+  async function start(cue) {
+    const buf = await buffers.get(cue.entry);
+    if (!buf || disposed || active !== cue) return;
+    const action = isFace
+      ? model.loadExpression(buf, buf.byteLength, cue.entry.name)
+      : model.loadMotion(buf, buf.byteLength, null);
+    if (!action) return;
+    if (!isFace) {
+      action.setEffectIds(model.eyeBlinkIds, model.lipSyncIds);
+      action.setOffsetTime(Math.max(0, previous - cue.at));
+    }
+    manager.startMotion(action, true);
+  }
+  return {
+    update(time) {
+      const next = timeline.findLast((cue) => cue.at <= time);
+      const cue = next && (next.end == null || time < next.end) ? next : null;
+      if (cue !== active || time < previous) {
+        manager.stopAllMotions();
+        active = cue;
+        if (cue) start(cue).catch(() => {}); // A missing animation must not interrupt audio.
+      }
+      if (active && !manager.isFinished()) {
+        manager.updateMotion(model.model, Math.max(0, time - previous));
+      }
+      previous = time;
+      return active?.entry;
+    },
+    release() {
+      disposed = true;
+      manager.release();
+    },
+  };
+}
+
+function createMouthMeter(model, analyser, declaredIds) {
+  if (!analyser) return null;
+  const { ids, maximumValues, minimumValues } = model.parameters;
+  const indices = declaredIds.map((id) => ids.indexOf(id)).filter((idx) => idx !== -1);
+  if (!indices.length) {
+    ids.forEach((id, index) => {
+      if (/^param_?mouth_?open_?y\d*$/i.test(id)) indices.push(index);
+    });
+  }
+  if (!indices.length) return null;
+  const samples = new Float32Array(analyser.fftSize);
+  let opening = 0;
+  return (closed) => {
+    analyser.getFloatTimeDomainData(samples);
+    let power = 0;
+    for (const x of samples) power += x * x;
+    const target = Math.max(0, Math.min(1, (Math.sqrt(power / samples.length) - 0.008) * 6));
+    opening = closed ? 0 : opening + (target - opening) * (target > opening ? 0.65 : 0.32);
+    for (const idx of indices) {
+      const min = Math.max(0, minimumValues[idx]);
+      model.model.setParameterValueByIndex(idx, min + (maximumValues[idx] - min) * opening);
+    }
+  };
+}
+
 export class ModelStage {
   constructor(viewportEl, overlayEl, onCallbacks = {}) {
     this.viewport = viewportEl;
@@ -160,23 +250,30 @@ export class ModelStage {
     );
 
     this.viewport.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
       this.dragging = true;
+      this.tapStart = { x: e.clientX, y: e.clientY, pointer: e.pointerId };
       this.dragStart = { x: e.clientX - this.panX, y: e.clientY - this.panY };
       this.viewport.setPointerCapture(e.pointerId);
     });
 
     this.viewport.addEventListener("pointermove", (e) => {
-      if (!this.dragging) return;
+      if (!this.dragging || this.tapStart?.pointer !== e.pointerId) return;
+      if (Math.hypot(e.clientX - this.tapStart.x, e.clientY - this.tapStart.y) > 6) this.tapStart.moved = true;
       this.panX = e.clientX - this.dragStart.x;
       this.panY = e.clientY - this.dragStart.y;
       this._applyTransform();
     });
 
-    const endDrag = () => {
+    const endDrag = (e) => {
+      if (this.tapStart?.pointer !== e.pointerId) return;
+      if (e.type === "pointerup" && !this.tapStart.moved) this.onCallbacks.onTap?.();
+      this.tapStart = null;
       this.dragging = false;
     };
     this.viewport.addEventListener("pointerup", endDrag);
     this.viewport.addEventListener("pointercancel", endDrag);
+    this.viewport.addEventListener("lostpointercapture", endDrag);
 
     this._resizeObserver = new ResizeObserver(() => this._handleResize());
     this._resizeObserver.observe(this.viewport);
@@ -238,6 +335,7 @@ export class ModelStage {
   }
 
   destroyCurrent() {
+    this.stopVoice();
     for (const url of this.blobUrls) {
       URL.revokeObjectURL(url);
     }
@@ -311,6 +409,55 @@ export class ModelStage {
     const buf = new TextEncoder().encode(JSON.stringify(patched)).buffer;
     this._motionCache.set(key, buf);
     return buf;
+  }
+
+  async _fetchExpression(entry) {
+    if (this._exprCache.has(entry.primaryUrl)) return this._exprCache.get(entry.primaryUrl);
+    const { res } = await fetchWithFallback(entry.primaryUrl, entry.fallbackUrl);
+    const buf = await res.arrayBuffer();
+    this._exprCache.set(entry.primaryUrl, buf);
+    return buf;
+  }
+
+  stopVoice() {
+    this._releaseVoice?.();
+    this._releaseVoice = null;
+  }
+
+  followVoice({ clip, element, analyser }, ctrl) {
+    this.stopVoice();
+    const model = this.live2dModel;
+    if (ctrl?.kind !== "live2d" || !model || element.ended) return;
+    const load = (entry) => this._fetchMotionArrayBuffer(entry.primaryUrl, entry.fallbackUrl);
+    const body = createVoiceTrack(model, clip.motion || [], ctrl.motions, "b_", load);
+    const face = createVoiceTrack(model, clip.face || [], ctrl.expressions, "e_", (entry) => this._fetchExpression(entry));
+    const mouth = createVoiceTrack(model, clip.mouth || [], ctrl.motions, "t_", load);
+    const meter = createMouthMeter(model, analyser, ctrl.lipIds);
+    if (!body && !face && !mouth && !meter) return;
+
+    // The bundled renderer saves the base pose before expressionController.update
+    // and restores it after drawing. Add audio layers only in that transient pose.
+    const controller = model.expressionController;
+    const update = controller.update;
+    controller.update = (dt) => {
+      update.call(controller, dt);
+      if (element.ended) return;
+      try {
+        const time = element.currentTime;
+        body?.update(time);
+        face?.update(time);
+        const shape = mouth?.update(time);
+        meter?.(element.paused || /bizui/i.test(shape?.label || ""));
+      } catch {
+        this.stopVoice();
+      }
+    };
+    this._releaseVoice = () => {
+      controller.update = update;
+      body?.release();
+      face?.release();
+      mouth?.release();
+    };
   }
 
   async loadLive2D(info, upstreamRawBase, upstreamCdnBase) {
@@ -522,6 +669,7 @@ export class ModelStage {
     if (this.onCallbacks.onReady) {
       this.onCallbacks.onReady({
         kind: "live2d",
+        lipIds: modelJson.Groups?.find((g) => g.Name === "LipSync")?.Ids || [],
         motions: motionList,
         expressions: expressionList,
         activeMotion: idleItem?.label || "",
@@ -540,12 +688,7 @@ export class ModelStage {
         },
         playExpression: async (exp) => {
           try {
-            let buf = this._exprCache.get(exp.primaryUrl);
-            if (!buf) {
-              const { res } = await fetchWithFallback(exp.primaryUrl, exp.fallbackUrl);
-              buf = await res.arrayBuffer();
-              this._exprCache.set(exp.primaryUrl, buf);
-            }
+            const buf = await this._fetchExpression(exp);
             if (token !== this.loadToken || !this.live2dModel) return;
             const expMotion = model.loadExpression(buf, buf.byteLength, exp.name);
             if (expMotion && model.expressionManager) {

@@ -3,8 +3,24 @@
 __pycache__/
 assets/rendered-frames/
 assets/source-cache/
+# Local reslib and generated audio libraries
+/assets/audios/
+/assets/bundles/
+/assets/configs/
+/assets/luabytes/
+/assets/notice/
+/assets/videos/
+/assets/localhash
+/assets/2585de5ae8274f5d0061316a8569a344
+/assets/6787b87da0c8171c35300565253691c2_mass
+/assets/bundles-audio/
+/assets/audio-extracted/
 dist/
 release-assets/
+/docs/assets/fonts/*.woff2
+/docs/assets/fonts/*.ttf
+/docs/assets/official/main-visual.webp
+/docs/reslib/
 debug.log
 plan.md
 

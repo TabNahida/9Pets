@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>剧情档案 · 9Pets</title>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/stories.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/official/logo.png" alt="Reverse: 1999">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-wordmark">9PETS</span>
+          <span class="brand-tag">▸ ARCHIVE 1999</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" data-i18n="navCatalog">神秘学家档案</a>
+          <a href="simulator.html" data-i18n="navSimulator">配队模拟</a>
+          <a class="active" href="stories.html" data-i18n="navStories">剧情档案</a>
+          <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
+          <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
+          <button id="langToggle" class="lang-btn" type="button">EN</button>
+        </nav>
+      </div>
+    </header>
+    <main class="container story-archive">
+      <div class="story-row story-heading">
+        <h1 data-i18n="navStories">剧情档案</h1>
+        <div class="story-row">
+          <span id="audioSettings"></span>
+          <button id="mediaPacks" class="btn">演出资源包</button>
+        </div>
+      </div>
+      <div class="story-layout">
+        <aside class="story-nav">
+          <div class="story-tools">
+            <input id="find" type="search" autocomplete="off">
+            <div id="sections"></div>
+            <select id="mobileChapter"></select>
+          </div>
+          <div id="chapters"></div>
+        </aside>
+        <section id="volume" aria-live="polite">
+          <div id="cover">
+            <img id="coverPortrait" hidden alt="">
+            <div id="volumeNumber"></div>
+            <h2 id="volumeTitle"></h2>
+            <p id="volumeMeta"></p>
+            <div id="coverActions">
+              <button id="perform" class="btn" hidden></button>
+              <button id="readStory" class="btn" hidden></button>
+              <a id="profile" class="btn" hidden></a>
+              <a id="chapterWiki" class="btn" target="_blank" rel="noopener noreferrer" hidden></a>
+            </div>
+          </div>
+          <aside id="chapterNote" hidden><span></span> <a target="_blank" rel="noopener noreferrer"></a></aside>
+          <div class="story-row story-help">
+            <span id="help"></span>
+            <button id="continue" class="btn" hidden></button>
+          </div>
+          <div id="entries"></div>
+        </section>
+        <p id="empty" hidden></p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p><span data-i18n="footerNote">本站为非营利学习项目，游戏素材版权归深蓝互动及相关权利人所有。如有侵权，请联系删除。</span> <a href="https://github.com/TabNahida/9Pets/issues" target="_blank" rel="noopener noreferrer" data-i18n="rightsContact">联系项目维护者 ↗</a></p>
+    </footer>
+    <dialog id="reader" aria-labelledby="entryTitle">
+      <div class="story-row reader-top">
+        <h2 id="entryTitle"></h2>
+        <button class="btn" id="watch" hidden>观看过场</button>
+        <button class="btn" id="editStory" hidden></button>
+        <button class="btn" id="close">×</button>
+      </div>
+      <div id="missing" hidden>
+        <button id="loadPack" class="btn" hidden>打开演出资源包</button>
+        <p id="reference"></p>
+        <div id="sources"></div>
+        <p id="how"></p>
+        <textarea id="pastedStory" rows="5" spellcheck="false"></textarea>
+        <div class="story-row">
+          <label class="btn" id="openText"><span></span><input type="file" id="storyFile" accept=".txt,.srt,.vtt,.json" hidden></label>
+          <button class="btn" id="readText"></button>
+        </div>
+        <p id="parseStatus" role="status"></p>
+        <details id="advancedStory">
+          <summary></summary>
+          <a class="btn" id="template"></a>
+          <button class="btn" id="import"></button>
+        </details>
+      </div>
+      <section id="cinema" hidden>
+        <div class="film">
+          <video id="movie" playsinline preload="metadata"></video>
+          <p id="movieCaption"></p>
+        </div>
+        <div class="story-row reader-actions">
+          <span id="movieStatus" role="status"></span>
+          <button class="btn" id="moviePacks" hidden></button>
+          <div class="story-row">
+            <button class="btn" id="movieBack"></button>
+            <button class="btn" id="moviePause"></button>
+            <button class="btn" id="movieNext"></button>
+          </div>
+        </div>
+      </section>
+      <div id="playback" hidden>
+        <div id="scene">
+          <div id="backdrop" aria-hidden="true"></div>
+          <img id="understudy" hidden alt="">
+          <div class="actor-frame">
+            <div class="canvas-viewport" id="cast"><div id="overlay" class="stage-overlay hidden"></div></div>
+          </div>
+          <div class="line-box" aria-live="polite">
+            <strong id="speaker"></strong>
+            <p id="text"></p>
+            <small id="clipStatus"></small>
+          </div>
+        </div>
+        <div id="options" hidden></div>
+        <input id="cueSeek" type="range" min="0" value="0" hidden>
+        <div class="story-row reader-actions">
+          <span id="position"></span>
+          <button class="btn" id="pause" hidden></button>
+          <select id="rate" aria-label="播放速度">
+            <option value="0.8">0.8×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+          <select id="subtitles"></select>
+          <div class="story-row" id="playControls">
+            <button id="back" class="btn"></button>
+            <button id="replay" class="btn"></button>
+            <button id="auto" class="btn" aria-pressed="false"></button>
+            <button id="forward" class="btn active"></button>
+          </div>
+        </div>
+        <details id="history"><summary></summary><div id="log"></div></details>
+      </div>
+    </dialog>
+    <script type="module" src="js/stories.js"></script>
+  </body>
+</html>

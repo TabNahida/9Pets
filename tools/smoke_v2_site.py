@@ -107,6 +107,16 @@ await page.click('[data-filter="standing"]');
 await page.waitForTimeout(200);
 const standingCount = await page.locator(".char-card").count();
 if (standingCount < 20) throw new Error("Standing Spine filter returned too few: " + standingCount);
+await page.click("#clearFilters");
+await page.waitForFunction(n => document.querySelectorAll(".char-card").length === n, totalCards);
+if (await page.locator('[data-filter="all"]').getAttribute("aria-pressed") !== "true") {{
+  throw new Error("Filter reset left an inactive selection");
+}}
+await page.locator("#searchInput").blur();
+await page.keyboard.press("/");
+if (!(await page.locator("#searchInput").evaluate(el => el === document.activeElement))) {{
+  throw new Error("Catalog shortcut did not focus search");
+}}
 
 // Test language toggle (EN then back to ZH)
 await page.click("#langToggle");
@@ -312,12 +322,14 @@ if (afterTuning !== beforeTuning - 25) {{
   throw new Error(`Vertin Tuning reroll energy mismatch: before=${{beforeTuning}} after=${{afterTuning}}`);
 }}
 
-// Switch to 2x speed, fill remaining 2 AP slots -> verify AUTO-EXECUTE triggers & hides hand!
+// Fill the remaining slots. Manual turns should wait for confirmation.
 await page.click("#speedCycleBtn");
 await page.click("#speedCycleBtn");
 await page.locator("#handCardsRow .r1999-card").first().click();
 await page.waitForTimeout(80);
 await page.locator("#handCardsRow .r1999-card").first().click();
+await page.click("#actTurnBtn");
+await page.locator("body.is-executing").waitFor();
 await page.waitForTimeout(950);
 const isExecuting = await page.evaluate(() => document.body.classList.contains("is-executing"));
 await page.screenshot({{ path: join({str(work)!r}, "battle-v5-action.png"), fullPage: false }});

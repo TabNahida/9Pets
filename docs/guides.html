@@ -19,6 +19,7 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="index.html" data-i18n="navCatalog">神秘学家档案</a>
           <a href="simulator.html" data-i18n="navSimulator">配队模拟</a>
+          <a href="stories.html" data-i18n="navStories">剧情档案</a>
           <a class="active" href="guides.html" data-i18n="navGuides">软件导入指南</a>
           <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
           <button id="langToggle" class="lang-btn" type="button">EN</button>
@@ -38,6 +39,20 @@
           <p class="hero-desc" data-i18n="guideDesc">
             所有模型包均已保留贴图槽位清洗、补齐表情与动作分组，并标明立绘与局内小人分类，解压即可使用。
           </p>
+        </div>
+      </section>
+
+      <section id="local-media" class="media-guide">
+        <div>
+          <h2 data-i18n="mediaGuideTitle">战斗与剧情演出</h2>
+          <p data-i18n="mediaGuideInfo">在角色页的「语音档案」直接播放已匹配的录音。点击模型可触发触碰语音。未匹配录音时保持静音，剧情仍可阅读。</p>
+          <p data-i18n="mediaGuidePack">在配队页打开「全角色技能演出」。静态站点请在「音频设置」内选择「演出资源包」，加载下载的 ZIP。</p>
+        </div>
+        <div class="guide-actions">
+          <a class="btn" href="battle.html?mode=skills"><span lang="zh">全角色技能演出</span><span lang="en">Skill previews</span></a>
+          <a class="btn" href="stories.html?story=100001"><span lang="zh">序章</span><span lang="en">Prologue</span></a>
+          <a href="media-example.json" download class="btn" data-i18n="mediaGuideDownload">下载清单示例</a>
+          <a href="stories.html?hero=3066" class="btn" data-i18n="mediaGuideStory">打开角色故事</a>
         </div>
       </section>
 
@@ -97,7 +112,7 @@ python -m pipeline release                   # 批量上传至 GitHub Releases</
     </main>
 
     <footer class="site-footer">
-      <p data-i18n="footerNote">非商业同人模型提取与兼容归档，角色与美术版权归深蓝互动（Bluepoch）所有。</p>
+      <p><span data-i18n="footerNote">本站为非营利学习项目，游戏素材版权归深蓝互动及相关权利人所有。如有侵权，请联系删除。</span> <a href="https://github.com/TabNahida/9Pets/issues" target="_blank" rel="noopener noreferrer" data-i18n="rightsContact">联系项目维护者 ↗</a></p>
     </footer>
 
     <script type="module">

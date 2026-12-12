@@ -1,0 +1,106 @@
+# 在 9Pets 试听语音、阅读剧情和回放战斗
+
+Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打开 [9Pets 首页](http://127.0.0.1:8787/)。保留启动窗口，结束使用时按 Ctrl+C。重复双击会复用同一地址。也可以在终端执行 `python -m pipeline serve --open`。需要安装 Python，WebGL 预览依赖项目原有的运行库和模型，首次构建见 [README](README.md)。
+
+## 直接观看
+
+- [全角色技能演出](http://127.0.0.1:8787/battle.html?mode=skills)中点「选角色」，输入角色名、编号或衣着。点击衣着后可分别播放两个技能与终结技。勾选「仅有过场视频」可筛选带影片的衣着。首次进入若浏览器阻止声音，点「从头有声播放」。
+- [37 · 泉眼深处](http://127.0.0.1:8787/battle.html?mode=skills&hero=3066&skin=306604&skill=ult)和 [3155 的短版](http://127.0.0.1:8787/battle.html?mode=skills&hero=3155&skin=315501&skill=ult&cut=short)可直接观看带配音的终结技。短版可单独播放，正常战斗使用完整版本。
+- [序章](http://127.0.0.1:8787/stories.html?story=100001)可选择「观看过场」或阅读对白。开启自动播放后会等该句录音结束再翻页。分支需要点选，试试[第一章的选项](http://127.0.0.1:8787/stories.html?story=100101)。
+- [爱丝琳](http://127.0.0.1:8787/character.html?id=3161)、[诺格青枝](http://127.0.0.1:8787/character.html?id=3162)和[波泽蒂](http://127.0.0.1:8787/character.html?id=3167)已有资料及头像。当前资源中没有三人的战斗模型与配音，诺格青枝的占位属性和空白技能已隐藏。
+
+## 安装素材
+
+已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.08 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects video cast`。模型仍沿用原有的本地构建和在线来源。
+
+静态网页也可从「音频设置 → 演出资源包」选择下载好的 ZIP。可一次选择多份，不需要解压。保存后刷新页面，素材仅保存在当前站点的浏览器中。各组文件按编号分卷，同组全部加载后覆盖最完整。
+
+| 资源组 | 内容 |
+| --- | --- |
+| core | 录音和音效的事件索引 |
+| battle、effects、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
+| cast | 角色档案录音、触碰、受击和结算等语音 |
+| story、lines、story-video | 剧本与背景、逐句配音、序章过场 |
+| profile、site | 4.2 头像和开源备用字体 |
+
+## 角色、剧情与战斗
+
+- [37 的角色页](http://127.0.0.1:8787/character.html?id=3066&skin=306601&mode=live2d) 显示当前配音语言和衣着下可播放的录音数量。点击编号统计可展开语音列表，录音可暂停、拖动进度和停止。切换衣着自动停播。点击模型仅在已匹配触碰录音时发声。灰机 Wiki 链接在新标签页打开。
+- [生日故事](http://127.0.0.1:8787/stories.html) 收录已有角色表中的 143 位角色、634 段文字。另有 [19 篇主线导读](http://127.0.0.1:8787/stories.html?chapter=1) 与来源。支持自动翻页、回看记录和续读。对白有对应录音时可调速、暂停和重播，未匹配录音时只显示文字。
+- [编队页](http://127.0.0.1:8787/simulator.html) 可以配置角色和对手。进入战斗后选牌，点「开始行动」。排满后仍能撤销，在设置里可改为自动执行。点「查看回放」可复看本局或单步播放。尚无本局记录时显示自动演示。入场、技能和结算只播放已有录音。
+- 中文标题、剧情和功能文字默认优先使用华文中宋，小字优先使用思源黑体，西文优先使用 Didot。缺少对应字体时自动使用备用字体。详见[字体与许可](docs/assets/fonts/README.md)。
+
+## 不写配置也能导入
+
+1. 角色页展开语音编号，在对应行点「添加」，任选对应录音即可绑定到当前衣着和配音语言，无须改名。
+2. 有一批按编号命名的录音时，在「音频设置」选「音频目录」。文件名里的语言标记优先，其次使用名为 `zh`、`en`、`ja`、`ko` 的上级文件夹，最后使用配音语言。无编号的文件会跳过。目录选择功能取决于浏览器支持。
+3. 在剧情档案中选择尚未导入的条目，直接粘贴自己的对白，或导入 TXT、SRT、WebVTT、单段 JSON，点击「保存并阅读」。每行按「说话人：内容」填写，省略人名视为旁白。可在行首或行尾用方括号填写音频编号。唯一匹配的角色名会自动加载模型。字幕按文字顺序阅读，不保留影片时间轴。阅读时用左右方向键切换句子，点「编辑对白」可修改刚才保存的原文。
+
+支持单段 `lines`、`rows` 以及常见的 `name`、`text`、`audio`、`head_icon` 字段。自行导入的线性文本按行阅读。资源包剧本另支持原有分支。灰机 Wiki 的外链按章节名或分段编号定位，页面是否存在和声音能否播放取决于其收录情况及访问条件。
+
+## 导入本地文件
+
+角色、剧情、战前准备和战斗设置使用同一个「音频设置」窗口。文件保存在当前浏览器同一站点的 IndexedDB 中，不会上传。换浏览器、域名或端口会切换存储空间。禁用 IndexedDB 时仅当前页面可用，请保留原文件。
+
+仅导入语音时，按角色页面标出的编号命名即可。例如，配音语言选中文，在 37 的初始衣着下导入以下任一文件。
+
+| 文件名 | 使用时机 |
+| --- | --- |
+| `1306603.zh.wav` | 点击模型或点播 |
+| `1306604.zh.ogg` | 开启闲置语音后等待 60 秒 |
+| `1306619.zh.mp3` | 选择编队角色 |
+| `1306620.zh.wav` | 队首进入战斗 |
+| `1306621.zh.wav` | 一、二阶咒语 |
+| `1306623.zh.wav` | 三阶咒语 |
+| `1306624.zh.wav` | 至终的仪式 |
+| `1306630.zh.wav` | 受击 |
+| `1306632.zh.wav` | 战斗结算 |
+
+语言标记支持 `zh`、`en`、`ja`、`ko`，省略标记时使用当前配音语言。播放要求浏览器支持音频编码。入场语音和背景音乐可能需要先点击页面。缺少对应语言的配音时保持静音。
+
+背景音乐按 `bgm-preparation`、`bgm-battle`、`bgm-result`、`bgm-story` 命名。短音效按 `sfx-card`、`sfx-merge`、`sfx-hit`、`sfx-crit`、`sfx-ult`、`sfx-heal` 命名。都需加扩展名，例如 `bgm-battle.ogg`。战斗中导入的音效优先，内置合成音效有独立开关。
+
+## 对白、动作和剧情
+
+将自己的试音文件命名为 `recording.wav`，与 [media-example.json](docs/media-example.json) 一起选中导入，配音选中文。在 [《乘法轴上的一天》](http://127.0.0.1:8787/stories.html?hero=3066) 打开条目 191701 可查看两句示例。示例会更新这个条目与编号 1306601 的中文录音。若已有自己的内容，请先修改示例编号。
+
+- `clips` 中每条录音需要 `audio` 和本次选择的 `file` 文件名。可附 `lang`、`skinId`、`subtitle`。同编号、语言、衣着的后续导入会更新旧记录。优先匹配专属衣着，再查通用录音。
+- `motion`、`face`、`mouth` 可分别给出身体、表情和嘴型轨道。每段使用 `at`、`name` 和可选的 `end`，单位为秒。动作名须为当前模型支持的名称。没有专用嘴型时，支持的 Live2D 模型会根据音频响度开合嘴部。Spine 立绘可显示和播放语音，未实现相同的口型驱动。
+- 自定义编号需要加入角色档案时，加 `heroId` 和 `type`。类型 1 至 8 依次为编队、入场、低阶、三阶、终结技、受击、结算、退场。12 和 13 对应触碰，16、20、21 对应闲置，18 对应额外技能。
+- `stories` 的每条记录填写 `entry`（整个目录条目）或 `storyId`（单段剧情），二选一。两者可能同号。完整条目优先，其次按目录顺序拼接各段。可从空条目直接下载对应 JSON 模板。
+- `lines` 按阅读顺序排列。可填 `speaker`、`text`、`audio`、`heroId`、`skinId`、`image` 和 `delay`。图片用随清单一起选中的 PNG、JPEG 或 WebP 文件名，延迟以秒计。纯文字也可自动阅读。字幕和对白可填单个字符串或以语言代码为键的对象。
+- `music` 和 `effects` 可以使用自定义文件名，例如 `"music": {"battle": "concert.ogg"}`。引用的文件须与清单一起选择。导入前先校验整批记录，文件名不能重复。
+
+## 战斗演出与回放
+
+从配队页点[观看演出精选](http://127.0.0.1:8787/battle.html?mode=showcase)，可以连续看七段自动战斗动作。精选使用固定编队，不会覆盖已保存的配队。点「下个终结技」可以依次看未锈铠、6 和 37。点「暂停」可停在当前画面，继续播放会从这里接上。「单步」一次播放一整次行动。
+
+141 个战斗条目共 435 套衣着，每套支持两个技能和一个终结技。「残留影像」复用 APPLe 的表现。动作、镜头、音效与多段伤害优先按原包时间轴播放，缺少轨道时采用模型动作和舞台效果。Unity 着色器、网格与部分镜头在浏览器里近似呈现。蓄力和释放在预览中合并为一个动作。系统开启「减少动态效果」时，镜头保持固定，技能使用柔光提示。
+
+## 战斗时间配置
+
+在战斗设置中单独载入 JSON，以技能 ID 或时间轴名称为键。下面是示意值，单位为毫秒。
+
+```json
+{
+  "30660121": {
+    "durationMs": 1600,
+    "voiceMs": 80,
+    "launchMs": 480,
+    "impactMs": 730,
+    "recoverMs": 1400
+  }
+}
+```
+
+可选 `animation` 指定现有 Spine 动作。配置文件上限 256 KB。手动填写的时间优先于内置时间，配置与回放只保留在当前页面。战斗是独立模拟，部分角色特殊效果、条件倍率和敌方决策为近似处理。
+
+## 索引范围
+
+[语音索引](docs/registry/v1/media/voices.json) 和 [剧情索引](docs/registry/v1/media/stories.json) 使用[公开数据快照](https://github.com/St-Pavlov-Foundation/re1999-data/tree/4ebd80c77aa9a039c66af13dfede16aba3404620/data/json/)的编号、分类和短标题。7,966 条角色语音记录中有 7,796 条能匹配本机音库，包括两条共用的笛音。网页剔除测试样例后有 2,344 份剧本、152,818 句对白及 79 组选项。73,908 句带语音事件，中文录音覆盖 41,409 句，英文覆盖 11,627 句。两个数字有重叠，不能相加。没有对应录音时仅显示字幕，部分 NPC 没有可显示的模型。
+
+使用[本机音库提取流程](assets/README.md)准备文件后，可依次运行 `tools/build_sound_events.py`、`tools/build_battle_effects.py`、`tools/build_battle_camera.py`、`tools/build_battle_video.py`、`tools/build_story_reels.py`、`tools/build_story_backgrounds.py`、`tools/build_story_video.py` 和 `tools/build_profile_images.py`。视频转换需要 FFmpeg 和 VP9。剧情视频默认只包含序章，可用 `python tools/build_story_video.py --scope main` 或 `--scope all` 扩大本机范围。用 `python tools/package_reslib.py` 生成分包，发布前核对并将生成的 `media.json` 同步为 `docs/registry/v1/media/packs.json`。
+
+## 维护生日故事索引
+
+使用项目已有的本地角色表运行 `python tools/build_birthday_index.py` 即可更新文字索引。

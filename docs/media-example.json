@@ -1,0 +1,50 @@
+{
+  "clips": [
+    {
+      "file": "recording.wav",
+      "audio": 1306601,
+      "lang": "zh",
+      "subtitle": {
+        "zh": "这是一段本地试音。",
+        "en": "This is a local sound check."
+      },
+      "motion": [
+        {
+          "at": 0.1,
+          "name": "b_diantou"
+        }
+      ],
+      "face": [
+        {
+          "at": 0,
+          "name": "e_kaixin",
+          "end": 1.8
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "entry": 191701,
+      "lines": [
+        {
+          "speaker": "试音员",
+          "audio": 1306601,
+          "heroId": 3066,
+          "skinId": 306601,
+          "text": {
+            "zh": "这是一段本地试音。",
+            "en": "This is a local sound check."
+          }
+        },
+        {
+          "speaker": "记录员",
+          "text": {
+            "zh": "已收到，录音清晰。",
+            "en": "Received, the recording is clear."
+          }
+        }
+      ]
+    }
+  ]
+}

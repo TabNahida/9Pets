@@ -1,5 +1,6 @@
 // Catalog page logic (Pure Vanilla ES Module — zero TypeScript, zero Vite)
 import { applyStaticI18n, bindLangToggle, getLang, t } from "./i18n.js";
+import { profileImage } from "./profile-image.js";
 
 const AFF_LABEL_KEY = {
   Mineral: "affMineral",
@@ -36,6 +37,7 @@ const els = {
   sort: document.getElementById("sortSelect"),
   rarity: document.getElementById("raritySelect"),
   resultMeta: document.getElementById("resultMeta"),
+  reset: document.getElementById("clearFilters"),
   statChars: document.getElementById("statChars"),
   statSkins: document.getElementById("statSkins"),
   statLive2d: document.getElementById("statLive2d"),
@@ -63,6 +65,7 @@ function matchesSearch(ch, query) {
     ch.slug,
     ch.afflatus,
     ch.releaseVersion,
+    ch.releaseVersion && "v" + ch.releaseVersion,
     ...(ch.skinNames || []),
   ]
     .join(" ")
@@ -104,6 +107,8 @@ function createCard(ch) {
 
   const card = document.createElement("a");
   card.className = "char-card";
+  if (AFF_LABEL_KEY[ch.afflatus]) card.classList.add("aff-" + ch.afflatus);
+  card.dataset.id = ch.charId;
   card.href = `character.html?id=${encodeURIComponent(ch.charId)}`;
 
   const media = document.createElement("div");
@@ -113,31 +118,18 @@ function createCard(ch) {
     const img = document.createElement("img");
     img.src = ch.thumb;
     img.alt = primaryName;
+    img.width = 480;
+    img.height = 640;
     img.loading = "lazy";
     img.decoding = "async";
     media.appendChild(img);
-  }
-
-  if (ch.afflatus && AFF_LABEL_KEY[ch.afflatus]) {
-    const aff = document.createElement("span");
-    aff.className = `aff-pill aff-${ch.afflatus}`;
-    const icon = AFF_ICON_SRC[ch.afflatus];
-    aff.innerHTML = icon
-      ? `<img class="aff-icon" src="${icon}" alt="" width="14" height="14"><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`
-      : `<span class="aff-dot"></span><span>${t(AFF_LABEL_KEY[ch.afflatus])}</span>`;
-    media.appendChild(aff);
-  }
-
-  const skinPill = document.createElement("span");
-  skinPill.className = "skin-count-pill";
-  skinPill.textContent = t("skinsBadge", ch.skinCount);
-  media.appendChild(skinPill);
-
-  if (ch.releaseVersion) {
-    const ver = document.createElement("span");
-    ver.className = "ver-pill";
-    ver.textContent = ch.releaseVersion.startsWith("S") ? ch.releaseVersion : `v${ch.releaseVersion}`;
-    media.appendChild(ver);
+  } else if (ch.profileOnly) {
+    card.classList.add("profile-card");
+    const emblem = new Image(54, 54);
+    emblem.src = AFF_ICON_SRC[ch.afflatus];
+    emblem.alt = t(AFF_LABEL_KEY[ch.afflatus]);
+    media.append(emblem);
+    profileImage(emblem, ch);
   }
 
   const body = document.createElement("div");
@@ -151,14 +143,26 @@ function createCard(ch) {
     stars.textContent = "★".repeat(ch.rarity);
     topMeta.appendChild(stars);
   }
-  const code = document.createElement("span");
-  code.className = "card-id-code";
-  code.textContent = `NO.${ch.charId}`;
-  topMeta.appendChild(code);
+  const count = document.createElement("span");
+  count.className = "garment-count";
+  count.textContent = ch.profileOnly
+    ? (lang === "zh" ? "暂无模型" : "No model") : t("skinsBadge", ch.skinCount);
+  topMeta.appendChild(count);
 
   const titleEl = document.createElement("h2");
   titleEl.className = "card-name";
-  titleEl.textContent = primaryName;
+  if (!ch.profileOnly && AFF_ICON_SRC[ch.afflatus]) {
+    const icon = document.createElement("img");
+    icon.src = AFF_ICON_SRC[ch.afflatus];
+    icon.alt = t(AFF_LABEL_KEY[ch.afflatus]);
+    icon.title = icon.alt;
+    icon.className = "aff-icon";
+    icon.width = icon.height = 21;
+    titleEl.append(icon);
+  }
+  const name = document.createElement("span");
+  name.textContent = primaryName;
+  titleEl.append(name);
 
   const subEl = document.createElement("div");
   subEl.className = "card-subname";
@@ -166,6 +170,15 @@ function createCard(ch) {
 
   const badges = document.createElement("div");
   badges.className = "badge-row";
+
+  if (ch.profileOnly) {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = ch.hasSkills
+      ? (lang === "zh" ? "技能与属性" : "Skills & stats")
+      : (lang === "zh" ? "人物资料" : "Biography");
+    badges.appendChild(badge);
+  }
 
   if (ch.hasLive2D) {
     const b = document.createElement("span");
@@ -192,7 +205,12 @@ function createCard(ch) {
     badges.appendChild(b);
   }
 
-  body.append(topMeta, titleEl, subEl, badges);
+  const details = document.createElement("div");
+  details.className = "file-info";
+  const version = ch.releaseVersion && (ch.releaseVersion.startsWith("S") ? ch.releaseVersion : "v"+ch.releaseVersion);
+  details.textContent = ["No. "+ch.charId, version].filter(Boolean).join("  /  ");
+  card.title = [primaryName, secondaryName, details.textContent].filter(Boolean).join(" · ");
+  body.append(topMeta, titleEl, subEl, badges, details);
   card.append(media, body);
   return card;
 }
@@ -201,6 +219,13 @@ function renderGrid() {
   const token = ++state.renderToken;
   const list = getFilteredCharacters();
   els.resultMeta.textContent = t("showingCount", list.length, state.characters.length);
+  els.reset.hidden = !state.search && state.filter === "all" && state.afflatus === "all" && state.rarity === "all";
+  els.search.setAttribute("aria-label", t("searchPlaceholder"));
+  for (const chip of [...els.filterChips, ...els.affChips]) {
+    const active = chip.dataset.filter === state.filter || chip.dataset.afflatus === state.afflatus;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  }
   els.grid.textContent = "";
 
   if (!list.length) {
@@ -212,6 +237,14 @@ function renderGrid() {
   }
 
   let idx = 0;
+  // Keep the newest text-only profiles compact, so that the portrait
+  // gallery still starts above the fold. Preserve individual sort order.
+  if (state.sort === "version" && list[0].profileOnly) {
+    const strip = document.createElement("div");
+    strip.className = "profile-strip";
+    while (list[idx]?.profileOnly) strip.append(createCard(list[idx++]));
+    els.grid.append(strip);
+  }
   const step = () => {
     if (token !== state.renderToken) return;
     const frag = document.createDocumentFragment();
@@ -245,6 +278,19 @@ function renderSkeletons() {
 }
 
 function bindEvents() {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
+      event.target.matches("input,textarea,select,[contenteditable]")) return;
+    event.preventDefault();
+    els.search.focus();
+    els.search.select();
+  });
+  els.reset.addEventListener("click", () => {
+    els.search.value = state.search = "";
+    els.rarity.value = state.rarity = state.afflatus = state.filter = "all";
+    renderGrid();
+    els.search.focus({preventScroll:true});
+  });
   els.search.addEventListener("input", (e) => {
     state.search = e.target.value;
     renderGrid();
@@ -265,9 +311,6 @@ function bindEvents() {
   for (const chip of els.filterChips) {
     chip.addEventListener("click", () => {
       state.filter = chip.dataset.filter;
-      for (const other of els.filterChips) {
-        other.classList.toggle("active", other === chip);
-      }
       renderGrid();
     });
   }
@@ -275,9 +318,6 @@ function bindEvents() {
   for (const chip of els.affChips) {
     chip.addEventListener("click", () => {
       state.afflatus = chip.dataset.afflatus;
-      for (const other of els.affChips) {
-        other.classList.toggle("active", other === chip);
-      }
       renderGrid();
     });
   }

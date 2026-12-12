@@ -6,16 +6,24 @@ Standardized **Reverse: 1999** Live2D Cubism & Spine character model extraction,
 - **Live 60fps WebGL Preview Workbench** for Live2D Cubism 3/4, Standing Spine (`rolesstory/rolesprefab/*_p`), and Chibi Spine (`room` & `fight`)
 - **Multi-software model packages** published on **GitHub Releases** (`assets-live2d-v2`, `assets-spine-v2`, `assets-codex-v2`)
 - **Open static Registry v1 JSON API** (`docs/registry/v1/index.json` + `docs/registry/v1/characters/<charId>.json`) for third-party desktop pets and tools
+- **Recorded audio, skill previews and story performances** use [Release media packs](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2). See [语音、剧情与战斗指南](MEDIA_GUIDE.md) and [font credits](docs/assets/fonts/README.md).
 
-## Coverage (v2)
+## Coverage
 
-- **142** characters / **436** skins (synced with latest `myssal/Reverse-1999-CN-Asset`)
-- **319** sanitized Live2D Cubism 3 models (index-safe bloom & missing-texture replacement, repaired `motion3.json` metadata, registered `Expressions`, semantic `Idle / TapBody / Special / Mood / Talk` motion groups, `HitAreas`)
-- **110** Standing Spine models (recovering early non-Live2D characters such as A Knight, Bkornblume, Baby Blue, Balloon Party, APPLe, etc.)
-- **435** Chibi Spine models cleanly split into `room/` (recommended for desktop pets) and `fight/` with explicit Spine runtime version tags
-- **615** Codex Pet packages staged for Releases
+- 145 profiles, including 3 metadata and portrait entries for 4.2. The supplied model library covers 142 profiles and 436 skins. The three new profiles have no battle models or recordings in this snapshot.
+- 141 battle entries with 435 selectable garments and 1,305 skill previews. Residual Image reuses APPLe's combat assets. The test actor is excluded.
+- 319 Live2D models, 119 standing Spine models, 436 chibi Spine models and 618 desktop pet packages in the registry.
+- 2,344 accessible story scripts, 79 branching choices, 634 birthday passages and 8 prologue films. Matched spoken lines use extracted recordings.
 
 ## Commands
+
+On Windows with Python and local model files prepared, double-click [Start-9Pets.cmd](Start-9Pets.cmd) to open the site. Launching it again reuses the local server and media library.
+
+For a fresh checkout, run `python tools/install_media.py` once or use [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd). This downloads and verifies the pinned Release archives and extracts them into the ignored Web media directories. The existing local reslib build already works without this download.
+
+Open the [skill gallery](http://127.0.0.1:8787/battle.html?mode=skills), [37's cinematic](http://127.0.0.1:8787/battle.html?mode=skills&hero=3066&skin=306604&skill=ult), or the [prologue](http://127.0.0.1:8787/stories.html?story=100001).
+
+Open [battle highlights](http://127.0.0.1:8787/battle.html?mode=showcase) to watch seven actions with 37, 6 and A Knight. The demo leaves your saved squad intact. Use **Next ultimate** to jump between the three ultimate skills.
 
 ```powershell
 # 1. Sync latest upstream Reverse-1999-CN-Asset mappings & missing models
@@ -33,6 +41,17 @@ python -m pipeline serve
 # 5. Run unit tests & end-to-end Playwright WebGL smoke test
 python -m pytest tests/test_v2_pipeline.py
 python tools/smoke_v2_site.py
+python -m pytest tests/test_media_index.py tests/test_combat_sim.py tests/test_battle_events.py
+node tools/smoke_voice.mjs
+node tools/smoke_battle.mjs
+node tools/test_story_import.mjs
+node tools/smoke_story_reel.mjs
+node tools/audit_battle_coverage.mjs --reels
+# With the preview server running
+node tools/smoke_reslib.mjs --videos
+
+# Optional offline video capture (local Chromium, Playwright, FFmpeg with libx264)
+node tools/capture_battle.mjs --speed 1.5 --events 0,1,3,15,16,32,36 --name 9Pets-showcase
 
 # 6. Upload packaged ZIPs to GitHub Releases (dry-run first)
 python -m pipeline release --dry-run
@@ -52,4 +71,4 @@ python -m pipeline release
 - Upstream asset dump: https://github.com/myssal/Reverse-1999-CN-Asset
 - Official site: https://re.bluepoch.com/home/
 
-This is a fan-made, non-commercial archive. Reverse: 1999 characters, names, and assets belong to Bluepoch and their respective rightsholders.
+This is a fan-made, non-commercial archive. Reverse: 1999 characters, names, and assets belong to Bluepoch and their respective rightsholders. For removal requests, [contact the maintainers](https://github.com/TabNahida/9Pets/issues) with the affected page and material.

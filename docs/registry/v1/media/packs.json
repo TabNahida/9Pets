@@ -1,0 +1,142 @@
+{
+  "9pets-battle-01.zip": {
+    "count": 2283,
+    "sha256": "e615e5b7f58f650cb26c2a7189843ed570354c4e1b5a2a876ebd5e418b135962",
+    "size": 86206243
+  },
+  "9pets-cast-01.zip": {
+    "count": 2701,
+    "sha256": "b5b846aa2175e77870e692a99d053b1595bd7d9083aaee66104c568b2fbf5b22",
+    "size": 94335690
+  },
+  "9pets-cast-02.zip": {
+    "count": 2425,
+    "sha256": "e3232e3926346c77ce5c1efa08c62217c0f02d78ebe0c68a75b4ad562c81ce52",
+    "size": 94335264
+  },
+  "9pets-cast-03.zip": {
+    "count": 605,
+    "sha256": "905a22c38f6cfd3d3fcab1c57d8b10838d03f88a5efa50c9c3860a1ee0439c4e",
+    "size": 27146560
+  },
+  "9pets-core-01.zip": {
+    "count": 1,
+    "sha256": "397c16647d11b9bc9f834ae34b92bd7b7dcc81466221c4aaf7f53e8705a5bb97",
+    "size": 4454451
+  },
+  "9pets-effects-01.zip": {
+    "count": 238,
+    "sha256": "3213fcdb514e4d149f2b8b2c0979e48c4fd1e9fb5c2a071d64c2e9719a495bce",
+    "size": 94235154
+  },
+  "9pets-effects-02.zip": {
+    "count": 48,
+    "sha256": "f7ad3ebd60fbfef5e9856c8352a4f3e7d329040f9d950c0c7fd7a145a73a0f73",
+    "size": 24288473
+  },
+  "9pets-lines-01.zip": {
+    "count": 3704,
+    "sha256": "b5761e02fad0bd67e0b707f35fe11afe9b2036b36fd01120c76d25bb7ed0d314",
+    "size": 94326816
+  },
+  "9pets-lines-02.zip": {
+    "count": 3481,
+    "sha256": "116eee85cda05602ed8abb466204c1ab8db37c58293c01737a5add35a82805bd",
+    "size": 94311879
+  },
+  "9pets-lines-03.zip": {
+    "count": 3184,
+    "sha256": "af7dd36aa494c17b3bc4703b918a030e91f40c31c9d053b5682ad47bdf5f5ea7",
+    "size": 94314100
+  },
+  "9pets-lines-04.zip": {
+    "count": 3385,
+    "sha256": "df0e324d9823d63aa865a93200ff48574a12408ed26935968cb831694c7ffda3",
+    "size": 94327218
+  },
+  "9pets-lines-05.zip": {
+    "count": 3414,
+    "sha256": "52d27e65162c6be6724a3a544c5a2b917773aaf0d8bb7208584fe43226938202",
+    "size": 94337176
+  },
+  "9pets-lines-06.zip": {
+    "count": 3818,
+    "sha256": "58e1331f9e7d837dbf0a17cf6fa9677b91704ddf84cd86608f8669108fe05bab",
+    "size": 93846478
+  },
+  "9pets-lines-07.zip": {
+    "count": 3566,
+    "sha256": "dfa7a8cd0ca6e1b87ae37a458e00593346b8882103f13dd04789fe79e4a5a0da",
+    "size": 94313888
+  },
+  "9pets-lines-08.zip": {
+    "count": 3490,
+    "sha256": "bd45acae4e772c93065cf3eb8fa8cad544d5b94b4ed0355fb0f27ac64b333f04",
+    "size": 94314965
+  },
+  "9pets-lines-09.zip": {
+    "count": 3497,
+    "sha256": "101f88fdbf0cd7c08aec9c679eb7fd8208f524a0d44f18c5827cd229cbb3fbfc",
+    "size": 94333693
+  },
+  "9pets-lines-10.zip": {
+    "count": 2830,
+    "sha256": "4b78be31ae9565dade404097de1480faf07180bb6b247a2a1e6d31353937c97d",
+    "size": 94338205
+  },
+  "9pets-lines-11.zip": {
+    "count": 3686,
+    "sha256": "df7a65201451c4180d4a4573b43b096a1a8a7e7b226f438452b681245e003e51",
+    "size": 94333542
+  },
+  "9pets-lines-12.zip": {
+    "count": 2937,
+    "sha256": "2b69c575b80b373aa1fd26b80511a72bf7e55bd76269bfac6b3b7ca989757cb7",
+    "size": 94292520
+  },
+  "9pets-lines-13.zip": {
+    "count": 3244,
+    "sha256": "cf5402967d46d6bc565eede82305e4cdf99dcad97c8a7f51c28127d1ddf281c5",
+    "size": 94321285
+  },
+  "9pets-lines-14.zip": {
+    "count": 3556,
+    "sha256": "d1a1dfda4f73dad8db7458d2cff14d47dbccc9d79d876c6441dc80324b69fecf",
+    "size": 69297134
+  },
+  "9pets-profile-01.zip": {
+    "count": 3,
+    "sha256": "b91fbf29b08c23069b210f870855cd72fb924a7f5a403c9f8f371eac9d641170",
+    "size": 90413
+  },
+  "9pets-site-01.zip": {
+    "count": 6,
+    "sha256": "ab9de56319712c83b2788a95ddcdfabee84b61c85010bf90866d0e1c995d5568",
+    "size": 1594599
+  },
+  "9pets-story-01.zip": {
+    "count": 1214,
+    "sha256": "4b5e4ec350aee4d6008eae0791f843e0cdab73e2321cbb348e88ed489682ebfd",
+    "size": 94320977
+  },
+  "9pets-story-02.zip": {
+    "count": 2972,
+    "sha256": "23bbbd3febf945e0dbd3fbbdb8b7d7455c85a28f20edf509cc0aa2209d62e885",
+    "size": 85296893
+  },
+  "9pets-story-video-01.zip": {
+    "count": 9,
+    "sha256": "4b5ce1cf6cf31cd85a571fb93b0f000a45320e070c489d0464379f62efb6480c",
+    "size": 47688364
+  },
+  "9pets-video-01.zip": {
+    "count": 18,
+    "sha256": "fb15775b75ba2004c40aed372433a336f771ad3b58a28d5c759a1aeaeefedf21",
+    "size": 92675575
+  },
+  "9pets-video-02.zip": {
+    "count": 7,
+    "sha256": "bde7023abdf96b941cdd4b389701995164cb75ec2b74a6988e096406b11c718d",
+    "size": 35396529
+  }
+}

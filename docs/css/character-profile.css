@@ -1,0 +1,47 @@
+/* Text-only CN records use the portrait workbench's identity column. */
+.profile-only .stage-panel, .profile-only .wardrobe, .profile-only .voice-archive,
+.profile-only .portrait-resources { display:none; }
+.profile-only .char-avatar { object-fit:contain; padding:12px; }
+.profile-only .char-avatar.portrait-loaded { object-fit:cover; padding:0; }
+.profile-only .workbench { grid-template-columns:minmax(0,1.4fr) minmax(400px,1fr); }
+#profileSkills, #profileStats { font-size:15px; line-height:1.85; }
+#profileSkills p, #profileStats p { white-space:pre-line; margin:12px 0; }
+#profileStats .profile-intro { font-size:17px; margin:20px 0 8px; }
+#profileStats small, #profileSkills small { display:block; color:var(--text-muted); font-size:12px; }
+#profileStats a { display:inline-block; margin-top:18px; color:var(--accent); }
+#profileStats table {
+  width:100%; border-collapse:collapse; margin:24px 0 10px;
+  text-align:right; font:14px/2.5 var(--font-sans); font-variant-numeric:tabular-nums;
+}
+#profileStats caption, #profileSkills summary { text-align:left; font:20px/2.7 var(--font-serif); }
+#profileStats th { font-weight:400; font-size:12px; color:var(--text-muted); }
+#profileStats th:first-child { text-align:left; }
+#profileStats :is(th,td), #profileSkills > * { border-top:1px solid var(--border); }
+#profileStats tbody tr:last-child, #profileSkills small { color:var(--accent); }
+#profileSkills article { padding:16px 0 24px; }
+#profileSkills article:first-child, #profileSkills h2 { padding-top:0; margin-top:0; border:0; }
+#profileSkills header { display:flex; align-items:center; justify-content:space-between; gap:7px; flex-wrap:wrap; }
+#profileSkills h3 { font:500 21px/1.6 var(--font-serif); margin:0; }
+#profileSkills small { letter-spacing:.08em; }
+#profileSkills blockquote { margin:0; border-left:2px solid var(--border-strong); padding-left:14px; font-size:14px; color:var(--text-muted); }
+#profileSkills blockquote:empty { display:none; }
+#profileSkills details h3 { margin-top:16px; font-size:17px; color:var(--accent); }
+#profileSkills summary { cursor:pointer; }
+#profileSkills summary:is(:hover,:focus-visible) { color:var(--accent); }
+.profile-ranks { display:flex; align-items:center; }
+.profile-ranks button { font:13px var(--font-sans); padding:9px 12px; border:0; background:none; color:var(--text-muted); }
+.profile-ranks button:hover { color:var(--accent); }
+.profile-ranks [aria-pressed=true] { color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 -2px var(--accent); }
+@media (max-width:980px) {
+  .profile-only .workbench { grid-template-columns:minmax(0,1fr); }
+  #profileStats { order:-1; margin-bottom:24px; }
+  #profileStats .profile-intro { margin-top:0; font-size:15px; }
+  #profileStats table { margin-top:10px; }
+}
+@media (max-width:490px) {
+  .profile-only .char-avatar { padding:8px; }
+  #profileStats table { font-size:13px; }
+  #profileStats th { font-size:11px; }
+  #profileSkills h3 { font-size:18px; }
+  .profile-ranks button { padding:9px; }
+}

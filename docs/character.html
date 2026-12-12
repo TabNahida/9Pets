@@ -6,6 +6,8 @@
     <title>神秘学家档案工作台 - 9Pets</title>
     <meta name="description" content="Interactive WebGL Live2D and Spine preview workbench with multi-software downloads.">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/character-voice.css">
+    <link rel="stylesheet" href="css/character-profile.css">
   </head>
   <body>
     <header class="site-header">
@@ -19,6 +21,7 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="index.html" data-i18n="navCatalog">神秘学家档案</a>
           <a href="simulator.html" data-i18n="navSimulator">配队模拟</a>
+          <a href="stories.html" data-i18n="navStories">剧情档案</a>
           <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
           <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
           <button id="langToggle" class="lang-btn" type="button">EN</button>
@@ -26,30 +29,33 @@
       </div>
     </header>
 
-    <main class="container">
+    <main class="container portrait">
       <a class="breadcrumb" href="index.html">
         <span>←</span>
         <span data-i18n="backToCatalog">返回神秘学家档案库</span>
       </a>
 
       <div class="workbench">
+        <section id="profileSkills" hidden></section>
         <section class="stage-panel" aria-label="Interactive WebGL preview">
           <div class="stage-topbar">
             <div id="modeTabs" class="mode-tabs"></div>
             <div class="stage-tools">
-              <button class="btn active" type="button" data-bg="checker" data-i18n="bgChecker">透明</button>
-              <button class="btn" type="button" data-bg="dark" data-i18n="bgDark">暗房</button>
+              <button class="btn" type="button" data-bg="checker" data-i18n="bgChecker">透明</button>
+              <button class="btn active" type="button" data-bg="dark" data-i18n="bgDark">暗房</button>
               <button class="btn" type="button" data-bg="light" data-i18n="bgLight">羊皮纸</button>
               <button class="btn" type="button" data-bg="green" data-i18n="bgGreen">绿幕</button>
-              <button id="resetViewBtn" class="btn" type="button" data-i18n="resetView">重置视角</button>
-              <button id="snapBtn" class="btn" type="button" data-i18n="snapshot">透明截图</button>
-              <button id="copyObsBtn" class="btn" type="button" data-i18n="copyObs">OBS 链接</button>
             </div>
           </div>
 
-          <div id="stageViewport" class="canvas-viewport bg-checker">
+          <div id="stageViewport" class="canvas-viewport bg-dark">
             <div id="stageOverlay" class="stage-overlay" data-i18n="loadingModel">正在唤醒 WebGL 模型舞台...</div>
+          </div>
+          <div class="portrait-actions">
             <div class="stage-hint" data-i18n="stageHint">滚轮缩放 · 拖拽移动 · 点击下方动作播放</div>
+            <button id="resetViewBtn" class="btn" type="button" data-i18n="resetView">重置视角</button>
+            <button id="snapBtn" class="btn" type="button" data-i18n="snapshot">透明截图</button>
+            <button id="copyObsBtn" class="btn" type="button" data-i18n="copyObs">OBS 链接</button>
           </div>
 
           <div class="motion-drawer">
@@ -68,7 +74,7 @@
         </section>
 
         <aside class="side-stack">
-          <section class="panel">
+          <section class="panel portrait-id">
             <div class="char-header">
               <img id="charAvatar" class="char-avatar" src="" alt="">
               <div>
@@ -83,12 +89,54 @@
             </div>
           </section>
 
-          <section class="panel">
-            <h2 data-i18n="skinsTitle">衣着档案</h2>
+          <section id="profileStats" hidden></section>
+          <section class="panel wardrobe">
+            <div class="wardrobe-heading">
+              <h2 data-i18n="skinsTitle">衣着档案</h2>
+              <span id="selectedGarment"></span>
+              <span id="garmentCount"></span>
+            </div>
             <div id="skinList" class="skin-list"></div>
             <div id="skinLore" class="skin-lore" style="display:none;"></div>
           </section>
 
+          <section id="voiceArchive" class="panel voice-archive" aria-labelledby="voiceHeading">
+            <div class="voice-heading">
+              <h2 id="voiceHeading">语音档案</h2>
+              <button class="btn" type="button" id="voiceNext" hidden>播放录音</button>
+              <div id="voiceSettings"></div>
+            </div>
+            <div class="voice-links">
+              <a id="skillLink" hidden></a>
+              <a id="birthdayLink" hidden></a>
+              <a id="wikiVoices" target="_blank" rel="noopener noreferrer" hidden></a>
+            </div>
+            <div id="voicePlayer" class="voice-player" hidden>
+              <div>
+                <strong id="voiceTitle"></strong>
+                <button class="btn" id="voicePause" type="button">暂停</button>
+                <button class="btn" id="voiceStop" type="button">停止</button>
+              </div>
+              <input id="voiceSeek" type="range" min="0" max="1000" value="0">
+              <p id="voiceSubtitle"></p>
+            </div>
+            <div class="voice-filters" id="voiceFilters">
+              <select id="voiceType" aria-label="语音类型"></select>
+              <input id="voiceSearch" type="search" placeholder="编号或字幕" aria-label="编号或字幕">
+            </div>
+            <div class="voice-triggers">
+              <button id="voiceCount" type="button" aria-controls="voiceFilters voiceList" aria-expanded="false"></button>
+              <label><input id="voiceTouch" type="checkbox" checked disabled><span>点击模型</span></label>
+              <label><input id="voiceIdle" type="checkbox" disabled><span>闲置 60 秒后播放</span></label>
+            </div>
+            <p id="voiceNotice" class="voice-notice" role="status"></p>
+            <input type="file" hidden id="voiceFile" accept="audio/*,.wav,.ogg,.mp3,.opus,.m4a,.flac">
+            <div id="voiceList" class="voice-list"></div>
+          </section>
+
+        </aside>
+      </div>
+      <div class="workbench portrait-resources">
           <section class="panel">
             <h2 data-i18n="downloadsTitle">多软件模型包（GitHub Releases）</h2>
             <div id="downloadList" class="download-list"></div>
@@ -98,13 +146,12 @@
             <h2 data-i18n="techTitle">技术参数与质检报告</h2>
             <div id="techGrid" class="tech-grid"></div>
           </section>
-        </aside>
       </div>
     </main>
 
     <footer class="site-footer">
       <p>
-        <span data-i18n="footerNote">非商业同人模型提取与兼容归档，角色与美术版权归深蓝互动（Bluepoch）所有。</span>
+        <span data-i18n="footerNote">本站为非营利学习项目，游戏素材版权归深蓝互动及相关权利人所有。如有侵权，请联系删除。</span> <a href="https://github.com/TabNahida/9Pets/issues" target="_blank" rel="noopener noreferrer" data-i18n="rightsContact">联系项目维护者 ↗</a>
         · <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
       </p>
     </footer>

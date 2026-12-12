@@ -4,11 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>战斗舞台 - 9Pets Reverse: 1999</title>
-    <meta name="description" content="Authentic full-screen Reverse: 1999 live combat arena with official Spine animations, overhead HUDs, floating top-center AP slots, Vertin's Tuning, and floating incantation hand.">
+    <meta name="description" content="9Pets 互动战斗舞台，支持逐目标伤害记录、角色语音、本局回放与技能时间配置。">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/combat.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/skill-reel.css">
   </head>
   <body class="battle-fullscreen-body">
-    <!-- 100% Edge-to-Edge Live Reverse: 1999 Battlefield (ZERO opaque top/bottom black bars!) -->
+    <!-- Battle viewport -->
     <div id="battleViewport" class="battle-viewport battle-viewport-edge">
       <canvas id="battleVfxCanvas" class="battle-vfx-canvas"></canvas>
       <div id="battleFxLayer" class="battle-fx-layer"></div>
@@ -26,9 +29,9 @@
         <div class="hud-intel-strip">
           <a class="hud-intel-link" href="simulator.html" data-i18n="battleBackPrep">← 返回编队</a>
           <span class="hud-intel-sep">|</span>
-          <button id="modeTogglePill" class="hud-intel-link" type="button">⚔️ 实操模式</button>
+          <button id="modeTogglePill" class="hud-intel-link" type="button">查看回放</button>
           <span class="hud-intel-sep">|</span>
-          <button id="logDrawerToggleBtn" class="hud-intel-link" type="button">战斗记录 🔍</button>
+          <button id="logDrawerToggleBtn" class="hud-intel-link" type="button" aria-controls="battleLogDrawer" aria-expanded="false"><span class="label-zh">战斗记录</span><span class="label-en">Battle log</span></button>
         </div>
         <div id="arenaStageStatus" class="hud-stage-micro">正在载入舞台...</div>
       </div>
@@ -47,7 +50,7 @@
           </div>
         </div>
 
-        <!-- Floating Translucent AP Queue Slots (exact Reverse: 1999 position!) -->
+        <!-- Action queue -->
         <div id="apFloatZone" class="ap-float-zone">
           <div id="apSlotsRow" class="ap-float-slots"></div>
           <div class="ap-float-tools">
@@ -55,7 +58,7 @@
             <button id="moveModeBtn" class="hud-mini-btn" type="button" data-i18n="simMoveModeBtn">移卡合卡</button>
             <button id="undoQueueBtn" class="hud-mini-btn" type="button" data-i18n="simUndoQueueBtn">撤回</button>
             <button id="autoQueueBtn" class="hud-mini-btn" type="button" data-i18n="simAutoQueueBtn">自动排卡</button>
-            <button id="actTurnBtn" class="hud-mini-btn is-act" type="button" data-i18n="simActBtn">立即行动</button>
+            <button id="actTurnBtn" class="hud-mini-btn is-act" type="button"><span class="label-zh">开始行动</span><span class="label-en">Act</span></button>
           </div>
         </div>
       </div>
@@ -70,7 +73,7 @@
               <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
             </svg>
           </button>
-          <button id="settingsToggleBtn" class="diamond-btn" type="button" title="场景、牌框与音效设置 / Settings">
+          <button id="settingsToggleBtn" class="diamond-btn" type="button" title="操作指南与设置 / Help & settings" aria-controls="battleSettingsPop" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -83,12 +86,34 @@
           </button>
         </div>
         <div id="executingBadge" class="executing-badge" style="display:none;">
-          <span>行为复现中 · EXECUTING</span>
+          <span>行动中 · EXECUTING</span>
           <button id="skipAnimBtn" class="hud-mini-btn" type="button" data-i18n="battleSkipAnim">跳过</button>
         </div>
 
         <!-- Compact Floating Settings Popover (Scene / Card Frame / SFX / Lang) -->
         <div id="battleSettingsPop" class="battle-settings-pop">
+          <details class="battle-guide">
+            <summary><span class="label-zh">操作指南</span><span class="label-en">How to play</span></summary>
+            <ul class="label-zh">
+              <li>点敌人切换本回合的优先目标。点手牌按顺序排入上方队列，每次消耗 1 AP。</li>
+              <li>点队列中的牌撤回该步，或点「撤回」退回最后一步。点「开始行动」即可执行，不需要用完 AP。</li>
+              <li>点「移卡合卡」，依次选择手牌和目标位置。移动花费 1 AP，同角色、同技能、同星级的普通牌相邻时自动合并，最高三星。</li>
+              <li>「自动排卡」只为当前回合选牌。右上角循环箭头可连续自动战斗，再点一次关闭。</li>
+              <li>在回放中打开「战斗记录」，点任一行动可跳到该处。</li>
+            </ul>
+            <ul class="label-en">
+              <li>Tap an enemy to set the priority target for this turn. Tap cards to queue them in order. Each costs 1 AP.</li>
+              <li>Tap a queued action to remove it or Undo to remove the last one. Choose Act when ready. You can leave AP unused.</li>
+              <li>Choose Move/Merge, then tap a card and its destination. Moving costs 1 AP. Adjacent matching skills of the same rank merge up to rank 3.</li>
+              <li>Auto-Queue fills this turn. The circular arrows enable automatic battles until you tap them again.</li>
+              <li>Open Battle log during replay to jump to an action.</li>
+            </ul>
+          </details>
+          <label class="automatic-turn">
+            <input id="autoOnFullAp" type="checkbox">
+            <span class="label-zh">排满行动后自动执行</span>
+            <span class="label-en">Act automatically when AP runs out</span>
+          </label>
           <div class="pop-row-lbl">战斗场景 / STAGE</div>
           <div class="seg-group" id="sceneSegGroup">
             <button class="seg-btn active" data-scene="nightwoods" type="button" data-i18n="simSceneNightwoods">绿湖林屋</button>
@@ -103,9 +128,18 @@
             <button class="seg-btn" data-cardskin="tarot" type="button" data-i18n="simFrameTarot">塔罗框</button>
           </div>
           <div style="display:flex;gap:6px;margin-top:10px;">
-            <button id="sfxToggleBtn" class="btn" type="button" style="flex:1;">🔇 音效关</button>
+            <button id="sfxToggleBtn" class="btn" type="button" style="flex:1;">合成音效关</button>
             <button id="langToggle" class="lang-btn" type="button">EN</button>
           </div>
+          <div id="battleAudio"></div>
+          <details class="timing-settings">
+            <summary>技能时间配置 / TIMING</summary>
+            <p id="timingHelp"></p>
+            <code>{"30660121":{"durationMs":1600,"voiceMs":80,"launchMs":480,"impactMs":730,"recoverMs":1400}}</code>
+            <input type="file" accept=".json,application/json" id="battleTimings" aria-label="导入技能时间配置">
+            <button type="button" class="hud-mini-btn" id="resetTimings">恢复默认</button>
+            <span role="status" id="timingStatus"></span>
+          </details>
         </div>
       </div>
 
@@ -130,13 +164,13 @@
           <div id="tuningEnergyBadge" class="tuning-energy-pill">50</div>
         </div>
         <div class="tuning-skills-bar">
-          <div class="tuning-title">最初的刻度 · TUNING</div>
+          <div class="tuning-title"><span class="label-zh">最初的刻度 · </span>TUNING</div>
           <div class="tuning-btn-row">
             <button id="tuningRerollBtn" class="tuning-skill-btn" type="button" title="消耗 25 刻度重洗普通咒语 (0 AP)">
-              <span>⟳</span><small>重洗 25</small>
+              <span>⟳</span><small class="label-zh">重洗 25</small><small class="label-en">Redraw 25</small>
             </button>
             <button id="tuningRankUpBtn" class="tuning-skill-btn" type="button" title="消耗 50 刻度提升1张咒语阶次 +1 激情 (0 AP)">
-              <span>△</span><small>升阶 50</small>
+              <span>△</span><small class="label-zh">升阶 50</small><small class="label-en">Rank up 50</small>
             </button>
           </div>
         </div>
@@ -144,7 +178,8 @@
 
       <!-- BOTTOM-RIGHT: Floating Large Official Incantation Hand (NO black bar!) -->
       <div id="playHandDock" class="hud-float-br">
-        <div id="handCardsRow" class="hand-cards-float" aria-label="Incantation hand"></div>
+        <div id="turnHint" role="status"></div>
+        <div class="hand-scroller"><div id="handCardsRow" class="hand-cards-float" aria-label="Incantation hand"></div></div>
       </div>
 
       <!-- BOTTOM-RIGHT (Execution Phase): Official Upright Incantation Card Spotlight -->
@@ -163,8 +198,11 @@
 
       <!-- BOTTOM-CENTER (Replay Mode Only): Floating Translucent Replay Bar -->
       <div id="replayControlsBar" class="hud-float-replay" style="display:none;">
-        <button id="playDemoBtn" class="btn active" type="button" data-i18n="simPlayDemo">播放演示</button>
-        <button id="stepDemoBtn" class="btn" type="button" data-i18n="simStepDemo">单步演示</button>
+        <span id="replaySource"></span>
+        <span id="replayProgress" role="status"></span>
+        <button id="playDemoBtn" class="btn active" type="button">播放</button>
+        <button id="stepDemoBtn" class="btn" type="button">单步</button>
+        <button id="nextRitual" class="btn" type="button" hidden>下个终结技</button>
         <button id="resetDemoBtn" class="btn" type="button" data-i18n="simResetDemo">重置</button>
         <div id="moxieStrip" class="moxie-strip" aria-label="Squad Moxie"></div>
       </div>
@@ -187,6 +225,7 @@
           <div id="resultBreakdown" class="result-breakdown"></div>
           <div class="result-actions">
             <button id="resultAgainBtn" class="btn-act-vermilion" type="button" data-i18n="battleResultAgain">再战一局</button>
+            <button id="resultReplayBtn" class="btn" type="button">本局回放</button>
             <a class="btn" href="simulator.html" data-i18n="battleResultBack">返回调整编队</a>
           </div>
         </div>

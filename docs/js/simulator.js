@@ -4,6 +4,7 @@
 // - Zero native <select> dropdowns; seamless config sync to the dedicated full-screen `battle.html`.
 
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
+import { audioHub } from "./audio-hub.js";
 import {
   buildMemberCombatant,
   getAfflatusRelation,
@@ -813,6 +814,7 @@ function confirmCharSelection(charId) {
   if (!cid || !state.charById.has(cid)) return;
   state.activePresetId = null;
   state.slots[state.pickerTargetSlot] = makeDefaultSlot(cid);
+  audioHub.cue({heroId:cid,skinId:state.slots[state.pickerTargetSlot].skinId,type:1});
   state.focusedSlotIdx = state.pickerTargetSlot;
   saveBattleConfig();
   closePicker();
@@ -1589,6 +1591,8 @@ function bindEvents() {
 
 async function boot() {
   applyStaticI18n();
+  audioHub.mount(document.getElementById("prepAudio"));
+  audioHub.music("preparation");
   bindLangToggle(() => {
     applyStaticI18n();
     renderPresets();

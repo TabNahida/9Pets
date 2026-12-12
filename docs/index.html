@@ -3,15 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>9Pets — 重返未来：1999 神秘学家模型档案库</title>
+    <title>9Pets · 重返未来：1999 神秘学家模型档案库</title>
     <meta name="description" content="Standardized Reverse: 1999 Live2D Portrait, Standing Spine Portrait, and In-Game SD Spine models with live WebGL preview.">
+    <link rel="preload" as="image" href="assets/official/main-visual.jpg" fetchpriority="high">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/catalog.css">
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="assets/official/logo.png" alt="Reverse: 1999">
+          <img class="brand-logo" src="assets/official/logo.png" alt="Reverse: 1999" width="333" height="132">
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-wordmark">9PETS</span>
           <span class="brand-tag">▸ ARCHIVE 1999</span>
@@ -19,6 +21,7 @@
         <nav class="nav-links" aria-label="Primary">
           <a class="active" href="index.html" data-i18n="navCatalog">神秘学家档案</a>
           <a href="simulator.html" data-i18n="navSimulator">配队模拟</a>
+          <a href="stories.html" data-i18n="navStories">剧情档案</a>
           <a href="guides.html" data-i18n="navGuides">软件导入指南</a>
           <a href="registry/v1/index.json" data-i18n="navApi">开放 API</a>
           <button id="langToggle" class="lang-btn" type="button">EN</button>
@@ -26,21 +29,12 @@
       </div>
     </header>
 
-    <main class="container">
-      <section class="hero">
-        <div>
-          <p class="hero-telemetry">
-            <span data-i18n="heroEyebrow">ST. PAVLOV ARCHIVE</span>
-            <span class="telemetry-tri">▸</span>
-            <span>1999</span>
-            <span class="telemetry-tri">▸</span>
-            <span data-i18n="heroEyebrowSub">MODEL REPOSITORY</span>
-          </p>
-          <h1 data-i18n="heroTitle">神秘学家标准化模型档案库</h1>
-          <p class="hero-desc" data-i18n="heroDesc">
-            提取并自动清洗《重返未来：1999》官方 Live2D 立绘、早期立绘 Spine 与局内荒原/战斗小人 Spine，修复贴图索引与动作分组，适配各类桌宠与展示软件。
-          </p>
-        </div>
+    <main class="container collection">
+      <section class="hero masthead">
+        <img class="masthead-image" src="assets/official/main-visual.jpg" width="1920" height="1080" alt="" fetchpriority="high">
+        <p class="hero-telemetry" data-i18n="heroEyebrow">ST. PAVLOV ARCHIVE</p>
+        <h1 data-i18n="heroTitle">神秘学家档案</h1>
+        <p class="hero-desc" data-i18n="heroDesc">浏览衣着与动态立绘，阅读角色故事，下载桌宠模型。</p>
         <div class="hero-stats" aria-label="Archive statistics">
           <div class="stat-tile">
             <strong id="statChars">-</strong>
@@ -64,6 +58,13 @@
       <section aria-label="Arcanist archive">
         <div class="toolbar">
           <div class="toolbar-row">
+            <div class="filter-bar">
+              <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">全部角色</button>
+              <button class="chip" type="button" data-filter="live2d" data-i18n="filterLive2d">Live2D 立绘</button>
+              <button class="chip" type="button" data-filter="standing" data-i18n="filterStanding">Spine 立绘</button>
+              <button class="chip" type="button" data-filter="chibi" data-i18n="filterChibi">局内小人 Spine</button>
+              <button class="chip" type="button" data-filter="codex" data-i18n="filterCodex">Codex 桌宠</button>
+            </div>
             <div class="search-wrap">
               <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -73,18 +74,28 @@
                 id="searchInput"
                 class="search-input"
                 type="search"
+                aria-label="搜索角色、衣着或编号"
+                aria-keyshortcuts="/"
                 autocomplete="off"
                 data-i18n-placeholder="searchPlaceholder"
-                placeholder="搜索神秘学家中/英文名、衣着名或档案编号..."
+                placeholder="搜索角色、衣着或编号"
               >
+              <kbd aria-hidden="true">/</kbd>
             </div>
-
-            <div class="filter-bar">
-              <button class="chip active" type="button" data-filter="all" data-i18n="filterAll">全部角色</button>
-              <button class="chip" type="button" data-filter="live2d" data-i18n="filterLive2d">Live2D 立绘</button>
-              <button class="chip" type="button" data-filter="standing" data-i18n="filterStanding">Spine 立绘</button>
-              <button class="chip" type="button" data-filter="chibi" data-i18n="filterChibi">局内小人 Spine</button>
-              <button class="chip" type="button" data-filter="codex" data-i18n="filterCodex">Codex 桌宠</button>
+          </div>
+          <div class="toolbar-row">
+            <div class="afflatus-bar" aria-label="Afflatus filter">
+              <button class="aff-chip active" type="button" data-afflatus="all" data-i18n="affAll">全部灵感</button>
+              <button class="aff-chip aff-Mineral" type="button" data-afflatus="Mineral"><img class="aff-icon" src="assets/icons/afflatus-mineral.webp" alt="" width="16" height="16"><span data-i18n="affMineral">岩</span></button>
+              <button class="aff-chip aff-Star" type="button" data-afflatus="Star"><img class="aff-icon" src="assets/icons/afflatus-star.webp" alt="" width="16" height="16"><span data-i18n="affStar">星</span></button>
+              <button class="aff-chip aff-Plant" type="button" data-afflatus="Plant"><img class="aff-icon" src="assets/icons/afflatus-plant.webp" alt="" width="16" height="16"><span data-i18n="affPlant">木</span></button>
+              <button class="aff-chip aff-Beast" type="button" data-afflatus="Beast"><img class="aff-icon" src="assets/icons/afflatus-beast.webp" alt="" width="16" height="16"><span data-i18n="affBeast">兽</span></button>
+              <button class="aff-chip aff-Spirit" type="button" data-afflatus="Spirit"><img class="aff-icon" src="assets/icons/afflatus-spirit.webp" alt="" width="16" height="16"><span data-i18n="affSpirit">灵</span></button>
+              <button class="aff-chip aff-Intellect" type="button" data-afflatus="Intellect"><img class="aff-icon" src="assets/icons/afflatus-intellect.webp" alt="" width="16" height="16"><span data-i18n="affIntellect">智</span></button>
+            </div>
+            <div class="sort-controls">
+              <span id="resultMeta" role="status"></span>
+              <button id="clearFilters" type="button" hidden data-i18n="clearFilters">清除筛选</button>
               <select id="raritySelect" class="sort-select" aria-label="Filter by rarity">
                 <option value="all" data-i18n="rarityAll">全部星级</option>
                 <option value="6">6★</option>
@@ -102,20 +113,6 @@
               </select>
             </div>
           </div>
-
-          <div class="afflatus-bar" aria-label="Afflatus filter">
-            <button class="aff-chip active" type="button" data-afflatus="all" data-i18n="affAll">全部灵感</button>
-            <button class="aff-chip aff-Mineral" type="button" data-afflatus="Mineral"><img class="aff-icon" src="assets/icons/afflatus-mineral.webp" alt="" width="16" height="16"><span data-i18n="affMineral">岩</span></button>
-            <button class="aff-chip aff-Star" type="button" data-afflatus="Star"><img class="aff-icon" src="assets/icons/afflatus-star.webp" alt="" width="16" height="16"><span data-i18n="affStar">星</span></button>
-            <button class="aff-chip aff-Plant" type="button" data-afflatus="Plant"><img class="aff-icon" src="assets/icons/afflatus-plant.webp" alt="" width="16" height="16"><span data-i18n="affPlant">木</span></button>
-            <button class="aff-chip aff-Beast" type="button" data-afflatus="Beast"><img class="aff-icon" src="assets/icons/afflatus-beast.webp" alt="" width="16" height="16"><span data-i18n="affBeast">兽</span></button>
-            <button class="aff-chip aff-Spirit" type="button" data-afflatus="Spirit"><img class="aff-icon" src="assets/icons/afflatus-spirit.webp" alt="" width="16" height="16"><span data-i18n="affSpirit">灵</span></button>
-            <button class="aff-chip aff-Intellect" type="button" data-afflatus="Intellect"><img class="aff-icon" src="assets/icons/afflatus-intellect.webp" alt="" width="16" height="16"><span data-i18n="affIntellect">智</span></button>
-          </div>
-        </div>
-
-        <div class="result-meta">
-          <span id="resultMeta">LOADING ARCHIVE...</span>
         </div>
 
         <div id="charGrid" class="char-grid" aria-live="polite"></div>
@@ -124,7 +121,7 @@
 
     <footer class="site-footer">
       <p>
-        <span data-i18n="footerNote">非商业同人模型提取与兼容归档，角色与美术版权归深蓝互动（Bluepoch）所有。</span>
+        <span data-i18n="footerNote">本站为非营利学习项目，游戏素材版权归深蓝互动及相关权利人所有。如有侵权，请联系删除。</span> <a href="https://github.com/TabNahida/9Pets/issues" target="_blank" rel="noopener noreferrer" data-i18n="rightsContact">联系项目维护者 ↗</a>
         · <a href="https://github.com/TabNahida/9Pets" target="_blank" rel="noreferrer">GitHub</a>
         · <a href="https://github.com/myssal/Reverse-1999-CN-Asset" target="_blank" rel="noreferrer">Reverse-1999-CN-Asset</a>
       </p>

@@ -1,0 +1,112 @@
+// Run against python -m pipeline serve after building local models and media.
+import assert from "node:assert/strict";
+import path from "node:path";
+import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { homedir } from "node:os";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../",import.meta.url));
+const deps = process.env.LIVE2D_RENDER_DEPS || path.join(root,".deps","live2d-render");
+const {chromium} = createRequire(path.resolve(deps,"package.json"))("playwright");
+const cache = path.join(homedir(),"AppData","Local","ms-playwright");
+if (process.platform==="win32" && existsSync(cache)) process.env.PLAYWRIGHT_BROWSERS_PATH ??= cache;
+
+const origin = process.env.NINEPETS_TEST_URL || "http://127.0.0.1:8787";
+const browser = await chromium.launch({headless:true,args:["--enable-unsafe-swiftshader","--use-angle=swiftshader","--autoplay-policy=user-gesture-required"]});
+try {
+  const page = await browser.newPage({locale:"zh-CN",viewport:{width:1400,height:840}});
+  const errors = [];
+  page.on("pageerror", e=>errors.push(e.message));
+  page.on("response", r=>{ if (r.status()>=400) errors.push(r.status()+" "+r.url()); });
+  page.setDefaultTimeout(30000);
+  if(process.argv.includes("--videos")){
+    const cues=await (await page.request.get(origin+"/reslib/video/cues.json")).json();
+    const failed=[];
+    for(const [timeline,[key]] of Object.entries(cues.videos)){
+      const skin=timeline.match(/_(3\d{5})/)[1];
+      const cut=timeline==="sxnwhnj_315501_unique_1"?"&cut=short":"";
+      await page.goto(origin+"/battle.html?mode=skills&hero="+skin.slice(0,4)+"&skin="+skin+"&skill=ult"+cut);
+      try {
+        await page.waitForFunction(key=>[...document.querySelectorAll("video")].some(v=>
+          v.dataset.clip===key && v.currentTime>.15 && v.videoWidth>0 && !v.paused
+        ),key,{timeout:18000});
+        console.log("PASS",timeline,key);
+      } catch { failed.push(timeline); console.log("FAIL",timeline,await page.locator("[data-timeline]").first().getAttribute("data-timeline",{timeout:500}).catch(()=>null)); }
+    }
+    assert.deepEqual(failed,[]);
+    assert.deepEqual(errors,[]);
+  }
+  await page.goto(origin+"/character.html?id=3066&skin=306601&mode=live2d");
+  await page.click(".voice-row:enabled[data-audio='1306601']");
+  await page.waitForFunction(async()=>{
+    const {audioHub:a}=await import("./js/audio-hub.js");
+    return a.current?.audio===1306601 && a.current.element.currentTime>0 && a.current.analyser;
+  });
+  console.log("PASS  37 voice 1306601, real clip and Web Audio analyser");
+  await page.waitForSelector("#skillLink");
+  await page.goto(origin+"/battle.html?mode=skills&hero=3066&skin=306604&skill=ult");
+  await page.waitForSelector("[data-timeline='37_306604_unique']");
+  if (await page.locator("#playWithSound").isVisible()) await page.click("#playWithSound");
+  await page.waitForFunction(()=>[...document.querySelectorAll("video")].some(v=>v.currentTime>0.2 && v.videoWidth>0));
+  await page.click("#skillPicker");
+  assert.equal(await page.locator(".reel-list section").count(),141);
+  assert.equal(await page.locator(".reel-list a[data-skin]").count(),435);
+  await page.locator(".reel-picker input").fill("306604");
+  assert.equal(await page.locator(".reel-list a[data-skin]").count(),1);
+  await page.click(".reel-picker header button");
+  await page.click(".reel-skills [data-slot='s2']");
+  await page.waitForSelector("[data-timeline*='skill2']");
+  await page.click(".reel-skills [data-slot='s1']");
+  await page.waitForSelector("[data-timeline*='skill1']");
+  console.log("PASS  141 characters, 435 outfits, skill selector, decoded cinematic and interrupts");
+  await page.goto(origin+"/battle.html?mode=showcase");
+  await page.waitForSelector("[data-timeline]");
+  if (await page.locator("#playWithSound").isVisible()) await page.click("#playWithSound");
+  else await page.click("#replaySource");
+  await page.click("#nextRitual");
+  await page.waitForFunction(async()=>{
+    const {audioHub:a}=await import("./js/audio-hub.js");
+    return a.current?.element.currentTime>0 && a.bgm?.currentTime>0 &&
+      [...a.effects].some(el=>el.currentTime>0 && el.duration>1);
+  });
+  const result = await page.evaluate(async()=>{
+    const {audioHub:a}=await import("./js/audio-hub.js");
+    return {timeline:document.querySelector("[data-timeline]").dataset.timeline, voice:a.current.audio,
+      voiceUrl:a.current.element.currentSrc, fx:[...a.effects].map(e=>e.currentSrc), bgm:a.bgm.currentSrc};
+  });
+  assert.ok(result.voiceUrl.includes("/reslib/audio/zh/"));
+  assert.ok(result.fx.some(u=>u.includes("/reslib/audio/")));
+  console.log("PASS  active timeline with simultaneous recording, effects and music",result);
+  assert.deepEqual(errors, []);
+  await page.goto(origin+"/stories.html");
+  await page.click("#perform");
+  await page.waitForSelector("#pause");
+  await page.waitForFunction(async()=>{
+    const {audioHub:a}=await import("./js/audio-hub.js");
+    return a.current?.audio===610000222 && a.current.element.currentTime>0;
+  });
+  console.log("PASS  prologue recording 610000222");
+  assert.deepEqual(errors, []);
+  if (process.env.NINEPETS_TEST_URL) process.exitCode=0;
+  else {
+    // Use a clean site with no network reslib mount. Persist ZIPs, then reload.
+    await page.route("**/reslib/**", route=>route.fulfill({status:404}));
+    await page.goto(origin+"/character.html?id=3066&skin=306601");
+    await page.evaluate(async()=> (await import("./js/reslib.js")).openMediaPacks());
+    const packs=["core","battle"].map(g=>path.join(root,"release-assets","assets-media-v2","9pets-"+g+"-01.zip"));
+    await page.locator("dialog[open] input[accept='.zip']").setInputFiles(packs);
+    await page.waitForFunction(()=>/已保存|Saved/.test(document.querySelector("dialog[open]").textContent));
+    await page.reload();
+    await page.locator("#voiceSettings button").click();
+    const played=await page.evaluate(async()=>{
+      const {audioHub:a}=await import("./js/audio-hub.js");
+      await a.loadResAudio();
+      if (!a.hasEvent(4306621) || a.hasEvent(1306601)) return false;
+      await a.playEvent(4306621);
+      return a.current?.element.currentSrc.startsWith("blob:") && a.current.element.duration>0;
+    });
+    assert.equal(played,true);
+    console.log("PASS  release ZIPs, persistence, offline playback and partial pack detection");
+  }
+} finally { await browser.close(); }

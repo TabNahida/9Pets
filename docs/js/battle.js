@@ -1,11 +1,6 @@
-// Authentic Edge-to-Edge Full-Screen Reverse: 1999 Live Battle Arena Controller
-// Matches real in-game UX:
-// - Floating Top-Center translucent AP Queue Slots -> AUTO-EXECUTES turn when AP fills!
-// - Overhead HP/Afflatus/5-Moxie/Enemy-Intent HUDs + White Target Reticle
-// - Bottom-Left Vertin's Tuning ("最初的刻度"): 0-AP Reroll (25) & Rank-Up (50)
-// - Bottom-Right floating large Incantation Cards with "克制 Stronger" badge & arched Ultimates
-// - Execution Phase hides hand & shows active casting card + full-duration Spine cinema camera!
-
+// Interactive battle and replay share a single presentation path.
+import { focusUltimate, isSkillReel, mountSkillMenu, practiceConfig, skillEvents } from "./skill-reel.js";
+import { audioHub } from "./audio-hub.js";
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
 import {
   buildMemberCombatant,
@@ -16,6 +11,8 @@ import {
 import { BattleStage } from "./sim-stage.js";
 
 const BATTLE_CONFIG_KEY = "ninepets-battle-config-v1";
+const AUTO_AP_KEY = "ninepets-auto-full-ap";
+const showcase = new URLSearchParams(location.search).get("mode") === "showcase";
 
 const AFF_ICON_SRC = {
   Mineral: "assets/icons/afflatus-mineral.webp",
@@ -66,7 +63,9 @@ const state = {
   speed: 1,
   sfxEnabled: false,
   autoBattle: false,
-  tuningEnergy: 50,
+  skillTimings: {},
+  turnOpening: new WeakMap(),
+  replayOrigin: null,
 
   battleSession: null,
   isAnimatingTurn: false,
@@ -80,6 +79,8 @@ const state = {
   demoIdx: -1,
   demoPlaying: false,
   demoTimer: null,
+  demoDeadline: 0,
+  pausedRemaining: null,
 
   stage: null,
 };
@@ -129,6 +130,8 @@ const els = {
   hoverTipDesc: document.getElementById("hoverTipDesc"),
 
   apFloatZone: document.getElementById("apFloatZone"),
+  autoOnFullAp: document.getElementById("autoOnFullAp"),
+  turnHint: document.getElementById("turnHint"),
   apLabel: document.getElementById("apLabel"),
   apSlotsRow: document.getElementById("apSlotsRow"),
   moveModeBtn: document.getElementById("moveModeBtn"),
@@ -144,9 +147,12 @@ const els = {
   playHandDock: document.getElementById("playHandDock"),
   handCardsRow: document.getElementById("handCardsRow"),
 
+  replaySource: document.getElementById("replaySource"),
+  replayProgress: document.getElementById("replayProgress"),
   replayControlsBar: document.getElementById("replayControlsBar"),
   playDemoBtn: document.getElementById("playDemoBtn"),
   stepDemoBtn: document.getElementById("stepDemoBtn"),
+  nextRitual: document.getElementById("nextRitual"),
   resetDemoBtn: document.getElementById("resetDemoBtn"),
   moxieStrip: document.getElementById("moxieStrip"),
 
@@ -196,7 +202,8 @@ function affIconHtml(afflatus, size = 14) {
 }
 
 function updateTopEnemyBar(curHp, maxHp, totalDmg = 0) {
-  const lead = state.enemiesWave[state.battleSession?.selectedEnemyIdx || 0] || state.enemiesWave[0];
+  const idx = state.arenaMode === "replay" ? state.stage.selectedEnemyIdx : state.battleSession?.selectedEnemyIdx;
+  const lead = state.enemiesWave[idx] || state.enemiesWave[0];
   if (lead) {
     els.bossTopName.innerHTML = `${affIconHtml(lead.afflatus, 14)}<span>${enemyDisplayName(lead)}</span>`;
   }
@@ -207,15 +214,59 @@ function updateTopEnemyBar(curHp, maxHp, totalDmg = 0) {
 }
 
 function renderTuning() {
-  els.tuningEnergyBadge.textContent = String(state.tuningEnergy);
-  const locked = state.isAnimatingTurn || state.battleSession?.status !== "playing";
-  els.tuningRerollBtn.disabled = locked || state.tuningEnergy < 25;
-  els.tuningRankUpBtn.disabled = locked || state.tuningEnergy < 50;
+  const s = state.battleSession;
+  const locked = state.isAnimatingTurn || s?.status !== "playing";
+  els.tuningEnergyBadge.textContent = String(s?.tuningEnergy ?? 50);
+  els.tuningRerollBtn.disabled = locked || s.tuningEnergy < 25;
+  els.tuningRankUpBtn.disabled = locked || s.tuningEnergy < 50;
 }
 
-function addTuningEnergy(delta) {
-  state.tuningEnergy = Math.max(0, Math.min(100, state.tuningEnergy + delta));
-  renderTuning();
+function voice(member, type, battleEvent) {
+  if (member) audioHub.cue({ heroId: member.id, skinId: member.skinId, type, battleEvent }).catch(() => {});
+}
+
+function clearPresentation() {
+  audioHub.stopVoice();
+  audioHub.stopEvent("sfx");
+  state.stage?.clearPendingActions();
+  els.activeCastCardBox.classList.remove("visible");
+}
+
+function refreshBattleLabels() {
+  const zh = getLang() === "zh";
+  const replay = state.arenaMode === "replay";
+  const ended = state.battleSession && state.battleSession.status !== "playing";
+  els.modeTogglePill.textContent = !replay ? (zh ? "查看回放" : "Replay")
+    : ended ? (zh ? "返回结算" : "Results") : (zh ? "返回实操" : "Back to play");
+  els.replaySource.textContent = state.battleSession?.allEvents.length
+    ? (zh ? "本局回放" : "Your battle") : isSkillReel && state.members?.length ? charDisplayName(state.members[0]) : showcase ? (zh ? "演出精选" : "Highlights") : (zh ? "自动演示" : "Auto demo");
+  els.nextRitual.textContent = zh ? "下个终结技" : "Next ultimate";
+  els.stepDemoBtn.textContent = zh ? "单步" : "Step";
+  updateReplayControls();
+  els.closeLogDrawerBtn.setAttribute("aria-label", zh ? "关闭战斗记录" : "Close battle log");
+  els.sfxToggleBtn.textContent = state.sfxEnabled ? (zh ? "合成音效开" : "Synth effects on") : (zh ? "合成音效关" : "Synth effects off");
+  els.sfxToggleBtn.setAttribute("aria-pressed", String(state.sfxEnabled));
+  document.getElementById("resultReplayBtn").textContent = zh ? "本局回放" : "Replay battle";
+  document.getElementById("resetTimings").textContent = zh ? "恢复默认" : "Restore defaults";
+  document.getElementById("battleTimings").setAttribute("aria-label", zh ? "导入技能时间配置" : "Import skill timings");
+  document.getElementById("timingHelp").textContent = zh
+    ? "选择本地 JSON，以技能 ID 或时间轴名称为键，时间单位为毫秒。仅在本页生效，未配置时按动作时长估算。"
+    : "Choose a local JSON file keyed by skill ID or timeline. Times are in milliseconds and apply to this page only. Missing timings use the animation duration.";
+}
+
+function undoAction(s, index) {
+  if (state.isAnimatingTurn || !s.queue[index]) return;
+  if (!s.unqueueCard(index)) {
+    showToast(getLang() === "zh" ? "后续操作依赖此行动，无法撤回" : "Later actions depend on this move.");
+    return;
+  }
+  clearTimeout(state.autoActTimer);
+  state.autoBattle = false;
+  syncAutoBattleBtn();
+  state.moveSourceIdx = -1;
+  state.stage?.sfx.play("card");
+  syncStageFromInteractive();
+  renderHandDock();
 }
 
 function loadConfigOrPreset() {
@@ -227,6 +278,15 @@ function loadConfigOrPreset() {
     cfg = null;
   }
 
+  // A shareable highlights reel never overwrites the user's current formation.
+  if (isSkillReel) cfg = practiceConfig(state.charById);
+  else if (showcase) {
+    cfg = {
+      slots: ["3066", "3079", "3007"].map(charId => ({ charId, skinId: charId+"01" })),
+      enemySlots: ["enemy_dummy_single", "enemy_dummy_aoe"],
+      seed:1999, turns:12, enemyAttacks:true
+    };
+  }
   let slots = [];
   let enemySlots = [];
   let enemyOverrides = {};
@@ -239,7 +299,8 @@ function loadConfigOrPreset() {
     enemyOverrides = cfg.enemyOverrides || {};
     state.turns = Math.max(3, Math.min(30, Number(cfg.turns) || 12));
     state.policy = cfg.policy || "smart";
-    state.seed = Number(cfg.seed) || 1999;
+    state.seed = Number.isFinite(Number(cfg.seed)) ? Number(cfg.seed) : 1999;
+    state.skillTimings = cfg.skillTimings || {};
     state.stopOnKill = Boolean(cfg.stopOnKill);
     state.enemyAttacks = cfg.enemyAttacks !== false;
     state.sceneKey = cfg.sceneKey || "nightwoods";
@@ -299,12 +360,17 @@ function loadConfigOrPreset() {
 }
 
 function setArenaMode(mode) {
+  if (state.isAnimatingTurn) return;
+  clearTimeout(state.autoActTimer);
+  clearPresentation();
+  document.body.classList.remove("is-enemy-phase");
   state.arenaMode = mode;
-  const lang = getLang();
-  els.modeTogglePill.textContent =
-    mode === "play"
-      ? lang === "zh" ? "⚔️ 实操模式 (切回放)" : "⚔️ Play Mode (→Replay)"
-      : lang === "zh" ? "🎬 录像回放 (切实操)" : "🎬 Replay (→Play)";
+  els.battleFxLayer.inert = mode === "replay";
+  toggleLog(false);
+  document.body.classList.toggle("is-replaying", mode === "replay");
+  els.autoBattleBtn.disabled = mode === "replay";
+  audioHub.music("battle");
+  refreshBattleLabels();
   els.playHandDock.style.display = mode === "play" ? "" : "none";
   els.apFloatZone.style.display = mode === "play" ? "" : "none";
   els.tuningDock.style.display = mode === "play" ? "" : "none";
@@ -314,11 +380,13 @@ function setArenaMode(mode) {
 
   if (mode === "play") {
     stopDemoPlayback();
-    if (!state.battleSession) initInteractiveBattle();
+    if (!state.battleSession) return initInteractiveBattle();
     syncStageFromInteractive();
     renderHandDock();
     renderTuning();
     renderLiveBattleLog(state.battleSession?.allEvents || []);
+    if (state.battleSession.status !== "playing") showResultOverlay(state.battleSession);
+    else maybeAutoExecuteOnFullAp();
   } else {
     state.autoBattle = false;
     syncAutoBattleBtn();
@@ -329,12 +397,21 @@ function setArenaMode(mode) {
 
 function initInteractiveBattle() {
   clearTimeout(state.autoActTimer);
-  state.stage?.clearPendingActions();
+  state.skipResolver?.();
+  clearPresentation();
+  state.turnOpening = new WeakMap();
+  state.replayEvents = [];
+  state.replayOrigin = null;
+  state.demoIdx = -1;
+  els.modeTogglePill.disabled = false;
   state.isAnimatingTurn = false;
   state.moveMode = false;
   state.moveSourceIdx = -1;
-  state.tuningEnergy = 50;
-  document.body.classList.remove("is-executing");
+  state.dragSrcIdx = -1;
+  els.battleFxLayer.inert = false;
+  els.handCardsRow.parentElement.scrollLeft = 0;
+  toggleLog(false);
+  document.body.classList.remove("is-executing", "is-enemy-phase");
   els.executingBadge.style.display = "none";
   els.activeCastCardBox.classList.remove("visible");
   hideResultOverlay();
@@ -348,12 +425,15 @@ function initInteractiveBattle() {
       stopOnKill: state.stopOnKill,
       enemyAttacks: state.enemyAttacks,
     },
-    state.seed + Math.floor(Math.random() * 97)
+    state.seed
   );
   syncStageFromInteractive();
   renderHandDock();
   renderTuning();
   renderLiveBattleLog([]);
+  state.stage?.playBornEntrance(1.55);
+  audioHub.music("battle");
+  voice(state.members[0], 2);
   state.stage?.showPhaseBanner("ROUND 01", "PLAYER PHASE · 行动阶段");
 }
 
@@ -365,6 +445,7 @@ function syncStageFromInteractive() {
   updateTopEnemyBar(cur, max, s.totalDamage);
   state.stage?.setSelectedEnemy(s.selectedEnemyIdx);
   state.stage?.syncCombatBars(s._snapshotAllies(), s._snapshotEnemies());
+  renderTuning();
 }
 
 function showCardHoverTip(member, sk, card, rankInfo) {
@@ -398,6 +479,21 @@ function kindFooterLabel(kind, rank, isUlt) {
   return `${mapEn[kind] || "Attack"} ${rStr}`;
 }
 
+function turnHint(s) {
+  if (state.isAnimatingTurn || s.status !== "playing") return "";
+  const zh = getLang() === "zh";
+  if (state.autoBattle) return zh ? "自动战斗中，点右上方循环箭头停止" : "Auto-battle on. Tap the circular arrows to stop.";
+  if (state.moveMode) return state.moveSourceIdx < 0
+    ? (zh ? "选择要移动的牌，再点目标位置" : "Pick a card, then tap its destination.")
+    : (zh ? "点另一张牌指定位置，或再点原牌取消选择" : "Tap a destination or tap the card again to deselect.");
+  if (!s.apLeft && els.autoOnFullAp.checked) return zh ? "队列已满，即将自动执行" : "Queue full. Acting automatically.";
+  if (s.queue.length) return zh ? "点上方已选牌撤回，点「开始行动」执行" : "Tap a queued card to undo, or Act to execute.";
+  if (s.turn !== 1) return "";
+  const scrollable = els.handCardsRow.scrollWidth > els.handCardsRow.parentElement.clientWidth;
+  if (scrollable) return zh ? "左右滑动手牌，点选排入队列，每张消耗 1 AP" : "Swipe to browse. Tap to queue for 1 AP.";
+  return zh ? "点敌人选目标，点手牌排入队列，每张消耗 1 AP" : "Tap an enemy to target it. Tap cards to queue for 1 AP each.";
+}
+
 function renderHandDock() {
   const s = state.battleSession;
   if (!s) return;
@@ -406,20 +502,26 @@ function renderHandDock() {
 
   els.apLabel.textContent = `AP ${s.apLeft}/${s.apMax}`;
   els.moveModeBtn.classList.toggle("active", state.moveMode);
+  els.moveModeBtn.setAttribute("aria-pressed", String(state.moveMode));
+  els.moveModeBtn.textContent = state.moveMode ? (lang === "zh" ? "取消移卡" : "Cancel move") : t("simMoveModeBtn");
   els.actTurnBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0;
   els.autoQueueBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.apLeft <= 0;
   els.undoQueueBtn.disabled = state.isAnimatingTurn || s.queue.length === 0;
   els.moveModeBtn.disabled = state.isAnimatingTurn || s.status !== "playing" || s.apLeft <= 0;
 
-  // Top-Center Floating AP Queue Slots (exact Reverse: 1999 translucent eye-watermark cards!)
+  // Only filled slots are actionable.
   els.apSlotsRow.textContent = "";
   for (let i = 0; i < s.apMax; i++) {
     const q = s.queue[i];
-    const div = document.createElement("div");
+    const div = document.createElement(q ? "button" : "div");
     div.className = `ap-float-slot${q ? " filled" : ""}`;
     if (q) {
+      div.type = "button";
+      div.disabled = state.isAnimatingTurn;
+      div.addEventListener("click", () => undoAction(s, i));
       if (q.type === "move") {
-        div.innerHTML = `<span class="ap-slot-badge">⇄ 移卡</span>`;
+        div.innerHTML = `<span class="ap-slot-badge">⇄ ${lang === "zh" ? "移卡" : "Move"}</span>`;
+        div.title = lang === "zh" ? "撤回移卡" : "Undo move";
       } else {
         const m = s.members[q.card.memberIdx];
         const sk = m.skills[q.card.slot];
@@ -430,16 +532,8 @@ function renderHandDock() {
           <span class="ap-slot-badge">${q.card.isUlt ? "ULT" : "★".repeat(q.card.rank)}</span>
         `;
         div.title = `${charDisplayName(m)} · ${sk?.nameZh || ""} (${lang === "zh" ? "点击撤回" : "Click to cancel"})`;
-        div.addEventListener("click", () => {
-          if (state.isAnimatingTurn) return;
-          clearTimeout(state.autoActTimer);
-          if (s.unqueueCard(i)) {
-            state.stage?.sfx.play("card");
-            syncStageFromInteractive();
-            renderHandDock();
-          }
-        });
       }
+      div.setAttribute("aria-label", div.title);
     } else {
       div.innerHTML = `<img class="ap-slot-empty-img" src="assets/fight/card-empty.webp" alt="">`;
     }
@@ -448,10 +542,13 @@ function renderHandDock() {
 
   // Bottom-Right Floating Large Incantation Hand!
   els.handCardsRow.textContent = "";
-  if (s.status !== "playing") return;
+  if (s.status !== "playing") {
+    els.turnHint.textContent = "";
+    return;
+  }
 
   const ultFrameSrc = CARD_ULT_FRAME[state.cardSkin] || CARD_ULT_FRAME.classic;
-  // Sort visually like Reverse: 1999 (normal cards left-to-right, Ultimates perched on the far right!)
+  // Group ultimates on the right without changing their indices in the session.
   const indexedHand = s.hand.map((card, idx) => ({ card, idx }));
   indexedHand.sort((a, b) => (a.card.isUlt ? 1 : 0) - (b.card.isUlt ? 1 : 0) || a.idx - b.idx);
 
@@ -485,7 +582,10 @@ function renderHandDock() {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.draggable = true;
+    btn.disabled = state.isAnimatingTurn || !s.apLeft;
+    btn.draggable = !btn.disabled;
+    btn.setAttribute("aria-label", `${charDisplayName(m)} · ${sk.nameZh} · ${card.isUlt ? "ULT" : "★".repeat(card.rank)}`);
+    if (state.moveMode) btn.setAttribute("aria-pressed", String(state.moveSourceIdx === idx));
     btn.className = `r1999-card r1999-card-lg rank-${card.rank}${card.isUlt ? " is-ult" : ""}${card.justMerged ? " just-merged" : ""}${state.moveMode && state.moveSourceIdx === idx ? " move-selected" : ""}`;
     btn.innerHTML = `
       ${!card.isUlt ? `<img class="r1999-card-bg" src="${frameSrc}" alt="">` : ""}
@@ -507,6 +607,7 @@ function renderHandDock() {
       state.dragSrcIdx = idx;
       hideCardHoverTip();
     });
+    btn.addEventListener("dragend", () => { state.dragSrcIdx = -1; });
     btn.addEventListener("dragover", (e) => {
       if (state.dragSrcIdx >= 0 && state.dragSrcIdx !== idx) {
         e.preventDefault();
@@ -521,7 +622,8 @@ function renderHandDock() {
         const ok = s.moveCard(state.dragSrcIdx, idx);
         state.dragSrcIdx = -1;
         if (ok) {
-          addTuningEnergy(15);
+          state.moveMode = false;
+          state.moveSourceIdx = -1;
           state.stage?.sfx.play("merge");
           showToast(lang === "zh" ? "拖拽移卡完成 (+1 激情 · +15 刻度)" : "Moved card (+1 Moxie · +15 Tuning)");
           maybeAutoExecuteOnFullAp();
@@ -546,7 +648,6 @@ function renderHandDock() {
           state.moveSourceIdx = -1;
           state.moveMode = false;
           if (ok) {
-            addTuningEnergy(15);
             state.stage?.sfx.play("merge");
             showToast(lang === "zh" ? "移卡完成 (+1 激情)" : "Card moved (+1 Moxie)");
             maybeAutoExecuteOnFullAp();
@@ -557,9 +658,8 @@ function renderHandDock() {
       } else {
         if (s.apLeft <= 0) return;
         const beforeLen = s.hand.length;
-        s.queueCard(idx);
+        if (!s.queueCard(idx)) return;
         const merged = s.hand.length < beforeLen - 1;
-        addTuningEnergy(merged ? 20 : 10);
         state.stage?.sfx.play(merged ? "merge" : "card");
         syncStageFromInteractive();
         renderHandDock();
@@ -568,21 +668,20 @@ function renderHandDock() {
     });
     els.handCardsRow.appendChild(btn);
   }
+  els.turnHint.textContent = turnHint(s);
 }
 
-/**
- * Exact Reverse: 1999 UX: as soon as all AP slots are filled, automatically execute the turn!
- */
+// Manual selection waits for confirmation unless the player opted in.
 function maybeAutoExecuteOnFullAp() {
   const s = state.battleSession;
-  if (!s || state.isAnimatingTurn || s.status !== "playing") return;
+  if (!els.autoOnFullAp.checked || !s || state.isAnimatingTurn || s.status !== "playing") return;
   if (s.apLeft === 0 && s.queue.length > 0) {
     clearTimeout(state.autoActTimer);
     state.autoActTimer = setTimeout(() => {
-      if (state.battleSession?.apLeft === 0 && !state.isAnimatingTurn) {
+      if (els.autoOnFullAp.checked && s === state.battleSession && state.arenaMode === 'play' && s.apLeft === 0 && !state.isAnimatingTurn) {
         executeInteractiveTurnAnimated();
       }
-    }, 340);
+    }, 700);
   }
 }
 
@@ -603,9 +702,11 @@ function waitSkippable(ms) {
 async function executeInteractiveTurnAnimated() {
   clearTimeout(state.autoActTimer);
   const s = state.battleSession;
-  if (!s || state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0) return;
+  if (!s || state.arenaMode !== "play" || state.isAnimatingTurn || s.status !== "playing" || s.queue.length === 0) return;
 
   state.isAnimatingTurn = true;
+  els.battleFxLayer.inert = true;
+  els.modeTogglePill.disabled = true;
   state.moveMode = false;
   state.moveSourceIdx = -1;
   hideCardHoverTip();
@@ -614,32 +715,28 @@ async function executeInteractiveTurnAnimated() {
   renderHandDock();
   renderTuning();
 
+  const opening = snapshot(s);
   const turnEvents = s.executeTurn(true);
+  if (turnEvents.length) state.turnOpening.set(turnEvents[0], opening);
   let shownEnemyBanner = false;
 
   for (const ev of turnEvents) {
     if (ev.side === "enemy" && !shownEnemyBanner) {
       shownEnemyBanner = true;
+      document.body.classList.add("is-enemy-phase");
+      els.activeCastCardBox.classList.remove("visible");
       state.stage?.showPhaseBanner("ENEMY ACTION", "敌方行动阶段");
       await waitSkippable(Math.round(480 / state.speed));
     }
-    showEventCallout(ev);
-    const timing = state.stage?.playAction(ev, state.speed) || { totalMs: 1200, impactMs: 520 };
-    const impactSyncTimer = setTimeout(() => {
-      if (ev.snapshotAllies && ev.snapshotEnemies) {
-        state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
-      }
-      updateTopEnemyBar(ev.enemyHpAfter, ev.enemyMaxHp, s.totalDamage);
-    }, timing.impactMs);
-
+    if (state.battleSession !== s) return;
+    const timing = playEvent(ev);
     await waitSkippable(timing.totalMs);
-    clearTimeout(impactSyncTimer);
-    if (ev.snapshotAllies && ev.snapshotEnemies) {
-      state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
-    }
-    updateTopEnemyBar(ev.enemyHpAfter, ev.enemyMaxHp, s.totalDamage);
+    if (state.battleSession !== s) return;
+    syncEvent(ev);
   }
 
+  document.body.classList.remove("is-enemy-phase");
+  els.modeTogglePill.disabled = false;
   renderLiveBattleLog(s.allEvents);
   document.body.classList.remove("is-executing");
   els.executingBadge.style.display = "none";
@@ -647,6 +744,8 @@ async function executeInteractiveTurnAnimated() {
 
   if (s.status === "playing") {
     s.startNextTurn();
+    els.handCardsRow.parentElement.scrollLeft = 0;
+    els.battleFxLayer.inert = false;
     state.stage?.showPhaseBanner(`ROUND ${String(s.turn).padStart(2, "0")}`, "PLAYER PHASE · 发牌阶段");
   } else {
     state.autoBattle = false;
@@ -660,17 +759,21 @@ async function executeInteractiveTurnAnimated() {
   renderTuning();
 
   if (state.autoBattle && s.status === "playing" && state.arenaMode === "play") {
-    setTimeout(() => runAutoTurnIfActive(), 380);
+    state.autoActTimer = setTimeout(runAutoTurnIfActive, 380);
   }
 }
 
 function runAutoTurnIfActive() {
   const s = state.battleSession;
   if (!state.autoBattle || state.arenaMode !== "play" || state.isAnimatingTurn || !s || s.status !== "playing") return;
+  state.moveMode = false;
+  state.moveSourceIdx = -1;
   s.autoFillQueue(state.policy);
+  syncStageFromInteractive();
   renderHandDock();
   if (s.queue.length > 0) {
-    setTimeout(() => {
+    clearTimeout(state.autoActTimer);
+    state.autoActTimer = setTimeout(() => {
       if (state.autoBattle && state.arenaMode === "play" && !state.isAnimatingTurn) {
         executeInteractiveTurnAnimated();
       }
@@ -680,6 +783,7 @@ function runAutoTurnIfActive() {
 
 function syncAutoBattleBtn() {
   els.autoBattleBtn.classList.toggle("active", state.autoBattle);
+  els.autoBattleBtn.setAttribute("aria-pressed", String(state.autoBattle));
 }
 
 /* =====================================================================
@@ -688,71 +792,32 @@ function syncAutoBattleBtn() {
 
 function useTuningReroll() {
   const s = state.battleSession;
-  if (!s || state.isAnimatingTurn || s.status !== "playing" || state.tuningEnergy < 25) return;
-  const ults = s.hand.filter((c) => c.isUlt);
-  const normals = s.hand.filter((c) => !c.isUlt);
-  if (!normals.length) return;
-
-  const living = [];
-  for (let i = 0; i < s.members.length; i++) {
-    if (s.allyStates[i].hp > 0) living.push(i);
-  }
-  if (!living.length) return;
-
-  const fresh = normals.map(() => {
-    const mIdx = living[Math.floor(Math.random() * living.length)];
-    const slot = Math.random() < 0.5 ? "s1" : "s2";
-    return { uid: s.uidCounter++, memberIdx: mIdx, slot, rank: 1, isUlt: false };
-  });
-  s.hand = [...ults, ...fresh];
-  // Trigger auto-merge via harmless queue/merge helper
-  for (let pass = 0; pass < 4; pass++) {
-    let merged = false;
-    for (let i = 0; i < s.hand.length - 1; i++) {
-      const a = s.hand[i];
-      const b = s.hand[i + 1];
-      if (!a.isUlt && !b.isUlt && a.memberIdx === b.memberIdx && a.slot === b.slot && a.rank === b.rank && a.rank < 3) {
-        a.rank += 1;
-        a.justMerged = true;
-        s.hand.splice(i + 1, 1);
-        if (s.allyStates[a.memberIdx].hp > 0) {
-          s.allyStates[a.memberIdx].moxie = Math.min(5, s.allyStates[a.memberIdx].moxie + 1);
-        }
-        merged = true;
-        break;
-      }
-    }
-    if (!merged) break;
-  }
-
-  addTuningEnergy(-25);
+  if (!s || state.isAnimatingTurn || !s.rerollHand()) return;
+  state.moveSourceIdx = -1;
   state.stage?.sfx.play("merge");
-  showToast(getLang() === "zh" ? "最初的刻度 · 已重洗普通咒语 (0 AP)" : "First Melody · Redrew incantations (0 AP)");
+  showToast(getLang() === "zh" ? "已重洗普通咒语" : "Redrew incantations");
   syncStageFromInteractive();
   renderHandDock();
 }
 
 function useTuningRankUp() {
   const s = state.battleSession;
-  if (!s || state.isAnimatingTurn || s.status !== "playing" || state.tuningEnergy < 50) return;
-  const cand = s.hand.find((c) => !c.isUlt && c.rank < 3);
-  if (!cand) {
+  if (!s || state.isAnimatingTurn) return;
+  if (!s.rankUpHand()) {
     showToast(getLang() === "zh" ? "手牌中没有可升阶的咒语" : "No upgradeable card in hand");
     return;
   }
-  cand.rank += 1;
-  cand.justMerged = true;
-  if (s.allyStates[cand.memberIdx]?.hp > 0) {
-    s.allyStates[cand.memberIdx].moxie = Math.min(5, s.allyStates[cand.memberIdx].moxie + 1);
-  }
-  addTuningEnergy(-50);
+  state.moveSourceIdx = -1;
   state.stage?.sfx.play("merge");
-  showToast(getLang() === "zh" ? "最初的刻度 · 咒语升阶并 +1 激情 (0 AP)" : "First Melody · Card upgraded (+1 Moxie)");
+  showToast(getLang() === "zh" ? "咒语升阶，激情 +1" : "Rank up, +1 Moxie");
   syncStageFromInteractive();
   renderHandDock();
 }
 
 function showResultOverlay(session) {
+  audioHub.music("result");
+  voice(session.members.find((m, i) => session.allyStates[i].hp > 0) || session.members[0], 7);
+  document.getElementById("resultReplayBtn").disabled = !session.allEvents.length;
   const lang = getLang();
   const isWin = session.status === "victory";
   els.resultEyebrow.textContent = isWin ? "OPERATION COMPLETE ▸ ST. PAVLOV" : "BATTLE CONCLUDED";
@@ -801,7 +866,8 @@ function showEventCallout(ev) {
   const isUlt = ev.skillSlot === "ult";
   const rank = ev.rank || 1;
   const icon = ev.side === "enemy" ? "assets/fight/intent-boss.webp" : skillIconUrl(ev.skillIcon);
-  els.calloutImg.src = icon;
+  if (icon) els.calloutImg.src = icon;
+  else els.calloutImg.removeAttribute("src");
   els.calloutImg.style.display = icon ? "" : "none";
   els.calloutImg.onerror = () => { els.calloutImg.style.display = "none"; };
 
@@ -820,12 +886,14 @@ function showEventCallout(ev) {
   els.activeCastCardBox.classList.toggle("is-ult", isUlt);
 
   const sideTag = ev.side === "enemy" ? (lang === "zh" ? "敌方" : "ENEMY") : "";
-  const stars = isUlt ? "ULTIMATE" : ev.isExtra ? "FOLLOW-UP" : "★".repeat(rank);
+  const stars = isUlt ? "ULTIMATE" : ev.kind === "dot" ? (lang === "zh" ? "持续伤害" : "DoT")
+    : ev.isExtra ? (lang === "zh" ? "追击" : "FOLLOW-UP") : "★".repeat(rank);
+  els.activeCastCardBox.classList.toggle("is-passive", ev.kind === "dot" || ev.isExtra);
   els.calloutHead.textContent = `${sideTag ? sideTag + " · " : ""}T${ev.turn} · ${lang === "zh" ? ev.actorNameZh : ev.actorNameEn} · ${stars}`;
   els.calloutName.textContent = ev.skillNameZh;
   els.calloutSub.textContent =
     ev.dmgTotal > 0
-      ? `${ev.side === "enemy" ? "-" : ""}${fmtNum(ev.dmgTotal)}${ev.isCrit ? " CRIT" : ""}${ev.genesisDmg > 0 ? ` (+${fmtNum(ev.genesisDmg)} 本源)` : ""}`
+      ? `${ev.side === "enemy" ? "-" : ""}${fmtNum(ev.dmgTotal)}${ev.isCrit ? " CRIT" : ""}${ev.genesisDmg > 0 ? ` (${lang === "zh" ? "含本源" : "incl. Genesis"} ${fmtNum(ev.genesisDmg)})` : ""}`
       : ev.healTotal > 0
         ? `+${fmtNum(ev.healTotal)} HP`
         : ev.buffs?.join(" / ") || "Support";
@@ -836,32 +904,96 @@ function showEventCallout(ev) {
    Replay Mode & Slide-Out Battle Log
    ===================================================================== */
 
-function buildReplayTrace() {
-  const run = runSingleBattle(
-    {
-      members: state.members,
-      enemies: state.enemiesWave,
-      turns: state.turns,
-      policy: state.policy,
-      stopOnKill: state.stopOnKill,
-      enemyAttacks: state.enemyAttacks,
+function snapshot(s) {
+  return {
+    allies: s._snapshotAllies(),
+    enemies: s._snapshotEnemies(),
+    target: s.selectedEnemyIdx,
+    damage: s.totalDamage,
+  };
+}
+
+function syncEvent(ev) {
+  state.stage.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
+  updateTopEnemyBar(ev.enemyHpAfter, ev.enemyMaxHp, ev.cumulativeDamage);
+  if (state.arenaMode === "replay") renderMoxieStrip(ev.snapshotAllies.map(a => a.moxie));
+}
+
+function playEvent(ev) {
+  showEventCallout(ev);
+  const speed=state.speed;
+  let playedVoice=false;
+  return state.stage.playAction(ev, state.speed, {
+    effect: id => audioHub.playEvent(id,{channel:"sfx",battleEvent:ev,speed}),
+    voice: ids => {
+      if (ev.side === "enemy") return;
+      const matched = [ids].flat().find(id => audioHub.hasEvent(id));
+      if (matched) {
+        playedVoice=true;
+        return audioHub.playEvent(matched,{battleEvent:ev,speed});
+      }
+      if (playedVoice) return;
+      playedVoice=true;
+      const type = ev.isExtra ? 18 : ev.skillSlot === "ult" ? 5 : ev.rank >= 3 ? 4 : 3;
+      voice(state.members[ev.actorIdx], type, ev);
     },
-    state.seed,
-    true
-  );
-  state.replayEvents = run.events || [];
+    impact: () => {
+      syncEvent(ev);
+      if (ev.side !== "enemy") return;
+      // Only one voice per impact. A knockout takes precedence over a hit reaction.
+      const fallen = ev.results.find(r => r.hpAfter === 0 && r.hpLoss > 0);
+      const hit = fallen || ev.results.find(r => r.hpLoss > 0);
+      if (hit) voice(state.members[hit.targetIdx], fallen ? 8 : 6, ev);
+    },
+  });
+}
+
+function buildReplayTrace() {
+  const session = state.battleSession;
+  const live = Boolean(session?.allEvents.length);
+  if (live) {
+    state.replayEvents = session.allEvents.slice();
+    state.replayOrigin = state.turnOpening.get(state.replayEvents[0]);
+  } else {
+    // An explicitly labelled demo is still available before the first manual turn.
+    const config = {
+      members: state.members, enemies: state.enemiesWave, turns: state.turns,
+      policy: state.policy, stopOnKill: state.stopOnKill, enemyAttacks: state.enemyAttacks,
+    };
+    state.replayEvents = isSkillReel ? skillEvents(config,state.seed) : runSingleBattle(config, state.seed, true).events;
+    state.replayOrigin = snapshot(new InteractiveBattleSession(config, state.seed));
+    if (showcase) {
+      const seen = new Set();
+      state.replayEvents = state.replayEvents.filter((ev,index,all) => {
+        const key = ev.side === "enemy" ? "counter" : ev.skillSlot === "ult" ? "ult-"+ev.actorId
+          : ev.isExtra ? "follow-up" : ev.dmgTotal > 0 ? ev.dmgType : "";
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        const prev=all[index-1];
+        if (prev) state.turnOpening.set(ev, {
+          allies:prev.snapshotAllies, enemies:prev.snapshotEnemies, target:0, damage:prev.cumulativeDamage
+        });
+        return true;
+      });
+    }
+  }
   renderLiveBattleLog(state.replayEvents, true);
 }
 
 function renderLiveBattleLog(events, clickableReplay = false) {
   els.battleLog.textContent = "";
   const lang = getLang();
+  if (!events.length) {
+    const empty = document.createElement("p");
+    empty.textContent = lang === "zh" ? "完成一个回合后，可在这里查看每次行动。" : "Complete a turn to see its actions here.";
+    els.battleLog.appendChild(empty);
+  }
   events.forEach((ev, idx) => {
     const row = document.createElement(clickableReplay ? "button" : "div");
     if (clickableReplay) row.type = "button";
     row.className = "log-row";
     row.dataset.evIdx = String(idx);
-    const stars = ev.side === "enemy" ? "ENEMY" : ev.skillSlot === "ult" ? "ULT" : ev.isExtra ? "EXTRA" : "★".repeat(ev.rank || 1);
+    const stars = ev.side === "enemy" ? "ENEMY" : ev.kind === "dot" ? "DOT" : ev.skillSlot === "ult" ? "ULT" : ev.isExtra ? "EXTRA" : "★".repeat(ev.rank || 1);
     const icon = ev.side === "enemy" ? "assets/fight/intent-common.webp" : skillIconUrl(ev.skillIcon);
     const actorName = lang === "zh" ? ev.actorNameZh : ev.actorNameEn;
     const dmgText =
@@ -874,20 +1006,25 @@ function renderLiveBattleLog(events, clickableReplay = false) {
             : ev.buffs?.length
               ? `✦ ${ev.buffs[0]}`
               : "BUFF";
+    const details = ev.results?.map(r =>
+      `#${r.targetIdx + 1} ${fmtNum(r.damage)}${r.isCrit ? " CRIT" : ""}${r.absorbed ? " (" + fmtNum(r.absorbed) + " SH)" : ""}`
+    ).join(" · ");
     row.innerHTML = `
       <span class="log-turn" style="${ev.side === "enemy" ? "color:#e86b4a;" : ""}">T${String(ev.turn).padStart(2, "0")}</span>
       ${icon ? `<img class="log-icon" src="${icon}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="log-icon"></span>`}
       <div class="log-main">
         <div class="log-title">${actorName} · ${ev.skillNameZh} <span style="color:${ev.side === "enemy" ? "#e86b4a" : "var(--accent)"};font-size:10.5px;">[${stars}]</span></div>
-        <div class="log-sub">${ev.genesisDmg > 0 ? `+${fmtNum(ev.genesisDmg)} 本源 · ` : ""}Moxie ${ev.moxieAfter}/5</div>
+        <div class="log-sub">${details ? details + " · " : ""}Moxie ${ev.moxieAfter}/5</div>
       </div>
       <span class="log-dmg${ev.isCrit ? " crit" : ""}" style="${ev.side === "enemy" ? "color:#f07862;" : ""}">${dmgText}</span>
     `;
     if (clickableReplay) {
       row.addEventListener("click", () => {
         stopDemoPlayback();
+        toggleLog(false);
         presentReplayAtIndex(idx);
       });
+      row.classList.toggle("active", state.demoIdx === idx);
     }
     els.battleLog.appendChild(row);
   });
@@ -906,23 +1043,41 @@ function renderMoxieStrip(moxieArr) {
 }
 
 function resetDemoToStart() {
-  stopDemoPlayback();
-  state.stage?.clearPendingActions();
   state.demoIdx = -1;
-  els.arenaTurnBadge.textContent = `Round: 0/${state.turns}`;
+  stopDemoPlayback();
+  clearPresentation();
+  const origin = state.replayOrigin;
+  state.stage.syncCombatBars(origin.allies, origin.enemies);
+  state.stage.setSelectedEnemy(origin.target);
+  els.battleLog.querySelector(".active")?.classList.remove("active");
+  els.arenaTurnBadge.textContent = `Round: ${state.replayEvents[0]?.turn || 1}/${state.turns}`;
   els.activeCastCardBox.classList.remove("visible");
-  const maxHp = state.enemiesWave.reduce((s, e) => s + e.stats.hp, 0);
-  updateTopEnemyBar(maxHp, maxHp, 0);
-  renderMoxieStrip(new Array(state.members.length).fill(0));
+  const maxHp = origin.enemies.reduce((s, e) => s + e.maxHp, 0);
+  const hp = origin.enemies.reduce((s, e) => s + e.hp, 0);
+  updateTopEnemyBar(hp, maxHp, origin.damage);
+  renderMoxieStrip(origin.allies.map(a => a.moxie));
 }
 
 function presentReplayAtIndex(idx) {
   if (!state.replayEvents.length || idx < 0 || idx >= state.replayEvents.length) return { totalMs: 900 };
   state.demoIdx = idx;
+  updateReplayControls();
   const ev = state.replayEvents[idx];
   els.arenaTurnBadge.textContent = `Round: ${ev.turn}/${state.turns}`;
-  const cumDmg = state.replayEvents.slice(0, idx + 1).reduce((s, x) => s + (x.side === "ally" ? x.dmgTotal : 0), 0);
-  showEventCallout(ev);
+  clearPresentation();
+  const before = state.turnOpening.get(ev) || (idx === 0 ? state.replayOrigin : null);
+  const enemies = before?.enemies || state.replayEvents[idx - 1]?.snapshotEnemies || [];
+  const primary = ev.side === "enemy" ? ev.actorIdx : ev.targetIdxs?.[0] ?? before?.target;
+  const focus = enemies[primary]?.hp > 0 ? primary : enemies.findIndex(e => e.hp > 0);
+  state.stage.setSelectedEnemy(focus);
+  if (before) {
+    state.stage.syncCombatBars(before.allies, before.enemies);
+    const hp = before.enemies.reduce((n, e) => n + e.hp, 0);
+    updateTopEnemyBar(hp, ev.enemyMaxHp, before.damage);
+    renderMoxieStrip(before.allies.map(a => a.moxie));
+  } else {
+    syncEvent(state.replayEvents[idx - 1]);
+  }
   for (const r of els.battleLog.querySelectorAll(".log-row.active")) r.classList.remove("active");
   const activeRow = els.battleLog.querySelector(`[data-ev-idx="${idx}"]`);
   if (activeRow) {
@@ -930,37 +1085,77 @@ function presentReplayAtIndex(idx) {
     const targetTop = Math.max(0, activeRow.offsetTop - els.battleLog.offsetTop - els.battleLog.clientHeight * 0.35);
     els.battleLog.scrollTo({ top: targetTop, behavior: "smooth" });
   }
-  const timing = state.stage?.playAction(ev, state.speed) || { totalMs: 1200, impactMs: 480 };
-  setTimeout(() => {
-    if (ev.snapshotAllies && ev.snapshotEnemies) {
-      state.stage?.syncCombatBars(ev.snapshotAllies, ev.snapshotEnemies);
-      renderMoxieStrip(ev.snapshotAllies.map((a) => a.moxie));
-    }
-    updateTopEnemyBar(ev.enemyHpAfter, ev.enemyMaxHp, cumDmg);
-  }, timing.impactMs);
-  return timing;
+  return playEvent(ev);
+}
+
+function updateReplayControls() {
+  const zh = getLang() === "zh";
+  const count = state.replayEvents.length;
+  const position = state.demoIdx + 1;
+  const ended = count > 0 && position === count && state.pausedRemaining == null;
+  for (const b of els.replayControlsBar.querySelectorAll("[data-slot]")) {
+    if(state.replayEvents[state.demoIdx]?.skillSlot===b.dataset.slot) b.setAttribute("aria-current","true");
+    else b.removeAttribute("aria-current");
+  }
+  els.replayProgress.textContent = `${position} / ${count}`;
+  els.playDemoBtn.disabled = !count;
+  els.stepDemoBtn.disabled = !count || position === count;
+  els.nextRitual.hidden = !state.replayEvents.some(ev => ev.skillSlot === "ult");
+  els.playDemoBtn.textContent = state.demoPlaying ? t("simPauseDemo")
+    : ended ? (zh ? "重播" : "Replay") : position ? (zh ? "继续" : "Resume") : (zh ? "播放" : "Play");
+  els.playDemoBtn.setAttribute("aria-pressed", String(state.demoPlaying));
 }
 
 function startDemoPlayback() {
   if (!state.replayEvents.length) buildReplayTrace();
   if (!state.replayEvents.length) return;
-  if (state.demoIdx >= state.replayEvents.length - 1) state.demoIdx = -1;
-  state.demoPlaying = true;
-  els.playDemoBtn.textContent = t("simPauseDemo");
-  const tick = () => {
-    if (!state.demoPlaying) return;
-    const next = state.demoIdx + 1;
-    if (next >= state.replayEvents.length) { stopDemoPlayback(); return; }
-    const timing = presentReplayAtIndex(next);
-    state.demoTimer = setTimeout(tick, Math.max(480, timing.totalMs + 140));
-  };
-  tick();
+  if (state.pausedRemaining != null) {
+    state.demoPlaying = true;
+    state.stage.setPaused(false);
+    audioHub.pauseAction(false);
+    scheduleReplay(state.pausedRemaining);
+    state.pausedRemaining = null;
+    updateReplayControls();
+  } else {
+    if (state.demoIdx >= state.replayEvents.length - 1) resetDemoToStart();
+    state.demoPlaying = true;
+    advanceReplay();
+  }
 }
 
-function stopDemoPlayback() {
+function scheduleReplay(ms) {
+  state.demoDeadline = performance.now() + ms;
+  state.demoTimer = setTimeout(advanceReplay, ms);
+}
+
+function advanceReplay() {
+  if (!state.demoPlaying) return;
+  const next = state.demoIdx + 1;
+  if (next >= state.replayEvents.length) { stopDemoPlayback(); return; }
+  const timing = presentReplayAtIndex(next);
+  scheduleReplay(Math.max(480, timing.totalMs + 140));
+}
+
+function stopDemoPlayback(pause = false) {
   state.demoPlaying = false;
   clearTimeout(state.demoTimer);
-  els.playDemoBtn.textContent = t("simPlayDemo");
+  state.pausedRemaining = pause ? Math.max(0, state.demoDeadline - performance.now()) : null;
+  if (pause) {
+    state.stage.setPaused(true);
+    audioHub.pauseAction(true);
+  }
+  updateReplayControls();
+}
+
+function toggleLog(open) {
+  els.battleLogDrawer.classList.toggle("open", open);
+  els.logDrawerToggleBtn.setAttribute("aria-expanded", String(open));
+}
+
+function toggleSettings(open) {
+  els.battleSettingsPop.classList.toggle("open", open);
+  els.settingsToggleBtn.classList.toggle("active", open);
+  els.settingsToggleBtn.setAttribute("aria-expanded", String(open));
 }
 
 function bindSegmented(container, attr, onSelect) {
@@ -975,6 +1170,17 @@ function bindSegmented(container, attr, onSelect) {
 }
 
 function bindEvents() {
+  try { els.autoOnFullAp.checked = localStorage.getItem(AUTO_AP_KEY) === "true"; } catch {}
+  els.autoOnFullAp.addEventListener("change", () => {
+    try { localStorage.setItem(AUTO_AP_KEY, String(els.autoOnFullAp.checked)); } catch {}
+    if (state.arenaMode === "play" && !state.autoBattle) {
+      renderHandDock();
+      maybeAutoExecuteOnFullAp();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (state.arenaMode === "play" && state.battleSession) els.turnHint.textContent = turnHint(state.battleSession);
+  });
   els.modeTogglePill.addEventListener("click", () => {
     setArenaMode(state.arenaMode === "play" ? "replay" : "play");
   });
@@ -987,13 +1193,21 @@ function bindEvents() {
 
   els.settingsToggleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    els.battleSettingsPop.classList.toggle("open");
-    els.settingsToggleBtn.classList.toggle("active", els.battleSettingsPop.classList.contains("open"));
+    toggleSettings(!els.battleSettingsPop.classList.contains("open"));
   });
   document.addEventListener("click", (e) => {
-    if (!els.battleSettingsPop.contains(e.target) && e.target !== els.settingsToggleBtn) {
-      els.battleSettingsPop.classList.remove("open");
-      els.settingsToggleBtn.classList.remove("active");
+    if (!els.battleSettingsPop.contains(e.target)) toggleSettings(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    if (els.battleLogDrawer.classList.contains("open")) {
+      toggleLog(false);
+      els.logDrawerToggleBtn.focus();
+    } else if (els.battleSettingsPop.classList.contains("open")) {
+      toggleSettings(false);
+      els.settingsToggleBtn.focus();
+    } else if (state.arenaMode === "play" && state.moveMode) {
+      els.moveModeBtn.click();
     }
   });
 
@@ -1006,10 +1220,37 @@ function bindEvents() {
     renderHandDock();
   });
 
+  const timingInput = document.getElementById("battleTimings");
+  timingInput.addEventListener("change", async () => {
+    const file = timingInput.files?.[0];
+    if (!file) return;
+    const status = document.getElementById("timingStatus");
+    try {
+      if (file.size > 256 * 1024) throw new Error("size");
+      const cues = JSON.parse(await file.text());
+      const entries = Object.entries(cues);
+      const valid = ([id, cue]) => /^[a-z0-9_.-]+$/i.test(id) && cue && typeof cue === "object" &&
+        Object.keys(cue).length && Object.entries(cue).every(([k, v]) => k === "animation"
+          ? typeof v === "string" && v.length <= 120
+          : ["voiceMs", "launchMs", "impactMs", "recoverMs", "durationMs"].includes(k)
+            && Number.isFinite(v) && v >= 0 && v <= 30000);
+      if (Array.isArray(cues) || !entries.length || !entries.every(valid)) throw new Error("schema");
+      state.stage.skillTimings = cues;
+      status.textContent = getLang() === "zh" ? `已应用 ${entries.length} 条时间配置` : `${entries.length} timings applied`;
+    } catch {
+      status.textContent = getLang() === "zh" ? "请检查时间配置格式和大小（最多 256 KB）" : "Check timing format and size (256 KB max).";
+    }
+    timingInput.value = "";
+  });
+  document.getElementById("resetTimings").addEventListener("click", () => {
+    state.stage.skillTimings = state.skillTimings;
+    document.getElementById("timingStatus").textContent = "";
+  });
+
   els.sfxToggleBtn.addEventListener("click", () => {
     state.sfxEnabled = !state.sfxEnabled;
     state.stage?.setSfxEnabled(state.sfxEnabled);
-    els.sfxToggleBtn.textContent = state.sfxEnabled ? "🔊 音效开" : "🔇 音效关";
+    refreshBattleLabels();
     els.sfxToggleBtn.classList.toggle("active", state.sfxEnabled);
     if (state.sfxEnabled) state.stage?.sfx.play("card");
   });
@@ -1019,17 +1260,24 @@ function bindEvents() {
     syncAutoBattleBtn();
     showToast(state.autoBattle ? t("battleAutoOn") : t("battleAutoOff"));
     if (state.autoBattle) runAutoTurnIfActive();
+    else {
+      clearTimeout(state.autoActTimer);
+      renderHandDock();
+      maybeAutoExecuteOnFullAp();
+    }
   });
 
   els.logDrawerToggleBtn.addEventListener("click", () => {
-    els.battleLogDrawer.classList.toggle("open");
+    toggleLog(!els.battleLogDrawer.classList.contains("open"));
   });
   els.closeLogDrawerBtn.addEventListener("click", () => {
-    els.battleLogDrawer.classList.remove("open");
+    toggleLog(false);
   });
 
   els.skipAnimBtn.addEventListener("click", () => {
-    if (state.skipResolver) state.skipResolver();
+    if (!state.skipResolver) return;
+    clearPresentation();
+    state.skipResolver();
   });
 
   els.tuningRerollBtn.addEventListener("click", useTuningReroll);
@@ -1042,22 +1290,15 @@ function bindEvents() {
     renderHandDock();
   });
   els.undoQueueBtn.addEventListener("click", () => {
-    clearTimeout(state.autoActTimer);
     const s = state.battleSession;
     if (!s || state.isAnimatingTurn || !s.queue.length) return;
-    for (let i = s.queue.length - 1; i >= 0; i--) {
-      if (s.queue[i].type === "card") {
-        s.unqueueCard(i);
-        state.stage?.sfx.play("card");
-        break;
-      }
-    }
-    syncStageFromInteractive();
-    renderHandDock();
+    undoAction(s, s.queue.length - 1);
   });
   els.autoQueueBtn.addEventListener("click", () => {
     const s = state.battleSession;
     if (!s || state.isAnimatingTurn) return;
+    state.moveMode = false;
+    state.moveSourceIdx = -1;
     s.autoFillQueue(state.policy);
     state.stage?.sfx.play("card");
     syncStageFromInteractive();
@@ -1065,7 +1306,12 @@ function bindEvents() {
     maybeAutoExecuteOnFullAp();
   });
   els.actTurnBtn.addEventListener("click", executeInteractiveTurnAnimated);
+  document.getElementById("resultReplayBtn").addEventListener("click", () => {
+    setArenaMode("replay");
+    startDemoPlayback();
+  });
   els.restartBattleBtn.addEventListener("click", () => {
+    if (state.arenaMode === "replay") return resetDemoToStart();
     state.autoBattle = false;
     syncAutoBattleBtn();
     initInteractiveBattle();
@@ -1077,22 +1323,30 @@ function bindEvents() {
   });
 
   els.playDemoBtn.addEventListener("click", () => {
-    if (state.demoPlaying) stopDemoPlayback();
+    if (state.demoPlaying) stopDemoPlayback(true);
     else startDemoPlayback();
   });
   els.stepDemoBtn.addEventListener("click", () => {
     stopDemoPlayback();
-    if (!state.replayEvents.length) buildReplayTrace();
-    const next = state.demoIdx + 1 >= state.replayEvents.length ? 0 : state.demoIdx + 1;
-    presentReplayAtIndex(next);
+    presentReplayAtIndex(state.demoIdx + 1);
+  });
+  els.nextRitual.addEventListener("click", () => {
+    const events = state.replayEvents;
+    const next = events.findIndex((ev,i)=>i>state.demoIdx && ev.skillSlot==="ult");
+    const target = next >= 0 ? next : events.findIndex(ev=>ev.skillSlot==="ult");
+    if (target < 0) return;
+    stopDemoPlayback();
+    presentReplayAtIndex(target);
   });
   els.resetDemoBtn.addEventListener("click", resetDemoToStart);
 }
 
 async function boot() {
   applyStaticI18n();
+  refreshBattleLabels();
   bindLangToggle(() => {
     applyStaticI18n();
+    refreshBattleLabels();
     syncAutoBattleBtn();
     renderHandDock();
     renderLiveBattleLog(state.arenaMode === "play" ? state.battleSession?.allEvents || [] : state.replayEvents, state.arenaMode === "replay");
@@ -1103,6 +1357,7 @@ async function boot() {
     fetch("registry/v1/combat/psychubes.json").then((r) => r.json()),
     fetch("registry/v1/combat/enemies.json").then((r) => r.json()),
     fetch("registry/v1/combat/presets.json").then((r) => r.json()),
+    audioHub.loadResAudio(),
   ]);
 
   state.characters = charsPayload.characters || [];
@@ -1114,6 +1369,7 @@ async function boot() {
   state.presets = presetsPayload.presets || [];
 
   loadConfigOrPreset();
+  audioHub.mount(document.getElementById("battleAudio"));
 
   for (const btn of els.sceneSegGroup.querySelectorAll("[data-scene]")) {
     btn.classList.toggle("active", btn.dataset.scene === state.sceneKey);
@@ -1123,6 +1379,8 @@ async function boot() {
   }
 
   state.stage = new BattleStage(els.battleViewport, els.battleFxLayer, els.battleVfxCanvas, {
+    playEffect: kind => audioHub.playEffect(kind),
+    skillTimings: state.skillTimings,
     onStatus: (status, info) => {
       const lang = getLang();
       if (status === "loading") {
@@ -1135,24 +1393,46 @@ async function boot() {
       }
     },
     onSelectEnemy: (idx) => {
-      if (state.battleSession) {
-        state.battleSession.selectedEnemyIdx = idx;
+      if (state.isAnimatingTurn || state.arenaMode !== "play" || !state.battleSession) return false;
+      if (state.battleSession.enemyStates[idx]?.hp > 0) {
+        state.battleSession.setSelectedEnemy(idx);
         renderHandDock();
         syncStageFromInteractive();
         showToast(getLang() === "zh" ? `已锁定目标 #${idx + 1}` : `Locked Target #${idx + 1}`);
+        return true;
       }
+      return false;
     },
   });
   state.stage.setScene(state.sceneKey);
 
+  const initialMode = isSkillReel || showcase || new URLSearchParams(window.location.search).get("mode") === "replay" ? "replay" : "play";
+  await state.stage.loadScene(state.members, state.enemiesWave, { playBorn: false });
   bindEvents();
 
-  const initialMode = new URLSearchParams(window.location.search).get("mode") === "replay" ? "replay" : "play";
-  await state.stage.loadScene(state.members, state.enemiesWave, { playBorn: true, speed: 1.55 });
-
+  const playReel = () => {
+    resetDemoToStart();
+    if (focusUltimate) state.demoIdx = state.replayEvents.length - 2;
+    startDemoPlayback();
+  };
+  mountSkillMenu(state,{
+    pause:()=>stopDemoPlayback(true),
+    resume:startDemoPlayback,
+    jump:i=>{stopDemoPlayback();presentReplayAtIndex(i);}
+  });
   if (initialMode === "replay") {
     setArenaMode("replay");
-    startDemoPlayback();
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive && Object.keys(audioHub.events).length) {
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "btn active";
+      listen.id = "playWithSound";
+      listen.textContent = getLang() === "zh" ? "从头有声播放" : "Replay with sound";
+      els.replayControlsBar.prepend(listen);
+      listen.onclick = playReel;
+      document.addEventListener("click", () => listen.remove(), {once:true});
+    }
+    playReel();
   } else {
     initInteractiveBattle();
   }

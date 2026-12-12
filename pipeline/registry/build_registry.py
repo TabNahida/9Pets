@@ -29,6 +29,7 @@ from pipeline.config import (
     UPSTREAM_RAW_BASE,
 )
 from pipeline.enrich import enrich_character_dict, load_arcanist_raw_map, load_enrichment_map
+from pipeline.registry.profiles import append_profiles, available_profiles
 
 
 def make_smart_portrait_card(src: Path, dst: Path, out_w: int = 480, out_h: int = 640, *, force: bool = False) -> bool:
@@ -219,7 +220,8 @@ def write_registry(
     chars_dir.mkdir(parents=True, exist_ok=True)
 
     # Clean stale character files
-    valid_names = {f"{c['charId']}.json" for c in characters_full}
+    profiles = available_profiles(registry_dir)
+    valid_names = {f"{c['charId']}.json" for c in characters_full + profiles}
     for old in chars_dir.glob("*.json"):
         if old.name not in valid_names:
             old.unlink()
@@ -319,6 +321,7 @@ def write_registry(
         "characters": index_items,
     }
 
+    append_profiles(index_payload, profiles, registry_dir)
     (registry_dir / "index.json").write_text(
         json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

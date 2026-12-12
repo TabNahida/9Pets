@@ -145,6 +145,8 @@ def enrich_registry_in_place(registry_dir: Path = DOCS_REGISTRY_DIR) -> dict[str
     enriched_count = 0
     standing_count = 0
     for item in index_data.get("characters", []):
+        if item.get("profileOnly"):
+            continue  # CN records already include their version, rarity and afflatus.
         cid = item["charId"]
         detail_path = registry_dir / "characters" / f"{cid}.json"
         if not detail_path.exists():

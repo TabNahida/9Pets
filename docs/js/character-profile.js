@@ -1,0 +1,103 @@
+// Local CN records that currently have no portrait or playable Spine.
+import { getLang } from "./i18n.js";
+
+const tr = (zh, en) => getLang() === "zh" ? zh : en;
+
+function add(parent, tag, content, css) {
+  const el = document.createElement(tag);
+  if (css) el.className = css;
+  if (content) el.textContent = content;
+  parent.append(el);
+  return el;
+}
+
+function attributes(parent, rows) {
+  const table = add(parent, "table");
+  add(table, "caption", tr("基础属性", "Base stats"));
+  const headers = add(add(table, "thead"), "tr");
+  const columns = [
+    ["hp", "生命", "HP"], ["atk", "攻击", "ATK"], ["def", "现实防御", "R.DEF"],
+    ["mdef", "精神防御", "M.DEF"], ["technic", "暴击技巧", "Tech"],
+  ];
+  add(headers, "th", tr("等级", "Level")).scope = "col";
+  for (const [, zh, en] of columns) add(headers, "th", tr(zh, en)).scope = "col";
+  const body = add(table, "tbody");
+  for (const row of rows) {
+    const line = add(body, "tr");
+    const label = row.insight ? tr("洞悉" + ["","Ⅰ","Ⅱ","Ⅲ"][row.insight], "I" + row.insight) + " " : "";
+    add(line, "th", label + "Lv." + row.level).scope = "row";
+    for (const [key] of columns) add(line, "td", String(row[key]));
+  }
+  add(parent, "small", tr("等级表原始值，未计入洞悉加成、共鸣及心相。", "Level table values before Insight bonuses, Resonance and Psychubes."));
+}
+
+function spell(parent, ranks, index) {
+  const article = add(parent, "article");
+  const header = add(article, "header");
+  const heading = add(header, "h3");
+  const title = index === 2 ? tr("至终的仪式", "Ultimate") : tr("神秘术", "Incantation") + " " + (index + 1);
+  add(heading, "small", title);
+  add(heading, "span", ranks[0].name);
+  const content = add(article, "div");
+  content.setAttribute("aria-live", "polite");
+  const desc = add(content, "p");
+  const quote = add(content, "blockquote");
+  const buttons = [];
+  function select(i) {
+    const rank = ranks[i];
+    desc.textContent = rank.desc;
+    quote.textContent = rank.quote || "";
+    buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+  }
+  if (ranks.length > 1) {
+    const actions = add(header, "div", "", "profile-ranks");
+    actions.setAttribute("role", "group");
+    actions.setAttribute("aria-label", title);
+    ranks.forEach((rank, i) => {
+      const button = add(actions, "button", tr((i + 1) + " 阶", "Rank " + (i + 1)));
+      button.type = "button";
+      button.onclick = () => select(i);
+      buttons.push(button);
+    });
+  }
+  select(0);
+}
+
+function details(parent, title, rows) {
+  const block = add(parent, "details");
+  add(block, "summary", title);
+  for (const row of rows) {
+    const label = row.level ? tr("塑造 ", "Portray ") + row.level : row.name;
+    add(block, "h3", label);
+    add(block, "p", row.desc);
+  }
+}
+
+export function renderProfile(ch, bio) {
+  const sidebar = document.getElementById("profileStats");
+  const main = document.getElementById("profileSkills");
+  sidebar.replaceChildren();
+  main.replaceChildren();
+  main.hidden = sidebar.hidden = false;
+  const data = ch.battleProfile;
+  const damage = ch.damage === "mental" ? tr("精神创伤", "Mental DMG") : tr("现实创伤", "Reality DMG");
+  add(document.getElementById("dossierTags"), "span", damage, "dossier-pill");
+  add(sidebar, "p", ch.intro, "profile-intro");
+  add(sidebar, "small", tr("当前资源包未收录该角色的模型和录音。", "This pack has no model or recordings for this character."));
+  if (data) {
+    attributes(sidebar, data.stats);
+    for (const [i, ranks] of data.skills.entries()) spell(main, ranks, i);
+    details(main, tr("传承", "Inheritance"), data.passives);
+    details(main, tr("塑造", "Portrays"), data.portrays);
+  } else {
+    add(sidebar, "p", tr("当前版本的技能与属性仍是占位数据，暂不展示。", "The available skills and stats are placeholders and have been omitted."));
+    if (bio?.lines?.length) {
+      add(main, "h2", tr("生日故事", "Birthday stories"));
+      for (const text of bio.lines) add(main, "p", text);
+    }
+  }
+  if (bio?.lines?.length) {
+    const link = add(sidebar, "a", tr("阅读生日故事 →", "Read birthday stories →"));
+    link.href = "stories.html?birthday=" + encodeURIComponent(ch.charId);
+  }
+}

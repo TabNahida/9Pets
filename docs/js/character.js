@@ -1,6 +1,10 @@
 // Character Workbench page logic (Pure Vanilla ES Module)
 import { applyStaticI18n, bindLangToggle, formatBytes, getLang, showToast, t } from "./i18n.js";
 import { ModelStage } from "./viewer.js";
+import { audioHub } from "./audio-hub.js";
+import { birthdayCatalog } from "./birthdays.js";
+import { renderProfile } from "./character-profile.js";
+import { profileImage } from "./profile-image.js";
 
 const params = new URLSearchParams(window.location.search);
 const isEmbed = params.get("embed") === "1";
@@ -41,6 +45,8 @@ const els = {
   signatureImg: document.getElementById("signatureImg"),
   huijiLink: document.getElementById("huijiLink"),
   skinList: document.getElementById("skinList"),
+  selectedGarment: document.getElementById("selectedGarment"),
+  garmentCount: document.getElementById("garmentCount"),
   skinLore: document.getElementById("skinLore"),
   modeTabs: document.getElementById("modeTabs"),
   viewport: document.getElementById("stageViewport"),
@@ -86,6 +92,253 @@ function currentSkin() {
   return state.char?.skins?.[state.skinIndex] || null;
 }
 
+const voice = {
+  rows: [], playing: null, revision: 0, idleTimer: null,
+  heading: document.getElementById("voiceHeading"),
+  settings: document.getElementById("voiceSettings"),
+  count: document.getElementById("voiceCount"),
+  type: document.getElementById("voiceType"),
+  search: document.getElementById("voiceSearch"),
+  touch: document.getElementById("voiceTouch"),
+  idle: document.getElementById("voiceIdle"),
+  next: document.getElementById("voiceNext"),
+  filters: document.getElementById("voiceFilters"),
+  pause: document.getElementById("voicePause"),
+  seek: document.getElementById("voiceSeek"),
+  file: document.getElementById("voiceFile"),
+  notice: document.getElementById("voiceNotice"),
+  player: document.getElementById("voicePlayer"),
+  title: document.getElementById("voiceTitle"),
+  stop: document.getElementById("voiceStop"),
+  subtitle: document.getElementById("voiceSubtitle"),
+  list: document.getElementById("voiceList"),
+};
+const touchTypes = [13, 12];
+const idleTypes = [16, 20, 21];
+const localize = (zh, en) => getLang() === "zh" ? zh : en;
+
+function voiceKey({ audio, type }) {
+  return { heroId: state.char.charId, skinId: currentSkin().skinId, audio, type };
+}
+
+function showVoiceList(open) {
+  voice.count.setAttribute("aria-expanded",String(open));
+  voice.filters.hidden = voice.list.hidden = !open;
+}
+
+function renderVoiceList() {
+  const query = voice.search.value.toLowerCase().trim();
+  const result = voice.rows.filter(({ type, audio, clip }) =>
+    (!voice.type.value || voice.type.value === String(type)) &&
+    (!query || [audio, audioHub.typeName(type), clip?.subtitle].some(
+      (text) => String(text || "").toLowerCase().includes(query)
+    ))
+  );
+  voice.notice.textContent = !voice.rows.length
+    ? localize("暂无此衣着的语音记录。", "No voice entries for this garment.")
+    : !voice.rows.some(row=>row.clip)
+      ? localize("当前配音语言暂无匹配的录音。展开编号可关联文件。","No recordings in this language. Expand the list to attach files.")
+      : !result.length
+      ? localize("没有匹配的语音。", "No matching voice lines.")
+      : !result.some((r) => r.clip)
+        ? localize("下方是录音目录。点「添加」关联任意文件名的录音。", "Add a recording to a slot below. No file renaming needed.")
+        : "";
+  voice.list.replaceChildren();
+  for (const row of result) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "voice-row";
+    btn.dataset.audio = row.audio;
+    btn.disabled = !row.clip;
+    btn.title = row.clip?.subtitle || (row.clip ? "" : localize("当前语言未收录", "Unavailable in this language"));
+    const label = document.createElement("span");
+    const id = document.createElement("small");
+    label.textContent = audioHub.typeName(row.type);
+    id.textContent = row.audio;
+    btn.append(label, id);
+    btn.addEventListener("click", () => {
+      if (btn.getAttribute("aria-pressed") === "true") audioHub.stopVoice();
+      else playVoice(row);
+    });
+    if (row.clip) voice.list.append(btn);
+    else {
+      const line = document.createElement("div");
+      line.className = "missing-voice";
+      const attach = document.createElement("button");
+      attach.className = "attach-voice";
+      attach.textContent = localize("添加", "Add");
+      attach.setAttribute("aria-label", attach.textContent + " " + label.textContent + " " + row.audio);
+      attach.onclick = () => {
+        voice.pending = { ...voiceKey(row), lang: audioHub.lang };
+        voice.file.click();
+      };
+      line.append(btn, attach);
+      voice.list.append(line);
+    }
+  }
+  markVoiceRow();
+}
+
+function markVoiceRow() {
+  voice.subtitle.hidden = !voice.subtitle.textContent || !audioHub.settings.captions;
+  for (const btn of voice.list.querySelectorAll(".voice-row:enabled")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.audio === String(voice.playing?.audio)));
+  }
+}
+
+async function refreshVoices() {
+  if (isEmbed || !currentSkin()) return;
+  const rev = ++voice.revision;
+  const selected = voice.type.value;
+  voice.rows = [];
+  voice.list.replaceChildren();
+  voice.touch.disabled = voice.idle.disabled = true;
+  voice.count.textContent = "";
+  voice.notice.textContent = localize("正在读取语音档案…", "Loading voice entries…");
+  try {
+    const hero = state.char.charId;
+    const [rows, bios] = await Promise.all([audioHub.list(hero, currentSkin().skinId),birthdayCatalog()]);
+    if (rev !== voice.revision) return;
+    const count = bios[hero]?.lines.length || 0;
+    const skillLink = document.getElementById("skillLink");
+    skillLink.hidden = !currentSkin().models?.chibiSpine?.variants?.some(v=>v.name==='fight') || Number(hero)===9998;
+    skillLink.textContent = localize("观看技能演出","Skill preview");
+    skillLink.href = "battle.html?mode=skills&hero="+hero+"&skin="+currentSkin().skinId;
+    const birthdayLink = document.getElementById("birthdayLink");
+    birthdayLink.hidden = !count;
+    birthdayLink.href = "stories.html?birthday=" + hero;
+    birthdayLink.textContent = localize("阅读生日故事","Birthday stories") + " (" + count + ")";
+    const wiki = document.getElementById("wikiVoices");
+    wiki.hidden = !state.char.huijiUrl;
+    if (state.char.huijiUrl) wiki.href = state.char.huijiUrl + "#:~:text=" + encodeURIComponent("语音 Voice");
+    wiki.textContent = localize("灰机 Wiki · 语音 ↗","Wiki · Voices ↗");
+    voice.rows = rows.map((row) => ({ ...row, clip: audioHub.getClip(voiceKey(row)) }))
+      .sort((a, b) => Number(!!b.clip) - Number(!!a.clip) || a.type - b.type || a.audio - b.audio);
+    const ready = voice.rows.filter((row) => row.clip);
+    voice.touch.disabled = !ready.some((r) => touchTypes.includes(r.type));
+    voice.idle.disabled = !ready.some((r) => idleTypes.includes(r.type));
+    voice.next.hidden = !ready.length;
+    voice.count.textContent = ready.length + " / " + rows.length + localize(" 语音编号", " voice IDs");
+    voice.count.disabled = !rows.length;
+    showVoiceList(ready.length>0);
+    voice.type.replaceChildren(new Option(localize("全部类型", "All types"), ""));
+    for (const type of [...new Set(rows.map((row) => row.type))].sort((a, b) => a - b)) {
+      voice.type.add(new Option(audioHub.typeName(type), type));
+    }
+    voice.type.value = selected;
+    if (voice.type.selectedIndex === -1) voice.type.selectedIndex = 0;
+    renderVoiceList();
+    scheduleIdleVoice();
+  } catch {
+    if (rev === voice.revision) voice.notice.textContent = localize("语音档案暂时不可用。", "Voice archive unavailable.");
+  }
+}
+
+async function playVoice(row, manual = true) {
+  const rev = voice.revision;
+  const played = await audioHub.cue(voiceKey(row)).catch(() => false);
+  if (!played && manual && rev === voice.revision && !voice.playing) {
+    showToast(localize("无法播放，请检查音频设置和文件。", "Check your audio settings and file."));
+  }
+}
+
+function triggerVoice(types) {
+  if (voice.playing || document.hidden || !state.currentControls) return;
+  const pool = voice.rows.filter((row) => row.clip && types.includes(row.type));
+  if (pool.length) playVoice(pool[Math.floor(Math.random() * pool.length)], false);
+}
+
+function scheduleIdleVoice() {
+  clearTimeout(voice.idleTimer);
+  if (voice.idle.disabled || !voice.idle.checked || voice.playing || document.hidden) return;
+  voice.idleTimer = setTimeout(() => triggerVoice(idleTypes), 60_000);
+}
+
+function renderVoiceLabels() {
+  voice.heading.textContent = localize("语音档案", "Voice archive");
+  voice.next.textContent = localize("播放录音", "Play recording");
+  voice.type.setAttribute("aria-label", localize("语音类型", "Voice type"));
+  voice.search.placeholder = localize("编号或字幕", "ID or subtitle");
+  voice.search.setAttribute("aria-label", voice.search.placeholder);
+  voice.touch.nextElementSibling.textContent = localize("点击模型", "Tap the model");
+  voice.idle.nextElementSibling.textContent = localize("闲置 60 秒后播放", "Play after 60 s idle");
+  voice.stop.textContent = localize("停止", "Stop");
+  voice.seek.ariaLabel = localize("播放进度", "Playback position");
+  voice.pause.textContent = localize("暂停","Pause");
+}
+
+function bindVoiceArchive() {
+  if (isEmbed) return;
+  renderVoiceLabels();
+  audioHub.mount(voice.settings);
+  voice.type.addEventListener("change", renderVoiceList);
+  voice.search.addEventListener("input", renderVoiceList);
+  voice.stop.addEventListener("click", () => audioHub.stopVoice());
+  voice.count.addEventListener("click", () => showVoiceList(voice.list.hidden));
+  voice.next.addEventListener("click", () => {
+    const clips = voice.rows.filter(r=>r.clip);
+    if (!clips.length) return;
+    const index = clips.findIndex(r=>r.audio===voice.playing?.audio);
+    playVoice(clips[(index+1)%clips.length]);
+  });
+  voice.pause.addEventListener("click", async () => {
+    const el = voice.playing?.element;
+    if (!el) return;
+    if (el.paused) await el.play().catch(()=>{});
+    else el.pause();
+    voice.pause.textContent = el.paused ? localize("继续","Resume") : localize("暂停","Pause");
+  });
+  voice.seek.addEventListener("input", () => {
+    const el = voice.playing?.element;
+    if (Number.isFinite(el?.duration)) el.currentTime = el.duration * voice.seek.valueAsNumber / 1000;
+  });
+  voice.file.addEventListener("change", async () => {
+    const file = voice.file.files[0], slot = voice.pending;
+    voice.file.value = "";
+    if (!file || !slot) return;
+    try {
+      await audioHub.attach(slot,file);
+      if (String(slot.skinId) === currentSkin()?.skinId && slot.lang === audioHub.lang) await playVoice(slot);
+    } catch (err) { showToast(localize("导入失败 · ", "Import failed · ")+err.message); }
+  });
+  voice.idle.addEventListener("change", scheduleIdleVoice);
+  for (const name of ["pointerdown", "keydown", "visibilitychange", "wheel"]) {
+    document.addEventListener(name, scheduleIdleVoice, { passive: true });
+  }
+  window.addEventListener("pagehide", () => {
+    audioHub.stopVoice();
+    clearTimeout(voice.idleTimer);
+  });
+  window.addEventListener("pageshow", scheduleIdleVoice);
+  audioHub.on("change", refreshVoices);
+  audioHub.on("voice", (event) => {
+    if (String(event.heroId) !== state.char?.charId || String(event.skinId) !== currentSkin()?.skinId) return;
+    voice.playing = event;
+    clearTimeout(voice.idleTimer);
+    voice.player.hidden = false;
+    voice.title.textContent = audioHub.typeName(event.type) + " · " + event.audio;
+    voice.next.textContent = localize("下一条","Next clip");
+    voice.pause.textContent = localize("暂停","Pause");
+    voice.seek.value = 0;
+    event.element.ontimeupdate = () => {
+      if (event.element.duration) voice.seek.value = 1000 * event.element.currentTime / event.element.duration;
+    };
+    voice.subtitle.textContent = event.clip.subtitle || "";
+    markVoiceRow();
+    state.stage.followVoice(event, state.currentControls);
+  });
+  audioHub.on("stop", () => {
+    if (voice.playing) voice.playing.element.ontimeupdate = null;
+    voice.playing = null;
+    voice.next.textContent = localize("播放录音","Play recording");
+    state.stage.stopVoice();
+    voice.player.hidden = true;
+    voice.subtitle.textContent = "";
+    markVoiceRow();
+    scheduleIdleVoice();
+  });
+}
+
 function formatMetaFor(formatId) {
   switch (formatId) {
     case "live2d-std":
@@ -106,12 +359,14 @@ function formatMetaFor(formatId) {
 
 function renderHeader() {
   const ch = state.char;
+  document.querySelector('[data-i18n="navStories"]').href = "stories.html?hero=" + encodeURIComponent(ch.charId);
   const lang = getLang();
   const primary = lang === "zh" ? ch.nameZh || ch.nameEn : ch.nameEn || ch.nameZh;
   const secondary = lang === "zh" ? ch.nameEn : ch.nameZh;
   document.title = `${primary} - 9Pets`;
-  els.avatar.src = ch.thumb || "";
-  els.avatar.alt = primary;
+  els.avatar.src = ch.thumb || AFF_ICON_SRC[ch.afflatus];
+  els.avatar.alt = ch.thumb ? primary : "";
+  if (ch.profileOnly) profileImage(els.avatar, ch);
   els.title.textContent = primary;
   const bits = [];
   if (secondary && secondary !== primary) bits.push(secondary);
@@ -172,6 +427,7 @@ function renderSkins() {
   const ch = state.char;
   const lang = getLang();
   els.skinList.textContent = "";
+  els.garmentCount.textContent = (state.skinIndex + 1) + " / " + ch.skins.length;
   ch.skins.forEach((skin, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -195,6 +451,10 @@ function renderSkins() {
     if (skin.models?.standingSpine) tags.push(lang === "zh" ? "Spine 立绘" : "Spine Portrait");
     if (skin.models?.chibiSpine) tags.push(lang === "zh" ? "局内小人" : "In-Game SD");
     sub.textContent = `${skin.skinId} · ${tags.join(" / ") || "Static"}`;
+    btn.title = title.textContent + " · " + sub.textContent;
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(idx === state.skinIndex));
+    if (idx === state.skinIndex) els.selectedGarment.textContent = title.textContent;
 
     info.append(title, sub);
     btn.append(img, info);
@@ -206,6 +466,8 @@ function renderSkins() {
     });
     els.skinList.appendChild(btn);
   });
+  const active = els.skinList.querySelector(".active");
+  if (active) els.skinList.scrollLeft = active.offsetLeft - (els.skinList.clientWidth - active.offsetWidth) / 2;
 }
 
 function renderModeTabs() {
@@ -219,7 +481,9 @@ function renderModeTabs() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `btn${m.id === state.mode ? " active" : ""}`;
-    btn.textContent = t(m.labelKey);
+    btn.title = t(m.labelKey);
+    btn.textContent = { live2d: "Live2D", standing: t("modeStanding"), room: localize("荒原", "Room"), fight: localize("战斗", "Battle") }[m.id];
+    btn.setAttribute("aria-pressed", String(m.id === state.mode));
     btn.addEventListener("click", () => {
       state.mode = m.id;
       renderModeTabs();
@@ -321,10 +585,14 @@ function renderSkinDetails() {
   renderModeTabs();
   renderDownloads();
   renderTechInfo();
+  refreshVoices();
 }
 
 function renderMotionControls(ctrl) {
   state.currentControls = ctrl;
+  resetPortrait();
+  if (voice.playing) state.stage.followVoice(voice.playing, ctrl);
+  scheduleIdleVoice();
   els.motionChips.textContent = "";
   for (const m of ctrl.motions || []) {
     const btn = document.createElement("button");
@@ -364,6 +632,8 @@ function renderMotionControls(ctrl) {
 }
 
 async function loadSelectedMode() {
+  if (!isEmbed) audioHub.stopVoice();
+  state.currentControls = null;
   const skin = currentSkin();
   const modes = availableModes(skin);
   const chosen = modes.find((m) => m.id === state.mode) || modes[0];
@@ -394,14 +664,37 @@ function setBg(bg) {
   els.viewport.classList.add(`bg-${bg}`);
   for (const b of els.bgButtons) {
     b.classList.toggle("active", b.dataset.bg === bg);
+    b.setAttribute("aria-pressed", String(b.dataset.bg === bg));
   }
 }
 
+function resetPortrait() {
+  const stage = state.stage;
+  if (isEmbed || stage.mode !== "live2d") return stage.resetView();
+  const { width, height } = els.viewport.getBoundingClientRect();
+  // The viewer already scales the rig by the shorter edge. Keep its apparent
+  // height consistent in the shorter portrait viewport without changing OBS.
+  stage.zoom = Math.min(2.25, 610 / Math.min(width, height));
+  stage.panX = 0;
+  stage.panY = height * 0.12;
+  stage._applyTransform();
+}
+
 function bindStageTools() {
+  setBg("dark");
+  if (!isEmbed) {
+    let lastWidth = els.viewport.clientWidth;
+    new ResizeObserver(() => {
+      const width = els.viewport.clientWidth;
+      if (state.stage.live2dModel && width !== lastWidth) resetPortrait();
+      lastWidth = width;
+    }).observe(els.viewport);
+  }
   for (const b of els.bgButtons) {
     b.addEventListener("click", () => setBg(b.dataset.bg));
+    b.title = b.textContent;
   }
-  els.resetBtn.addEventListener("click", () => state.stage.resetView());
+  els.resetBtn.addEventListener("click", resetPortrait);
   els.snapBtn.addEventListener("click", () => {
     const skin = currentSkin();
     const ok = state.stage.snapshotPng(`9Pets-${state.char.slug}-${skin?.skinId || "snap"}.png`);
@@ -425,14 +718,14 @@ function bindStageTools() {
 async function resolveCharacterId(indexData) {
   const q = (params.get("id") || params.get("pet") || params.get("slug") || "").trim().toLowerCase();
   if (!q) return indexData.characters?.[0]?.charId || null;
-  const hit = (indexData.characters || []).find(
+  const list = indexData.characters || [];
+  const hit = list.find(
     (c) =>
       c.charId.toLowerCase() === q ||
       c.slug.toLowerCase() === q ||
       c.nameEn.toLowerCase() === q ||
-      c.nameZh.toLowerCase() === q ||
-      q.includes(c.slug.toLowerCase())
-  );
+      c.nameZh.toLowerCase() === q
+  ) || list.find(c => q.includes(c.slug.toLowerCase()));
   return hit ? hit.charId : null;
 }
 
@@ -443,16 +736,17 @@ async function init() {
   applyStaticI18n();
   bindLangToggle(() => {
     if (!state.char) return;
+    if (state.char.profileOnly) {
+      renderHeader();
+      renderProfile(state.char, state.bio);
+      return;
+    }
+    for (const b of els.bgButtons) b.title = b.textContent;
+    renderVoiceLabels();
     renderHeader();
     renderSkins();
     renderSkinDetails();
   });
-
-  state.stage = new ModelStage(els.viewport, els.overlay, {
-    loadingText: t("loadingModel"),
-    onReady: (ctrl) => renderMotionControls(ctrl),
-  });
-  bindStageTools();
 
   try {
     const idxRes = await fetch("registry/v1/index.json");
@@ -467,6 +761,25 @@ async function init() {
     const payload = await charRes.json();
     state.char = payload.character;
 
+    if (state.char.profileOnly) {
+      document.body.classList.remove("embed-mode");
+      document.querySelector(".portrait").classList.add("profile-only");
+      renderHeader();
+      state.bio = (await birthdayCatalog())[charId];
+      renderProfile(state.char, state.bio);
+      return;
+    }
+
+    state.stage = new ModelStage(els.viewport, els.overlay, {
+      loadingText: t("loadingModel"),
+      onReady: (ctrl) => renderMotionControls(ctrl),
+      onTap: () => {
+        if (!voice.touch.disabled && voice.touch.checked) triggerVoice(touchTypes);
+      },
+    });
+    bindStageTools();
+    bindVoiceArchive();
+
     const reqSkin = params.get("skin");
     if (reqSkin) {
       const foundIdx = state.char.skins.findIndex((s) => s.skinId === reqSkin);
@@ -480,7 +793,8 @@ async function init() {
     renderSkinDetails();
     await loadSelectedMode();
   } catch (err) {
-    state.stage.setOverlay(err.message);
+    if (state.stage) state.stage.setOverlay(err.message);
+    else els.overlay.textContent = err.message;
   }
 }
 

@@ -1,0 +1,482 @@
+/* Battle-only presentation and controls */
+.battle-viewport-edge {
+  --brass-line: rgb(225 189 128 / .32);
+  --ink: rgb(16 15 14 / .88);
+  --paper: #f6ebd9;
+  height: 100dvh !important;
+  font-variant-numeric: tabular-nums;
+}
+.battle-viewport-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#100f0eca, transparent 24%, transparent 75%, #100f0e88);
+}
+html:lang(zh) .label-en, html:lang(en) .label-zh { display: none; }
+.battle-viewport-edge :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hud-float-tl, .hud-float-tc, .hud-float-tr { top: 22px; gap: 10px; }
+.hud-float-tl { left: 24px; }
+.hud-float-tr { right: 24px; }
+.hud-round-line { gap: 13px; font-size: 17px; }
+.hud-wave-txt { color: var(--accent); }
+.hud-intel-strip {
+  padding: 0 14px;
+  background: linear-gradient(90deg, var(--ink), #100f0e40);
+  border-color: var(--accent);
+  gap: 11px;
+}
+.hud-intel-link { line-height: 34px; font-size: 13px; color: var(--paper); }
+.hud-intel-sep { color: var(--brass-line); }
+.hud-stage-micro { font-size: 11px; color: #c2bbae; }
+.boss-top-bar { width: min(490px, 36vw); }
+.boss-top-meta { font-size: 13px; margin-bottom: 7px; white-space: nowrap; }
+.boss-top-name { min-width: 0; }
+.boss-top-name span { overflow: hidden; text-overflow: ellipsis; }
+.boss-top-track { height: 8px; border-color: var(--brass-line); }
+.boss-top-fill { background: linear-gradient(90deg, #ad4f3d, #df8960); }
+.diamond-controls-row { gap: 7px; }
+.diamond-btn, .diamond-btn span, .diamond-btn svg { transform: none; }
+.diamond-btn {
+  width: 41px;
+  height: 39px;
+  border-color: var(--brass-line);
+  background: var(--ink);
+  color: var(--paper);
+}
+.diamond-btn svg { width: 18px; height: 18px; }
+.diamond-btn span { font-size: 13px; color: var(--accent); }
+.diamond-btn.active, .diamond-btn:hover:not(:disabled) { background: #523c23; border-color: var(--accent); }
+.ap-float-slot {
+  width: clamp(44px, 6.9vh, 72px);
+  height: auto;
+  aspect-ratio: 5 / 7;
+  background: rgb(16 15 14 / .5);
+  border-color: var(--brass-line);
+  box-shadow: inset 0 0 0 3px #100f0e66;
+}
+.ap-slot-empty-img { opacity: .62; }
+.ap-float-tools, .hud-float-replay, .executing-badge, .tuning-skills-bar {
+  background: var(--ink);
+  border: 1px solid var(--brass-line);
+  border-radius: 5px;
+}
+.diamond-btn, .ap-float-slot, .hud-mini-btn, .tuning-skill-btn, .battle-result-card, .battle-settings-pop { border-radius: 4px; }
+.ap-float-tools { padding: 5px; }
+.ap-float-counter { padding-inline: 8px; font-size: 13px; }
+.hud-mini-btn, .tuning-skill-btn {
+  height: 34px;
+  font-size: 13px;
+  padding-inline: 12px;
+  color: var(--paper);
+  background: #27231f;
+  border-color: var(--brass-line);
+  white-space: nowrap;
+}
+.hud-mini-btn.is-act:enabled { background: var(--accent); color: #251c12; border-color: #ffe3b4; }
+.hud-mini-btn.is-act:enabled:hover { background: #f7d6a0; }
+.hud-mini-btn:disabled, .tuning-skill-btn:disabled {
+  background: #171614;
+  color: #989289;
+  border-color: #ffffff1a;
+  opacity: 1;
+}
+.hud-float-bl { bottom: 22px; align-items: center; }
+.tuning-title { font-size: 11px; color: var(--accent); }
+.tuning-energy-pill { border-radius: 4px; background: var(--accent); box-shadow: none; }
+.tuning-skills-bar { padding: 10px; }
+.tuning-skill-btn small { font-size: 12px; }
+.tuning-skill-btn span { color: var(--accent); }
+.unit-name-micro, .unit-hp-num { font-size: 12px; color: var(--paper); text-shadow: 0 1px 3px #000, 0 1px 8px #000; }
+.unit-hp-track { height: 7px; }
+.unit-hp-track.ally .unit-hp-fill { background: #93bd87; }
+.unit-hp-track.enemy .unit-hp-fill { background: #df7960; }
+.mox-dot:not(.on, .full) { border-color: #d2c7b593; }
+.r1999-card-lg { border-radius: 4px; }
+.r1999-card-lg .r1999-card-title { font-size: 12px; }
+.battle-log-drawer { z-index: 24; background: #100f0ef7; }
+.battle-log-drawer:not(.open) { visibility: hidden; }
+.battle-result-card { max-height: 92dvh; overflow-y: auto; }
+.result-actions { flex-wrap: wrap; }
+.battle-settings-pop {
+  padding: 16px;
+  background: #100f0ef7;
+  border-color: var(--brass-line);
+  width: min(390px, calc(100vw - 36px));
+  max-height: calc(100dvh - 122px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.battle-settings-pop .seg-group { flex-wrap: wrap; }
+.battle-settings-pop .pop-row-lbl { font-size: 12px; color: var(--accent); }
+.battle-guide, .automatic-turn { font-size: 13px; line-height: 1.6; }
+.battle-guide summary { color: var(--accent); cursor: pointer; }
+.battle-guide ul { margin: 8px 0; padding-left: 18px; }
+.battle-guide li + li { margin-top: 6px; }
+.automatic-turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--brass-line);
+  cursor: pointer;
+}
+.automatic-turn input { accent-color: var(--accent); width: 16px; height: 16px; }
+.unit-target {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--body-height);
+  width: clamp(42px, 8vw, 148px);
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.unit-hud-enemy.is-dead { pointer-events: none !important; }
+.unit-hud-enemy:has(.unit-target:hover) .enemy-reticle { opacity: .6; }
+.battle-fx-layer .float-dmg { z-index: 8; }
+#replayProgress { font: 12px var(--font-mono); color: var(--paper); white-space: nowrap; }
+.battle-log > p { padding: 12px; color: var(--text-muted); font-size: 14px; }
+#battleAudio button { width: 100%; margin-top: 8px; }
+.timing-settings {
+  margin-top: 12px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.timing-settings summary { cursor: pointer; color: var(--accent); }
+.timing-settings code { display: block; overflow-wrap: anywhere; color: var(--text-dim); }
+.timing-settings input { width: 100%; padding: 10px 0; }
+.timing-settings input::file-selector-button {
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.hud-float-br {
+  transform-origin: bottom right;
+}
+.hand-scroller {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+.hud-float-br:has(#turnHint:not(:empty)) .hand-cards-float { padding-top: 12px; }
+#turnHint {
+  padding-inline: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: right;
+  color: var(--paper);
+  text-shadow: 0 1px 4px #000, 0 1px 8px #000;
+  text-wrap: balance;
+}
+#turnHint:empty, .is-executing #turnHint { display: none; }
+.r1999-card-lg:disabled { cursor: default; }
+.hand-scroller .r1999-card-lg:disabled:hover { transform: none; }
+.hand-scroller .r1999-card-lg:enabled:hover,
+.hand-scroller .r1999-card-lg.move-selected { transform: translateY(-7px) scale(1.02); }
+.hand-cards-float { min-width: max-content; padding: 24px 5px 8px; gap: 8px; }
+.hud-intel-link:disabled, .diamond-btn:disabled { opacity: 0.55; cursor: default; }
+.battle-viewport-edge .hud-float-replay {
+  max-width: calc(100vw - 24px);
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#replaySource { color: var(--accent); font-family: var(--font-serif); }
+#nextRitual[hidden] { display:none }
+#nextRitual { color:var(--accent); border-color:var(--brass-line) }
+.is-replaying .active-cast-card-box { bottom: 104px; }
+.is-replaying .unit-hud-enemy, .is-executing .unit-hud-enemy {
+  pointer-events: none !important;
+}
+.active-cast-card-box.is-passive .active-cast-card-wrap,
+.is-enemy-phase .active-cast-card-wrap { display: none; }
+.active-cast-card-box.is-passive .active-cast-meta { border-color: #a9d8ff; }
+.is-enemy-phase .active-cast-card-box {
+  right: auto;
+  left: 22px;
+  max-width: 48vw;
+}
+.is-enemy-phase .active-cast-meta {
+  text-align: left;
+  border-left: 2px solid #e48262;
+  border-right: none;
+}
+body.is-executing.is-enemy-phase .hud-float-br {
+  transform: scale(.45);
+  opacity: .78;
+  pointer-events: none;
+}
+.float-dmg.dot-tick { color: #c1e6a7; }
+.float-dmg.dot-tick::before { content: "DoT"; font: 12px var(--font-mono); margin-right: 5px; }
+.battle-log .log-sub { white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 1210px) {
+  .boss-top-meta { font-size: 12px; }
+  .hud-mini-btn { padding-inline: 7px; font-size: 12px; }
+  .ap-float-counter { font-size: 12px; }
+  .hud-intel-strip { gap: 6px; padding: 0 8px; }
+  .hud-intel-link { font-size: 12px; }
+  .r1999-card-lg { width: 86px !important; height: 126px !important; }
+  .r1999-card-lg.is-ult { width: 90px !important; height: 138px !important; }
+  .hud-float-br { max-width: calc(100vw - 314px); }
+  .hand-cards-float { gap: 5px; }
+}
+@media (max-width: 940px) {
+  .hud-float-tc { top: 72px; gap: 8px; }
+  .hud-float-tl { top: 8px; left: 10px; gap: 1px; }
+  .hud-float-tr { top: 12px; right: 12px; }
+  .hud-stage-micro { display: none; }
+  .boss-top-bar { width: min(400px, 90vw); }
+  .ap-float-slot { width: 42px; height: 60px; }
+  .ap-float-tools { flex-wrap: wrap; justify-content: center; max-width: 98vw; gap: 3px; }
+  .hud-float-bl { left: 8px; bottom: 10px; gap: 3px; }
+  .tuning-skill-btn { padding-inline: 7px; }
+  .tuning-skills-bar { padding: 6px; }
+  .unit-overhead { width: min(100px, 12vw); }
+  .unit-name-micro, .unit-hp-num { font-size: 10px; }
+  .unit-aff-diamond { width: 13px; }
+  .unit-sub-meta { flex-wrap: wrap; justify-content: center; }
+  .hud-float-br { right: 6px; bottom: 4px; max-width: calc(100vw - 270px); }
+  .battle-viewport-edge .moxie-strip { display: none; }
+}
+@media (max-width: 650px) {
+  .hud-float-tc { top: 94px; }
+  .hud-float-tl { top: 16px; gap: 9px; }
+  .hud-round-line { font-size: 13px; gap: 5px; }
+  .diamond-btn { width: 33px; height: 33px; padding: 0; }
+  .diamond-controls-row { gap: 4px; }
+  .boss-top-bar { width: calc(100vw - 36px); }
+  .boss-top-meta { gap: 5px; font-size: 11px; }
+  .hud-float-br { max-width: calc(100vw - 12px); }
+  .hud-float-bl { bottom: 180px; }
+  #turnHint { text-align: center; font-size: 12px; }
+  .tuning-title, .tuning-gauge svg { display: none; }
+  .tuning-gauge { width: 42px; height: 26px; }
+  .tuning-energy-pill { top: auto; }
+  .tuning-skills-bar { padding: 3px; }
+  .ap-float-tools { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; max-width: 96vw; }
+  .ap-float-counter { grid-row: span 2; padding-inline: 3px; }
+  .ap-float-tools .hud-mini-btn { font-size: 12px; padding-inline: 5px; }
+  .unit-overhead { width: min(64px, 12vw); gap: 2px; }
+  .unit-hud-enemy .unit-overhead { width: 17vw; }
+  .unit-hud-ally .unit-aff-diamond { position: absolute; left: 0; top: -5px; transform: translateX(-50%); }
+  .unit-name-micro { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .unit-hp-track { height: 5px; }
+  .mox-dot { width: 4px; height: 4px; }
+  .unit-moxie-mini { gap: 2px; }
+  .unit-hp-num { font-size: 9px; }
+  .executing-badge span { display: none; }
+  .active-cast-card-wrap { display: none; }
+  .active-cast-meta { max-width: 60vw; }
+  .battle-viewport-edge .hud-float-replay { gap: 5px; padding: 6px; }
+  .battle-fx-layer .float-dmg { font-size: 17px; }
+  .battle-fx-layer .float-dmg.crit { font-size: 21px; }
+  .battle-fx-layer .float-dmg.enemy-dmg { font-size: 13px; }
+}
+@media (max-width: 650px) and (max-height: 712px) {
+  .hud-float-tl { top: 10px; gap: 3px; }
+  .hud-float-tr { top: 4px; }
+  .diamond-btn { height: 29px; width: 31px; }
+  .hud-intel-link { line-height: 25px; }
+  .hud-float-tc { top: 68px; gap: 4px; }
+  .ap-float-zone { gap: 3px; }
+  .ap-float-slot { width: 28px; height: 38px; }
+  .ap-float-tools .hud-mini-btn { height: 26px; font-size: 11px; }
+  .tuning-skill-btn { height: 27px; }
+  .r1999-card-lg, .r1999-card-lg.is-ult { width: 68px !important; height: 99px !important; }
+  .hud-float-bl { bottom: 148px; }
+  .r1999-card-foot-cat { display: none; }
+}
+@media (min-width: 651px) and (max-width: 940px) and (min-height: 571px) and (max-height: 730px) {
+  .hud-intel-link { font-size: 11px; line-height: 26px; }
+  .hud-intel-strip { padding-inline: 4px; gap: 4px; }
+  .hud-float-tl, .hud-float-tr { top: 6px; }
+  .hud-round-line { font-size: 14px; }
+  .battle-viewport-edge .hud-float-tc { top: 22px; }
+}
+@media (max-width: 350px) {
+  .hud-round-line { font-size: 11px; }
+  .diamond-btn { width: 30px; height: 30px; }
+}
+@media (max-height: 730px) and (min-width: 651px) {
+  .hud-float-tc { top: 9px; gap: 6px; }
+  .boss-top-bar { width: min(40vw, calc(100vw - 495px)); }
+  .ap-float-zone { flex-direction: column-reverse; gap: 5px; }
+  .ap-float-slot { width: 36px; height: 49px; }
+  .ap-float-tools { gap: 4px; padding: 3px; }
+  .ap-float-tools .hud-mini-btn { font-size: 11px; height: 28px; padding-inline: 6px; }
+}
+@media (max-height: 570px) and (min-width: 651px) {
+  .hud-float-tc { top: 6px; gap: 4px; }
+  .hud-float-tr { right: 8px; top: 6px; }
+  .hud-float-tl { left: 8px; top: 5px; gap: 2px; }
+  .hud-round-line { font-size: 12px; gap: 4px; }
+  .diamond-btn { width: 32px; height: 32px; }
+  .hud-intel-link { font-size: 10px; line-height: 20px; }
+  .hud-intel-strip { gap: 3px; padding-inline: 3px; }
+  .boss-top-bar { width: min(40vw, calc(100vw - 374px)); }
+  .boss-top-meta { font-size: 10px; margin-bottom: 3px; }
+  .ap-float-zone { gap: 4px; }
+  .ap-float-slots { gap: 4px; }
+  .ap-float-slot { width: 24px; height: 33px; }
+  .ap-slot-owner { display: none; }
+  .ap-slot-badge { font-size: 8px; padding-inline: 0; }
+  .ap-float-tools { display: flex; gap: 2px; padding: 3px; }
+  .ap-float-counter { font-size: 10px; padding-inline: 3px; }
+  .ap-float-tools .hud-mini-btn { font-size: 10px; padding-inline: 4px; height: 26px; }
+  .r1999-card-lg, .r1999-card-lg.is-ult { width: 62px !important; height: 88px !important; }
+  .r1999-card-lg .r1999-card-title { font-size: 10px; }
+  .r1999-card-foot-cat, .hud-stage-micro, .tuning-title { display: none; }
+  .hud-float-bl { bottom: 8px; }
+  .tuning-gauge svg { display: none; }
+  .tuning-energy-pill { top: auto; }
+  .tuning-gauge { width: 40px; height: 34px; }
+  .tuning-skill-btn { font-size: 10px; padding-inline: 4px; height: 27px; }
+  .tuning-skill-btn small { font-size: 10px; }
+  .hud-float-br { max-width: calc(100vw - 220px); }
+  #turnHint { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battle-viewport-edge *, .battle-viewport-edge *::before, .battle-viewport-edge *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The stage set, light plane and foreground share the Pixi projection. */
+.battle-viewport-edge { isolation:isolate; background:#101117; }
+.battle-set, .battle-depth, .battle-viewport-edge .battle-canvas {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.battle-set {
+  z-index:0;
+  background:linear-gradient(180deg, #09090d80, #0d0b1012 48%, #0a090dde 96%),
+    var(--arena-bg-img) center 55%/cover;
+}
+.battle-depth { z-index:1 }
+.battle-movie {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  display:block; opacity:0; background:#030303; z-index:4; pointer-events:none;
+}
+.battle-fx-layer .hit-stack, .battle-fx-layer .hit-stack.float-dmg {
+  position:absolute; z-index:8; transform:translate(-50%,-54%); pointer-events:none;
+  animation:none;
+  font:400 clamp(20px,2.6vw,42px)/1.02 var(--font-serif); color:#fff9ec;
+  text-shadow:0 1px 4px #000,0 0 12px #130913; text-align:center; white-space:nowrap;
+}
+.battle-fx-layer .hit-stack.critical {color:#ffd284}
+.hit-stack div {animation:hit-enter .18s ease-out both}
+.hit-stack :is(div:nth-last-child(n+4)) {color:#e8d6b8}
+.hit-stack strong {
+  display:block; font-size:.79em; padding:.22em .35em; margin-top:.15em;
+  border-top:1px solid #f5d7a085; letter-spacing:.055em; color:#ffda99;
+  background:linear-gradient(90deg,transparent,#1f160cbc,transparent);
+  animation:hit-enter .24s .09s ease-out both;
+}
+.shot-paused .hit-stack * {animation-play-state:paused}
+@keyframes hit-enter {
+  from {opacity:0; transform:translateY(12px) scale(1.35)}
+  to {opacity:1; transform:translateY(0) scale(1)}
+}
+.battle-viewport-edge .battle-canvas { z-index:2 }
+.battle-viewport-edge::before { z-index:3 }
+.battle-viewport-edge :is(.unit-overhead,.unit-ground-ring,.enemy-reticle,.hud-round-line,
+  .hud-stage-micro,.hud-intel-strip,.boss-top-bar,.diamond-controls-row) { transition:opacity .18s }
+.in-shot :is(.unit-overhead,.unit-ground-ring,.hud-stage-micro),
+.in-shot .unit-hud-enemy .enemy-reticle, .in-shot .unit-hud-enemy.targeted .enemy-reticle,
+body.is-executing .in-shot .hud-float-br { opacity:0; pointer-events:none }
+.in-shot .hud-float-tc, .in-shot .hud-float-tl { opacity:.76 }
+.in-ultimate :is(.hud-round-line,.boss-top-bar) { opacity:.28 }
+.in-ultimate .hud-intel-strip:not(:hover,:focus-within),.in-ultimate .diamond-controls-row:not(:hover,:focus-within) { opacity:.46 }
+.in-shot:not(.at-contact) .active-cast-sub { visibility:hidden }
+.in-shot .active-cast-card-box { align-items:center; bottom:6.1vh; right:4.5vw; gap:18px }
+.is-replaying .in-shot .active-cast-card-box { bottom:clamp(78px,10vh,100px) }
+.in-shot.enemy-cast .active-cast-card-box { left:4.5vw; right:auto; }
+.in-shot .active-cast-meta {
+  border:none; padding:4px 14px; margin:0; background:none; box-shadow:none;
+  border-right:1px solid var(--cast-tint); text-shadow:0 1px 6px #000,0 1px 15px #000;
+}
+.in-shot.enemy-cast .active-cast-meta { text-align:left; border-right:0; border-left:1px solid var(--cast-tint) }
+.in-shot .active-cast-head { color:var(--cast-tint); letter-spacing:.11em; font:13px var(--font-serif) }
+.in-shot .active-cast-name { color:#fff7e5; font-weight:400; font-size:clamp(20px,2.28vw,34px); letter-spacing:.08em }
+.in-shot .active-cast-sub { font-variant-numeric:tabular-nums; font-size:15px; letter-spacing:.04em }
+.in-shot .active-cast-card-wrap { transform:rotate(6deg) scale(.84); transform-origin:right center; }
+.in-ultimate:not(.at-contact) .active-cast-card-box { opacity:0 }
+.in-ultimate.at-contact .active-cast-card-box { left:4vw; right:auto; max-width:40vw; bottom:10vh }
+.in-ultimate.at-contact .active-cast-meta { text-align:left; border-right:none; border-left:1px solid var(--cast-tint) }
+.in-ultimate.at-contact .active-cast-card-wrap, .enemy-cast .active-cast-card-wrap { display:none }
+.in-ultimate.at-contact .active-cast-name { font-size:clamp(17px,1.6vw,28px) }
+.in-ultimate .active-cast-meta { text-shadow:0 1px 4px #060509,0 0 9px #000,0 0 14px #000 }
+.is-replaying .in-shot .hud-float-replay:not(:hover,:focus-within) { opacity:.54 }
+.ritual-title {
+  position:absolute; top:46%; left:9%; transform:translateY(-50%); max-width:36%;
+  font-family:var(--font-serif); color:#fff7e1; text-shadow:0 2px 14px #070710,0 0 32px #11111e;
+  letter-spacing:.21em; pointer-events:none; text-align:left;
+}
+.enemy-cast .ritual-title { left:auto; right:9%; text-align:right }
+.ritual-title div { font-size:clamp(12px,1.15vw,18px); color:var(--cast-tint) }
+.ritual-title strong {
+  display:block; padding:12px 0 18px; font-size:clamp(28px,3.4vw,56px); font-weight:400;
+  line-height:1.36; text-wrap:balance;
+}
+.ritual-title::after {
+  content:""; display:block; height:1px;width:100%;
+  background:linear-gradient(to right,#ffe5af,var(--cast-tint),transparent);
+}
+.battle-fx-layer .float-dmg {
+  font:400 clamp(26px,3.45vw,62px)/1.04 var(--font-serif); letter-spacing:.015em;
+  text-shadow:0 2px 2px #0d090a,0 1px 9px #0e0a0a,0 0 20px #000b;
+  animation-name:battle-impact; animation-timing-function:cubic-bezier(.2,.8,.25,1);
+}
+.battle-fx-layer .float-dmg.crit { color:#ffe8a7; font-size:clamp(31px,4.6vw,75px) }
+.battle-fx-layer .float-dmg.mental:not(.crit) { color:#daefff }
+.battle-fx-layer .float-dmg .crit-tag { color:#ffc579; font:italic 15px var(--font-serif); letter-spacing:.23em }
+.battle-fx-layer .float-dmg.enemy-dmg { color:#ffb49a; font-size:clamp(19px,2.55vw,42px) }
+.battle-fx-layer .float-dmg.buff { font-size:clamp(16px,1.8vw,28px); color:#e9fff0 }
+.battle-fx-layer .float-dmg.debuff { font-size:clamp(16px,1.8vw,28px); color:#f8c0fc }
+.shot-paused .battle-fx-layer .float-dmg { animation-play-state:paused }
+.battle-fx-layer .float-dmg small { font-size:13px; color:#eddced; margin-top:6px }
+@keyframes battle-impact {
+  0% { transform:translate(-50%,0) scale(.64); opacity:.36 }
+  13% { transform:translate(-50%,-47%) scale(1.14); opacity:1 }
+  44% { transform:translate(-50%,-63%); opacity:1 }
+  81% { transform:translate(-50%,-99%); opacity:1 }
+  100% { transform:translate(-50%,-140%); opacity:0 }
+}
+@media (max-width:720px), (max-height:480px) {
+  .in-shot .active-cast-card-wrap { display:none }
+  .in-shot .active-cast-card-box { bottom:6%; right:3% }
+  .in-shot .active-cast-head { font-size:10px }
+  .in-shot .active-cast-name { font-size:19px }
+  .in-shot .active-cast-sub { font-size:13px }
+  .battle-fx-layer .float-dmg { font-size:clamp(18px,4vw,28px) }
+  .battle-fx-layer .float-dmg.crit { font-size:clamp(20px,5vw,33px) }
+  .battle-fx-layer .float-dmg.enemy-dmg { font-size:clamp(14px,2.5vw,22px) }
+  .battle-fx-layer .float-dmg small { font-size:9px }
+}
+@media (max-aspect-ratio:1/1) {
+  .battle-viewport .ritual-title { left:9%; top:24%; max-width:82%; text-align:left }
+  .is-replaying .in-shot .active-cast-card-box { bottom:17vh }
+  .in-ultimate.at-contact .active-cast-card-box { max-width:80vw }
+  .ritual-title strong { font-size:clamp(19px,5.2vw,32px); padding:5px 0 }
+}
+@media (max-width:640px) {
+  .battle-viewport-edge .hud-float-replay .btn { font-size:12px; padding:4px 7px; min-height:34px }
+  .hud-float-replay #replaySource { font-size:12px }
+  .battle-viewport-edge .hud-float-replay { bottom:max(10px,env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .in-shot .float-dmg { animation:none; opacity:1 }
+  .battle-viewport-edge .unit-overhead { transition:none }
+}

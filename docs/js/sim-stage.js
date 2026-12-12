@@ -1,10 +1,11 @@
-// Authentic Reverse: 1999 Live WebGL Spine 4.2 Battle Stage (v4 — Full-Duration Cinema Engine)
-// - Monsters LEFT (facing RIGHT) / Player Squad RIGHT (facing LEFT)
-// - Real full-length official Spine skill1/skill2/skill3/unique/born/hit/die choreography
-// - Smooth 2D Cinema Camera (zoom/pan focus onto caster & targets, Ultimate SceneMask, hitstop, shake)
-// - Signature 6-Afflatus multi-stage VFX, Projectile/Beam travel, multi-hit damage cascades,
-//   official "uniqueskill" Cut-In Theatre with poetic descArt chant, and upward Storm rain.
+import { actionTiming, createShot, shotTime, blockActors, shotCamera, clamp, ramp } from "./battle-direction.js";
+import { drawDepth, drawAtmosphere } from "./stage-light.js";
+import { drawSkillEffects } from "./skill-effects.js";
+import { loadEffects, resolveTimeline, drawTimeline, damageParts, mountVideo, syncVideo } from "./native-effects.js";
 
+export { actionTiming };
+
+// 9Pets battle stage. Simulation outcomes are authoritative, presentation timing is optional.
 const UPSTREAM_CDN_BASE = "https://cdn.jsdelivr.net/gh/myssal/Reverse-1999-CN-Asset@master";
 const UPSTREAM_RAW_BASE = "https://raw.githubusercontent.com/myssal/Reverse-1999-CN-Asset/master";
 
@@ -49,14 +50,10 @@ function primaryAffName(afflatus) {
   return AFF_THEME[norm] ? norm : "Mineral";
 }
 
-function localSkillIconUrl(iconFile) {
-  if (!iconFile) return "";
-  return `assets/skills/${iconFile.replace(/\.[^.]+$/, "")}.webp`;
-}
-
 // Lightweight procedural Web Audio SFX (opt-in toggle, zero external assets)
 class BattleSfx {
-  constructor() {
+  constructor(playEffect) {
+    this.playEffect = playEffect;
     this.enabled = false;
     this.ctx = null;
   }
@@ -72,6 +69,7 @@ class BattleSfx {
   }
   play(kind) {
     try {
+      if (this.playEffect?.(kind)) return;
       const ctx = this._ensure();
       if (!ctx) return;
       const now = ctx.currentTime;
@@ -197,7 +195,7 @@ function pickAnim(animNames, patterns) {
     const hit = animNames.find((n) => pat.test(n));
     if (hit) return hit;
   }
-  return animNames[0] || null;
+  return patterns === IDLE_PATS ? animNames[0] || null : null;
 }
 
 const BORN_PATS = [/^b_born$/i, /^born$/i, /born/i];
@@ -236,7 +234,8 @@ export class BattleStage {
     this.onStatus = callbacks.onStatus || (() => {});
     this.onSelectEnemy = callbacks.onSelectEnemy || (() => {});
 
-    this.sfx = new BattleSfx();
+    this.sfx = new BattleSfx(callbacks.playEffect);
+    this.skillTimings = callbacks.skillTimings || {};
     this.sceneKey = "nightwoods";
     this.app = null;
     this.allyUnits = [];
@@ -244,27 +243,18 @@ export class BattleStage {
     this.selectedEnemyIdx = 0;
     this.loadToken = 0;
     this._tickerFn = null;
-    this._tweens = [];
-    this._particles = [];
-    this._vfxEffects = [];
-    this._projectiles = [];
-    this._raindrops = [];
+    this._units = [];
     this._activeTimers = new Set();
-
-    // Cinema Camera (zoom/pan focus onto caster & targets + SceneMask dim + Impact Flash)
+    this._reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    this._phase = 0;
     this._camZoom = 1;
-    this._camX = 0;
-    this._camY = 0;
-    this._targetCamZoom = 1;
-    this._targetCamX = 0;
-    this._targetCamY = 0;
-    this._sceneDim = 0;
-    this._targetSceneDim = 0;
-    this._screenFlash = 0;
-    this._screenFlashColor = "#fff6e5";
-
-    this._shake = 0;
-    this._hitstop = 0;
+    this._camX = this._camY = 0;
+    this._set = document.createElement("div");
+    this._set.className="battle-set";
+    this._depth = document.createElement("canvas");
+    this._depth.className="battle-depth";
+    this._depthCtx=this._depth.getContext("2d");
+    this.viewport.prepend(this._set,this._depth);
     this._loadedAssets = new Map();
     this._ro = null;
     this._unitOverlays = [];
@@ -273,22 +263,51 @@ export class BattleStage {
   }
 
   _sched(fn, ms) {
-    const id = setTimeout(() => {
-      this._activeTimers.delete(id);
-      fn();
-    }, Math.max(0, Math.round(ms)));
-    this._activeTimers.add(id);
-    return id;
+    const timer = { fn, due: performance.now() + Math.max(0, ms) };
+    this._activeTimers.add(timer);
+    this._arm(timer);
+  }
+
+  _arm(timer) {
+    timer.id = setTimeout(() => {
+      this._activeTimers.delete(timer);
+      timer.fn();
+    }, Math.max(0, Math.round(timer.due - performance.now())));
+  }
+
+  setPaused(paused) {
+    if (paused === (this._pausedAt != null)) return;
+    this.viewport.classList.toggle("shot-paused", paused);
+    if (this._shot?.movie) syncVideo(this._shot,paused);
+    if (paused) {
+      this._pausedAt = performance.now();
+      for (const timer of this._activeTimers) clearTimeout(timer.id);
+    } else {
+      const delay = performance.now() - this._pausedAt;
+      this._pausedAt = null;
+      if (this._shot) this._shot.started += delay;
+      for (const timer of this._activeTimers) {
+        timer.due += delay;
+        this._arm(timer);
+      }
+    }
   }
 
   clearPendingActions() {
-    for (const id of this._activeTimers) clearTimeout(id);
+    for (const timer of this._activeTimers) clearTimeout(timer.id);
     this._activeTimers.clear();
-    this._setSpotlight(null);
-    this._resetCamera();
+    this.setPaused(false);
+    this._finishShot(true);
+    for (const unit of [...this.allyUnits, ...this.enemyUnits]) {
+      if (!unit.spine) continue;
+      unit.spine.position.set(unit.baseX, unit.baseY);
+      if (!unit.dead && unit.idleAnim) {
+        unit.spine.state.timeScale = 1;
+        unit.spine.state.setAnimation(0, unit.idleAnim, true);
+      }
+    }
     if (this.fxLayer) {
-      this.fxLayer.classList.remove("cinematic-ult");
-      for (const b of this.fxLayer.querySelectorAll(".ult-cutin-banner")) b.remove();
+      for (const b of this.fxLayer.querySelectorAll(".ritual-title, .phase-banner, .float-dmg")) b.remove();
     }
   }
 
@@ -302,31 +321,13 @@ export class BattleStage {
     if (this.viewport) {
       this.viewport.style.setProperty("--arena-bg-img", `url("../${info.img}")`);
     }
-    this._initRain();
-  }
-
-  _initRain() {
-    this._raindrops = [];
-    const info = BATTLE_SCENES[this.sceneKey];
-    if (!info?.rain) return;
-    const w = this.app?.screen?.width || 1280;
-    const h = this.app?.screen?.height || 520;
-    for (let i = 0; i < 42; i++) {
-      this._raindrops.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        len: 12 + Math.random() * 20,
-        vy: -(60 + Math.random() * 105), // Reverse: 1999 upward-falling "Storm" rain
-        alpha: 0.08 + Math.random() * 0.22,
-      });
-    }
   }
 
   async ensureApp() {
     if (this.app) return;
     const { Application } = await loadSpineRuntime();
     const rect = this.viewport.getBoundingClientRect();
-    const w = Math.max(480, Math.round(rect.width || 1100));
+    const w = Math.max(280, Math.round(rect.width || 1100));
     const h = Math.max(320, Math.round(rect.height || 500));
 
     const app = new Application();
@@ -344,7 +345,6 @@ export class BattleStage {
 
     this.app = app;
     this._syncVfxCanvasSize(w, h);
-    this._initRain();
     this._tickerFn = (ticker) => this._update(ticker.deltaMS / 1000);
     app.ticker.add(this._tickerFn);
 
@@ -358,12 +358,15 @@ export class BattleStage {
     this.vfxCanvas.width = Math.round(w * dpr);
     this.vfxCanvas.height = Math.round(h * dpr);
     if (this.vfxCtx) this.vfxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this._depth.width=this.vfxCanvas.width;
+    this._depth.height=this.vfxCanvas.height;
+    this._depthCtx.setTransform(dpr,0,0,dpr,0,0);
   }
 
   resize() {
     if (!this.app || !this.viewport) return;
     const rect = this.viewport.getBoundingClientRect();
-    const w = Math.max(480, Math.round(rect.width || 1100));
+    const w = Math.max(280, Math.round(rect.width || 1100));
     const h = Math.max(320, Math.round(rect.height || 500));
     this.app.renderer.resize(w, h);
     this._syncVfxCanvasSize(w, h);
@@ -405,7 +408,7 @@ export class BattleStage {
           skeleton: keys.skelKey,
           atlas: keys.atlasKey,
           scale: 1,
-          autoUpdate: true,
+          autoUpdate: false,
         });
         const animDurations = new Map();
         const anims = [];
@@ -423,10 +426,7 @@ export class BattleStage {
 
   _clearUnits() {
     this.clearPendingActions();
-    this._tweens = [];
-    this._particles = [];
-    this._vfxEffects = [];
-    this._projectiles = [];
+    this._units=[];
     for (const el of this._unitOverlays) el.remove();
     this._unitOverlays = [];
 
@@ -479,10 +479,16 @@ export class BattleStage {
         </div>
         <img class="unit-ground-ring" src="assets/fight/ring-enemy.webp" alt="">
       `;
+      // The visual model is drawn on the canvas. Cover its body, not only the ground ring.
+      const target = document.createElement("button");
+      target.type = "button";
+      target.className = "unit-target";
+      target.setAttribute("aria-label", `#${idx + 1} ${meta.nameZh || meta.nameEn || ""}`);
+      target.setAttribute("aria-pressed", String(idx === this.selectedEnemyIdx));
+      el.appendChild(target);
       el.style.pointerEvents = "auto";
       el.addEventListener("click", () => {
-        this.setSelectedEnemy(idx);
-        this.onSelectEnemy(idx);
+        if (this.onSelectEnemy(idx) !== false) this.setSelectedEnemy(idx);
       });
     } else {
       el.innerHTML = `
@@ -514,7 +520,8 @@ export class BattleStage {
   setSelectedEnemy(idx) {
     this.selectedEnemyIdx = idx;
     for (const u of this.enemyUnits) {
-      if (u.hudEl) u.hudEl.classList.toggle("targeted", u.idx === idx);
+      u.hudEl?.classList.toggle("targeted", u.idx === idx);
+      u.hudEl?.querySelector(".unit-target")?.setAttribute("aria-pressed", String(u.idx === idx));
     }
   }
 
@@ -557,11 +564,13 @@ export class BattleStage {
       }
     });
 
-    const [enemyRes, allyRes] = await Promise.all([
+    const [enemyRes, allyRes, effects] = await Promise.all([
       Promise.all(enemyPromises),
       Promise.all(allyPromises),
+      Promise.all(members.map(m=>loadEffects(m.id))),
     ]);
     if (token !== this.loadToken) return;
+    this._effects = effects;
 
     let enemiesLoaded = 0;
     let alliesLoaded = 0;
@@ -700,6 +709,7 @@ export class BattleStage {
       }
     }
 
+    this._units=[...this.allyUnits,...this.enemyUnits];
     // IMPORTANT: Measure bounds in idleAnim BEFORE optionally playing born entrance so nobody floats!
     this._layoutUnits();
 
@@ -710,25 +720,11 @@ export class BattleStage {
     this.onStatus("ready", { alliesLoaded, enemiesLoaded });
   }
 
-  /**
-   * Plays every fighter's official `born` Spine entrance choreography after layout is grounded.
-   */
+  // Apply the entrance speed to its own track, keeping idle at normal speed.
   playBornEntrance(speed = 1.35) {
     for (const u of [...this.allyUnits, ...this.enemyUnits]) {
       if (!u.spine || u.dead) continue;
-      const bornAnim = u.anims.find((n) => BORN_PATS.some((p) => p.test(n)));
-      if (bornAnim && bornAnim !== u.idleAnim) {
-        try {
-          u.spine.state.timeScale = speed;
-          u.spine.state.setAnimation(0, bornAnim, false);
-          if (u.idleAnim) {
-            const idleTrack = u.spine.state.addAnimation(0, u.idleAnim, true, 0);
-            if (idleTrack) idleTrack.timeScale = 1;
-          }
-        } catch {
-          // ignore
-        }
-      }
+      this._playOnce(u, pickAnim(u.anims, BORN_PATS), speed);
     }
   }
 
@@ -758,6 +754,7 @@ export class BattleStage {
     if (unit.hudEl) {
       unit.hudEl.style.left = `${x}px`;
       unit.hudEl.style.top = `${y}px`;
+      unit.hudEl.style.setProperty("--body-height", `${Math.max(visH, 44)}px`);
       const overhead = unit.hudEl.querySelector(".js-overhead");
       if (overhead) {
         overhead.style.bottom = `${Math.max(120, visH + 12)}px`;
@@ -775,7 +772,7 @@ export class BattleStage {
     const h = this.app.screen.height;
     // Reverse: 1999 ground plane sits at ~66-69% height so bottom ~30% stays clear for floating cards!
     const groundY = h * 0.675;
-    const worldScale = Math.max(0.56, Math.min(0.98, Math.min(h / 740, w / 1380) * 0.94));
+    const worldScale = Math.max(0.22, Math.min(0.98, Math.min(h / 740, w / 1380) * 0.94));
 
     const nEnemies = this.enemyUnits.length;
     const enemyMaxH = nEnemies === 1 ? Math.min(h * 0.44, 340) : Math.min(h * 0.36, 265);
@@ -852,6 +849,7 @@ export class BattleStage {
       const intentWrap = u.hudEl.querySelector(".js-intent");
       const intentIcon = u.hudEl.querySelector(".js-intent-icon");
       const intentStars = u.hudEl.querySelector(".js-intent-stars");
+      if (intentWrap && !st.intent) intentWrap.style.display = "none";
       if (intentWrap && st.intent) {
         intentWrap.style.display = st.hp > 0 ? "" : "none";
         intentWrap.title = `${st.intent.nameZh} (${st.intent.mult > 0 ? Math.round(st.intent.mult * 100) + "%" : "辅助"})`;
@@ -865,7 +863,11 @@ export class BattleStage {
   _setDeadVisual(unit, isDead) {
     if (unit.dead === isDead) return;
     unit.dead = isDead;
-    if (unit.hudEl) unit.hudEl.classList.toggle("is-dead", isDead);
+    if (unit.hudEl) {
+      unit.hudEl.classList.toggle("is-dead", isDead);
+      const target = unit.hudEl.querySelector(".unit-target");
+      if (target) target.disabled = isDead;
+    }
     if (unit.spine) {
       if (isDead) {
         const dieAnim = unit.anims.find((n) => DIE_PATS.some((p) => p.test(n)));
@@ -892,800 +894,376 @@ export class BattleStage {
     }
   }
 
-  _setSpotlight(activeUnit, dimOthers = 0.65) {
-    for (const u of [...this.allyUnits, ...this.enemyUnits]) {
-      if (!u.spine || u.dead) continue;
-      if (!activeUnit) {
-        u.spine.alpha = 1;
-        u.spine.zIndex = Math.round(u.visualY || 0);
-      } else {
-        u.spine.alpha = u === activeUnit ? 1 : dimOthers;
-        u.spine.zIndex = u === activeUnit ? 2000 : Math.round(u.visualY || 0);
+  _playOnce(unit, animation, speed, seek=0) {
+    if (!unit?.spine || unit.dead || !animation || animation === unit.idleAnim) return;
+    try {
+      const state = unit.spine.state;
+      state.timeScale = 1;
+      const entry = state.setAnimation(0, animation, false);
+      entry.timeScale = speed;
+      entry.trackTime = seek;
+      entry.mixDuration = .052 / Math.max(.5,speed);
+      if (unit.idleAnim) {
+        const idle = state.addAnimation(0, unit.idleAnim, true, 0);
+        idle.mixDuration = .12 / Math.max(.5,speed);
+        idle.delay = Math.max(.02,entry.animation.duration-.10);
       }
+    } catch {
+      // A missing or incompatible animation must not prevent the damage event.
     }
   }
 
-  _focusCamera(focusX, focusY, zoom, dim = 0) {
-    if (!this.app) return;
-    const w = this.app.screen.width;
-    const h = this.app.screen.height;
-    this._targetCamZoom = zoom;
-    this._targetCamX = (w * 0.5 - focusX) * (zoom - 1) * 0.62;
-    this._targetCamY = (h * 0.55 - focusY) * (zoom - 1) * 0.52;
-    this._targetSceneDim = dim;
+  _selectAnimation(caster, event, cue) {
+    const names = caster?.anims || [];
+    if (event.kind === "dot") return null;
+    if (names.includes(cue.animation)) return cue.animation;
+    const slot = event.skillSlot;
+    if (slot === "ult") {
+      if (String(event.actorId) === "3105" && names.includes("unique2")) return "unique2";
+      return pickAnim(names, ULT_PATS);
+    }
+    if (event.isExtra) return pickAnim(names, EXTRA_PATS);
+    const base = slot === "s2" ? "skill2" : "skill1";
+    // A suffix may be an effect-only channel track. Only use rank variants
+    // on actors with no base clip and a complete numbered triplet.
+    if (!names.includes(base) && [1,2,3].every(i => names.includes(base+"_"+i))) {
+      return base + "_" + (event.rank || 1);
+    }
+    return pickAnim(names, slot === "s2" ? SKILL2_PATS : SKILL1_PATS);
   }
 
-  _resetCamera() {
-    this._targetCamZoom = 1;
-    this._targetCamX = 0;
-    this._targetCamY = 0;
-    this._targetSceneDim = 0;
-  }
-
-  /**
-   * Full-Duration Official Spine + Cinema Camera + Signature Afflatus VFX Choreography.
-   * Returns `{ totalMs, impactMs }` based on the REAL loaded Spine `animation.duration`!
-   */
-  playAction(event, speed = 1) {
-    if (!this.app) return { totalMs: 900, impactMs: 300 };
-    const isEnemyAct = event.side === "enemy";
-    const isUlt = event.skillSlot === "ult";
-    const isExtra = event.skillSlot === "extra" || Boolean(event.isExtra);
-    const w = this.app.screen.width || 1100;
-    const h = this.app.screen.height || 500;
-    const effSpeed = Math.max(0.75, Math.min(3, Number(speed) || 1));
-
-    if (!isEnemyAct) {
-      const ally = this.allyUnits.find((u) => u.memberIdx === event.actorIdx);
-      const targetIdxs = event.targetIdxs?.length ? event.targetIdxs : [this.selectedEnemyIdx];
-      const targets = targetIdxs
-        .map((ti) => this.enemyUnits.find((e) => e.idx === ti))
-        .filter(Boolean);
-      const primaryTarget = targets[0] || this.enemyUnits.find((e) => !e.dead) || this.enemyUnits[0];
-
-      const affKey = primaryAffName(event.actorAfflatus || ally?.member?.afflatus);
-      const theme = AFF_THEME[affKey] || AFF_THEME.Mineral;
-
-      // 1. Pick real official Spine animation & read its TRUE duration!
-      let rawAnimDur = isUlt ? 2.8 : isExtra ? 1.7 : 1.9;
-      let chosenAnim = null;
-      if (ally?.spine) {
-        const pats = isUlt
-          ? ULT_PATS
-          : isExtra
-            ? EXTRA_PATS
-            : event.skillSlot === "s2"
-              ? SKILL2_PATS
-              : SKILL1_PATS;
-        chosenAnim = pickAnim(ally.anims, pats);
-        if (chosenAnim && chosenAnim !== ally.idleAnim) {
-          const d = ally.animDurations?.get(chosenAnim) || rawAnimDur;
-          // Play full real animation (clamp rare 7-9s cinematic loops smoothly to 4.2s at 1x so combat stays snappy!)
-          rawAnimDur = isUlt ? Math.max(2.1, Math.min(4.2, d)) : Math.max(1.25, Math.min(2.85, d));
-          try {
-            ally.spine.state.timeScale = effSpeed;
-            ally.spine.state.setAnimation(0, chosenAnim, false);
-            if (ally.idleAnim) {
-              const idleEntry = ally.spine.state.addAnimation(0, ally.idleAnim, true, 0);
-              if (idleEntry) idleEntry.timeScale = 1;
-            }
-          } catch {
-            // ignore
-          }
+  playAction(event, speed = 1, hooks = {}) {
+    this._finishShot();
+    this.fxLayer?.querySelector(".phase-banner")?.remove();
+    const enemy = event.side === "enemy";
+    const caster = enemy ? this.enemyUnits.find(u => u.idx === event.actorIdx)
+      : this.allyUnits.find(u => u.memberIdx === event.actorIdx);
+    const native = resolveTimeline(this._effects?.[event.actorIdx],event);
+    const override = event.kind === "dot" ? {} :
+      event.timing || this.skillTimings[event.timeline] || this.skillTimings[event.skillId] || {};
+    const cue = {...native?.cue,...override};
+    const anim = this._selectAnimation(caster,event,cue);
+    const timing = actionTiming(event,caster?.animDurations?.get(anim),speed,cue);
+    const theme = enemy ? {primary:"#ec6745",secondary:"#ffd391",style:"enemy"}
+      : AFF_THEME[primaryAffName(event.actorAfflatus || caster?.member?.afflatus)];
+    const hits = (event.results || []).map(result => ({
+      result,
+      unit: enemy ? this.allyUnits.find(u => u.memberIdx === result.targetIdx)
+        : this.enemyUnits.find(u => u.idx === result.targetIdx),
+    })).filter(t => t.unit && t.result.damage > 0);
+    const group = event.skillTarget === "self" ? [caster] : enemy ? this.enemyUnits : this.allyUnits;
+    const affected = group.filter(u=>u && !u.dead);
+    const opponents = enemy ? this.allyUnits : this.enemyUnits;
+    const targets = hits.length ? hits.map(h=>h.unit) : event.kind === "debuff"
+      ? opponents.filter(u => !u.dead && event.targetIdxs?.includes(enemy ? u.memberIdx : u.idx))
+      : affected;
+    const s = this._shot = createShot(event,caster,targets,theme,timing,speed,this._reduced.matches);
+    if (native) {
+      s.native = native;
+      this.viewport.dataset.timeline = native.name;
+      s.beats = native.hits.map(t=>t/native.length*s.end).filter(t=>t<s.hit-.04);
+      timing.animationSpeed = s.rate*native.length/s.end;
+      if (s.beats.length===native.hits.length-1 && !s.reduced) {
+        for (const target of hits) target.parts=damageParts(native,target.result.damage);
+      }
+      mountVideo(this.fxLayer,s);
+    }
+    this.viewport.classList.add("in-shot");
+    this.viewport.classList.toggle("in-ultimate",s.ult);
+    this.viewport.classList.toggle("enemy-cast",enemy);
+    this.viewport.style.setProperty("--cast-tint",theme.primary);
+    if (caster && !s.dot) {
+      const schedule = (ms,fn) => this._sched(()=>{ if (this._shot===s) fn(); },ms);
+      const toMs = t=>t/native.length*timing.totalMs;
+      const start = native?.animations[0]?.start || 0;
+      const play = ()=>this._playOnce(caster,anim,timing.animationSpeed);
+      if (start) schedule(toMs(start),play);
+      else play();
+      for (const clip of native?.animations.slice(1) || []) {
+        if (caster.anims.includes(clip.name)) {
+          schedule(toMs(clip.start),()=>this._playOnce(caster,clip.name,timing.animationSpeed,clip.seek));
         }
       }
-
-      const totalMs = Math.round((rawAnimDur * 1000) / effSpeed);
-      const impactRatio = isUlt ? 0.56 : 0.48;
-      const impactMs = Math.round(totalMs * impactRatio);
-
-      // 2. Cinema Camera Focus + Spotlight + SceneMask!
-      if (ally) {
-        this._setSpotlight(ally, isUlt ? 0.35 : 0.68);
-        if (isUlt) {
-          this.sfx.play("ult");
-          if (this.fxLayer) this.fxLayer.classList.add("cinematic-ult");
-          this._focusCamera(ally.visualX, ally.visualY - 90, 1.24, 0.55);
-          this._triggerUltCutIn(event, ally.member, theme, Math.min(1850, Math.round(totalMs * 0.62)));
-          // Sweep camera toward target just before climax hit!
-          if (primaryTarget && event.dmgTotal > 0) {
-            this._sched(() => {
-              this._focusCamera(
-                (ally.visualX + primaryTarget.visualX) * 0.48,
-                primaryTarget.visualY - 80,
-                1.14,
-                0.42
-              );
-            }, Math.round(impactMs * 0.72));
+      for (const [i,t] of (s.beats || []).entries()) {
+        schedule(t/s.rate*1000,()=>{
+          this._advanceShot(s,t);
+          for (const hit of hits) {
+            this._playOnce(hit.unit,pickAnim(hit.unit.anims,HIT_PATS),s.rate);
+            if (hit.parts) this._partDamage(s,hit,i);
           }
-        } else {
-          const midX = primaryTarget && event.dmgTotal > 0 ? (ally.visualX * 0.45 + primaryTarget.visualX * 0.55) : ally.visualX;
-          this._focusCamera(midX, ally.visualY - 80, 1.08, 0.22);
-        }
-
-        // Dash toward enemy for melee / step forward with cast halo for mental & support!
-        const distToEnemy = primaryTarget ? primaryTarget.visualX - ally.visualX : -260;
-        const dashDx =
-          event.dmgTotal > 0
-            ? event.dmgType === "reality"
-              ? Math.max(-250, Math.min(-85, distToEnemy * 0.44))
-              : -64
-            : -24;
-        this._tweens.push({
-          unit: ally,
-          t: 0,
-          dur: Math.min(rawAnimDur * 0.88, 2.2) / effSpeed,
-          dx: dashDx,
-          dy: event.dmgTotal > 0 ? -12 : -6,
-          curve: "dash",
         });
-
-        // Casting aura sigil at caster's feet on windup!
-        this._spawnCastSigil(ally.visualX, ally.visualY - 14, theme, isUlt ? 1.55 : 1.0);
-
-        // Launch traveling Projectile / Energy Beam (`FightTLEventAtkFlyEffect`) right before impact!
-        if (event.dmgTotal > 0 && (event.dmgType === "mental" || isUlt) && primaryTarget) {
-          const launchDelay = Math.max(80, impactMs - Math.round(280 / effSpeed));
-          const hitTargets = targets.length ? targets : [primaryTarget];
-          this._sched(() => {
-            for (const eu of hitTargets) {
-              this._projectiles.push({
-                x0: ally.visualX - 30,
-                y0: Math.max(70, ally.visualY - 115),
-                x1: eu.visualX || w * 0.24,
-                y1: Math.max(70, (eu.visualY || h * 0.74) - 108),
-                t: 0,
-                dur: 0.26 / effSpeed,
-                color: theme.primary,
-                secondary: theme.secondary,
-                isUlt,
-              });
-            }
-          }, launchDelay);
-        }
       }
-
-      // 3. Synchronized Impact Climax (multi-hit cascade for Ultimates & multi-target hits!)
-      this._sched(() => {
-        if (!this.app) return;
-        if (event.dmgTotal > 0) {
-          const hitTargets = targets.length ? targets : primaryTarget ? [primaryTarget] : [];
-          const hitWaves = isUlt ? 3 : event.rank >= 2 || event.genesisDmg > 0 ? 2 : 1;
-          const waveWeights = hitWaves === 3 ? [0.25, 0.30, 0.45] : hitWaves === 2 ? [0.42, 0.58] : [1.0];
-
-          waveWeights.forEach((weight, waveIdx) => {
-            const subDelay = waveIdx * Math.round(135 / effSpeed);
-            this._sched(() => {
-              if (!this.app) return;
-              const isFinalHit = waveIdx === waveWeights.length - 1;
-              this.sfx.play(isFinalHit && (event.isCrit || isUlt) ? "crit" : "hit");
-
-              for (const eu of hitTargets) {
-                if (eu.spine && !eu.dead) {
-                  const hitAnim = pickAnim(eu.anims, HIT_PATS);
-                  if (hitAnim && hitAnim !== eu.idleAnim) {
-                    try {
-                      eu.spine.state.timeScale = effSpeed;
-                      eu.spine.state.setAnimation(0, hitAnim, false);
-                      if (eu.idleAnim) {
-                        const it = eu.spine.state.addAnimation(0, eu.idleAnim, true, 0);
-                        if (it) it.timeScale = 1;
-                      }
-                    } catch {
-                      // ignore
-                    }
-                  }
-                  this._tweens.push({
-                    unit: eu,
-                    t: 0,
-                    dur: 0.28 / effSpeed,
-                    dx: isFinalHit ? -24 : -14,
-                    dy: -5,
-                    flash: true,
-                    curve: "recoil",
-                  });
-                }
-                const tx = eu.visualX || w * 0.24;
-                const ty = Math.max(70, (eu.visualY || h * 0.74) - 110);
-                this._spawnSignatureVfx(
-                  tx,
-                  ty,
-                  theme,
-                  event.dmgType,
-                  isFinalHit && event.genesisDmg > 0,
-                  isUlt && isFinalHit
-                );
-              }
-
-              if (isFinalHit) {
-                if (event.isCrit || isUlt) {
-                  this._shake = isUlt ? 14 : 6.5;
-                  this._hitstop = isUlt ? 0.075 : 0.042;
-                }
-                if (isUlt) {
-                  this._screenFlash = 0.42;
-                  this._screenFlashColor = theme.primary;
-                }
-              }
-
-              // Spawn crisp damage numbers per target (split cleanly across hit waves & targets!)
-              const perTargetTotal = event.dmgTotal / Math.max(1, hitTargets.length);
-              const subEv = {
-                ...event,
-                dmgTotal: Math.max(1, Math.round(perTargetTotal * weight)),
-                directDmg: Math.round((event.directDmg / Math.max(1, hitTargets.length)) * weight),
-                genesisDmg: isFinalHit ? Math.round(event.genesisDmg / Math.max(1, hitTargets.length)) : 0,
-                isCrit: isFinalHit && event.isCrit,
-              };
-              const fxTarget = hitTargets[waveIdx % hitTargets.length] || hitTargets[0];
-              const ex = (fxTarget?.visualX || w * 0.24) + (waveIdx - (hitWaves - 1) * 0.5) * 26 + (Math.random() - 0.5) * 18;
-              const ey = Math.max(58, (fxTarget?.visualY || h * 0.74) - 135 - waveIdx * 24);
-              this._spawnFloatDom(ex, ey, subEv, isFinalHit);
-            }, subDelay);
+      if (caster.spine) caster.spine.zIndex=2000;
+      if (native?.sounds.size) {
+        for (const [time,ids] of native.sounds) {
+          schedule(toMs(time),()=>{
+            for (const id of ids) hooks.effect?.(id);
+            if (override.voiceMs==null) hooks.voice?.([...ids]);
           });
-        } else if (event.healTotal > 0) {
-          this.sfx.play("heal");
-          for (const au of this.allyUnits) {
-            if (au.dead) continue;
-            this._spawnSupportVfx(au.visualX, au.visualY - 95, "heal", theme);
-          }
-          const ax = ally?.visualX || w * 0.74;
-          const ay = Math.max(60, (ally?.visualY || h * 0.74) - 125);
-          this._spawnSupportDom(ax, ay, `+${Math.round(event.healTotal).toLocaleString()} HP`, "heal");
-        } else if (event.buffs?.length) {
-          this.sfx.play("heal");
-          for (const au of this.allyUnits) {
-            if (au.dead) continue;
-            this._spawnSupportVfx(au.visualX, au.visualY - 95, "buff", theme);
-          }
-          const ax = ally?.visualX || w * 0.74;
-          const ay = Math.max(60, (ally?.visualY || h * 0.74) - 125);
-          this._spawnSupportDom(ax, ay, `✦ ${event.buffs[0]}`, "buff");
         }
-      }, impactMs);
-
-      // 4. Clean camera & spotlight release at end of Spine animation!
-      this._sched(() => {
-        this._setSpotlight(null);
-        this._resetCamera();
-        if (this.fxLayer) this.fxLayer.classList.remove("cinematic-ult");
-      }, Math.max(impactMs + 340, totalMs - 140));
-
-      return { totalMs, impactMs };
-    } else {
-      // ENEMY (LEFT) executes full Spine attack RIGHT toward Ally (RIGHT)!
-      const enemyUnit = this.enemyUnits.find((e) => e.idx === event.actorIdx);
-      const targetIdxs = event.targetIdxs?.length ? event.targetIdxs : [0];
-      const targets = targetIdxs
-        .map((ti) => this.allyUnits.find((a) => a.memberIdx === ti))
-        .filter(Boolean);
-
-      let rawAnimDur = isUlt ? 2.2 : 1.5;
-      if (enemyUnit?.spine && !enemyUnit.dead) {
-        const pats = isUlt ? ULT_PATS : event.skillSlot === "s2" ? SKILL2_PATS : SKILL1_PATS;
-        const actAnim = pickAnim(enemyUnit.anims, pats);
-        if (actAnim && actAnim !== enemyUnit.idleAnim) {
-          const d = enemyUnit.animDurations?.get(actAnim) || rawAnimDur;
-          rawAnimDur = Math.max(1.05, Math.min(2.4, d));
-          try {
-            enemyUnit.spine.state.timeScale = effSpeed;
-            enemyUnit.spine.state.setAnimation(0, actAnim, false);
-            if (enemyUnit.idleAnim) {
-              const it = enemyUnit.spine.state.addAnimation(0, enemyUnit.idleAnim, true, 0);
-              if (it) it.timeScale = 1;
-            }
-          } catch {
-            // ignore
-          }
-        }
-        this._setSpotlight(enemyUnit, 0.72);
-        this._focusCamera(enemyUnit.visualX + 120, enemyUnit.visualY - 75, 1.07, 0.2);
-        this._tweens.push({ unit: enemyUnit, t: 0, dur: (rawAnimDur * 0.75) / effSpeed, dx: 112, dy: -8, curve: "dash" });
+        if (override.voiceMs!=null) schedule(timing.voiceMs,()=>hooks.voice?.([...native.sounds.values()].flatMap(ids=>[...ids])));
+      } else if (!enemy && hooks.voice) schedule(timing.voiceMs,hooks.voice);
+      if (s.ult) {
+        if (!native?.sounds.size) this.sfx.play("ult");
+        this._styleTitle(s,event);
       }
-
-      const totalMs = Math.round((rawAnimDur * 1000) / effSpeed);
-      const impactMs = Math.round(totalMs * 0.44);
-
-      this._sched(() => {
-        if (!this.app) return;
-        this.sfx.play("hit");
-        for (const au of targets) {
-          if (au.spine && !au.dead) {
-            const hitAnim = pickAnim(au.anims, HIT_PATS);
-            if (hitAnim && hitAnim !== au.idleAnim) {
-              try {
-                au.spine.state.timeScale = effSpeed;
-                au.spine.state.setAnimation(0, hitAnim, false);
-                if (au.idleAnim) {
-                  const it = au.spine.state.addAnimation(0, au.idleAnim, true, 0);
-                  if (it) it.timeScale = 1;
-                }
-              } catch {
-                // ignore
-              }
-            }
-            this._tweens.push({ unit: au, t: 0, dur: 0.28 / effSpeed, dx: 18, dy: -4, flash: true, curve: "recoil" });
-          }
-          const tx = au.visualX || w * 0.70;
-          const ty = Math.max(66, (au.visualY || h * 0.74) - 108);
-          this._spawnSignatureVfx(tx, ty, { primary: "#f05e48", secondary: "#ffb394", style: "enemy" }, "enemy", false, isUlt);
+    }
+    this._advanceShot(s,0);
+    this._sched(() => {
+      if(this._shot!==s) return;
+      this._advanceShot(s,s.hit);
+      this.viewport.classList.add("at-contact");
+      if (hits.length) this._impact(event,hits,s);
+      if (s.kind === "debuff") {
+        for (const target of s.targets) {
+          this._spawnSupportDom(target.x, target.feet-target.height-10,
+            event.buffs?.[0] || event.skillNameZh, "debuff");
         }
-        if (event.dmgTotal > 0 && targets[0]) {
-          this._shake = isUlt ? 7.5 : 4.5;
-          this._spawnSupportDom(
-            targets[0].visualX,
-            Math.max(54, targets[0].visualY - 128),
-            `-${Math.round(event.dmgTotal / Math.max(1, targets.length)).toLocaleString()}`,
-            "enemy-dmg"
-          );
-        }
-      }, impactMs);
+      } else if (event.healTotal > 0 || (!hits.length && event.buffs?.length)) {
+        const heal = event.healTotal > 0;
+        this.sfx.play("heal");
+        if (caster) this._spawnSupportDom(s.source.x,s.source.y-s.source.height*.5-14,
+          heal ? "+" + Math.round(event.healTotal).toLocaleString() + " HP" : event.buffs[0], heal ? "heal" : "buff");
+      }
+      s.connected = true;
+      hooks.impact?.();
+    }, timing.impactMs);
+    this._sched(()=>{ if(this._shot===s) this._finishShot(); },timing.totalMs);
+    return timing;
+  }
 
-      this._sched(() => {
-        this._setSpotlight(null);
-        this._resetCamera();
-      }, Math.max(impactMs + 280, totalMs - 100));
+  _partDamage(s,hit,i) {
+    if (!hit.stack) {
+      hit.stack=document.createElement("div");
+      hit.stack.className="hit-stack"+(hit.result.isCrit?" critical":"");
+      this.fxLayer.append(hit.stack);
+      (s.stacks??=[]).push(hit);
+    }
+    const line=document.createElement("div");
+    line.textContent=hit.parts[i].toLocaleString();
+    hit.stack.append(line);
+    if (hit.stack.childElementCount>5) hit.stack.firstChild.remove();
+  }
 
-      return { totalMs, impactMs };
+  _impact(event, targets, s) {
+    this.sfx.play(!s.dot && (s.ult || event.isCrit) ? "crit" : "hit");
+    targets.forEach((target,i) => {
+      const {result,unit,parts}=target;
+      if(!s.dot) this._playOnce(unit,pickAnim(unit.anims || [], HIT_PATS),s.rate);
+      const x = unit.visualX;
+      const y = unit.visualY - unit.visualHeight*1.035 - 8 - (i%2)*34;
+      if (s.enemy) {
+        const absorbed = result.absorbed ? " · 护盾 " + result.absorbed.toLocaleString() : "";
+        const actual = result.hpLoss ?? result.damage;
+        this._spawnSupportDom(x, y, "−" + actual.toLocaleString() + absorbed, "enemy-dmg");
+      } else if (parts) {
+        this._partDamage(s,target,parts.length-1);
+        const total=document.createElement("strong");
+        total.textContent="TOTAL "+result.damage.toLocaleString();
+        target.stack.append(total);
+        target.stack.classList.add("float-dmg");
+        this.fxLayer.append(target.stack);
+        this._sched(()=>target.stack.remove(),Math.min(1350,1350/s.rate));
+      } else {
+        this._spawnFloatDom(x, y, {
+          dmgTotal: result.damage, directDmg: result.direct, genesisDmg: result.genesis,
+          isCrit: result.isCrit, affState: result.affState, dmgType: event.dmgType, kind: event.kind,
+        });
+      }
+    });
+  }
+
+  _styleTitle(s,event) {
+    if(!this.fxLayer) return;
+    const el = s.title = document.createElement("div");
+    el.className="ritual-title";
+    const byline=document.createElement("div"), name=document.createElement("strong");
+    const en=document.documentElement.lang.startsWith("en");
+    byline.textContent=(en ? event.actorNameEn || event.actorNameZh : event.actorNameZh)+"   /   "+(en?"ULTIMATE":"至终的仪式");
+    name.textContent=event.skillNameZh;
+    el.append(byline,name);
+    this.fxLayer.append(el);
+  }
+
+  _advanceShot(s,time) {
+    const delta=Math.max(0,time-s.t)/s.rate;
+    s.t=Math.max(time,s.t);
+    const {width:w,height:h}=this.app.screen;
+    blockActors(s,w,h);
+    const cam=s.camera=shotCamera(s);
+    this._camZoom=cam.zoom;
+    this._camX=cam.x;
+    this._camY=cam.y;
+    syncVideo(s,this._pausedAt!=null);
+    for (const {unit,stack} of s.stacks || []) {
+      const p=this._project(unit.visualX,unit.visualY-unit.visualHeight*.89);
+      const y=clamp(p.y,h*.29,h*.65);
+      stack.style.left=clamp(p.x,Math.min(w*.3,100),w-Math.min(w*.3,100))+"px";
+      stack.style.top=y+"px";
+    }
+    if (s.title) {
+      const titleEnd=s.native ? Math.min(s.hit*.94,3.3) : s.hit*.94;
+      const progress=ramp(.01,Math.min(.46,s.launch*.34),s.t)*(1-ramp(Math.min(s.launch*.8,titleEnd*.75),titleEnd,s.t));
+      s.title.style.opacity=progress;
+      if(!s.reduced) s.title.style.translate=(1-progress)*(s.enemy?24:-24)+"px 0";
+    }
+    for(const u of this._units) {
+      const sp=u.spine;
+      if (!sp) continue;
+      const participant=u===s.caster || s.units.includes(u);
+      if(!u.dead){
+        const dim=u===s.caster ? 0 : !participant ? (s.ult?1:.68)
+          : (s.ult?1:.26)*(1-s.travel);
+        // Alpha on a Spine rig exposes covered face parts. Light each rig
+        // as a solid silhouette, then cut it out of the solo shot entirely.
+        const shade=s.dot || s.reduced ? 0 : dim*s.intensity;
+        sp.visible=shade<.98;
+        sp.tint=Math.round(255-218*shade)*0x010101;
+      }
+      if(delta>0) sp.update(delta);
     }
   }
 
-  _triggerUltCutIn(event, member, theme, durationMs = 1500) {
-    if (!this.fxLayer) return;
-    for (const old of this.fxLayer.querySelectorAll(".ult-cutin-banner")) old.remove();
-    const banner = document.createElement("div");
-    banner.className = "ult-cutin-banner";
-    banner.style.setProperty("--ult-glow", theme?.primary || "#dbb468");
-
-    const portraitSrc = member?.thumb || event.actorThumb || "";
-    const portrait = portraitSrc ? `<img class="ult-cutin-portrait" src="${portraitSrc}" alt="">` : "";
-    const cardUrl = localSkillIconUrl(event.skillIcon);
-    const cardHtml = cardUrl
-      ? `<div class="ult-cutin-card"><img src="${cardUrl}" alt="" onerror="this.style.display='none'"><img class="ult-cutin-frame" src="assets/fight/card-ult.webp" alt=""></div>`
-      : "";
-    const quoteHtml = event.skillDescArt ? `<div class="ult-cutin-quote">“${event.skillDescArt}”</div>` : "";
-
-    banner.innerHTML = `
-      <img class="ult-cutin-clock" src="assets/fight/clock-bg.webp" alt="">
-      ${portrait}
-      <div class="ult-cutin-text">
-        <div class="ult-cutin-script-row">
-          <img class="ult-cutin-script" src="assets/fight/ult-script.webp" alt="UNIQUE SKILL">
-          <span class="ult-cutin-eyebrow">至终的仪式</span>
-        </div>
-        <strong>${event.actorNameZh} · ${event.skillNameZh}</strong>
-        ${quoteHtml}
-      </div>
-      ${cardHtml}
-    `;
-    this.fxLayer.appendChild(banner);
-    this._sched(() => banner.remove(), durationMs);
-  }
-
-  _spawnCastSigil(x, y, theme, scale = 1) {
-    this._vfxEffects.push({
-      style: "castSigil",
-      x,
-      y,
-      t: 0,
-      dur: 0.65,
-      scale,
-      color: theme.primary,
-      secondary: theme.secondary,
-      hasGenesis: false,
-    });
-  }
-
-  _spawnSignatureVfx(x, y, theme, dmgType, hasGenesis, isUlt) {
-    this._vfxEffects.push({
-      style: theme.style || (dmgType === "mental" ? "star" : "mineral"),
-      x,
-      y,
-      t: 0,
-      dur: isUlt ? 0.88 : 0.56,
-      scale: isUlt ? 1.7 : 1.12,
-      color: theme.primary,
-      secondary: theme.secondary,
-      hasGenesis,
-      isUlt,
-    });
-    const count = isUlt ? 34 : 18;
-    for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const spd = (95 + Math.random() * 195) * (isUlt ? 1.45 : 1);
-      this._particles.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 30,
-        r: 2 + Math.random() * 3.2,
-        t: 0,
-        dur: 0.38 + Math.random() * 0.36,
-        color: i % 3 === 0 ? theme.secondary : theme.primary,
-      });
+  _finishShot(cancelled = false) {
+    const s=this._shot;
+    if(!s) return;
+    if (!cancelled) this._advanceShot(s,s.end);
+    syncVideo(s,true,true);
+    for (const {stack} of s.stacks || []) stack.remove();
+    s.title?.remove();
+    this._shot=null;
+    delete this.viewport.dataset.timeline;
+    this.viewport.classList.remove("in-shot","in-ultimate","enemy-cast","at-contact");
+    for(const u of this._units) {
+      const sp=u.spine;
+      if (!sp) continue;
+      sp.position.set(u.baseX,u.baseY);
+      sp.zIndex=Math.round(u.visualY);
+      sp.tint=0xffffff;
+      sp.visible=true;
+      if (!u.dead) sp.alpha=1;
     }
+    this._camZoom=1;
+    this._camX=this._camY=0;
+    this._frame(0);
   }
 
-  _spawnSupportVfx(x, y, kind, theme) {
-    this._vfxEffects.push({
-      style: kind,
-      x,
-      y,
-      t: 0,
-      dur: 0.68,
-      scale: 1.15,
-      color: kind === "heal" ? "#7ee09b" : theme?.primary || "#dbb468",
-      secondary: "#fff8df",
-      hasGenesis: false,
-    });
+  _project(x, y) {
+    if (!this.app) return { x, y };
+    const { width, height } = this.app.screen;
+    return {
+      x: width / 2 + (x - width / 2) * this._camZoom + this._camX,
+      y: height / 2 + (y - height / 2) * this._camZoom + this._camY,
+    };
   }
 
-  _spawnFloatDom(x, y, event, emphasize = true) {
+  _spawnFloatDom(x, y, event) {
     if (!this.fxLayer) return;
     const el = document.createElement("div");
     const cls = ["float-dmg"];
     if (event.isCrit) cls.push("crit");
     if (event.dmgType === "mental") cls.push("mental");
     if (event.genesisDmg > event.directDmg) cls.push("genesis");
-    if (!emphasize) cls.push("sub-hit");
+    if (event.kind === "dot") cls.push("dot-tick");
     el.className = cls.join(" ");
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
+    const pos = this._project(x, y);
+    el.style.left = clamp(pos.x,52,this.app.screen.width-52)+"px";
+    el.style.top = clamp(pos.y,Math.min(142,this.app.screen.height*.3),this.app.screen.height*.66)+"px";
 
-    const affTag = emphasize ? (event.affState === "strong" ? " ▲" : event.affState === "weak" ? " ▼" : "") : "";
+    const affTag = event.affState === "strong" ? " ▲" : event.affState === "weak" ? " ▼" : "";
     const mainVal = Math.round(event.dmgTotal).toLocaleString();
     let html = `${event.isCrit ? '<span class="crit-tag">CRIT</span>' : ""}<span>${mainVal}${affTag}</span>`;
     if (event.genesisDmg > 0 && event.directDmg > 0) {
-      html += `<small><img src="assets/fight/icon-genesis.webp" alt="" width="12" height="12">+${Math.round(event.genesisDmg).toLocaleString()}</small>`;
+      html += `<small><img src="assets/fight/icon-genesis.webp" alt="" width="12" height="12">含 ${Math.round(event.genesisDmg).toLocaleString()}</small>`;
     }
     el.innerHTML = html;
     this.fxLayer.appendChild(el);
-    setTimeout(() => el.remove(), 1160);
+    const ms = Math.min(1080,Math.max(330,(this._shot.end-this._shot.hit)*1000/this._shot.rate));
+    el.style.animationDuration=ms+"ms";
+    this._sched(()=>el.remove(),ms);
   }
 
   _spawnSupportDom(x, y, text, clsName) {
     if (!this.fxLayer) return;
     const el = document.createElement("div");
     el.className = `float-dmg ${clsName}`;
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
+    const pos = this._project(x, y);
+    el.style.left = clamp(pos.x,52,this.app.screen.width-52)+"px";
+    el.style.top = clamp(pos.y,Math.min(142,this.app.screen.height*.3),this.app.screen.height*.66)+"px";
     el.textContent = text;
     this.fxLayer.appendChild(el);
-    setTimeout(() => el.remove(), 1120);
+    const ms = Math.min(1080,Math.max(330,(this._shot.end-this._shot.hit)*1000/this._shot.rate));
+    el.style.animationDuration=ms+"ms";
+    this._sched(()=>el.remove(),ms);
   }
 
   _update(dt) {
-    // Micro-hitstop for heavy Crit / Ultimate impact punch
-    if (this._hitstop > 0) {
-      this._hitstop = Math.max(0, this._hitstop - dt);
-      return;
-    }
-
-    // 1. Update unit Spine dashes & recoils
-    for (let i = this._tweens.length - 1; i >= 0; i--) {
-      const tw = this._tweens[i];
-      tw.t += dt;
-      const p = Math.min(1, tw.t / tw.dur);
-      let ease = Math.sin(p * Math.PI);
-      if (tw.curve === "dash") {
-        if (p < 0.22) ease = Math.sin((p / 0.22) * (Math.PI / 2));
-        else if (p < 0.70) ease = 1.0;
-        else ease = Math.cos(((p - 0.70) / 0.30) * (Math.PI / 2));
-      }
-      const sp = tw.unit.spine;
-      if (sp) {
-        sp.position.set(tw.unit.baseX + tw.dx * ease, tw.unit.baseY + tw.dy * ease);
-        if (tw.flash && !tw.unit.dead) sp.alpha = p < 0.42 ? 0.50 : 1;
-      }
-      if (p >= 1) {
-        if (sp) {
-          sp.position.set(tw.unit.baseX, tw.unit.baseY);
-          if (!tw.unit.dead) sp.alpha = 1;
-        }
-        this._tweens.splice(i, 1);
-      }
-    }
-
-    // 2. Smooth Cinema Camera Spring + Shake!
-    const lerp = 1 - Math.exp(-7.5 * dt);
-    this._camZoom += (this._targetCamZoom - this._camZoom) * lerp;
-    this._camX += (this._targetCamX - this._camX) * lerp;
-    this._camY += (this._targetCamY - this._camY) * lerp;
-    this._sceneDim += (this._targetSceneDim - this._sceneDim) * lerp;
-    if (this._screenFlash > 0) this._screenFlash = Math.max(0, this._screenFlash - dt * 1.9);
-
-    let shakeX = 0;
-    let shakeY = 0;
-    if (this._shake > 0.1) {
-      shakeX = (Math.random() - 0.5) * this._shake;
-      shakeY = (Math.random() - 0.5) * this._shake * 0.72;
-      this._shake *= Math.pow(0.025, dt);
+    if (this._pausedAt != null) return;
+    const s=this._shot;
+    if(s) {
+      // Do not move past the contact pose until the simulation callback ran.
+      const t=shotTime(s,performance.now());
+      this._advanceShot(s,s.connected?t:Math.min(s.hit,t));
     } else {
-      this._shake = 0;
+      for (const u of this._units) u.spine?.update(dt);
     }
+    this._frame(dt);
+  }
 
-    if (this.app?.stage) {
-      const w = this.app.screen.width;
-      const h = this.app.screen.height;
-      this.app.stage.pivot.set(w * 0.5, h * 0.5);
-      this.app.stage.scale.set(this._camZoom, this._camZoom);
-      this.app.stage.position.set(w * 0.5 + this._camX + shakeX, h * 0.5 + this._camY + shakeY);
+  _frame(dt) {
+    if(!this.app) return;
+    const {width:w,height:h}=this.app.screen;
+    const s=this._shot, z=this._camZoom;
+    const stage=this.app.stage;
+    stage.pivot.set(w*.5,h*.5);
+    stage.scale.set(z,z);
+    stage.position.set(w*.5+this._camX,h*.5+this._camY);
+
+    // The distant painted set moves more slowly than the foreground; restrict
+    // its travel to the overscan area even during a close-up on a flank.
+    const bgScale=1.012+(z-1)*.38;
+    const bx=clamp(this._camX*.31,-w*(bgScale-1)*.49,w*(bgScale-1)*.49);
+    const by=clamp(this._camY*.34,-h*(bgScale-1)*.49,h*(bgScale-1)*.49);
+    this._set.style.transform="translate3d("+bx+"px,"+by+"px,0) scale("+bgScale+")";
+    const blur=s && !s.ult && !s.reduced && !s.dot ? Math.round(s.intensity*3) : 0;
+    this._set.style.filter=blur ? "blur("+blur+"px)" : "";
+    for (const u of this._units) {
+      if (!u.hudEl) continue;
+      const dx = u.spine ? u.spine.x - u.baseX : 0;
+      const dy = u.spine ? u.spine.y - u.baseY : 0;
+      const p = this._project(u.visualX + dx, u.visualY + dy);
+      u.hudEl.style.translate = (p.x-u.visualX).toFixed(1)+"px "+(p.y-u.visualY).toFixed(1)+"px";
     }
-
-    // 3. Render SceneMask dim + Upward Storm Rain + Projectiles + Signature 6-Afflatus VFX!
-    if (!this.vfxCtx || !this.app) return;
-    const w = this.app.screen.width;
-    const h = this.app.screen.height;
-    const ctx = this.vfxCtx;
-    ctx.clearRect(0, 0, w, h);
-
-    // SceneMask dramatic vignette during skill / Ultimate focus
-    if (this._sceneDim > 0.01) {
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.55, w * 0.12, w * 0.5, h * 0.55, w * 0.65);
-      grad.addColorStop(0, `rgba(10, 8, 12, ${(this._sceneDim * 0.25).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(6, 5, 8, ${(this._sceneDim * 0.88).toFixed(3)})`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    // Upward-falling Reverse: 1999 Storm Rain
-    if (this._raindrops.length) {
-      ctx.save();
-      ctx.lineWidth = 1;
-      for (const rd of this._raindrops) {
-        rd.y += rd.vy * dt;
-        if (rd.y < -rd.len) {
-          rd.y = h + rd.len;
-          rd.x = Math.random() * w;
+    const ctx=this.vfxCtx;
+    if(!ctx) return;
+    ctx.clearRect(0,0,w,h);
+    drawDepth(this._depthCtx,w,h,s,this._units,(x,y)=>this._project(x,y),z);
+    if (s) {
+      for (const layer of s.native ? [this._depthCtx,ctx] : [ctx]) {
+        layer.save();
+        layer.translate(w/2+this._camX,h/2+this._camY);
+        layer.scale(z,z);
+        layer.translate(-w/2,-h/2);
+        if (layer===ctx) {
+          layer.save();
+          if (s.native?.layers.length && !s.reduced) layer.globalAlpha=(s.ult ? .56 : .7)*(1-s.ascent);
+          drawSkillEffects(ctx,s);
+          layer.restore();
         }
-        ctx.strokeStyle = `rgba(225, 200, 145, ${rd.alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(rd.x, rd.y);
-        ctx.lineTo(rd.x + 2, rd.y + rd.len);
-        ctx.stroke();
+        drawTimeline(layer,s,layer!==ctx);
+        layer.restore();
       }
-      ctx.restore();
     }
-
-    // Traveling Projectiles / Beams (`FightTLEventAtkFlyEffect`)
-    for (let i = this._projectiles.length - 1; i >= 0; i--) {
-      const pr = this._projectiles[i];
-      pr.t += dt;
-      const p = pr.t / pr.dur;
-      if (p >= 1) {
-        this._projectiles.splice(i, 1);
-        continue;
-      }
-      const x = pr.x0 + (pr.x1 - pr.x0) * p;
-      const y = pr.y0 + (pr.y1 - pr.y0) * p - Math.sin(p * Math.PI) * 28;
-      const tx = pr.x0 + (pr.x1 - pr.x0) * Math.max(0, p - 0.22);
-      const ty = pr.y0 + (pr.y1 - pr.y0) * Math.max(0, p - 0.22) - Math.sin(Math.max(0, p - 0.22) * Math.PI) * 28;
-      ctx.save();
-      const grad = ctx.createLinearGradient(tx, ty, x, y);
-      grad.addColorStop(0, "rgba(255,255,255,0)");
-      grad.addColorStop(0.6, pr.color);
-      grad.addColorStop(1, "#ffffff");
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = pr.isUlt ? 7 : 4.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(x, y, pr.isUlt ? 7 : 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+    if (!this._reduced.matches) {
+      this._phase+=dt;
+      drawAtmosphere(ctx,w,h,s,this._phase,BATTLE_SCENES[this.sceneKey]);
     }
-
-    // Signature Afflatus & Skill Multi-Stage VFX
-    for (let i = this._vfxEffects.length - 1; i >= 0; i--) {
-      const fx = this._vfxEffects[i];
-      fx.t += dt;
-      const p = fx.t / fx.dur;
-      if (p >= 1) {
-        this._vfxEffects.splice(i, 1);
-        continue;
-      }
-      const alpha = Math.sin(p * Math.PI);
-      ctx.save();
-      ctx.translate(fx.x, fx.y);
-      ctx.scale(fx.scale, fx.scale);
-      ctx.globalAlpha = Math.min(1, alpha * 1.25);
-
-      if (fx.style === "castSigil") {
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 34 + p * 34, 10 + p * 8, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.ellipse(0, -14 * p, 22 + p * 22, 6 + p * 5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (fx.style === "star") {
-        // Sacred Geometry Equilateral Triangle + Rotating Astrolabe + Starlight Prism Rays!
-        const r = 20 + p * 68;
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.rotate(p * 1.6);
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let k = 0; k < 3; k++) {
-          const a = (k * Math.PI * 2) / 3 - Math.PI / 2;
-          const px = Math.cos(a) * r * 0.92;
-          const py = Math.sin(a) * r * 0.92;
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.rotate(Math.PI);
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        for (let k = 0; k < 3; k++) {
-          const a = (k * Math.PI * 2) / 3 - Math.PI / 2;
-          const px = Math.cos(a) * r * 0.65;
-          const py = Math.sin(a) * r * 0.65;
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-      } else if (fx.style === "intellect") {
-        // Electric Dynamo Lightning Arcs + Kinetic Gear Halo!
-        const r = 18 + p * 64;
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 2.2;
-        ctx.setLineDash([8, 6]);
-        ctx.rotate(p * 2.4);
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = 2.6;
-        for (let b = 0; b < 3; b++) {
-          ctx.beginPath();
-          const a0 = b * 2.1 + p * 3;
-          ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(a0) * r * 0.5 + 8, Math.sin(a0) * r * 0.5 - 10);
-          ctx.lineTo(Math.cos(a0) * r * 1.15, Math.sin(a0) * r * 1.15);
-          ctx.stroke();
-        }
-      } else if (fx.style === "plant") {
-        // Alchemical Emerald Sigil + Spiraling Leaf Petals!
-        const r = 18 + p * 60;
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-        for (let k = 0; k < 6; k++) {
-          const a = (k * Math.PI) / 3 + p * 2.2;
-          ctx.fillStyle = k % 2 === 0 ? fx.color : fx.secondary;
-          ctx.beginPath();
-          ctx.ellipse(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72, 9, 4, a, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else if (fx.style === "beast" || fx.style === "enemy") {
-        // Blazing Crimson Flame Pillar + Dual Sweeping Claw/Crescent Arcs!
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = (1 - p) * 9 + 2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 26 + p * 62, -Math.PI * 0.92, -Math.PI * 0.92 + Math.PI * 1.35 * Math.min(1, p * 1.9));
-        ctx.stroke();
-
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = (1 - p) * 5 + 1;
-        ctx.beginPath();
-        ctx.arc(0, 0, 16 + p * 46, Math.PI * 0.15, Math.PI * 0.15 + Math.PI * 1.15 * Math.min(1, p * 2));
-        ctx.stroke();
-      } else if (fx.style === "spirit") {
-        // Violet-Silver Spectral Cross Cleave + Ghostly Ring!
-        const r = 24 + p * 64;
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = (1 - p) * 7 + 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-r, -r * 0.65);
-        ctx.lineTo(r, r * 0.65);
-        ctx.moveTo(r * 0.85, -r * 0.75);
-        ctx.lineTo(-r * 0.85, r * 0.75);
-        ctx.stroke();
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.68, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (fx.style === "heal" || fx.style === "buff") {
-        // Radiant Rising Pillar + Twin Arcanum Halos!
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.ellipse(0, 34 - p * 68, 44 + p * 22, 13 + p * 5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = fx.secondary;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.ellipse(0, 50 - p * 46, 30 + p * 16, 9 + p * 4, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        // Mineral / Reality: Heavy Golden Crescent Slash + Ground Monolith Shockwave!
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = (1 - p) * 8.5 + 1.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, 24 + p * 60, -Math.PI * 0.9, -Math.PI * 0.9 + Math.PI * 1.3 * Math.min(1, p * 1.9));
-        ctx.stroke();
-
-        ctx.strokeStyle = "#fff8e6";
-        ctx.lineWidth = (1 - p) * 4.2;
-        ctx.beginPath();
-        ctx.moveTo(-58 * (1 - p * 0.2), -42);
-        ctx.lineTo(62 * Math.min(1, p * 2.2), 44);
-        ctx.stroke();
-
-        ctx.strokeStyle = fx.color;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.ellipse(0, 48, 26 + p * 56, 8 + p * 12, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      if (fx.hasGenesis) {
-        ctx.strokeStyle = "#e6c4ff";
-        ctx.lineWidth = 2.4;
-        const gr = 18 + p * 58;
-        ctx.beginPath();
-        ctx.moveTo(0, -gr);
-        ctx.lineTo(gr * 0.68, 0);
-        ctx.lineTo(0, gr);
-        ctx.lineTo(-gr * 0.68, 0);
-        ctx.closePath();
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    for (let i = this._particles.length - 1; i >= 0; i--) {
-      const pt = this._particles[i];
-      pt.t += dt;
-      const p = pt.t / pt.dur;
-      if (p >= 1) {
-        this._particles.splice(i, 1);
-        continue;
-      }
-      pt.x += pt.vx * dt;
-      pt.y += pt.vy * dt;
-      pt.vy += 290 * dt;
-      ctx.globalAlpha = 1 - p;
-      ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, pt.r * (1 - p * 0.5), 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Brief Ultimate Impact Chromatic Screen Flash
-    if (this._screenFlash > 0.01) {
-      ctx.globalAlpha = this._screenFlash * 0.45;
-      ctx.fillStyle = this._screenFlashColor;
-      ctx.fillRect(0, 0, w, h);
-    }
-    ctx.globalAlpha = 1;
   }
 
   destroy() {
     this.clearPendingActions();
+    this._set.remove();
+    this._depth.remove();
     if (this._ro) this._ro.disconnect();
     if (this.app) {
       if (this._tickerFn) this.app.ticker.remove(this._tickerFn);

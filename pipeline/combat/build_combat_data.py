@@ -678,6 +678,8 @@ def build_characters() -> list[dict[str, Any]]:
 
     out: list[dict[str, Any]] = []
     for ch in cat_index["characters"]:
+        if ch.get("profileOnly"):
+            continue  # Do not offer characters without actual battle models in the simulator.
         cid = int(ch["charId"])
         # Exclude internal GM/developer debug units (e.g. 9998 with 9,999,999% damage)
         if cid >= 9000:

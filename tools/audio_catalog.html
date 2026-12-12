@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9Pets · 录音档案</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#c2bbad;--line:#484438;--gold:#ecd19b}
+body{background:#151613;color:#f3ede2;font:15px/1.55 "Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1120px;margin:auto;padding:4vh 4vw 190px}
+header,.row,footer>div,nav,.actions{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-top:1px solid #a99570;padding:18px 0 24px}
+small{color:var(--gold);font:12px Georgia,serif;letter-spacing:.18em}
+h1{font:400 clamp(26px,4vw,42px) "STZhongsong",serif;letter-spacing:.11em;margin:5px 0}
+#counts{font:17px Georgia,serif;text-align:right;color:var(--gold)}
+button,input,select{font:inherit;min-height:44px;border:1px solid var(--line);background:#1d1e1a;color:inherit;padding:7px 12px;border-radius:3px;cursor:pointer}
+button:hover,button[aria-current=true]{color:var(--gold);background:#302d24}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+input{flex:1;min-width:0;cursor:text}
+nav{margin:20px 0 10px;justify-content:flex-end}nav span{margin-right:auto;color:var(--muted)}
+.row{display:grid;grid-template-columns:22px 1fr 7em 4em;width:100%;text-align:left;padding:12px;border:none;border-top:1px solid var(--line);background:transparent;min-height:64px;border-radius:0}
+.row>span:nth-child(2),#now{min-width:0}
+.row b,.row em,#now{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.row em,.meta{font:13px/1.65 Consolas,monospace;color:var(--muted)}
+.meta{text-align:right;font-variant-numeric:tabular-nums}
+.icon{color:var(--gold)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#22231f;border-top:1px solid #8e815f}
+footer>div{max-width:1120px;margin:auto;padding:16px 4vw 20px}
+#now{flex:1;color:var(--gold)}
+audio{width:min(38vw,430px);height:44px}
+p{color:var(--muted);font-size:13px}
+@media(max-width:700px){
+.actions,footer>div{flex-wrap:wrap;gap:6px}input,audio{flex-basis:100%}
+.row{grid-template-columns:16px 1fr 3em;padding:10px 3px;gap:7px}
+.lang{display:none}.actions select{flex:1}nav{gap:4px;font-size:13px}
+button{padding:5px 8px}#counts{font-size:14px}
+}
+</style>
+<main>
+<header><div><small>9PETS &nbsp; / &nbsp; SOUND ARCHIVE</small><h1>录音档案</h1></div><div id="counts"></div></header>
+<div class="actions">
+<input id="q" type="search" aria-label="搜索录音" placeholder="搜角色名、音库名或媒体编号">
+<select id="lang" aria-label="音库语言"><option value="">全部语言</option></select>
+<select id="kind" aria-label="音库分类"><option value="">全部分类</option></select>
+<button id="reset">重置</button>
+</div>
+<p>点击曲目试听。角色与分类按音库文件名整理，语言按原目录标注。文件编号为 Wwise 媒体编号。</p>
+<nav><span id="pages" role="status"></span><button id="back">上一页</button><button id="forward">下一页</button></nav>
+<section id="items" aria-label="曲目列表"></section>
+</main>
+<footer><div>
+<div id="now" role="status">尚未选择曲目</div>
+<button id="prev" aria-label="上一首">上一首</button>
+<button id="next" aria-label="下一首">下一首</button>
+<audio controls preload="none" id="player"></audio>
+</div></footer>
+<script>
+const catalog=/*CATALOG*/[];
+const el=id=>document.getElementById(id);
+const labels={zh:"中文",en:"英文",jp:"日文",kr:"韩文",common:"通用"};
+const all=[], size=40, player=el("player");
+let view=[], page=0, selected=null;
+const pretty=n=>n.toLocaleString("en-US");
+const duration=t=>Math.floor(t/60)+"′"+String(Math.floor(t%60)).padStart(2,"0")+"″";
+for(const [path,lang,kind,zh,en,tracks] of catalog){
+  const name=path.split("/").pop();
+  for(const [file,seconds] of tracks){
+    const title=[zh,kind,labels[lang],file.split(".")[0]].filter(Boolean).join(" · ");
+    all.push({lang,kind,path,file,seconds,title,name,search:[zh,en,path,kind,file].join(" ").toLowerCase()});
+  }
+}
+for(const l of new Set(all.map(x=>x.lang)))el("lang").add(new Option(labels[l],l));
+for(const k of new Set(all.map(x=>x.kind)))el("kind").add(new Option(k,k));
+el("counts").textContent=pretty(all.length)+" 条 · "+(all.reduce((s,r)=>s+r.seconds,0)/3600).toFixed(2)+" 小时";
+function paint(){
+  const total=Math.ceil(view.length/size);
+  el("pages").textContent=pretty(view.length)+" 条　"+(total?page+1:0)+" / "+total;
+  el("back").disabled=page===0;
+  el("forward").disabled=page+1>=total;
+  el("prev").disabled=view.indexOf(selected)<=0;
+  el("next").disabled=!view.length||view.indexOf(selected)===view.length-1;
+  const list=el("items");
+  list.replaceChildren();
+  if(!view.length)list.textContent="没有匹配的录音，试试缩短关键词或重置筛选。";
+  view.slice(page*size,(page+1)*size).forEach(r=>{
+    const button=document.createElement("button");
+    button.className="row";
+    button.innerHTML='<span class="icon"></span><span><b></b><em></em></span><span class="meta lang"></span><span class="meta time"></span>';
+    button.setAttribute("aria-current",String(r===selected));
+    button.querySelector(".icon").textContent=r===selected?"◆":"▷";
+    button.querySelector("b").textContent=r.title;
+    button.querySelector("em").textContent=r.name;
+    button.querySelector(".lang").textContent=r.file.split(".").pop().toUpperCase();
+    button.querySelector(".time").textContent=duration(r.seconds);
+    button.onclick=()=>play(r);
+    list.append(button);
+  });
+}
+function filter(){
+  const terms=el("q").value.trim().toLowerCase().split(/\s+/);
+  const lang=el("lang").value, kind=el("kind").value;
+  view=all.filter(r=>(!lang||lang===r.lang)&&(!kind||kind===r.kind)&&terms.every(t=>r.search.includes(t)));
+  page=0;
+  paint();
+}
+function play(r){
+  if(!r)return;
+  selected=r;
+  page=Math.floor(view.indexOf(r)/size);
+  el("now").textContent=r.title;
+  player.src="./"+(r.path+"/"+r.file).split("/").map(encodeURIComponent).join("/");
+  player.play().catch(err=>{if(selected===r&&err.name!=="AbortError")el("now").textContent="播放失败，请检查文件路径与浏览器格式支持"});
+  paint();
+}
+for(const id of ["lang","kind","q"])el(id).oninput=filter;
+el("reset").onclick=()=>{for(const id of ["lang","kind","q"])el(id).value="";filter()};
+el("back").onclick=()=>{page--;paint()};
+el("forward").onclick=()=>{page++;paint()};
+el("prev").onclick=()=>play(view[view.indexOf(selected)-1]);
+el("next").onclick=()=>play(view[view.indexOf(selected)+1]);
+filter();
+</script>
+</html>

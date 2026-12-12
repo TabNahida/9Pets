@@ -1,0 +1,23 @@
+.audio-dialog {
+  color: var(--text); background: var(--bg-surface); width: min(440px,94vw); padding: 24px;
+  border: 1px solid var(--border-strong); border-radius: 8px; max-height: 90dvh;
+  box-shadow: 0 24px 90px #0008; font-family: var(--font-sans); text-align: left;
+}
+.audio-dialog::backdrop { background: rgb(0 0 0 / .65); }
+.audio-dialog > div { flex-wrap:wrap; }
+.audio-dialog > div button:first-child { background:var(--accent);color:var(--accent-ink); }
+.audio-dialog > div button:first-child:hover { background:#f0d6a9; }
+.audio-dialog > div button:last-child { color:var(--text-muted);font-weight:400; }
+.audio-dialog form,.audio-dialog label,.audio-dialog > div { display: flex; align-items: center; gap: 12px; }
+.audio-dialog label { margin: 14px 0; font-size: 14px; }
+.audio-dialog h2 { margin: 0 auto 0 0; font: 600 23px var(--font-serif); }
+.audio-dialog h3 { font: 600 17px var(--font-serif); padding-top: 18px; border-top: 1px solid var(--border); }
+.audio-dialog input,.audio-dialog select { margin-left: auto; accent-color: var(--accent); }
+.audio-dialog input[type=range] { width: 45%; }
+.audio-dialog output { width: 44px; font: 13px var(--font-mono); text-align: right; }
+.audio-dialog select { background: var(--bg); border: 1px solid var(--border); padding: 5px 12px; }
+.audio-dialog p,.audio-dialog a { font-size: 13px; color: var(--text-muted); overflow-wrap:anywhere; }
+.audio-dialog a { display: inline-block; color: var(--accent); margin-bottom: 14px; text-decoration: underline; }
+.audio-open { white-space: nowrap; }
+.audio-caption { position: fixed; z-index: 999; bottom: 14%; left: 50%; transform: translateX(-50%); max-width: min(88vw,760px); width: max-content; padding: 8px 16px; border-radius: 5px; background: #100e0bec; color: #f9f3e5; font-size: clamp(15px,1.5vw,20px); line-height: 1.6; pointer-events: none; text-align: center; white-space: pre-wrap; overflow-wrap:anywhere; }
+.prep-hero-actions { flex-wrap: wrap; }
