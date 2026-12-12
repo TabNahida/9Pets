@@ -1,6 +1,6 @@
 # 在 9Pets 试听语音、阅读剧情和回放战斗
 
-打开 [9Pets](https://9pets.tab.homes/)，在角色页点一条语音，或在剧情页点「开始演出」。网页按需载入录音和画面，无需预先下载或导入 ZIP。可以在「音频设置」切换中文和英文。未匹配到录音的剧情保留字幕。
+打开 [9Pets](https://9pets.tab.homes/)，在角色页点一条语音，或在剧情页点「开始演出」。网页按需载入录音和画面，无需预先下载或导入 ZIP。配音默认跟随页面语言。英文录音缺失且有中文录音时，可以在角色页、剧情对白、过场和技能预览里切换中文。手动选择会保存在当前浏览器，界面和字幕设置保持不变。点「音频设置 → 配音语言 → 跟随页面」可恢复自动切换。
 
 ## 直接观看
 
@@ -13,7 +13,7 @@
 
 Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打开 [9Pets 首页](http://127.0.0.1:8787/)。保留启动窗口，结束使用时按 Ctrl+C。重复双击会复用同一地址。也可以在终端执行 `python -m pipeline serve --open`。需要安装 Python，WebGL 预览依赖项目原有的运行库和模型，首次构建见 [README](README.md)。
 
-已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.10 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects scenery icons video cast`。模型仍沿用原有的本地构建和在线来源。
+已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.14 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects scenery icons video cast`。模型仍沿用原有的本地构建和在线来源。
 
 如需在网页上使用高清包，可从「音频设置 → 高清与离线下载」选择下载好的 ZIP。可一次选择多份，不需要解压。保存后刷新页面，素材仅保存在当前站点的浏览器中。各组文件按编号分卷，同组全部加载后覆盖最完整。
 
@@ -22,12 +22,14 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 | core | 录音和音效的事件索引 |
 | battle、effects、scenery、icons、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
 | cast | 角色档案录音、触碰、受击和结算等语音 |
+| bonus | 商店、活动、关卡和角色剧情补充录音 |
 | story、lines、story-video | 剧本与背景、逐句配音、序章过场 |
 | profile、site | 4.2 头像、爱丝琳剧情立绘和开源备用字体 |
 
 ## 角色、剧情与战斗
 
-- [37 的角色页](https://9pets.tab.homes/character.html?id=3066&skin=306601&mode=live2d) 显示当前配音语言和衣着下可播放的录音数量。可播放的语音列表默认展开，录音可暂停、拖动进度和停止。切换衣着自动停播。点击模型仅在已匹配触碰录音时发声。灰机 Wiki 链接在新标签页打开。
+- [37 的角色页](https://9pets.tab.homes/character.html?id=3066&skin=306601&mode=live2d) 显示当前配音语言和衣着下可播放的录音数量。可播放的语音列表默认展开，录音可暂停、拖动进度和停止。切换衣着自动停播。英文可试听 37 的 27 句商店录音。点击模型仅在已匹配触碰录音时发声。灰机 Wiki 链接在新标签页打开。
+- 在[红弩箭的角色页](https://9pets.tab.homes/character.html?id=3004)展开「剧情语音」可按场景播放本人台词。切换场景时按需载入原剧本，页面缺少对应语言的字幕时保留已有文字。
 - [生日故事](https://9pets.tab.homes/stories.html) 收录已有角色表中的 143 位角色、634 段文字。另有 [19 篇主线导读](https://9pets.tab.homes/stories.html?chapter=1) 与来源。支持自动翻页、回看记录和续读。对白有对应录音时可调速、暂停和重播，未匹配录音时只显示文字。
 - [编队页](https://9pets.tab.homes/simulator.html) 可以配置角色和对手。进入战斗后选牌，点「开始行动」。排满后仍能撤销，在设置里可改为自动执行。点「查看回放」可复看本局或单步播放。尚无本局记录时显示自动演示。入场、技能和结算只播放已有录音。
 - 中文标题、剧情和功能文字默认优先使用华文中宋，小字优先使用思源黑体，西文优先使用 Didot。缺少对应字体时自动使用备用字体。详见[字体与许可](docs/assets/fonts/README.md)。
@@ -101,7 +103,9 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 
 [语音索引](docs/registry/v1/media/voices.json) 和 [剧情索引](docs/registry/v1/media/stories.json) 使用[公开数据快照](https://github.com/St-Pavlov-Foundation/re1999-data/tree/4ebd80c77aa9a039c66af13dfede16aba3404620/data/json/)的编号、分类和短标题。7,966 条角色语音记录中有 7,796 条能匹配本机音库，包括两条共用的笛音。网页剔除测试样例后有 2,344 份剧本、152,818 句对白及 79 组选项。73,908 句带语音事件，中文录音覆盖 41,409 句，英文覆盖 11,627 句。两个数字有重叠，不能相加。没有对应录音时仅显示字幕，部分 NPC 没有可显示的模型。
 
-使用[本机音库提取流程](assets/README.md)准备文件后，可依次运行 `tools/build_sound_events.py`、`tools/build_battle_effects.py`、`tools/build_battle_camera.py`、`tools/build_battle_video.py`、`tools/build_story_reels.py`、`tools/build_story_backgrounds.py`、`tools/build_story_video.py` 和 `tools/build_profile_images.py`。视频转换需要 FFmpeg 和 VP9。剧情视频默认只包含序章，可用 `python tools/build_story_video.py --scope main` 或 `--scope all` 扩大本机范围。用 `python tools/package_reslib.py` 生成分包，发布前核对并将生成的 `media.json` 同步为 `docs/registry/v1/media/packs.json`。
+角色档案新增 162 条英文、2,236 条中文补充录音。剧情入口复用已有的 3,020 句英文和 16,998 句中文录音，按说话人和音频事件去重。当前副本缺少清单里的 2,281 个英文音库和 127 个英文独立流。其它语言的录音不会顶替英文配音。
+
+使用[本机音库提取流程](assets/README.md)准备文件后，可依次运行 `tools/build_sound_events.py`、`tools/build_battle_effects.py`、`tools/build_battle_camera.py`、`tools/build_battle_video.py`、`tools/build_story_reels.py`、`tools/build_story_backgrounds.py`、`tools/build_story_video.py`、`tools/build_profile_images.py`、`tools/build_bonus_voices.py` 和 `tools/build_role_dialogue.py`。已有早期特效图集时，`python tools/build_battle_effects.py --placement` 可生成场景修正文件。视频转换需要 FFmpeg 和 VP9。剧情视频默认只包含序章，可用 `python tools/build_story_video.py --scope main` 或 `--scope all` 扩大本机范围。用 `python tools/package_reslib.py` 生成分包，发布前核对并将生成的 `media.json` 同步为 `docs/registry/v1/media/packs.json`。
 
 ## 维护生日故事索引
 
@@ -112,4 +116,4 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 1. 使用本机已生成的高清分包，核对 `docs/registry/v1/media/packs.json`。新增场景和剧情模型分别由 `tools/build_battle_scenery.py` 与 `tools/build_story_portraits.py` 生成。
 2. 运行 `python tools/build_stream_packs.py`，需要 Python 3.11 以上、PyAV、NumPy、Pillow 和带 VP9 编码器的 FFmpeg。浏览器版压缩声音、贴图与影片，保留时间轴、音频编号和模型文件。
 3. 运行 `python tools/prepare_pages.py --inventory` 对照高清分包校验文件并生成 `pipeline/stream-packs.json`。将对应的网页分包发布到 `assets-stream-v1`，高清分包与 `media.json` 发布到 `assets-media-v2`。Git 仅保存代码与清单。
-4. 将清单提交到 main。Pages 工作流校验 SHA-256 和站点体积，解包到部署目录，再发布到现有域名。安装项目的 Playwright 依赖后，可在 PowerShell 中设置 `$env:NINEPETS_TEST_URL="https://9pets.tab.homes"`，运行 `node tools/smoke_reslib.mjs` 验证线上点播。
+4. 将清单提交到 main。Pages 工作流校验 SHA-256 和站点体积，解包到部署目录，再发布到现有域名。安装项目的 Playwright 依赖后，可在 PowerShell 中设置 `$env:NINEPETS_TEST_URL="https://9pets.tab.homes"`，运行 `node tools/smoke_reslib.mjs` 和 `node tools/smoke_voice_language.mjs` 验证线上点播与语言切换。

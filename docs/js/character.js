@@ -5,6 +5,8 @@ import { audioHub } from "./audio-hub.js";
 import { birthdayCatalog } from "./birthdays.js";
 import { renderProfile, mountProfileDialogue } from "./character-profile.js";
 import { profileImage } from "./profile-image.js";
+import { fightSkin, isCombatRole } from "./combat-roster.js";
+import { renderDialogue, nextDialogue } from "./character-dialogue.js";
 
 const params = new URLSearchParams(window.location.search);
 const isEmbed = params.get("embed") === "1";
@@ -92,8 +94,6 @@ function currentSkin() {
   return state.char?.skins?.[state.skinIndex] || null;
 }
 
-import { fightSkin, isCombatRole } from "./combat-roster.js";
-
 const voice = {
   rows: [], playing: null, revision: 0, idleTimer: null,
   heading: document.getElementById("voiceHeading"),
@@ -139,12 +139,25 @@ function renderVoiceList() {
   voice.notice.textContent = !voice.rows.length
     ? localize("暂无此衣着的语音记录。", "No voice entries for this garment.")
     : !voice.rows.some(row=>row.clip)
-      ? localize("当前语言暂无录音，可在音频设置里切换配音。","Try another voice language in Audio settings.")
+      ? audioHub.lang==="en" ? localize("此衣着暂无英文角色录音。","No English voice lines for this garment.")
+        : localize("当前语言暂无录音，可在音频设置里切换配音。","Try another voice language in Audio settings.")
       : !result.length
       ? localize("没有匹配的语音。", "No matching voice lines.")
       : !result.some((r) => r.clip)
         ? localize("此筛选下暂无可播放的配音。", "No playable clips for this selection.")
         : "";
+  const missing=result.filter(r=>!r.clip);
+  const chineseOnly = new Set(audioHub.lang==="en" ? missing.filter(row=>audioHub.getClip(voiceKey(row),getLang(),"zh")) : []);
+  if (chineseOnly.size) {
+    voice.notice.textContent=localize(
+      missing.length+" 条暂无英文录音。",missing.length+" "+(missing.length===1?"line has":"lines have")+" no English recording.");
+    const change=document.createElement("button");
+    change.type="button";
+    change.className="voice-switch";
+    change.textContent=localize("切换中文配音","Use Chinese voices");
+    change.onclick=()=>audioHub.setVoiceLanguage("zh");
+    voice.notice.append(change);
+  }
   voice.list.replaceChildren();
   const sequence = new Map();
   for (const row of voice.rows) {
@@ -158,18 +171,30 @@ function renderVoiceList() {
     btn.className = "voice-row";
     btn.dataset.audio = row.audio;
     btn.disabled = !row.clip;
-    btn.title = row.clip?.subtitle || (row.clip ? "" : localize("当前语言未收录", "Unavailable in this language"));
+    btn.title = row.clip?.subtitle || (row.clip ? "" : audioHub.lang==="en" ? localize("暂无英文录音","No English recording") : localize("当前语言未收录", "Unavailable in this language"));
     const label = document.createElement("span");
     const id = document.createElement("small");
     const group = sequence.get(row.type);
     label.textContent = audioHub.typeName(row.type) + (group.length > 1 ? " " + (1 + group.indexOf(row.audio)) : "");
-    id.textContent = row.audio;
+    id.textContent = row.bonus ? (row.clip ? "" : localize("未收录","Unavailable")) : row.audio;
+    if (row.bonus) btn.title=row.audio;
     btn.append(label, id);
     btn.addEventListener("click", () => {
       if (btn.getAttribute("aria-pressed") === "true") audioHub.stopVoice();
       else playVoice(row);
     });
-    if (row.clip) voice.list.append(btn);
+    if (chineseOnly.has(row)) {
+      const line=document.createElement("div");
+      line.className="missing-voice";
+      const change=document.createElement("button");
+      change.className="attach-voice";
+      change.type="button";
+      change.textContent=localize("中文播放","Play in Chinese");
+      change.onclick=()=>{audioHub.setVoiceLanguage("zh");playVoice(row);};
+      line.append(btn,change);
+      voice.list.append(line);
+    }
+    else if (row.clip || row.bonus) voice.list.append(btn);
     else {
       const line = document.createElement("div");
       line.className = "missing-voice";
@@ -190,7 +215,7 @@ function renderVoiceList() {
 
 function markVoiceRow() {
   voice.subtitle.hidden = !voice.subtitle.textContent || !audioHub.settings.captions;
-  for (const btn of voice.list.querySelectorAll(".voice-row:enabled")) {
+  for (const btn of document.querySelectorAll("#voiceArchive .voice-row:enabled")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.audio === String(voice.playing?.audio)));
   }
 }
@@ -200,6 +225,7 @@ async function refreshVoices() {
   const rev = ++voice.revision;
   const selected = voice.type.value;
   voice.rows = [];
+  document.getElementById("roleDialogue").hidden=true;
   voice.list.replaceChildren();
   voice.touch.disabled = voice.idle.disabled = true;
   voice.count.textContent = "";
@@ -223,7 +249,7 @@ async function refreshVoices() {
     if (state.char.huijiUrl) wiki.href = state.char.huijiUrl + "#:~:text=" + encodeURIComponent("语音 Voice");
     wiki.textContent = localize("灰机 Wiki · 语音 ↗","Wiki · Voices ↗");
     voice.rows = rows.map((row) => ({ ...row, clip: audioHub.getClip(voiceKey(row)) }))
-      .sort((a, b) => Number(!!b.clip) - Number(!!a.clip) || a.type - b.type || a.audio - b.audio);
+      .sort((a, b) => Number(!!b.clip) - Number(!!a.clip) || Number(!!a.bonus)-Number(!!b.bonus) || a.type - b.type || a.audio - b.audio);
     const ready = voice.rows.filter((row) => row.clip);
     voice.touch.disabled = !ready.some((r) => touchTypes.includes(r.type));
     voice.idle.disabled = !ready.some((r) => idleTypes.includes(r.type));
@@ -232,12 +258,13 @@ async function refreshVoices() {
     voice.count.disabled = !rows.length;
     showVoiceList(ready.length>0);
     voice.type.replaceChildren(new Option(localize("全部类型", "All types"), ""));
-    for (const type of [...new Set(rows.map((row) => row.type))].sort((a, b) => a - b)) {
+    for (const type of [...new Set(rows.map((row) => row.type))].sort((a, b) => typeof a==="number" && typeof b==="number" ? a-b : String(a).localeCompare(String(b)))) {
       voice.type.add(new Option(audioHub.typeName(type), type));
     }
     voice.type.value = selected;
     if (voice.type.selectedIndex === -1) voice.type.selectedIndex = 0;
     renderVoiceList();
+    renderDialogue(hero, currentSkin().skinId, () => rev===voice.revision);
     scheduleIdleVoice();
   } catch {
     if (rev === voice.revision) voice.notice.textContent = localize("语音档案暂时不可用。", "Voice archive unavailable.");
@@ -286,6 +313,7 @@ function bindVoiceArchive() {
   voice.stop.addEventListener("click", () => audioHub.stopVoice());
   voice.count.addEventListener("click", () => showVoiceList(voice.list.hidden));
   voice.next.addEventListener("click", () => {
+    if (voice.playing?.dialogue && nextDialogue(voice.playing.audio)) return;
     const clips = voice.rows.filter(r=>r.clip);
     if (!clips.length) return;
     const index = clips.findIndex(r=>r.audio===voice.playing?.audio);
@@ -326,7 +354,11 @@ function bindVoiceArchive() {
     voice.playing = event;
     clearTimeout(voice.idleTimer);
     voice.player.hidden = false;
-    voice.title.textContent = audioHub.typeName(event.type) + " · " + event.audio;
+    const displayId=audioHub.bonus.has(event.audio)
+      ? voice.rows.filter(row=>row.type===event.type).findIndex(row=>row.audio===event.audio)+1
+      : event.audio;
+    voice.title.textContent = (event.dialogue ? localize("剧情语音","Story dialogue") : audioHub.typeName(event.type)) + " · " + displayId;
+    voice.next.hidden=false;
     voice.next.textContent = localize("下一条","Next clip");
     voice.pause.textContent = localize("暂停","Pause");
     voice.seek.value = 0;
@@ -340,6 +372,7 @@ function bindVoiceArchive() {
   audioHub.on("stop", () => {
     if (voice.playing) voice.playing.element.ontimeupdate = null;
     voice.playing = null;
+    voice.next.hidden=!voice.rows.some(row=>row.clip);
     voice.next.textContent = localize("播放录音","Play recording");
     state.stage.stopVoice();
     voice.player.hidden = true;

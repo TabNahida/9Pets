@@ -46,6 +46,7 @@ export function moviePlayer(tr, subtitleLanguage) {
     $("movieCaption").textContent="";
     $("movieStatus").textContent="";
     $("moviePacks").hidden=true;
+    $("movieChinese").hidden=true;
     notice="";message();
   }
   function failed(){
@@ -153,7 +154,8 @@ export function moviePlayer(tr, subtitleLanguage) {
       else audioStatus=tr("声音暂停，请点继续","Sound paused. Press Resume.");
     }
     const item=captions.find(c=>c.at<=time&&time<c.end);
-    const statusText=audioStatus||(item?.missing?tr("当前语言暂无这句配音","No voice in this language"):notice);
+    const missing=audioHub.lang==="en"?tr("这句暂无英文配音","No recording in English"):tr("当前语言暂无这句配音","No voice in this language");
+    const statusText=audioStatus||(item?.missing?missing:notice);
     if($("movieMessage").textContent!==statusText)message(statusText);
     const text=item?localText(item.frame.text,subtitleLanguage()).replace(/<\/?[a-z][^>]*>/gi,""):"";
     if($("movieCaption").textContent!==text)$("movieCaption").textContent=text;
@@ -172,6 +174,10 @@ export function moviePlayer(tr, subtitleLanguage) {
     $("movieBack").textContent=index?tr("上一幕","Previous"):tr("重播","Replay");
     $("movieStatus").textContent=tr("正在载入影片…","Loading clip…");
     prepare(cut);
+    const offerChinese=audioHub.lang==="en" && audioHub.settings.voice &&
+      captions.some(c=>c.missing && audioHub.getClip(c.frame,"zh","zh"));
+    $("movieChinese").hidden=!offerChinese;
+    $("movieChinese").textContent=tr("缺英文 · 切换中文重播","Missing English · Replay in Chinese");
     movie.loop=!!cut.loop;
     movie.volume=audioHub.settings.effects;
     movie.onended=next;
@@ -188,7 +194,7 @@ export function moviePlayer(tr, subtitleLanguage) {
       update();
     };
     movie.onerror=failed;
-    movie.src=resUrl("story-video/"+cut.file);
+    movie.src=resUrl("story-video/"+(cut.files[audioHub.lang]||cut.files.common||cut.files.zh||cut.files.en));
     movie.play().catch(e=>{
       if(token!==ticket)return;
       if(e.name==="NotAllowedError"){
@@ -204,6 +210,10 @@ export function moviePlayer(tr, subtitleLanguage) {
     else play(index+1);
   }
   $("movieBack").onclick=()=>play(Math.max(0,index-1));
+  $("movieChinese").onclick=()=>{
+    audioHub.setVoiceLanguage("zh");
+    play(index);
+  };
   $("movieNext").onclick=next;
   $("moviePause").onclick=()=>{
     if(!movie.getAttribute("src"))play(index);
@@ -217,7 +227,7 @@ export function moviePlayer(tr, subtitleLanguage) {
     unlock,
     show(sequence,onComplete){
       complete=onComplete;
-      cuts=sequence.map(c=>({...c,file:c.files[audioHub.lang]||c.files.common||c.files.zh||c.files.en})).filter(c=>c.file);
+      cuts=sequence.filter(c=>c.files[audioHub.lang]||c.files.common||c.files.zh||c.files.en);
       if(!cuts.length)return;
       unlock();
       active=true;

@@ -77,7 +77,22 @@ export function shotTime(s,now) {
 function point(u, dx=0, dy=0) {
   const height=u.visualHeight;
   const feet=u.visualY+dy;
-  return { x:u.visualX+dx, y:feet-height*.52, feet, height };
+  return { x:u.visualX+dx, y:feet-height*.52, feet, height, width:u.visualWidth };
+}
+
+// Several solo clips move the character inside its own skeleton, independently
+// of the actor's stage origin. Use the median visible attachment pivot so one
+// long prop, a full-screen matte or an invisible branch cannot steer the lens.
+export function bodyAnchor(spine) {
+  const xs=[],ys=[];
+  for (const {bone,attachment,color} of spine.skeleton.drawOrder) {
+    if (!bone.active || !attachment?.region || color.a*attachment.color.a<.15) continue;
+    xs.push(bone.worldX);
+    ys.push(bone.worldY);
+  }
+  if (xs.length<3) return null;
+  const i=xs.length>>1;
+  return {x:xs.sort((a,b)=>a-b)[i],y:ys.sort((a,b)=>a-b)[i]};
 }
 
 // Sample the active right-side rig's local position. Reframe its displacement
@@ -115,8 +130,17 @@ function motionProgress(key,value) {
 // plane. The rig already contains the character's own steps, jumps and turns.
 // A stationary cast has no additional root motion.
 function actorPath(s,u,isCaster) {
-  if (!s.native?.poses?.length || s.reduced) return [0,0];
+  if (s.reduced) return [0,0];
   const unit=s.stageScale;
+  // A cut to a different skeleton can share the shot with marked targets.
+  // Its authored world position replaces the absent caster's home position.
+  if (isCaster && s.mask?.allies===0 && s.mask.opponents && typeof s.replacement?.origin==="string") {
+    const [x,y,z=0]=s.replacement.origin.split(",").map(Number);
+    if (Math.abs(x)<10 && Math.abs(y)<6 && Math.abs(z)<12) {
+      return [s.w*.5+x*unit-u.visualX,s.h*.672-(y+.15*z)*unit-u.visualY];
+    }
+  }
+  if (!s.native?.poses?.length) return [0,0];
   let dx=0,dy=0;
   for (const action of s.native.poses) {
     const {who,start,d,mode,x,y,z,ease}=action;
@@ -152,6 +176,8 @@ export function blockActors(s,w,h) {
   const film=s.native && s.ult && !reduced;
   const authored=s.clock=s.native ? t/end*s.native.length : t;
   s.mask=s.native?.masks?.findLast(m=>authored>=m.start && authored<m.end);
+  s.replacement=s.native?.animations?.findLast(a=>a.secondary &&
+    authored>=a.start && authored<a.start+a.dur && from.anims?.includes(a.name));
   s.stageScale=Math.min(w/22,h/11.6);
   s.groupX=s.units.reduce((v,u)=>v+u.visualX,0)/Math.max(1,s.units.length);
   const theorem=film && s.heroId==="3066";
@@ -180,6 +206,21 @@ export function blockActors(s,w,h) {
   const dy=s.native ? rootY : ((melee?(first.visualY-from.visualY)*.67*stride:0)
     -body*(melee ? .105 : .035)*air)*moveScale;
   s.source=point(from,dx,dy);
+  s.body=s.source;
+  if (s.native && from.idleAnchor && !reduced) {
+    const anchor=bodyAnchor(from.spine);
+    s.hiddenPose=!anchor;
+    if (anchor) {
+      const x=(anchor.x-from.idleAnchor.x)*from.spine.scale.x;
+      const y=(anchor.y-from.idleAnchor.y)*from.spine.scale.y;
+      // Follow the second rig through a cut. Don't chase an intentional
+      // fly-out during an ordinary attack or react to small idle motions.
+      const follow=s.mask?.opponents===0 || s.replacement;
+      const drift=(d,limit)=>d*ramp(.04,.19,Math.abs(d)/body)*
+        (follow ? 1 : 1-ramp(limit,limit*2,Math.abs(d)));
+      s.body=point(from,dx+drift(x,w*.15),dy+drift(y,h*.24));
+    }
+  }
   s.targets=s.units.map(u=>u===from?s.source:point(u,...actorPath(s,u,false)));
   s.intensity=ramp(0,Math.min(.24,hit*.58),t)*(1-ramp(Math.max(hit,Math.min(s.recover,end*.85)),end,t));
   s.travel=theorem ? ramp(8.74,9.75,authored)
@@ -187,8 +228,8 @@ export function blockActors(s,w,h) {
   if (s.native && !theorem && !s.ascent) {
     const [x]=s.rig;
     const pan=ramp(.4,5.5,-x);
-    const casting=s.mask?.opponents===0 && s.mask?.allies===2;
-    const attacking=s.mask?.allies===0 && s.mask?.opponents>0;
+    const casting=s.mask?.opponents===0 && (s.mask?.allies===2 || s.replacement);
+    const attacking=s.mask?.allies===0 && s.mask?.opponents>0 && !s.replacement;
     s.travel=casting ? 0 : attacking ? 1 : s.native.cameras?.length ?
       Math.max(pan,s.travel*(x>1 ? .18 : .57)) : s.travel;
   }
@@ -212,6 +253,35 @@ export function blockActors(s,w,h) {
     }
     sp.position.set(u.baseX+x,u.baseY+y);
   }
+}
+
+// Limit a shared shot to the visible actors, preserving the requested pan
+// within that range. Bounds use idle dimensions, never the animated props.
+function frameActors(s,cam) {
+  const {w,h,mask,body,targets,source,intensity}=s;
+  if (!s.native || !intensity || s.ascent || (s.ult && s.heroId==="3066")) return cam;
+  const solo=mask?.opponents===0;
+  const actors=solo ? [] : targets.filter(p=>p!==source);
+  if (solo || mask?.allies!==0 || s.replacement) actors.push(body);
+  if (!actors.length) return cam;
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  for (const p of actors) {
+    const radius=clamp((p.width||p.height*.62)*.6,p.height*.4,p.height*.68);
+    left=Math.min(left,p.x-radius);
+    right=Math.max(right,p.x+radius);
+    top=Math.min(top,p.feet-p.height);
+    bottom=Math.max(bottom,p.feet);
+  }
+  const zoom=Math.min(cam.zoom,w*.906/(right-left),h*.76/(bottom-top));
+  const x=cam.x*zoom/cam.zoom, y=cam.y*zoom/cam.zoom;
+  const cx=clamp(x,-w*.453-(left-w*.5)*zoom,w*.453-(right-w*.5)*zoom);
+  const cy=clamp(y,-h*.416-(top-h*.5)*zoom,h*.344-(bottom-h*.5)*zoom);
+  const amount=ramp(0,.65,intensity);
+  return {
+    zoom:mix(cam.zoom,zoom,amount),
+    x:mix(cam.x,solo ? clamp(cx,-w*.072-(body.x-w*.5)*zoom,w*.072-(body.x-w*.5)*zoom) : cx,amount),
+    y:mix(cam.y,cy,amount)
+  };
 }
 
 // Compose from the caster's eyeline into the target group, then pull back to
@@ -254,5 +324,5 @@ export function shotCamera(s) {
   const y=mix(castY,endY,travel)+s.ascent*h;
   const horizontal=clamp(pan,-7,7)*w*.011;
   const vertical=clamp(tilt,-3,3)*h*.036;
-  return { zoom, x:(x-horizontal)*intensity+Math.cos(106*age)*vibrate, y:(y+vertical)*intensity+Math.sin(153*age)*vibrate*.63 };
+  return frameActors(s,{ zoom, x:(x-horizontal)*intensity+Math.cos(106*age)*vibrate, y:(y+vertical)*intensity+Math.sin(153*age)*vibrate*.63 });
 }

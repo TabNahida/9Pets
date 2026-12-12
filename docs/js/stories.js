@@ -359,6 +359,7 @@ function stopLine() {
   voiceEvents?.abort();
   gate=false;
   $("startSound").hidden=true;
+  $("lineChinese").hidden=true;
   clearTimeout(timer);
   for(const timeout of cues)clearTimeout(timeout);
   cues.clear();
@@ -428,6 +429,7 @@ function noVoice(line){
   if(!audioHub.settings.voice)return tr("配音已静音","Voice muted");
   if(reels&&!hasAudio)return tr("声音索引未载入，请刷新后重试","Audio index unavailable. Reload to try again.");
   if(audioHub.events?.[line.audio]?.[audioHub.lang])return tr("这句录音暂不可用","This recording is unavailable");
+  if(audioHub.lang==="en")return tr("这句暂无英文配音","No recording in English");
   return tr("当前语言暂无这句配音","No recording in this language");
 }
 function stopMovie(){
@@ -484,12 +486,14 @@ function showLine(i,perform=false,direct=false) {
   setActor(line);
   const clip=audioHub.getClip(line);
   const muted=!audioHub.settings.voice;
+  const offerChinese=!clip&&!muted&&audioHub.lang==="en"&&!!audioHub.getClip(line,getLang(),"zh");
+  $("lineChinese").hidden=!offerChinese;
   $("replay").hidden=!clip||muted;
   $("rate").hidden=!clip||muted;
   if(needsGesture&&(direct||film||(clip&&!muted))){
     gate=true;
     $("replay").hidden=true;
-    $("startSound").hidden=false;
+    $("startSound").hidden=offerChinese&&!film;
     $("startSound").textContent=film?tr("播放过场","Play cutscene"):clip&&!muted?tr("播放原声","Play voice"):tr("开始演出","Play scene");
     const track={zh:tr("中文配音","Chinese voice"),en:tr("英文配音","English voice"),ja:tr("日文配音","Japanese voice"),ko:tr("韩文配音","Korean voice")};
     status(clip&&!muted?track[audioHub.lang]:noVoice(line));
@@ -576,6 +580,7 @@ function translate(){
     moviePacks:tr("离线资源","Offline media"),
     loadPack:tr("离线资源","Offline media"),
     retryScene:tr("重新载入","Try again"),
+    lineChinese:tr("切换中文并播放","Play in Chinese"),
     editStory:tr("编辑对白","Edit text"),
     readText:tr("保存并阅读","Save & read"),
     template:tr("下载本条模板","Get template"),import:tr("导入文件","Import files"),
@@ -652,6 +657,12 @@ async function start(){
     launch(c.entries.find(e=>e.id===lastRead.entry),{start:lastRead.index,choices:lastRead.decisions,script:lastRead.script});
   };
   $("loadPack").onclick=$("moviePacks").onclick=$("mediaPacks").onclick=openMediaPacks;
+  $("lineChinese").onclick=()=>{
+    const start=gate;
+    audioHub.setVoiceLanguage("zh");
+    if(start)setAuto(true);
+    showLine(cursor);
+  };
   $("startSound").onclick=()=>{
     if(!gate)return;
     setAuto(true);
@@ -752,7 +763,10 @@ async function start(){
     if(audioHub.current)audioHub.current.element.playbackRate=Number($("rate").value);
     try { localStorage.setItem("ninepets-reading-rate",$("rate").value); } catch {}
   };
-  audioHub.on("change",()=>drawNav());
+  audioHub.on("change",change=>{
+    if(change?.language&&reels)lines=readReels();
+    drawNav();
+  });
   audioHub.on("voice",event=>{
     const line=lines[cursor];
     if(reels&&line?.animation&&line.audio===event.audio)Object.assign(event.clip,line.animation);

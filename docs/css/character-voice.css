@@ -44,6 +44,14 @@
   color: var(--text-muted);
 }
 .voice-notice:empty, .voice-list:empty, .voice-player[hidden] { display: none; }
+#roleDialogue { margin-top:12px; border-top:1px solid var(--border); }
+#roleDialogue summary { color:var(--accent); cursor:pointer; padding:12px 0 6px; }
+.scene-selector { display:flex; gap:12px; align-items:center; margin-top:6px; }
+.scene-selector select { flex:1; min-width:0; background:var(--bg); padding:7px; border:1px solid var(--border); }
+.scene-selector a, .voice-switch { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.voice-switch { border:0; background:none; padding:5px 0; margin-inline-start:8px; cursor:pointer; }
+#dialogueList .voice-row span { line-height:1.65; overflow-wrap:anywhere; }
+#dialogueList .voice-row small { font-size:11px; flex-shrink:0; }
 .voice-player {
   margin-top: 10px;
   padding: 8px 12px;

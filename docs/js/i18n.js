@@ -408,7 +408,9 @@ export function getLang() {
 }
 
 export function setLang(lang) {
+  const previous = getLang();
   localStorage.setItem("ninepets-lang", lang);
+  if (previous !== lang) window.dispatchEvent(new Event("ninepets-language"));
 }
 
 export function t(key, ...args) {

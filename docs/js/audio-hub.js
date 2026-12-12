@@ -8,15 +8,26 @@ const names = {
 };
 const tr = (zh,en) => getLang() === "zh" ? zh : en;
 const prefsKey = "9pets-audio-v1";
-const defaults = { lang:"zh", voice:0.85, effects:0.55, music:0.3, captions:true };
+const defaults = { lang:"auto", voice:0.85, effects:0.55, music:0.3, captions:true };
 const target = new EventTarget();
 function emit(type, payload) { target.dispatchEvent(new CustomEvent(type, {detail:payload})); }
 
 class AudioHub {
   constructor() {
     this.settings = { ...defaults };
-    try { Object.assign(this.settings, JSON.parse(localStorage.getItem(prefsKey))); } catch {}
+    try {
+      const saved = JSON.parse(localStorage.getItem(prefsKey));
+      Object.assign(this.settings, saved);
+      // The previous version wrote its default "zh" even on a volume change.
+      if (!languages.includes(saved?.lang) || (saved.lang==="zh" && !saved.explicitLang)) {
+        this.settings.lang="auto";
+      }
+    } catch {}
+    window.addEventListener("ninepets-language", () => {
+      if (this.settings.lang==="auto") this.stopVoice();
+    });
     this.items = new Map();
+    this.bonus = new Map();
     this.urls = new Map();
     this.effects = new Set();
     this.eventVoices = new WeakMap();
@@ -56,13 +67,29 @@ class AudioHub {
     element.play().catch(() => { if (!this.current) this.voiceUnlocked = false; });
   }
 
-  get lang() { return this.settings.lang; }
+  get lang() { return this.settings.lang==="auto" ? getLang() : this.settings.lang; }
+  save() { try { localStorage.setItem(prefsKey,JSON.stringify(this.settings)); } catch {} }
+  setVoiceLanguage(lang) {
+    if (lang!=="auto" && !languages.includes(lang)) return;
+    if (this.settings.lang===lang) return;
+    this.stopVoice();
+    this.settings.lang=lang;
+    this.settings.explicitLang=lang!=="auto";
+    this.save();
+    emit("change",{language:true});
+  }
   on(type, fn) {
     const cb = event => fn(event.detail);
     target.addEventListener(type, cb);
     return () => target.removeEventListener(type, cb);
   }
-  typeName(type) { return names[getLang()][type] || String(type); }
+  typeName(type) {
+    if (type==="shop") return tr("商店","Shop");
+    if (type==="activity") return tr("活动录音","Event");
+    if (type==="story") return tr("角色剧情","Character story");
+    if (type==="level") return tr("关卡录音","Stage");
+    return names[getLang()][type] || String(type);
+  }
   loadResAudio() {
     // A mounted core ZIP carries all IDs. Prefer the server's coverage list
     // when present so a partial set of local packs doesn't enable dead links.
@@ -83,22 +110,22 @@ class AudioHub {
   available(file) {
     return file && (!this.hosted || this.hosted.has(file) || hasLocalResource("audio/"+file));
   }
-  eventFiles(id, channel="voice") {
+  eventFiles(id, channel="voice", voiceLang=this.lang) {
     const row = this.events[id];
     if (!row) return [];
     // Two character lines are instrumental flute recordings shared across languages.
     const flute = Number(id)===1308427 || Number(id)===1308428;
-    const lang = channel==="voice" ? (flute ? "common" : this.lang) : row.common ? "common" :
-      (channel==="sfx" && !String(id).startsWith("4") ? this.lang : "common");
+    const lang = channel==="voice" ? (flute ? "common" : voiceLang) : row.common ? "common" :
+      (channel==="sfx" && !String(id).startsWith("4") ? voiceLang : "common");
     const entries = [row[lang], ...row.layers?.[lang] || []];
     return entries.map(v=>(Array.isArray(v) ? v : [v]).filter(path=>this.available(path))).filter(a=>a.length);
   }
-  hasEvent(id, channel="voice") { return !!this.eventFiles(id,channel).length; }
+  hasEvent(id, channel="voice", lang=this.lang) { return !!this.eventFiles(id,channel,lang).length; }
   pickPath(options, id, event) {
     if (!options?.length) return null;
     let chosen = event && this.eventPaths.get(event);
     if (event && !chosen) this.eventPaths.set(event,chosen=new Map());
-    if (chosen?.has(id)) return chosen.get(id);
+    if (chosen?.has(id) && options.includes(chosen.get(id))) return chosen.get(id);
     const path = options[Math.floor(Math.random()*options.length)];
     chosen?.set(id,path);
     return path;
@@ -154,7 +181,9 @@ class AudioHub {
     }
   }
   async list(heroId, skinId) {
-    await Promise.all([this.ready,this.loadResAudio()]);
+    this.bonusIndex ??= fetch(resUrl("bonus/index.json"))
+      .then(r=>r.ok?r.json():null).then(data=>data?.characters || {}).catch(()=>({}));
+    const [,,extra]=await Promise.all([this.ready,this.loadResAudio(),this.bonusIndex]);
     this.index ??= fetch(new URL("../registry/v1/media/voices.json",import.meta.url))
       .then(r=>{ if(!r.ok) throw Error(r.status); return r.json(); })
       .then(data=>data.characters)
@@ -165,6 +194,10 @@ class AudioHub {
       if (!skinId || !skins.length || skins.includes(Number(skinId))) {
         found.set(audio,{audio,type,skins,different:!!different,auto:mouth===1});
       }
+    }
+    for (const entry of extra[heroId] || []) {
+      this.bonus.set(entry.event,entry);
+      found.set(entry.event,{audio:entry.event,type:entry.type,bonus:true});
     }
     for (const item of this.items.values()) {
       if (!item.type || item.heroId!==Number(heroId) || item.lang!==this.lang) continue;
@@ -178,15 +211,17 @@ class AudioHub {
     if (!this.urls.has(row.key)) this.urls.set(row.key,URL.createObjectURL(row.file));
     return this.urls.get(row.key);
   }
-  getClip({heroId,skinId,audio,battleEvent}, captionLang=getLang()) {
+  getClip({heroId,skinId,audio,battleEvent}, captionLang=getLang(), lang=this.lang) {
     if (!audio) return null;
-    const prefix = "voice:"+this.lang+":"+audio+":";
+    const prefix = "voice:"+lang+":"+audio+":";
     const row = this.items.get(prefix+(skinId||0)) || this.items.get(prefix+"0");
     if (row && (!row.heroId || !heroId || row.heroId===Number(heroId))) {
       return { ...row, url:this.url(row), subtitle:localText(row.subtitle, captionLang) };
     }
-    const path=this.pickPath(this.eventFiles(audio)[0],"voice:"+audio,battleEvent);
-    return path ? {audio, heroId, skinId, lang:this.lang, url:resUrl("audio/"+path),subtitle:""} : null;
+    const bonus=this.bonus.get(audio)?.[lang];
+    if (bonus) return {audio, heroId, skinId, lang, url:resUrl("bonus/audio/"+bonus), subtitle:""};
+    const path=this.pickPath(this.eventFiles(audio,"voice",lang)[0],prefix,battleEvent);
+    return path ? {audio, heroId, skinId, lang, url:resUrl("audio/"+path),subtitle:""} : null;
   }
   getStory(entry) { return this.items.get("story:"+entry)?.lines || []; }
   storySource(entry) { return this.items.get("story:"+entry)?.source || ""; }
@@ -220,7 +255,8 @@ class AudioHub {
     this.releaseVoice();
     const element = this.voiceElement ??= new Audio();
     element.src = clip.url;
-    const active = {clip,element,heroId,skinId,type,audio,analyser:null};
+    if (request.dialogue) clip.subtitle ||= request.dialogue;
+    const active = {clip,element,heroId,skinId,type,audio,analyser:null,dialogue:!!request.dialogue};
     this.current = active;
     this.lastAudio = audio;
     element.volume = this.settings.voice;
@@ -393,10 +429,17 @@ class AudioHub {
       return el;
     };
     const locale=make("select","",make("label",tr("配音语言","Voice language")));
+    locale.add(new Option(tr("跟随页面（中文）","Follow page (English)"),"auto"));
     languages.forEach((code,i)=>locale.add(new Option(["中文","English","日本語","한국어"][i],code)));
-    locale.value=this.lang;
-    const save=()=>{ try { localStorage.setItem(prefsKey,JSON.stringify(this.settings)); } catch {} };
-    locale.onchange=()=>{this.stopVoice();this.settings.lang=locale.value;save();emit("change");};
+    locale.value=this.settings.lang;
+    const save=()=>this.save();
+    locale.onchange=()=>this.setVoiceLanguage(locale.value);
+    const coverage=make("p","");
+    const updateCoverage=()=>coverage.textContent=this.lang==="en"
+      ? tr("部分角色和剧情仅有中文录音。缺少英文时可在播放处切换中文配音。","Some lines only have Chinese recordings. You can switch to Chinese where a clip is missing.")
+      : "";
+    updateCoverage();
+    locale.addEventListener("change",updateCoverage);
     const packs=make("button",tr("高清与离线下载","High-quality & offline downloads"));
     packs.className="btn";packs.onclick=openMediaPacks;
     for(const [key,title] of [["voice",tr("角色语音","Voice")],["music",tr("背景音乐","Music")],["effects",tr("技能与界面音效","Skill and interface effects")]]) {

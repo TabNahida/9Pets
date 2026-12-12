@@ -39,7 +39,9 @@ export function drawDepth(c,w,h,s,units,project,zoom) {
   }
   for (const u of units) {
     if(!u.spine?.visible || u.dead || u.spine.alpha<.05) continue;
-    const p=project(u.visualX+u.spine.x-u.baseX,u.visualY+u.spine.y-u.baseY);
+    const casting=active && s.caster===u;
+    if (casting && s.hiddenPose) continue;
+    const p=project(casting?s.body.x:u.visualX+u.spine.x-u.baseX,u.visualY+u.spine.y-u.baseY);
     const r=u.visualHeight*zoom;
     const alpha=active && s.ult && s.caster===u ? .42 : .8;
     glow(c,p.x,p.y,r*.46,r*.069,"#07060a",u.spine.alpha*alpha);

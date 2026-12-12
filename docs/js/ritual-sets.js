@@ -59,12 +59,28 @@ function backplate(c,s,key,opacity) {
   const {w,h,rig,travel}=s;
   const [pan,tilt,dolly]=rig;
   const zoom=1.13+clamp(dolly,-3,8)*.021;
-  const scale=Math.max(w/image.width,h/image.height)*zoom;
+  // The original 16:9 setup contains more than a backdrop. Some cuts
+  // frame a statue or another subject right at the edge. Limit overscan
+  // on tall and ultrawide screens, as for the filmed cuts.
+  const scale=Math.min(Math.max(w/image.width,h/image.height)*zoom,
+    w*1.46/image.width,h*1.33/image.height);
   const wide=image.width*scale, high=image.height*scale;
-  const dx=clamp(-pan*w*.016+(travel-.5)*w*.056,(w-wide)*.5,(wide-w)*.5);
-  const dy=clamp(tilt*h*.024,(h-high)*.5,(high-h)*.5);
+  const mx=Math.max(0,(wide-w)*.5), my=Math.max(0,(high-h)*.5);
+  const dx=clamp(-pan*w*.016+(travel-.5)*w*.056,-mx,mx);
+  const dy=clamp(tilt*h*.024,-my,my);
   c.save();
   c.globalAlpha=clamp(opacity);
+  if (high<h) {
+    const bar=(h-high)*.5;
+    c.fillStyle="#06070a";
+    c.fillRect(0,0,w,bar);
+    c.fillRect(0,h-bar,w,bar);
+  } else if (wide<w) {
+    const bar=(w-wide)*.5;
+    c.fillStyle="#06070a";
+    c.fillRect(0,0,bar,h);
+    c.fillRect(w-bar,0,bar,h);
+  }
   c.drawImage(image,(w-wide)*.5+dx,(h-high)*.5+dy,wide,high);
   c.restore();
 }

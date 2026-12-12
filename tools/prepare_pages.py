@@ -77,7 +77,7 @@ def extract(src, site, index):
     print(f"{len(files):,} assets, {size:,} bytes including the site")
     # Avoid an apparently successful deployment with no playable library.
     for rel in ["events.json", "story/index.json", "effects/3066.json", "video/cues.json",
-                "scenery/index.json", "story-video/index.json"]:
+                "scenery/index.json", "story-video/index.json", "bonus/index.json"]:
         if not (site / "reslib" / rel).is_file():
             raise FileNotFoundError(rel)
 

@@ -1,4 +1,4 @@
-import { actionTiming, createShot, shotTime, blockActors, shotCamera, clamp, ramp } from "./battle-direction.js";
+import { actionTiming, createShot, shotTime, blockActors, shotCamera, bodyAnchor, clamp, ramp } from "./battle-direction.js";
 import { drawDepth, drawAtmosphere } from "./stage-light.js";
 import { drawSkillEffects } from "./skill-effects.js";
 import { loadEffects, resolveTimeline, drawTimeline, damageParts, mountVideo, syncVideo } from "./native-effects.js";
@@ -602,6 +602,7 @@ export class BattleStage {
           idleAnim,
           idleHeight,
           idleBottomOffset,
+          idleWidth: lb.width,
           visualHeight: 240,
           flipX: Boolean(r.enemy.spine?.flipX),
           baseX: 0,
@@ -671,6 +672,8 @@ export class BattleStage {
           idleAnim,
           idleHeight,
           idleBottomOffset,
+          idleWidth: lb.width,
+          idleAnchor: bodyAnchor(r.spine),
           visualHeight: 220,
           baseX: 0,
           baseY: 0,
@@ -743,6 +746,7 @@ export class BattleStage {
     const clampedScale = Math.min(worldScale, maxHeightPx / rawH);
     const visH = Math.round(rawH * clampedScale);
     unit.visualHeight = visH;
+    unit.visualWidth = (unit.idleWidth || rawH * .6) * clampedScale;
 
     if (sp) {
       const dir = faceRight ? -1 : 1;
@@ -775,10 +779,11 @@ export class BattleStage {
     const h = this.app.screen.height;
     // Reverse: 1999 ground plane sits at ~66-69% height so bottom ~30% stays clear for floating cards!
     const groundY = h * 0.675;
-    const worldScale = Math.max(0.22, Math.min(0.98, Math.min(h / 740, w / 1380) * 0.94));
+    // Props, actors and authored movement must scale together on a large display.
+    const worldScale = Math.min(h / 740, w / 1380) * .94;
 
     const nEnemies = this.enemyUnits.length;
-    const enemyMaxH = nEnemies === 1 ? Math.min(h * 0.44, 340) : Math.min(h * 0.36, 265);
+    const enemyMaxH = h * (nEnemies === 1 ? .44 : .36);
     const enemyScale = nEnemies === 1 ? worldScale * 1.04 : worldScale * 0.92;
     this.enemyUnits.forEach((u, i) => {
       const x =
@@ -790,7 +795,7 @@ export class BattleStage {
     });
 
     const nAllies = this.allyUnits.length;
-    const allyMaxH = Math.min(h * 0.38, 290);
+    const allyMaxH = h * .38;
     // Authentic Reverse: 1999 staggered diagonal perspective on right ground plane
     const allyCoords =
       nAllies === 1 ? [[.72,0]]
@@ -1044,6 +1049,7 @@ export class BattleStage {
       hit.stack.className="hit-stack"+(hit.result.isCrit?" critical":"");
       this.fxLayer.append(hit.stack);
       (s.stacks??=[]).push(hit);
+      s.stacks.sort((a,b)=>a.unit.visualX-b.unit.visualX);
     }
     const line=document.createElement("div");
     line.textContent=hit.parts[i].toLocaleString();
@@ -1095,21 +1101,35 @@ export class BattleStage {
     const delta=Math.max(0,time-s.t)/s.rate;
     s.t=Math.max(time,s.t);
     const {width:w,height:h}=this.app.screen;
+    // The camera must read the same pose that will be drawn in this frame.
+    if (delta>0) for (const unit of this._units) unit.spine?.update(delta);
     blockActors(s,w,h);
     const cam=s.camera=shotCamera(s);
     this._camZoom=cam.zoom;
     this._camX=cam.x;
     this._camY=cam.y;
     syncVideo(s,this._pausedAt!=null);
-    for (const {unit,stack,lastPartTime} of s.stacks || []) {
+    const stacks=s.stacks||[];
+    const gap=Math.min(w/Math.max(1,stacks.length),clamp(w*.185,118,275));
+    let prevX=-Infinity;
+    for (let i=0;i<stacks.length;i++) {
+      const {unit,stack,lastPartTime}=stacks[i];
       const p=this._project(unit.visualX+(unit.spine ? unit.spine.x-unit.baseX : 0),
         unit.visualY+(unit.spine ? unit.spine.y-unit.baseY : 0)-unit.visualHeight*.89);
-      const y=clamp(p.y,h*.29,h*.65);
+      // Leave the target's face clear. Narrow screens have headroom above
+      // the rig, wide shots have an open lane towards the middle.
+      const narrow=h>w;
+      const y=clamp(p.y-(narrow?h*.091:0),h*.304,h*.65);
       // An early hit may be followed by a long cut back to the caster.
       // Avoid pinning detached damage numbers to the edge during the cut.
       const stale=!stack.classList.contains("float-dmg") && (s.t-lastPartTime>.96 || unit.spine?.visible===false);
       stack.style.visibility=stale || p.x<0 || p.x>w ? "hidden" : "";
-      stack.style.left=clamp(p.x,Math.min(w*.3,100),w-Math.min(w*.3,100))+"px";
+      // Leave a separate column for each target even if a group converges.
+      const offset=narrow || stacks.length>1 ? 0 :
+        clamp((.5-p.x/w)*4,-1,1)*Math.min(w*.16,unit.visualWidth*.5*cam.zoom+gap*.33);
+      const x=clamp(p.x+offset,Math.max(prevX+gap,gap*.5),w-gap*(stacks.length-i-.5));
+      stack.style.left=x+"px";
+      prevX=x;
       stack.style.top=y+"px";
     }
     if (s.title) {
@@ -1129,8 +1149,7 @@ export class BattleStage {
         if (s.mask && !s.reduced && !s.dot) {
           const ally=!!u.member;
           const mode=ally ? s.mask.allies : s.mask.opponents;
-          const replacement=u===s.caster && s.native.animations.some(a=>a.secondary &&
-            s.clock>=a.start && s.clock<a.start+a.dur && u.anims.includes(a.name));
+          const replacement=u===s.caster && s.replacement;
           // Type 13 selects the full team, caster, marked targets or a
           // separate animated rig. A missing replacement keeps its caster.
           sp.visible=!!replacement || mode===1 || (mode===2 && (ally ? u===s.caster : participant))
@@ -1143,7 +1162,6 @@ export class BattleStage {
         }
         sp.tint=Math.round(255-218*shade)*0x010101;
       }
-      if(delta>0) sp.update(delta);
     }
   }
 

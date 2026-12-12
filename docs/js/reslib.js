@@ -94,7 +94,7 @@ export function openMediaPacks() {
     for (const [key,cn,en] of [
       ["core","声音索引","Audio index"], ["battle","技能语音和音效","Battle audio"],
       ["effects","技能特效","Skill effects"], ["scenery","专属布景与走位","Scenes and blocking"], ["icons","补充技能卡图","Skill card art"], ["video","镜头和终结技影片","Cameras and cinematics"],
-      ["cast","角色语音","Character voices"], ["story","剧情和背景","Scripts and backgrounds"],
+      ["cast","角色语音","Character voices"], ["bonus","额外角色录音","Additional recordings"], ["story","剧情和背景","Scripts and backgrounds"],
       ["lines","剧情配音","Dialogue"], ["story-video","序章过场","Prologue scenes"],
       ["profile","头像与剧情立绘","Portraits and story models"], ["site","字体","Fonts"]
     ]){

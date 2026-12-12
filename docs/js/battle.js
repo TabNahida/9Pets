@@ -922,7 +922,7 @@ function playEvent(ev) {
   showEventCallout(ev);
   const speed=state.speed;
   let playedVoice=false;
-  return state.stage.playAction(ev, state.speed, {
+  const timing=state.stage.playAction(ev, state.speed, {
     effect: id => audioHub.playEvent(id,{channel:"sfx",battleEvent:ev,speed}),
     voice: ids => {
       if (ev.side === "enemy") return;
@@ -945,6 +945,19 @@ function playEvent(ev) {
       if (hit) voice(state.members[hit.targetIdx], fallen ? 8 : 6, ev);
     },
   });
+  if (isSkillReel) updateSkillLanguage();
+  return timing;
+}
+
+function updateSkillLanguage() {
+  const button=document.getElementById("skillChinese");
+  if (!button) return;
+  const sounds=state.stage?._shot?.native?.sounds;
+  const ids=sounds?[...sounds.values()].flatMap(group=>[...group]):[];
+  button.hidden=!(audioHub.lang==="en" && audioHub.settings.voice &&
+    ids.some(id=>audioHub.hasEvent(id,"voice","zh")) &&
+    !ids.some(id=>audioHub.hasEvent(id,"voice","en")));
+  button.textContent=getLang()==="zh"?"缺英文 · 中文重播":"No EN voice · Replay in Chinese";
 }
 
 function buildReplayTrace() {
@@ -1347,6 +1360,7 @@ async function boot() {
   bindLangToggle(() => {
     applyStaticI18n();
     refreshBattleLabels();
+    if (isSkillReel) updateSkillLanguage();
     syncAutoBattleBtn();
     renderHandDock();
     renderLiveBattleLog(state.arenaMode === "play" ? state.battleSession?.allEvents || [] : state.replayEvents, state.arenaMode === "replay");
@@ -1427,6 +1441,20 @@ async function boot() {
     resume:startDemoPlayback,
     jump:i=>{stopDemoPlayback();presentReplayAtIndex(i);}
   });
+  if (isSkillReel) {
+    const button=document.createElement("button");
+    button.type="button";
+    button.hidden=true;
+    button.id="skillChinese";
+    button.className="btn";
+    button.onclick=()=>{
+      audioHub.setVoiceLanguage("zh");
+      stopDemoPlayback();
+      presentReplayAtIndex(state.demoIdx);
+    };
+    els.replayControlsBar.append(button);
+    audioHub.on("change",updateSkillLanguage);
+  }
   if (initialMode === "replay") {
     setArenaMode("replay");
     if (navigator.userActivation && !navigator.userActivation.hasBeenActive && Object.keys(audioHub.events).length) {

@@ -33,9 +33,10 @@ def media():
     yield "site", [("site/fonts/" + p.name, p) for p in sorted(fonts.iterdir())
                    if p.suffix in {".woff2", ".ttf", ".txt"}]
     yield "core", [("events.json", LIB / "events.json")]
-    for folder in ("effects", "story", "video", "story-video", "profile", "icons", "scenery"):
+    for folder in ("effects", "story", "video", "story-video", "profile", "icons", "scenery", "bonus"):
         entries = [(p.relative_to(LIB).as_posix(), p) for p in sorted((LIB / folder).rglob("*"))
-                   if p.suffix in {".json", ".webp", ".webm", ".png", ".moc3"} and ".partial." not in p.name]
+                   if (p.suffix in {".json", ".webp", ".webm", ".png", ".moc3"} or
+                       (folder=="bonus" and p.suffix in {".ogg",".wav"})) and ".partial." not in p.name]
         if not entries and folder in ('effects', 'story'):
             raise ValueError(f"Missing {folder}")
         yield folder, entries

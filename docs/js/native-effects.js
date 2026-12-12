@@ -35,7 +35,32 @@ function softenEdges(atlas,sprites) {
   return canvas;
 }
 
-let cueRequest;
+let cueRequest, placementRequest;
+
+// Released v1 atlases flattened prefab positions before applying their
+// parent's pitch/roll. The small upgrade file contains absolute values, not
+// offsets. Missing files (old offline sets) retain their existing transforms.
+export function applyPlacement(pack, corrections) {
+  if (!corrections || pack.transformVersion>=2) return;
+  for (const [key,changes] of Object.entries(corrections.systems || {})) {
+    const rows=pack.systems[key];
+    if (!rows) continue;
+    for (const [i,...geometry] of changes) {
+      if (rows[i] && geometry.length===6 && geometry.every(Number.isFinite)) {
+        rows[i].splice(4,6,...geometry);
+      }
+    }
+  }
+  for (const [key,changes] of Object.entries(corrections.timelines || {})) {
+    const clips=pack.timelines[key]?.[1];
+    if (!clips) continue;
+    for (const [i,...fields] of changes) {
+      if (clips[i]?.length===6) clips[i].push(...fields);
+    }
+  }
+  pack.transformVersion=2;
+}
+
 async function loadAtlas(hero) {
   try {
     const path = "effects/" + hero;
@@ -45,7 +70,13 @@ async function loadAtlas(hero) {
     const atlas = new Image();
     atlas.crossOrigin="anonymous";
     atlas.src = resUrl(path+".webp");
-    await atlas.decode();
+    const ready=atlas.decode();
+    if (!(pack.transformVersion>=2)) {
+      placementRequest ??= fetch(resUrl("scenery/placement.json"))
+        .then(r=>r.ok?r.json():{}).catch(()=>({}));
+      const [,patches]=await Promise.all([ready,placementRequest]);
+      applyPlacement(pack,patches[hero]);
+    } else await ready;
     return {...pack,atlas:softenEdges(atlas,pack.sprites)};
   } catch {
     return null;
@@ -114,7 +145,7 @@ export function resolveTimeline(pack,event) {
   if (length < .3) return null;
   const sounds = new Map(), hits = [], layers = [], animations = [], cameras=[];
   const video=movie && {key:movie[0],start:movie[1]-offset,duration:movie[2]};
-  for (const [type,from,dur,key,a,b] of clips) {
+  for (const [type,from,dur,key,a,b,c,d,e,bend,path] of clips) {
     const start = from-offset;
     if (type===10) {
       const id = key.replace(/\D/g,"");
@@ -133,12 +164,20 @@ export function resolveTimeline(pack,event) {
       // For a single stage actor we seek it to the cut on the same clock.
       const previous = animations[animations.length-1];
       const at = previous ? Math.max(previous.start+previous.dur,start) : start;
-      if (at < start+dur) animations.push({start:at,name:a,seek:at-start,dur:dur-(at-start),secondary:true});
+      if (at < start+dur) animations.push({start:at,name:a,origin:b,seek:at-start,dur:dur-(at-start),secondary:true});
     } else if (type===3 && hits.at(-1)!==start) {
       hits.push(start);
     } else if (type>=5 && type<=8 && pack.systems[key]) {
-      const pos = (type===5 ? b : a)?.split(",").map(Number) || [];
-      layers.push({type,start,dur,key,mount:a,order:+b||0,x:pos[0]||0,y:pos[1]||0,rows:pack.systems[key]});
+      const rows=pack.systems[key];
+      const origin=position(type===5 ? b : type===7 ? a : c);
+      const order=Number(type===5 ? c : type===8 ? d : b)||0;
+      const flight=type===6 && c!==undefined ? {
+        dest:position(d),ease:e?.trim().toLowerCase(),bend:bend?.split("#").map(Number),
+        path:path?.split("|").filter(Boolean).map(k=>k.split("#").map(Number)),
+      } : null;
+      const mount=type===8 && !a ? (b==="3" || b==="0" ? "mountroot" : b?.startsWith("mount") ? b : "mountbody") : a;
+      layers.push({type,start,dur,key,mount,order,origin,flight,rows,
+        extent:(type===5 || type===7) ? overheadExtent(rows) : 0});
     }
   }
   if (damage?.length) {
@@ -240,32 +279,96 @@ function curve(keys,t) {
   return keys[keys.length-1];
 }
 
+function position(value) {
+  const [x,y,z]=value?.split(",").map(Number) || [];
+  return [x||0,y||0,z||0];
+}
+
+// Size elevated, tightly grouped sigils as a single layer. Ignore large
+// translucent halos, which intentionally extend outside the action area.
+function overheadExtent(rows) {
+  const heights=rows.map(row=>row[5]).sort((a,b)=>a-b);
+  const center=heights[heights.length>>1];
+  if (!(center>3.8 && center<12)) return 0;
+  let radius=0;
+  for (const row of rows) {
+    if (Math.abs(row[5]-center)<1 && row[1]>.5) radius=Math.max(radius,row[8]*.5);
+  }
+  return center+Math.min(radius,5.5);
+}
+
 function mount(unit,point,name,root) {
   const sp=unit?.spine;
   const bone=name && sp?.skeleton?.findBone(name);
   if (bone) return [sp.x+bone.worldX*sp.scale.x,sp.y+bone.worldY*sp.scale.y];
-  return [point.x,root || name==="mountroot" ? point.feet : point.y];
+  if (root || name==="mountroot" || name==="mountbottom" || name==="mountfoot") return [point.x,point.feet];
+  if (name==="mounthead" || name==="mounttop") return [point.x,point.feet-point.height*.92];
+  return [point.x,point.y];
 }
 
-// The battle scene uses a stage origin between the teams. Mount, projectile,
-// stage and per-target effects are anchored independently of camera movement.
-function anchors(layer,s,age,scale) {
+function offset([x,y],[dx,dy,z],scale) {
+  return [x+dx*scale,y-(dy+z*.12)*scale];
+}
+
+// Stage coordinates use the original ground plane, not the midpoint of
+// two moving actors. Align the opposing formation's -6 mark with its spawn.
+function field(s,xyz,scale) {
+  let x=s.w*.5,y=s.h*.675;
+  if (s.units.length && !s.support && xyz[0]<0) {
+    const f=ramp(0,5,-xyz[0]);
+    x+=f*(s.groupX+6*scale-x);
+    y=mix(y,s.units.reduce((sum,u)=>sum+u.visualY,0)/s.units.length,f);
+  } else if (s.support && s.units.length && xyz[0]===0) {
+    x=s.groupX;
+  }
+  return offset([x,y],xyz,scale);
+}
+
+function flightTime(ease,t) {
+  if (ease==="easeinquad") return t*t;
+  if (ease==="easeincubic") return t**3;
+  if (ease==="easeoutcubic") return 1-(1-t)**3;
+  if (ease==="easeinexpo") return t===0 ? 0 : 2**(10*(t-1));
+  if (ease==="easeoutexpo") return t===1 ? 1 : 1-2**(-10*t);
+  if (ease==="easeinsine") return 1-Math.cos(t*Math.PI*.5);
+  return t;
+}
+
+function flightLift(flight,t) {
+  const keys=flight.path;
+  if (keys?.length>1) {
+    // Unity AnimationCurve keys store the in/out tangents in units per second.
+    const i=keys.findIndex(k=>k[0]>=t);
+    if (i<=0) return keys[i===0 ? 0 : keys.length-1][1];
+    const a=keys[i-1],b=keys[i],dt=b[0]-a[0],u=(t-a[0])/dt;
+    const lift=mix(a[1],b[1],u*u*(3-2*u))+dt*u*(1-u)*((1-u)*a[3]-u*b[2]);
+    return Number.isFinite(lift) ? lift : 0;
+  }
+  const [peak,height]=flight.bend || [];
+  if (peak>0 && peak<1 && height) return height*(1-((t-peak)/(t<peak?peak:1-peak))**2);
+  return 0;
+}
+
+export function anchors(layer,s,age,scale) {
   const {source,targets,units,caster}=s;
-  if (layer.type===5) {
-    const [x,y]=mount(caster,source,layer.mount,!layer.mount);
-    return [[x+layer.x*scale,y-layer.y*scale]];
+  const {mount:name,origin,flight}=layer;
+  if (layer.type===5) return [offset(mount(caster,source,name,!name),origin,scale)];
+  if (layer.type===8) return targets.map((p,i)=>offset(mount(units[i],p,name,false),origin,scale));
+  if (layer.type===7) return [field(s,origin,scale)];
+  const t=clamp(age/layer.dur);
+  if (!flight) {
+    const bone=/^\d+$/.test(name) ? "special"+name : name;
+    const [x,y]=mount(caster,source,bone,false);
+    return targets.map(p=>[mix(x,p.x,t),mix(y,p.y,t)]);
   }
-  if (layer.type===8) return targets.map((p,i)=>mount(units[i],p,layer.mount,false));
-  if (layer.type===6) {
-    const f=clamp(age/layer.dur);
-    const [x,y]=mount(caster,source,"special"+layer.mount,false);
-    return targets.map((p,i)=>[mix(x,p.x,f),mix(y,p.y,f)-Math.sin(Math.PI*f)*scale*(1+i*.45)]);
-  }
-  const group=targets.length ? targets : [source];
-  const center=group.reduce((sum,p)=>sum+p.x,0)/group.length;
-  const feet=group.reduce((sum,p)=>sum+p.feet,0)/group.length;
-  if (layer.x<=-3) return [[center+(layer.x+6)*scale,feet-layer.y*scale]];
-  return [[mix(source.x,center,.5)+layer.x*scale,mix(source.feet,feet,.5)-layer.y*scale]];
+  const f=flightTime(flight.ease,t),lift=flightLift(flight,t)*scale;
+  const [x,y]=offset([source.x,source.feet],origin,scale);
+  const at=([tx,ty])=>[mix(x,tx,f),mix(y,ty,f)-lift];
+  // A field-directed shot travels once. A targeted shot ends at the
+  // indicated mount, with the authored offset measured in world units.
+  if (name==="1" || name==="4") return [at(field(s,flight.dest,scale))];
+  const target=name==="2" ? "mountbody" : name.startsWith("mount") ? name : "mountroot";
+  return targets.map((p,i)=>at(offset(mount(units[i],p,target,false),flight.dest,scale)));
 }
 
 function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit) {
@@ -289,8 +392,9 @@ function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit) {
     const px=origin[0]+x*scale+spread*Math.cos(a);
     const py=origin[1]-(y+z*.12)*scale+spread*Math.sin(a);
     const unit=scale*curve(size,t);
-    const dw=Math.min(s.w*1.6,width*unit);
-    const dh=Math.min(s.h*2.1,height*unit*(mode===1 ? 1.65 : 1));
+    const stretched=height*(mode===1 ? 1.65 : 1);
+    const fit=Math.min(unit,s.w*1.6/width,s.h*2.1/stretched);
+    const dw=width*fit,dh=stretched*fit;
     if (dw<.6 || dh<.6 || px+dw < -s.w || px-dw>s.w*2 || py+dh < -s.h || py-dh>s.h*2) continue;
     const power=opacity*edge*curve(alpha,t)*ramp(0,.07,t)*(1-ramp(.8,1,t));
     const exposure=clamp(.78/Math.sqrt(count)*Math.min(1,scale*5.5/Math.max(dw,dh))*power);
@@ -312,7 +416,7 @@ function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit) {
 export function drawTimeline(ctx,s,behind) {
   if (!s.native || s.reduced || !s.source) return;
   const time=s.t/s.end*s.native.length;
-  const scale=clamp(s.source.height/3.45, s.h*.045,s.h*.12);
+  const scale=s.stageScale;
   const budget=s.w<700 ? 140 : 250;
   let drawn=0;
   ctx.save();
@@ -321,20 +425,22 @@ export function drawTimeline(ctx,s,behind) {
     const age=time-layer.start;
     if (age<0 || age>=layer.dur || drawn>=budget) continue;
     let edge=1-ramp(layer.dur*.88,layer.dur,age);
-    let units=scale;
+    let units=layer.extent ? Math.min(scale,s.h*.57/layer.extent) : scale;
     let points=anchors(layer,s,age,scale);
     // 37's final cut lives above its underwater set. The prefab offsets the
     // second field by (-6.16,22.8); the animated rig contains the triangle.
     // Map the upper particles to its center, leaving the lower field intact.
     const upper=layer.key==="v1a4_37/37_unique_01" && age>=6.8;
-    const upperUnit=upper ? s.h/(55*s.camera.zoom) : 0;
+    // The triangle is in the rig, so its halo must follow the rig's size.
+    // Viewport height alone would quadruple the glow on a portrait phone.
+    const upperUnit=upper ? s.source.height/26 : 0;
     const upperCenter=upper && [s.source.x+6.16*upperUnit,s.source.y+23*upperUnit];
     if (layer.key==="v1a4_6/6_unique_02") {
       // This set is stacked vertically, 275 world units above the battlefield.
       // Reframe the two levels around the cuts in 6_unique_r_3_1.
       const cam=s.camera;
       const rise=ramp(3.7,5.03,time);
-      units=Math.min(s.w*1.25,s.h)/((38-8*ramp(5,7.3,time))*cam.zoom);
+      units=Math.min(s.w*.82,s.h)/((38-8*ramp(5,7.3,time))*cam.zoom);
       const x=s.w/2-cam.x/cam.zoom;
       const y=s.h/2-cam.y/cam.zoom;
       points=[[x-7*units,y+(15.7+rise*275)*units]];

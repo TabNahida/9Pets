@@ -4,6 +4,11 @@
     "entries": 2283,
     "sha256": "3038f015596f4629aaafb85be145f8c70bee39a5b80c3698674f942562b78ce1"
   },
+  "web-bonus-01.zip": {
+    "bytes": 11732202,
+    "entries": 2399,
+    "sha256": "7bce2c5cb427b69deebfdc1a9ec9ae82893d0db00976c9d7673341b0fb76066f"
+  },
   "web-cast-01.zip": {
     "bytes": 33410717,
     "entries": 2701,
@@ -115,9 +120,9 @@
     "sha256": "8d37d299d0328692a2d6530bb8883b3de44e84898e95ca49d5363aa1cab0ecf0"
   },
   "web-scenery-01.zip": {
-    "bytes": 6701076,
-    "entries": 228,
-    "sha256": "802f6a2f49af5d5b7eabb1e5a4042811bee1d7a839e872c3cb717a7adbc59a39"
+    "bytes": 8003052,
+    "entries": 229,
+    "sha256": "c43809f7fd15670e565cad68423212690da9047c6cf78d33edc4f35b0eec40bb"
   },
   "web-site-01.zip": {
     "bytes": 1593665,

@@ -20,7 +20,7 @@ DEST = ROOT / "release-assets/assets-stream-v1"
 CACHE = ROOT / ".tmp/web-encode"
 INDEX = ROOT / "docs/registry/v1/media/packs.json"
 RECIPE = "1"
-AUDIO = {"cast", "lines", "battle"}
+AUDIO = {"cast", "lines", "battle", "bonus"}
 
 
 def encode_sound(data, name, group):
@@ -90,7 +90,7 @@ def stream(job):
         for name in records:
             data = source.read(name)
             try:
-                if group in AUDIO:
+                if group in AUDIO and name.endswith((".ogg",".wav")):
                     data = encode_sound(data, name, group)
                 else:
                     data = encode_visual(data, name, group)

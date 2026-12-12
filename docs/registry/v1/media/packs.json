@@ -4,6 +4,11 @@
     "sha256": "e615e5b7f58f650cb26c2a7189843ed570354c4e1b5a2a876ebd5e418b135962",
     "size": 86206243
   },
+  "9pets-bonus-01.zip": {
+    "count": 2399,
+    "sha256": "4891b9d20acd7bc7cbafceca2a5448c3bdac7f0aa9703f40e7566cdcdbf7e401",
+    "size": 38124215
+  },
   "9pets-cast-01.zip": {
     "count": 2701,
     "sha256": "b5b846aa2175e77870e692a99d053b1595bd7d9083aaee66104c568b2fbf5b22",
@@ -115,9 +120,9 @@
     "size": 10572300
   },
   "9pets-scenery-01.zip": {
-    "count": 228,
-    "sha256": "a79e3cd06b73b5781b470c9d7940ccbdc7ba9c63f4da23842b58ed5f63deb155",
-    "size": 13432760
+    "count": 229,
+    "sha256": "f2d4a0c229ed44fea2b403aed2d0d55ba667ec22e5d3aab711a3c51d20de3429",
+    "size": 14734870
   },
   "9pets-site-01.zip": {
     "count": 6,

@@ -67,7 +67,7 @@ async function checkArchive(context) {
     }
     if (/\/(?:callouts|radio|narration)\//.test(url.pathname)) errors.push("Unexpected audio: " + url.pathname);
     if (url.pathname === '/reslib/events.json') return route.fulfill({json:{events:{}}});
-    if (url.pathname === '/reslib/story/index.json') return route.fulfill({status:404});
+    if (['/reslib/story/index.json','/reslib/bonus/index.json'].includes(url.pathname)) return route.fulfill({status:404});
     if (url.pathname.startsWith("/reslib/")) {
       const rel = decodeURIComponent(url.pathname.slice(8));
       const dir = rel.startsWith("audio/") ? path.join(root,"assets","audio-extracted") : path.join(root,"dist","reslib");

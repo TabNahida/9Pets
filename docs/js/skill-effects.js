@@ -37,7 +37,8 @@ function star(c, x, y, w, h, color) {
 // APPLe's light volume is a mesh in the stage prefab. Rebuild the facets in
 // camera space between its launch, first refraction and final contact.
 function refraction(c,shot,targets) {
-  const {t,hit,w,h}=shot;
+  const {t,hit,w}=shot;
+  const h=min(shot.h,shot.stageScale*12.4);
   const contact=shot.beats?.[0]??hit*.82;
   const reveal=smooth(progress(t,contact*.45,contact*.83));
   const collapse=smooth(progress(t,hit-.46,hit+.08));
