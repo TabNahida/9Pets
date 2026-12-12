@@ -1,4 +1,4 @@
-"""Extract the matching default skin portraits from the user's local bundles.
+"""Extract default skin portraits and missing skill card graphics from the user's local bundles.
 
 Run after python -m pipeline.registry.profiles. Only writes verified textures
 referenced by the catalog into the Release staging area.
@@ -24,11 +24,18 @@ def build_images():
                 raise ValueError(f"Invalid profile image path for {cid}")
             targets[defaults[cid]] = ROOT / "dist/reslib" / row["profileImage"]
 
+    combat = json.loads((ROOT / "docs/registry/v1/combat/characters.json").read_text("utf-8"))
+    for actor in combat["characters"]:
+        for skill in actor["skills"]:
+            key = Path(skill.get("icon") or "").stem
+            if key.isdecimal() and not (ROOT / "docs/assets/skills" / f"{key}.webp").exists():
+                targets[key] = ROOT / "dist/reslib/icons" / f"{key}.webp"
+
     bundles = defaultdict(set)
     manifest = json.loads(gzip.decompress((ROOT / "assets/configs/allmanifest.dat").read_bytes()))
     for bundle in manifest:
         for path in bundle["assets"]:
-            if path.startswith("singlebg/headicon_small/") and Path(path).stem in targets:
+            if path.startswith(("singlebg/headicon_small/", "singlebg/fight/skill/")) and Path(path).stem in targets:
                 bundles[bundle["abName"]].add(path)
 
     exported = set()
@@ -45,7 +52,7 @@ def build_images():
                 raise ValueError(f"Ambiguous portrait texture {path}")
             out = targets[key]
             out.parent.mkdir(parents=True, exist_ok=True)
-            obj.read().image.save(out)
+            obj.read().image.save(out, **({"quality": 92, "method": 6} if out.suffix == ".webp" else {}))
             exported.add(key)
             print(f"{name} / {key} -> {out.relative_to(ROOT)}")
     if exported != set(targets):

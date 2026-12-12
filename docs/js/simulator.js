@@ -1,3 +1,4 @@
+import { skillIconUrl } from "./reslib.js";
 // Reverse: 1999 Pre-Battle Formation Deck & Monte Carlo Theorycraft Workbench (Pure Vanilla ES Module)
 // - Authentic tall Reverse: 1999 Character Cards (official 2*-6* rarity frames & Afflatus ribbons)
 //   for both the 4-Unit Formation Deck and the 141-Character Selection Gallery Modal.
@@ -216,11 +217,6 @@ function charCardArtUrl(ch, skinId = "") {
     return `assets/cards/char-${ch.id}.webp`;
   }
   return `${UPSTREAM_CDN_BASE}/singlebg/headicon_middle/${skinId}.png`;
-}
-function skillIconUrl(iconFile) {
-  if (!iconFile) return "";
-  const stem = iconFile.replace(/\.[^.]+$/, "");
-  return `assets/skills/${stem}.webp`;
 }
 function equipIconUrl(iconFile) {
   if (!iconFile) return "assets/fight/card-empty.webp";

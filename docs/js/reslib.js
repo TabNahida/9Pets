@@ -67,6 +67,17 @@ if (typeof FontFace !== "undefined" && typeof document !== "undefined") {
   }
 }
 export function hasLocalResource(path) { return files.has(path); }
+// Only these three cards were absent from the original static gallery.
+export function skillIconUrl(iconFile) {
+  if (!iconFile) return "";
+  const key=iconFile.replace(/\.[^.]+$/, "");
+  if (["30060121","30610121","30770131"].includes(key)) {
+    const file="icons/"+key+".webp";
+    if (hasLocalResource(file) || ["localhost","127.0.0.1","[::1]"].includes(location.hostname)) return resUrl(file);
+    return "assets/fight/card-empty.webp";
+  }
+  return "assets/skills/"+key+".webp";
+}
 export function openMediaPacks() {
   const d=document.createElement("dialog");
   d.style.cssText="background:#201e1c;color:#eee0c8;border:1px solid #ad9569;padding:24px;max-width:min(480px,92vw);line-height:1.7";
@@ -83,7 +94,7 @@ export function openMediaPacks() {
   fetch(new URL("../registry/v1/media/packs.json",import.meta.url)).then(r=>r.json()).then(index=>{
     for (const [key,cn,en] of [
       ["core","声音索引","Audio index"], ["battle","技能语音和音效","Battle audio"],
-      ["effects","技能特效","Skill effects"], ["video","镜头和终结技影片","Cameras and cinematics"],
+      ["effects","技能特效","Skill effects"], ["icons","补充技能卡图","Skill card art"], ["video","镜头和终结技影片","Cameras and cinematics"],
       ["cast","角色语音","Character voices"], ["story","剧情和背景","Scripts and backgrounds"],
       ["lines","剧情配音","Dialogue"], ["story-video","序章过场","Prologue scenes"],
       ["profile","4.2 头像","4.2 portraits"], ["site","字体","Fonts"]

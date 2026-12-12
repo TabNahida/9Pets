@@ -11,14 +11,14 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 
 ## 安装素材
 
-已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.08 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects video cast`。模型仍沿用原有的本地构建和在线来源。
+已有本机构建时，预览服务直接使用 `dist/reslib/` 和 `assets/audio-extracted/`。全新检出项目后，可双击 [Install-9Pets-Media.cmd](Install-9Pets-Media.cmd)，或执行 `python tools/install_media.py`。脚本从 [GitHub Release](https://github.com/TabNahida/9Pets/releases/tag/assets-media-v2) 获取约 2.08 GB 的 ZIP，按 [SHA-256 清单](docs/registry/v1/media/packs.json) 校验，再安装到 `docs/`，请为缓存和解包预留约 5 GB。已下载的分包存放在 `release-assets/assets-media-v2/`，再次运行会复用。仅安装战斗可执行 `python tools/install_media.py --groups core battle effects icons video cast`。模型仍沿用原有的本地构建和在线来源。
 
 静态网页也可从「音频设置 → 演出资源包」选择下载好的 ZIP。可一次选择多份，不需要解压。保存后刷新页面，素材仅保存在当前站点的浏览器中。各组文件按编号分卷，同组全部加载后覆盖最完整。
 
 | 资源组 | 内容 |
 | --- | --- |
 | core | 录音和音效的事件索引 |
-| battle、effects、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
+| battle、effects、icons、video | 技能声音、贴图、时间轴、镜头与 24 段影片 |
 | cast | 角色档案录音、触碰、受击和结算等语音 |
 | story、lines、story-video | 剧本与背景、逐句配音、序章过场 |
 | profile、site | 4.2 头像和开源备用字体 |

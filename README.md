@@ -49,6 +49,7 @@ node tools/smoke_story_reel.mjs
 node tools/audit_battle_coverage.mjs --reels
 # With the preview server running
 node tools/smoke_reslib.mjs --videos
+node tools/smoke_reslib.mjs --roster
 
 # Optional offline video capture (local Chromium, Playwright, FFmpeg with libx264)
 node tools/capture_battle.mjs --speed 1.5 --events 0,1,3,15,16,32,36 --name 9Pets-showcase

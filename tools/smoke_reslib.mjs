@@ -20,6 +20,29 @@ try {
   page.on("pageerror", e=>errors.push(e.message));
   page.on("response", r=>{ if (r.status()>=400) errors.push(r.status()+" "+r.url()); });
   page.setDefaultTimeout(30000);
+  if(process.argv.includes("--roster")){
+    const roster=await (await page.request.get(origin+"/registry/v1/combat/characters.json")).json();
+    const ids=process.argv.filter(x=>/^3\d{3}$/.test(x));
+    const people=roster.characters.filter(ch=>!ids.length||ids.includes(ch.id));
+    assert.ok(people.length);
+    const results=[];
+    for(const hero of people){
+      await page.goto(origin+"/battle.html?mode=skills&hero="+hero.id);
+      await page.waitForSelector("[data-timeline]");
+      const actions=[];
+      for(const key of ["s1","s2","ult"]){
+        await page.locator(".reel-skills [data-slot='"+key+"']").click();
+        const timeline=await page.locator("[data-timeline]").getAttribute("data-timeline");
+        assert.ok(timeline,hero.id+" "+key);
+        actions.push(timeline);
+      }
+      assert.equal(await page.locator("img.fallback-portrait.ally").count(),0,hero.id);
+      results.push([hero.id,...actions]);
+      if(results.length%20===0) console.log("Battle previews",results.length,people.length);
+    }
+    assert.deepEqual(errors,[]);
+    console.log("PASS",results.length,"characters",results.length*3,"skill triggers");
+  }
   if(process.argv.includes("--videos")){
     const cues=await (await page.request.get(origin+"/reslib/video/cues.json")).json();
     const failed=[];

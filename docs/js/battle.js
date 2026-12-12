@@ -1,3 +1,4 @@
+import { skillIconUrl } from "./reslib.js";
 // Interactive battle and replay share a single presentation path.
 import { focusUltimate, isSkillReel, mountSkillMenu, practiceConfig, skillEvents } from "./skill-reel.js";
 import { audioHub } from "./audio-hub.js";
@@ -172,10 +173,6 @@ function fmtCompact(n) {
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (Math.abs(n) >= 10_000) return `${(n / 1_000).toFixed(1)}k`;
   return Math.round(n).toLocaleString();
-}
-function skillIconUrl(iconFile) {
-  if (!iconFile) return "";
-  return `assets/skills/${iconFile.replace(/\.[^.]+$/, "")}.webp`;
 }
 function charDisplayName(ch) {
   return getLang() === "zh" ? ch.nameZh || ch.nameEn : ch.nameEn || ch.nameZh;
