@@ -75,3 +75,6 @@ if __name__=='__main__':
     from package_cinema import build as build_cinema
     package(Path(sys.argv[1]))
     build_cinema(Path(sys.argv[1]))
+    if len(sys.argv)>2:
+        from package_story_delta import build as add_story_backgrounds
+        add_story_backgrounds(Path(sys.argv[2]),Path(sys.argv[1]))

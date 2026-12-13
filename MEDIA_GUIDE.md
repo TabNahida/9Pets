@@ -117,3 +117,9 @@ Windows 下双击项目根目录的 [Start-9Pets.cmd](Start-9Pets.cmd) 即可打
 2. 运行 `python tools/build_stream_packs.py`，需要 Python 3.11 以上、PyAV、NumPy、Pillow 和带 VP9 编码器的 FFmpeg。浏览器版压缩声音、贴图与影片，保留时间轴、音频编号和模型文件。
 3. 运行 `python tools/prepare_pages.py --inventory` 对照高清分包校验文件并生成 `pipeline/stream-packs.json`。将对应的网页分包发布到 `assets-stream-v1`，高清分包与 `media.json` 发布到 `assets-media-v2`。Git 仅保存代码与清单。
 4. 将清单提交到 main。Pages 工作流校验 SHA-256 和站点体积，解包到部署目录，再发布到现有域名。安装项目的 Playwright 依赖后，可在 PowerShell 中设置 `$env:NINEPETS_TEST_URL="https://9pets.tab.homes"`，运行 `node tools/smoke_reslib.mjs` 和 `node tools/smoke_voice_language.mjs` 验证线上点播与语言切换。
+
+## 4.2 模型和剧情资源
+
+在项目根目录使用同一份 Android reslib。先执行 `python tools/build_cubism42.py <reslib>`，再执行 `python tools/register_cubism42.py <reslib>`。衣着名称表来自 [skin.json](https://github.com/St-Pavlov-Foundation/re1999-data/blob/main/data/json/skin.json)。下载包通过通用 Live2D 和 Spine 导出器生成，分别放在对应的 Release 下。
+
+准备好分卷语音后，使用 `python tools/package_stream42.py <点播包目录> <reslib>` 生成含新衣着和补充背景的发布清单。若已有点播包，仅补充剧情背景时可执行 `python tools/package_story_delta.py <reslib> <点播包目录>`。发布时按 `pipeline/stream-packs-v42.json` 校验。

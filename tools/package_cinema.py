@@ -68,6 +68,8 @@ def build(web):
     index = json.loads(MANIFEST.read_text('utf8'))
     for file in ('web-story-video-01.zip','web-ambience-01.zip','web-cubism-01.zip'):
         index.pop(file, None)
+    if 'web-dialogue-01.zip' in index:
+        index.pop('web-dialogue-02.zip', None)
     for f in (out, movie, models):
         index[f.name] = pin(f)
     print('Total media', sum(meta['bytes'] for meta in index.values()))
