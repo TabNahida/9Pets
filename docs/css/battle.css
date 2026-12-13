@@ -477,3 +477,5 @@ body.skill-preview .battle-viewport .active-cast-card-box { display:none }
   .in-shot .float-dmg { animation:none; opacity:1 }
   .battle-viewport-edge .unit-overhead { transition:none }
 }
+.unit-hud-ally .unit-overhead { max-width:var(--squad-label,none); }
+.unit-hud-ally .unit-name-micro { max-width:100%; overflow:hidden; text-overflow:ellipsis; }

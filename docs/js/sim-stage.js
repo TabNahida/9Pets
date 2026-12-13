@@ -777,28 +777,37 @@ export class BattleStage {
     if (!this.app) return;
     const w = this.app.screen.width;
     const h = this.app.screen.height;
-    // Reverse: 1999 ground plane sits at ~66-69% height so bottom ~30% stays clear for floating cards!
-    const groundY = h * 0.675;
+    // Measurements from two four-member training parties on a 1304 x 600
+    // viewport. Keep the spacing proportional to stage height on wide screens.
+    const nAllies = this.allyUnits.length;
+    const party = nAllies === 4;
+    const preview = nAllies === 1;
+    const groundY = h * (party ? .65 : .675);
     // Props, actors and authored movement must scale together on a large display.
     const worldScale = Math.min(h / 740, w / 1380) * .94;
 
     const nEnemies = this.enemyUnits.length;
-    const enemyMaxH = h * (nEnemies === 1 ? .44 : .36);
+    const enemyMaxH = h * (nEnemies === 1 && !party ? .44 : .36);
     const enemyScale = nEnemies === 1 ? worldScale * 1.04 : worldScale * 0.92;
     this.enemyUnits.forEach((u, i) => {
       const x =
         nEnemies === 1
-          ? w * 0.24
+          ? (party ? w * .5 - Math.min(w * .235, h * .245) : w * .24)
           : w * (0.12 + (i / Math.max(1, nEnemies - 1)) * 0.25);
       const y = groundY + (nEnemies === 1 ? 4 : i % 2 === 0 ? -18 : 14);
       this._placeUnit(u, x, y, enemyScale, enemyMaxH, !u.flipX);
     });
 
-    const nAllies = this.allyUnits.length;
-    const allyMaxH = h * .38;
-    // Authentic Reverse: 1999 staggered diagonal perspective on right ground plane
+    // Use one scale for the whole squad so short and tall rigs retain their
+    // height differences. Narrow layouts need extra room for the HUD.
+    // The individual outfit clips use a 16:9 frame. A standing hero takes up
+    // roughly a quarter of its height, leaving space above for the effect.
+    const allyScale = Math.min(worldScale,party ? h / 1450 : preview ? h / 1200 : worldScale);
+    const allyMaxH = h * (party ? .28 : .38);
+    const gap = clamp(.14*h/w,.062,.097);
+    const front = .5 + Math.min(.245*h/w,.127);
     const allyCoords =
-      nAllies === 1 ? [[.72,0]]
+      preview ? [[.665,0]]
         : nAllies === 2 ? [[.65,-8],[.815,12]]
         : nAllies === 3
         ? [
@@ -807,14 +816,15 @@ export class BattleStage {
             [0.86, 12],
           ]
         : [
-            [0.57, -2],
-            [0.68, -24],
-            [0.79, 14],
-            [0.90, -10],
+            [front, h*.012],
+            [front + gap, -h*.012],
+            [front + gap*2, h*.017],
+            [front + gap*3, -h*.008],
           ];
     this.allyUnits.forEach((u, i) => {
       const [xr, dy] = allyCoords[i] || [0.60 + i * 0.10, 0];
-      this._placeUnit(u, w * xr, groundY + dy, worldScale, allyMaxH, false);
+      if (party) u.hudEl?.style.setProperty("--squad-label", Math.round(w*gap*.94)+"px");
+      this._placeUnit(u, w * xr, groundY + dy, allyScale, allyMaxH, false);
     });
 
     this.app.stage.sortableChildren = true;
@@ -970,6 +980,7 @@ export class BattleStage {
     const s = this._shot = createShot(event,caster,targets,theme,timing,speed,this._reduced.matches);
     if (native) {
       s.native = native;
+      if (this.allyUnits.length === 4 && !s.ult) s.squad = this.allyUnits;
       this.viewport.dataset.timeline = native.name;
       s.beats = native.hits.map(t=>t/native.length*s.end).filter(t=>t<s.hit-.04);
       timing.animationSpeed = s.rate*native.length/s.end;

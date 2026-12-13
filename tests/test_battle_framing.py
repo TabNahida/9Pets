@@ -23,8 +23,45 @@ function formation(w,h) {
 }
 const standard=formation(960,540);
 const hd=formation(1920,1080);
+assert.equal(standard.allyUnits[0].visualX,960*.665);
+assert.ok(Math.abs(standard.allyUnits[0].visualHeight/540-.24)<.01);
 assert.ok(Math.abs(2*standard.allyUnits[0].visualHeight-hd.allyUnits[0].visualHeight)<=1);
 assert.ok(Math.abs(2*standard.enemyUnits[0].visualHeight-hd.enemyUnits[0].visualHeight)<=1);
+
+// Measured on two separate four-person training encounters in landscape.
+const party = formation(1304,600);
+party.allyUnits = [342,327,252,281].map(idleHeight=>({idleHeight}));
+party.enemyUnits.length=1;
+party._layoutUnits();
+const feet=[[800,397],[889,383],[964,400],[1055,385]];
+for(const [i,u] of party.allyUnits.entries()) {
+  assert.ok(Math.abs(u.visualX-feet[i][0])<7);
+  assert.ok(Math.abs(u.visualY-feet[i][1])<3);
+}
+assert.ok(Math.abs(party.allyUnits[0].visualHeight-140)<4);
+assert.ok(Math.abs(party.enemyUnits[0].visualX-505)<3);
+const shared = {
+  caster:party.allyUnits[0], units:party.enemyUnits, squad:party.allyUnits,
+  heroId:"3065", kind:"arcane", t:2, end:3, hit:2, launch:1, recover:2.6, facing:-1,
+  native:{length:3,masks:[{start:0,end:3,allies:1,opponents:1}],layers:[],animations:[]}
+};
+for(const [width,height] of [[390,844],[844,390],[960,540],[1920,1080],[2560,900]]) {
+  party.app.screen={width,height};
+  party._layoutUnits();
+  blockActors(shared,width,height);
+  const cam=shotCamera(shared);
+  let previous=width*.5;
+  for(const u of party.allyUnits) {
+    assert.ok(u.visualX>previous && u.visualX+u.visualWidth/2<width);
+    assert.ok(u.visualHeight>0 && u.visualY-u.visualHeight>0);
+    const right=width*.5+(u.visualX+u.visualWidth/2-width*.5)*cam.zoom+cam.x;
+    assert.ok(right<=width, "member cropped at "+width+"px");
+    previous=u.visualX;
+  }
+  const solo={...shared,native:{...shared.native,masks:[{start:0,end:3,allies:2,opponents:0}]}};
+  blockActors(solo,width,height);
+  assert.deepEqual(shotCamera(solo),shotCamera({...solo,squad:undefined}));
+}
 
 function frame(w,h,solo) {
   const {allyUnits:[caster],enemyUnits}=formation(w,h);
@@ -32,7 +69,7 @@ function frame(w,h,solo) {
     bone:{active:true,worldX,worldY},attachment:{region:{},color:{a}},color:{a:1},
   });
   const drawOrder=[slot(0,0),slot(0,0),slot(0,0),slot(5000,6000),slot(-4000,1500,0)];
-  const scale=Math.min(w/1380,h/740)*.94;
+  const scale=Math.min(Math.min(w/1380,h/740)*.94,h/1200);
   caster.spine={skeleton:{drawOrder},position:{set(){}},scale:{x:scale,y:scale}};
   caster.idleAnchor=bodyAnchor(caster.spine);
   assert.deepEqual(caster.idleAnchor,{x:0,y:0});

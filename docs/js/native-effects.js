@@ -349,12 +349,58 @@ function flightLift(flight,t) {
   return 0;
 }
 
-export function anchors(layer,s,age,scale) {
+// These field clips use the centre of the affected formation as their local
+// origin. Their packed (0,0,1) alone would put both effects at mid-stage.
+function formationProjection(layer,s,scale) {
+  if ((layer.key===lucyFlash || (layer.key===lucyBolt && layer.flight)) && s.targets.length) {
+    // The launch offsets are in the caster's local frame. Compress them
+    // for a small rig or a narrow gap, including the trail and its muzzle.
+    const p=s.source;
+    const gap=Math.abs(s.targets[0].x-p.x);
+    const units=Math.min(scale,.235*p.height,.12*gap);
+    return layer.key===lucyFlash ? {units} : {units,muzzle:offset([p.x,p.feet],layer.origin,units)};
+  }
+  // The smaller blue ground mark follows an individual target's root.
+  if (layer.key==="v2a0_hzsx/hzsx_skill1_02") {
+    const target=s.targets[0] ?? s.source;
+    return {floor:true,units:Math.min(scale,1.25*target.height/9.795)};
+  }
+  const floor=/\/hzsx_skill2_02(?:_1)?$/.test(layer.key);
+  const bubble=/^v1a5_aizila\/aizila_skill1_0[234]$/.test(layer.key);
+  const book=layer.key==="v1a7_makusi/makusi_skill2_03";
+  if (!floor && !bubble && !book) return null;
+  const group=s.targets.length ? s.targets : [s.source];
+  const xs=group.map(p=>p.x);
+  const left=Math.min(...xs),right=Math.max(...xs);
+  const x=(left+right)/2;
+  const height=Math.max(...group.map(p=>p.height));
+  const mean=key=>group.reduce((sum,p)=>sum+p[key],0)/group.length;
+  // Keep the 9-unit orbits and 15.4-unit sphere sized to the formation even
+  // when one small actor occupies the whole shot. Scale their halos together.
+  if (floor) {
+    const units=Math.min(scale,Math.max(1.65*height,right-left+.94*height)/9);
+    return {floor,units,point:[x,mean("feet")]};
+  }
+  const y=mean("y");
+  if (book) {
+    // Fit the lines of type to the targets' torsos. The surrounding halo
+    // reaches 20 units across, much wider than the actual printed area.
+    const units=Math.min(scale,(right-left+1.32*height)/12);
+    return {book,units,point:[x,y+.1*height]};
+  }
+  // The incoming sparks are centred at (-.78,1.607) inside their prefabs.
+  // Both flights converge at the centre of the single shared sphere.
+  if (layer.type===6) return {destination:[x+.78*scale,y+1.607*scale]};
+  const units=Math.min(scale,Math.max(1.50*height,right-left+height)/15.4);
+  return {units,point:[x,y+1.76*units],spores:[x,y+1.4*units]};
+}
+
+export function anchors(layer,s,age,scale,projection=formationProjection(layer,s,scale)) {
   const {source,targets,units,caster}=s;
   const {mount:name,origin,flight}=layer;
   if (layer.type===5) return [offset(mount(caster,source,name,!name),origin,scale)];
   if (layer.type===8) return targets.map((p,i)=>offset(mount(units[i],p,name,false),origin,scale));
-  if (layer.type===7) return [field(s,origin,scale)];
+  if (layer.type===7) return [projection?.point ?? field(s,origin,scale)];
   const t=clamp(age/layer.dur);
   if (!flight) {
     const bone=/^\d+$/.test(name) ? "special"+name : name;
@@ -362,8 +408,16 @@ export function anchors(layer,s,age,scale) {
     return targets.map(p=>[mix(x,p.x,t),mix(y,p.y,t)]);
   }
   const f=flightTime(flight.ease,t),lift=flightLift(flight,t)*scale;
+  if (projection?.muzzle) {
+    const [x,y]=projection.muzzle;
+    return targets.map(p=>{
+      const [tx,ty]=offset([p.x,p.feet-.59*p.height],flight.dest,projection.units);
+      return [mix(x,tx,f),mix(y,ty,f)-lift];
+    });
+  }
   const [x,y]=offset([source.x,source.feet],origin,scale);
   const at=([tx,ty])=>[mix(x,tx,f),mix(y,ty,f)-lift];
+  if (projection?.destination) return [at(projection.destination)];
   // A field-directed shot travels once. A targeted shot ends at the
   // indicated mount, with the authored offset measured in world units.
   if (name==="1" || name==="4") return [at(field(s,flight.dest,scale))];
@@ -371,16 +425,29 @@ export function anchors(layer,s,age,scale) {
   return targets.map((p,i)=>at(offset(mount(units[i],p,target,false),flight.dest,scale)));
 }
 
-function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit) {
+const floorDepth=.155;
+
+function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit,projection,heading) {
   const [id,opacity,delay,life,x,y,z,width,height,angle,spin,speed,radius,count,cycle,mode,size,alpha,sheet]=row;
-  const age=time-delay;
+  const floor=projection?.floor;
+  const book=projection?.book;
+  // The type fades before the cross if played as a particle burst. Allow
+  // its ten-frame strips to remain legible through the initial flash.
+  const typeStrip=book && sheet[1]===10;
+  const age=(time-delay)*(typeStrip ? .62 : 1);
   if (age<0 || !life || (!cycle && age>life)) return 0;
   const {sprites,atlas}=s.native.pack;
   const [u,v,w,h]=sprites[id];
   const [cols=1,rows=1,loops=1]=sheet;
   const stride=w/(cols||1), step=h/(rows||1);
+  // Mode 2 is already foreshortened by the exporter. Only the horizontal
+  // square decals need the ground-plane transform; the sparks stay upright.
+  const decal=floor && mode===0 && !radius && !speed && Math.abs(y)<.1 && width===height && width>=7;
+  // Coincident, stationary copies in this field produce opaque colour
+  // bands under additive blending. Keep the type's contrast in one pass.
+  const copies=book && !speed && !radius && !cycle ? 1 : count;
   let drawn=0;
-  for(let i=0; i<count && drawn<limit; i++) {
+  for(let i=0; i<copies && drawn<limit; i++) {
     // Use stable per-emitter seeds so scrubbing/pausing cannot reshuffle particles.
     const hash=Math.imul(seed + 7151*i,0x9e3779b1)>>>0;
     const a=(hash/4294967296)*Math.PI*2;
@@ -388,27 +455,164 @@ function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit) {
     const dt=cycle ? (age-start)%Math.max(cycle,life) : age;
     if(dt<0 || dt>life) continue;
     const t=dt/life;
-    const spread=(radius*((hash&1023)/1023)+speed*dt*(1-.33*t))*scale;
+    const travel=speed*dt*(1-.33*t);
+    const spread=(radius*((hash&1023)/1023)+(floor ? 0 : travel))*scale;
     const px=origin[0]+x*scale+spread*Math.cos(a);
-    const py=origin[1]-(y+z*.12)*scale+spread*Math.sin(a);
+    const py=origin[1]-(y+z*.12+(floor ? travel : 0))*scale+spread*Math.sin(a)*(floor ? floorDepth : 1);
     const unit=scale*curve(size,t);
     const stretched=height*(mode===1 ? 1.65 : 1);
     const fit=Math.min(unit,s.w*1.6/width,s.h*2.1/stretched);
     const dw=width*fit,dh=stretched*fit;
     if (dw<.6 || dh<.6 || px+dw < -s.w || px-dw>s.w*2 || py+dh < -s.h || py-dh>s.h*2) continue;
-    const power=opacity*edge*curve(alpha,t)*ramp(0,.07,t)*(1-ramp(.8,1,t));
-    const exposure=clamp(.78/Math.sqrt(count)*Math.min(1,scale*5.5/Math.max(dw,dh))*power);
+    const power=opacity*edge*curve(alpha,t)*ramp(0,.07,t)*(1-ramp(.8,1,t))*(typeStrip ? Math.sqrt(count) : 1);
+    const exposure=clamp(.78/Math.sqrt(copies)*Math.min(1,scale*5.5/Math.max(dw,dh))*power);
     if (exposure<.009) continue;
     const frame=Math.floor(t*loops*cols*rows)%(cols*rows || 1);
     ctx.save();
     ctx.translate(px,py);
-    ctx.rotate(-angle+dt*spin+(mode===1 ? a+Math.PI/2 : 0));
+    // Spin *in* the ground plane, so the projected ellipse never tilts.
+    if (decal) ctx.scale(1,floorDepth);
+    ctx.rotate(heading-angle+dt*spin+(mode===1 ? a+Math.PI/2 : 0));
     ctx.globalAlpha=exposure;
     ctx.drawImage(atlas,u+frame%cols*stride,v+Math.floor(frame/cols)*step,stride,step,-dw*.5,-dh*.5,dw,dh);
     ctx.restore();
     drawn++;
   }
   return drawn;
+}
+
+const lucyFlash="v1a9_luxi/luxi_skill1_01",lucyBolt="v1a9_luxi/luxi_skill1_02";
+
+// Keep one narrow luminous aperture around the whole volley. Its position
+// and lifetime follow the flight clips, including the pauses between shots.
+function drawAperture(ctx,s,time,scale) {
+  const bolts=s.native.layers.filter(l=>l.key===lucyBolt);
+  if (!bolts.length) return;
+  const first=bolts[0],last=bolts.at(-1);
+  const start=first.start-.16,end=last.start+last.dur+.12;
+  if (time<=start || time>=end) return;
+  const open=ramp(start,first.start,time)*(1-ramp(end-.18,end,time));
+  const active=bolts.findLast(l=>time>=l.start) || first;
+  const origin=formationProjection(active,s,scale)?.muzzle;
+  if (!origin) return;
+  const [x,y]=origin;
+  const r=Math.min(1.85*scale,s.source.height*.58)*(.78+.22*open);
+  ctx.save();
+  ctx.translate(x,y);
+  for (const [width,opacity] of [[.13,.15],[.037,.82]]) {
+    ctx.lineWidth=Math.max(.6,width*r);
+    ctx.globalAlpha=opacity*open;
+    ctx.strokeStyle="#ffbd5e";
+    ctx.beginPath();
+    ctx.ellipse(0,0,r*.28,r,-.04,0,Math.PI*2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function traceBolt(ctx,start,point,scale,age) {
+  const dx=start[0]-point[0],dy=start[1]-point[1];
+  const length=Math.hypot(dx,dy);
+  const heading=Math.atan2(dy,dx);
+  if (length<1) return 0;
+  ctx.save();
+  ctx.translate(...point);
+  ctx.rotate(heading);
+  const trail=ctx.createLinearGradient(0,0,length,0);
+  trail.addColorStop(0,"#ffefbb");
+  trail.addColorStop(.78,"#ffae4799");
+  trail.addColorStop(1,"#ffa64830");
+  ctx.fillStyle=trail;
+  const power=ramp(0,.1,age)*(1-ramp(.72,1,age));
+  for (const [size,opacity] of [[.28,.13],[.063,.8]]) {
+    ctx.globalAlpha=power*opacity;
+    ctx.fillRect(0,-size*scale*.5,length,size*scale);
+  }
+  ctx.restore();
+  return heading;
+}
+
+// Both status timelines contain only caster tracks. Keep that wind-up, then
+// light the affected actors on the same clock as the simulator's status cue.
+function statusLight(ctx,x,y,w,h,rgb,opacity) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(w,h);
+  const light=ctx.createRadialGradient(0,0,0,0,0,1);
+  light.addColorStop(0,"rgba("+rgb+",1)");
+  light.addColorStop(.42,"rgba("+rgb+",.46)");
+  light.addColorStop(1,"rgba("+rgb+",0)");
+  ctx.fillStyle=light;
+  ctx.globalAlpha=opacity;
+  ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
+}
+
+// The atlas has the translucent shell and sparks. Rebuild the missing
+// iridescent colour pass on its front face through both damage callbacks.
+function drawSpores(ctx,projection,age) {
+  const fade=ramp(.06,.4,age)*(1-ramp(.98,1.34,age));
+  if (!fade) return;
+  const [x,y]=projection.spores;
+  const u=projection.units;
+  statusLight(ctx,x,y,u*7.2,u*7.2,"34,187,168",.35*fade);
+  const cluster=[[-.7,-1.4,1.9],[2.6,.5,.94],[1.8,2.7,.76],[-.8,2,.57],[-3.3,-.3,.42],[.9,-2.8,.4]];
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(u,u);
+  for (const [i,[dx,dy,r]] of cluster.entries()) {
+    const phase=age*3.7+i*2.4;
+    const radius=r*(1+.09*Math.sin(phase));
+    const cx=dx+.29*Math.sin(phase),cy=dy+.25*Math.cos(phase)-age*.32;
+    const fill=ctx.createRadialGradient(cx+.19*radius*Math.cos(phase),cy-.11*radius,0,cx,cy,radius);
+    fill.addColorStop(0,"#fa4598");
+    fill.addColorStop(.4,"#6646cd");
+    fill.addColorStop(.69,"#26c8a3");
+    fill.addColorStop(.87,"#bfde5a");
+    fill.addColorStop(1,"#8bed9000");
+    ctx.globalAlpha=fade*(i ? .55 : .78);
+    ctx.fillStyle=fill;
+    ctx.fillRect(cx-radius,cy-radius,radius*2,radius*2);
+  }
+  ctx.restore();
+}
+
+function drawStatus(ctx,s,behind,mark) {
+  const dt=(s.t-s.hit)/s.end*s.native.length;
+  const level=ramp(-.47,-.07,dt)*(1-ramp(.22,.86,dt));
+  if (!level) return;
+  const actors=mark ? s.targets.slice(0,1) : s.targets;
+  actors.forEach(({x,feet,height:h},index)=>{
+    ctx.save();
+    ctx.translate(x,feet);
+    if (behind) {
+      statusLight(ctx,0,0,h*.55,h*.105,mark?"53,181,238":"65,130,255",level*.54);
+      statusLight(ctx,0,-h*.4,h*.54,h*.72,mark?"15,146,192":"75,139,255",level*.26);
+    } else if (mark) {
+      const y=-h*(.59+.06*dt);
+      statusLight(ctx,0,y,h*.18,h*.24,"28,214,168",level*.54);
+      statusLight(ctx,0,y,h*.026,h*.088,"163,255,202",level);
+      statusLight(ctx,0,y,h*.082,h*.017,"206,255,191",level);
+      ctx.globalAlpha=level*.46;
+      ctx.strokeStyle="#42c5b7";
+      ctx.lineWidth=h*.004;
+      ctx.beginPath();
+      ctx.ellipse(0,-h*.39,h*.33,h*.125,.24,Math.PI+dt,Math.PI*1.94+dt);
+      ctx.stroke();
+    } else {
+      // Stagger the short columns on either side of each living ally.
+      for (let i=0;i<5;i++) {
+        const phase=(1+dt*.84+i*.381+index*.294)%1;
+        const fade=level*Math.sin(Math.PI*phase);
+        const dx=h*(i%2 ? -1 : 1)*(.16+.052*(i%3));
+        const y=-h*phase;
+        statusLight(ctx,dx,y,h*.081,h*.27,"43,134,255",fade*.71);
+        statusLight(ctx,dx,y,h*.019,h*.19,"141,225,255",fade);
+        statusLight(ctx,dx,y,h*.009,h*.145,"226,253,255",fade);
+      }
+    }
+    ctx.restore();
+  });
 }
 
 // Two canvases flank the opaque Spine render. Large scenic layers are sent
@@ -421,12 +625,19 @@ export function drawTimeline(ctx,s,behind) {
   let drawn=0;
   ctx.save();
   ctx.globalCompositeOperation="lighter";
+  const mark=s.native.name==="aergusi_309701_skill2" && s.kind==="debuff";
+  if (mark || s.native.name==="nimengdishi_303901_skill2") drawStatus(ctx,s,behind,mark);
   for (const layer of s.native.layers) {
     const age=time-layer.start;
     if (age<0 || age>=layer.dur || drawn>=budget) continue;
     let edge=1-ramp(layer.dur*.88,layer.dur,age);
+    if (mark && s.targets.length && layer.key==="v2a1_aegs/aegs_skill2_01") {
+      edge*=1-ramp(.54,.93,age);
+    }
     let units=layer.extent ? Math.min(scale,s.h*.57/layer.extent) : scale;
-    let points=anchors(layer,s,age,scale);
+    const projection=formationProjection(layer,s,scale);
+    if (projection?.units) units=projection.units;
+    let points=anchors(layer,s,age,scale,projection);
     // 37's final cut lives above its underwater set. The prefab offsets the
     // second field by (-6.16,22.8); the animated rig contains the triangle.
     // Map the upper particles to its center, leaving the lower field intact.
@@ -450,7 +661,11 @@ export function drawTimeline(ctx,s,behind) {
       const target=s.targets[0];
       points=[[target.x+6*units,target.feet]];
     }
+    if (!behind && layer.key===lucyFlash) drawAperture(ctx,s,time,scale);
+    if (!behind && projection?.spores) drawSpores(ctx,projection,age);
+    const start=!behind && projection?.muzzle;
     for (const point of points) {
+      const heading=start ? traceBolt(ctx,start,point,units,age/layer.dur) : 0;
       for (let i=0; i<layer.rows.length && drawn<budget; i++) {
         const row=layer.rows[i];
         const back=layer.type===7 && layer.order<=0 ||
@@ -458,7 +673,7 @@ export function drawTimeline(ctx,s,behind) {
         if (behind!==back) continue;
         const high=upper && row[5]>20;
         drawn+=paintEmitter(ctx,s,row,high?upperCenter:point,high?upperUnit:units,
-          age,high?edge*7:edge,s.seed+1709*i,budget-drawn);
+          age,high?edge*7:edge,s.seed+1709*i,budget-drawn,projection,heading);
       }
     }
   }

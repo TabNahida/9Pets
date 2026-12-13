@@ -128,14 +128,19 @@ def cached_aliases():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--reslib", type=Path, default=ROOT / "assets",
+                   help="Resource root containing bundles/ and configs/allmanifest.dat (default: assets)")
     p.add_argument("--out", type=Path, default=ROOT / ".tmp/bundles-audit")
     args = p.parse_args()
+    manifest_path = args.reslib / "configs/allmanifest.dat"
+    if not manifest_path.is_file():
+        p.error(f"missing manifest: {manifest_path}")
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = {
         hashlib.md5(r["abName"].encode()).hexdigest() + ".dat": r["abName"]
-        for r in json.loads(gzip.decompress((ROOT / "assets/configs/allmanifest.dat").read_bytes()))
+        for r in json.loads(gzip.decompress(manifest_path.read_bytes()))
     }
-    paths = sorted(f for f in (ROOT / "assets/bundles").rglob("*") if f.is_file())
+    paths = sorted(f for f in (args.reslib / "bundles").rglob("*") if f.is_file())
     if not paths:
         p.error("no bundle files")
     rows = []

@@ -263,6 +263,14 @@ function frameActors(s,cam) {
   const solo=mask?.opponents===0;
   const actors=solo ? [] : targets.filter(p=>p!==source);
   if (solo || mask?.allies!==0 || s.replacement) actors.push(body);
+  // A pan toward the target can otherwise leave half of the fourth ally
+  // at the edge. Keep idle teammates in shared shots, never in solo cuts.
+  if (s.squad && (!mask || mask.allies===1 || mask.allies===3)) {
+    for (const u of s.squad) {
+      if (!u.dead && u!==s.caster && !s.units.includes(u)) actors.push(point(u));
+    }
+    if (solo) for (const p of targets) if (p!==source) actors.push(p);
+  }
   if (!actors.length) return cam;
   let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
   for (const p of actors) {
@@ -279,7 +287,7 @@ function frameActors(s,cam) {
   const amount=ramp(0,.65,intensity);
   return {
     zoom:mix(cam.zoom,zoom,amount),
-    x:mix(cam.x,solo ? clamp(cx,-w*.072-(body.x-w*.5)*zoom,w*.072-(body.x-w*.5)*zoom) : cx,amount),
+    x:mix(cam.x,solo && actors.length===1 ? clamp(cx,-w*.072-(body.x-w*.5)*zoom,w*.072-(body.x-w*.5)*zoom) : cx,amount),
     y:mix(cam.y,cy,amount)
   };
 }
