@@ -218,41 +218,85 @@
         }
       },
       {
+        "skinNameZh": "曙光之前",
+        "skinNameEn": "Before Dawn's Break",
         "skinId": "314203",
-        "skinSlug": "Garment-314203",
-        "skinNameEn": "Garment 314203",
-        "skinNameZh": "衣着 314203",
         "isDefault": false,
+        "skinSlug": "Before-Dawn-s-Break",
+        "skinDescription": "它看着手掌：“永恒的力量，不在这里。”你点点头，指向心。",
         "thumb": "reslib/cubism42/314203/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/314203/model.model3.json",
+            "localPath": "models/live2d/314203/v4a2_314203_lmn.model3.json",
+            "entryFile": "v4a2_314203_lmn.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Special": 14,
-              "Talk": 11,
-              "TapBody": 3,
               "Idle": 2,
-              "Mood": 2
+              "TapBody": 3,
+              "Special": 14,
+              "Mood": 2,
+              "Talk": 11
             },
             "motionsTotal": 32,
             "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/314203/room/314203_lmn_room.skel",
+                "localAtlas": "models/spine-chibi/314203/room/314203_lmn.atlas",
+                "resourceDir": "reslib/rigs42/314203/",
+                "skelFile": "314203_lmn_room.skel",
+                "atlasFile": "314203_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/314203/fight/314203_lmn_fight.skel",
+                "localAtlas": "models/spine-chibi/314203/fight/314203_lmn.atlas",
+                "resourceDir": "reslib/rigs42/314203/",
+                "skelFile": "314203_lmn_fight.skel",
+                "atlasFile": "314203_lmn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-314203.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-314203.zip",
-            "bytes": 4984209,
-            "sha256": "fb808646996a2c3c4fb57484515040f8bfac13863f4893d6c3c96f9aa34be58a"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ramona-Before-Dawn-s-Break-314203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ramona-Before-Dawn-s-Break-314203.zip",
+            "bytes": 8285293,
+            "sha256": "58ad679c01fc861645b6006ce82ec2fc23488f22b92ae59ab2e9c5dac9533924"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ramona-Before-Dawn-s-Break-314203.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ramona-Before-Dawn-s-Break-314203.zip",
+            "bytes": 2632483,
+            "sha256": "1e8ea0a2b83923c3640c53638db6a0a937ed100a3d29eb5ca3dd759d20778f64"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

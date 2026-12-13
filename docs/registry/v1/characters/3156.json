@@ -184,41 +184,85 @@
         }
       },
       {
+        "skinNameZh": "以暮光传授",
+        "skinNameEn": "Beneath the Burning Glow",
         "skinId": "315603",
-        "skinSlug": "Garment-315603",
-        "skinNameEn": "Garment 315603",
-        "skinNameZh": "衣着 315603",
         "isDefault": false,
+        "skinSlug": "Beneath-the-Burning-Glow",
+        "skinDescription": "鎏金般的火焰代替了钟声，宣告授课的开始。",
         "thumb": "reslib/cubism42/315603/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/315603/model.model3.json",
+            "localPath": "models/live2d/315603/v4a2_315603_hdn.model3.json",
+            "entryFile": "v4a2_315603_hdn.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Special": 17,
-              "Talk": 13,
-              "Mood": 6,
               "Idle": 2,
-              "TapBody": 2
+              "TapBody": 2,
+              "Special": 17,
+              "Mood": 6,
+              "Talk": 13
             },
             "motionsTotal": 40,
             "expressionsTotal": 7
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315603/room/315603_hdn_room.skel",
+                "localAtlas": "models/spine-chibi/315603/room/315603_hdn.atlas",
+                "resourceDir": "reslib/rigs42/315603/",
+                "skelFile": "315603_hdn_room.skel",
+                "atlasFile": "315603_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315603/fight/315603_hdn_fight.skel",
+                "localAtlas": "models/spine-chibi/315603/fight/315603_hdn.atlas",
+                "resourceDir": "reslib/rigs42/315603/",
+                "skelFile": "315603_hdn_fight.skel",
+                "atlasFile": "315603_hdn.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-315603.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-315603.zip",
-            "bytes": 3438206,
-            "sha256": "a233af1553f3998a29ff7e24b84f635705df6b89fc58f7e771c744e3392f4af2"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Hedone-Beneath-the-Burning-Glow-315603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Hedone-Beneath-the-Burning-Glow-315603.zip",
+            "bytes": 7056128,
+            "sha256": "489dd22533141eda9da82e788a81f28be11952d78c52612067c1142794ac3d18"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Hedone-Beneath-the-Burning-Glow-315603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-Beneath-the-Burning-Glow-315603.zip",
+            "bytes": 2283332,
+            "sha256": "5146b30d58e06011588d8eb95af968ee374185dbbe3dd5e7ee898355409c6078"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

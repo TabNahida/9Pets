@@ -162,6 +162,80 @@
           "warnings": [],
           "errors": []
         }
+      },
+      {
+        "skinNameZh": "以舞曲描摹",
+        "skinNameEn": "A Portrait in Polka",
+        "skinId": "313603",
+        "isDefault": false,
+        "skinSlug": "A-Portrait-in-Polka",
+        "skinDescription": "韶光随油彩流动，最后留一支波尔卡陪我。",
+        "thumb": "reslib/rigs42/313603/portrait.webp",
+        "models": {
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/313603/standing/313603_hbdnr_p.skel",
+            "localAtlas": "models/spine-standing/313603/standing/313603_hbdnr_p.atlas",
+            "resourceDir": "reslib/rigs42/313603/",
+            "skelFile": "313603_hbdnr_p.skel",
+            "atlasFile": "313603_hbdnr_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/313603/room/313603_hbdnr_room.skel",
+                "localAtlas": "models/spine-chibi/313603/room/313603_hbdnr.atlas",
+                "resourceDir": "reslib/rigs42/313603/",
+                "skelFile": "313603_hbdnr_room.skel",
+                "atlasFile": "313603_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/313603/fight/313603_hbdnr_fight.skel",
+                "localAtlas": "models/spine-chibi/313603/fight/313603_hbdnr.atlas",
+                "resourceDir": "reslib/rigs42/313603/",
+                "skelFile": "313603_hbdnr_fight.skel",
+                "atlasFile": "313603_hbdnr.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Lady-by-the-Lake-A-Portrait-in-Polka-313603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Lady-by-the-Lake-A-Portrait-in-Polka-313603.zip",
+            "bytes": 2467417,
+            "sha256": "6f12bd8af49d33c07645421f0a8621980fff227608e825f71ee0f29cfaf1924c"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Lady-by-the-Lake-A-Portrait-in-Polka-313603.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-A-Portrait-in-Polka-313603.zip",
+            "bytes": 531521,
+            "sha256": "bfa9fb1056ac23256829e7eacaaf7d3d6e477c6944937f150e42c7dff224ee73"
+          }
+        ],
+        "qa": {
+          "standingType": "spine",
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
+        }
       }
     ],
     "rarity": 4,

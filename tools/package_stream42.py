@@ -72,4 +72,6 @@ def package(web):
     Path('pipeline/stream-packs-v42.json').write_text(json.dumps({**keep,**updates},indent=2,sort_keys=True)+'\n',encoding='utf8',newline='\n')
 
 if __name__=='__main__':
+    from package_cinema import build as build_cinema
     package(Path(sys.argv[1]))
+    build_cinema(Path(sys.argv[1]))

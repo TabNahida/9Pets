@@ -14,79 +14,167 @@
     "thumb": "reslib/cubism42/316101/portrait.webp",
     "skins": [
       {
-        "skinId": "316101",
-        "skinSlug": "Default",
-        "skinNameEn": "Default",
         "skinNameZh": "初始衣着",
+        "skinNameEn": "Default",
+        "skinId": "316101",
         "isDefault": true,
+        "skinSlug": "Default",
+        "skinDescription": "尘世梦见了一小滴水珠。",
         "thumb": "reslib/cubism42/316101/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316101/model.model3.json",
+            "localPath": "models/live2d/316101/v4a2_316101_asl.model3.json",
+            "entryFile": "v4a2_316101_asl.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 9,
-              "Mood": 2,
-              "Special": 4,
+              "Idle": 2,
               "TapBody": 5,
-              "Idle": 2
+              "Special": 4,
+              "Mood": 2,
+              "Talk": 9
             },
             "motionsTotal": 22,
             "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316101/room/316101_asl_room.skel",
+                "localAtlas": "models/spine-chibi/316101/room/316101_asl.atlas",
+                "resourceDir": "reslib/rigs42/316101/",
+                "skelFile": "316101_asl_room.skel",
+                "atlasFile": "316101_asl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316101/fight/316101_asl_fight.skel",
+                "localAtlas": "models/spine-chibi/316101/fight/316101_asl.atlas",
+                "resourceDir": "reslib/rigs42/316101/",
+                "skelFile": "316101_asl_fight.skel",
+                "atlasFile": "316101_asl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316101.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316101.zip",
-            "bytes": 3203617,
-            "sha256": "146e558c1f82ccc98ea8e66ebdbc6897281d6f7a707e40fa824b57e25892f669"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aisling-Default-316101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aisling-Default-316101.zip",
+            "bytes": 7226431,
+            "sha256": "1b3661a8af5154a5fd110bea4f8937a1f42ad5dd0fba70fc851e82cd890f01ef"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aisling-Default-316101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aisling-Default-316101.zip",
+            "bytes": 1958823,
+            "sha256": "40e1d1704ac58070bc96ce427a4feeb4782ecefbfc76c73e098f91d75a91f3d6"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       },
       {
+        "skinNameZh": "在不定的风里",
+        "skinNameEn": "In the Rising Winds",
         "skinId": "316102",
-        "skinSlug": "Insight-II",
-        "skinNameEn": "Insight II",
-        "skinNameZh": "洞悉Ⅱ",
         "isDefault": false,
+        "skinSlug": "In-the-Rising-Winds",
+        "skinDescription": "咬啮着夜，玩耍着，一切在映现。摇摇欲坠，永不停歇。",
         "thumb": "reslib/cubism42/316102/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316102/model.model3.json",
+            "localPath": "models/live2d/316102/v4a2_316102_asl.model3.json",
+            "entryFile": "v4a2_316102_asl.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 9,
-              "Special": 5,
               "Idle": 2,
               "TapBody": 5,
-              "Mood": 2
+              "Special": 5,
+              "Mood": 2,
+              "Talk": 9
             },
             "motionsTotal": 23,
             "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316102/room/316102_asl_room.skel",
+                "localAtlas": "models/spine-chibi/316102/room/316102_asl.atlas",
+                "resourceDir": "reslib/rigs42/316102/",
+                "skelFile": "316102_asl_room.skel",
+                "atlasFile": "316102_asl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316102/fight/316102_asl_fight.skel",
+                "localAtlas": "models/spine-chibi/316102/fight/316102_asl.atlas",
+                "resourceDir": "reslib/rigs42/316102/",
+                "skelFile": "316102_asl_fight.skel",
+                "atlasFile": "316102_asl.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316102.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316102.zip",
-            "bytes": 5945723,
-            "sha256": "d056426d63635095b6d3127d3a2dc0d1ec722e546bcd081d90054ef629ff035d"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Aisling-In-the-Rising-Winds-316102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Aisling-In-the-Rising-Winds-316102.zip",
+            "bytes": 10211160,
+            "sha256": "08499514686e54a80299672dc30157adc756785c4aba1c7ad4c72424549fcdd1"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Aisling-In-the-Rising-Winds-316102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aisling-In-the-Rising-Winds-316102.zip",
+            "bytes": 1711873,
+            "sha256": "cf4f1780117e2090d751dc4358a0bf6cc647ca3c30681a891256126621791ea9"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

@@ -9,7 +9,8 @@ import { fightSkin, isCombatRole } from "./combat-roster.js";
 import { renderDialogue, nextDialogue } from "./character-dialogue.js";
 
 const params = new URLSearchParams(window.location.search);
-const isEmbed = params.get("embed") === "1";
+const isPet = params.get("companion")==="1";
+const isEmbed = isPet || params.get("embed") === "1";
 
 const state = {
   indexData: null,
@@ -263,7 +264,9 @@ async function refreshVoices() {
     if (rev !== voice.revision) return;
     const count = bios[hero]?.lines.length || 0;
     const skillLink = document.getElementById("skillLink");
-    skillLink.hidden = !currentSkin().models?.chibiSpine?.variants?.some(v=>v.name==='fight') || !isCombatRole(hero);
+    // Imported 4.2 skeletons have an animation viewer, but no combat timeline yet.
+    const fight = currentSkin().models?.chibiSpine?.variants?.find(v=>v.name==="fight");
+    skillLink.hidden = !fight || !!fight.resourceDir || !isCombatRole(hero);
     const skinId=fightSkin(currentSkin().skinId);
     skillLink.textContent = skinId===String(currentSkin().skinId) ? localize("观看技能演出","Skill preview") : localize("观看初始衣着演出","Base outfit preview");
     skillLink.href = "battle.html?mode=skills&hero="+hero+"&skin="+skinId;
@@ -537,7 +540,11 @@ function renderSkins() {
     info.append(title, sub);
     btn.append(img, info);
     btn.addEventListener("click", () => {
+      if (state.skinIndex === idx) return;
       state.skinIndex = idx;
+      const url = new URL(location.href);
+      url.searchParams.set("skin",skin.skinId);
+      history.replaceState(history.state,"",url);
       renderSkins();
       renderSkinDetails();
       loadSelectedMode();
@@ -596,7 +603,11 @@ function renderDownloads() {
 
     const metaRow = document.createElement("div");
     metaRow.className = "dl-meta";
-    metaRow.innerHTML = `<span>${a.releaseTag}</span><span>${formatBytes(a.bytes)}</span>`;
+    const file = document.createElement("span"), size = document.createElement("span");
+    file.textContent = a.filename;
+    file.title = a.releaseTag;
+    size.textContent = formatBytes(a.bytes);
+    metaRow.append(file,size);
 
     const actions = document.createElement("div");
     actions.className = "dl-actions";
@@ -748,30 +759,35 @@ function setBg(bg) {
 
 function resetPortrait() {
   const stage = state.stage;
-  if (isEmbed || stage.mode !== "live2d") return stage.resetView();
-  const { width, height } = els.viewport.getBoundingClientRect();
-  // The viewer already scales the rig by the shorter edge. Keep its apparent
-  // height consistent in the shorter portrait viewport without changing OBS.
-  stage.zoom = Math.min(2.25, 610 / Math.min(width, height));
-  stage.panX = 0;
-  stage.panY = height * 0.12;
-  stage._applyTransform();
+  if ((isEmbed && !isPet) || stage.mode !== "live2d") return stage.resetView();
+  stage.fitPortrait(isPet);
 }
 
 function bindStageTools() {
   setBg("dark");
-  if (!isEmbed) {
-    let lastWidth = els.viewport.clientWidth;
+  if (!isEmbed || isPet) {
+    let lastSize = "";
     new ResizeObserver(() => {
-      const width = els.viewport.clientWidth;
-      if (state.stage.live2dModel && width !== lastWidth) resetPortrait();
-      lastWidth = width;
+      const size = [els.viewport.clientWidth,els.viewport.clientHeight].join("x");
+      if (state.stage.live2dModel && size !== lastSize) resetPortrait();
+      lastSize = size;
     }).observe(els.viewport);
   }
   for (const b of els.bgButtons) {
     b.addEventListener("click", () => setBg(b.dataset.bg));
     b.title = b.textContent;
   }
+  for (const [id, factor] of [["zoomOut",.8],["zoomIn",1.25]]) {
+    const button = document.getElementById(id);
+    button.title = factor>1 ? localize("放大","Zoom in") : localize("缩小","Zoom out");
+    button.setAttribute("aria-label",button.title);
+    button.addEventListener("click",()=>state.stage.zoomBy(factor));
+  }
+  document.getElementById("openPet").onclick=()=>{
+    const url = new URL("character.html",location.href);
+    url.search = new URLSearchParams({id:state.char.charId,skin:currentSkin().skinId,mode:state.mode,companion:"1"});
+    window.open(url,"_blank","popup,noopener,width=450,height=610");
+  };
   els.resetBtn.addEventListener("click", resetPortrait);
   els.snapBtn.addEventListener("click", () => {
     const skin = currentSkin();
@@ -810,6 +826,7 @@ async function resolveCharacterId(indexData) {
 async function init() {
   if (isEmbed) {
     document.body.classList.add("embed-mode");
+    if (isPet) document.body.classList.add("pet-mode");
   }
   applyStaticI18n();
   bindLangToggle(() => {
@@ -869,8 +886,10 @@ async function init() {
       loadingText: t("loadingModel"),
       onReady: (ctrl) => renderMotionControls(ctrl),
       onTap: () => {
-        if (!voice.touch.disabled && voice.touch.checked) triggerVoice(touchTypes);
+        if (isPet) state.petVoice?.("petTap");
+        else if (!isEmbed && !voice.touch.disabled && voice.touch.checked) triggerVoice(touchTypes);
       },
+      onDragEnd: () => state.petVoice?.("petDrag"),
     });
     bindStageTools();
     bindVoiceArchive();
@@ -891,6 +910,10 @@ async function init() {
     if (state.char.intro && !isEmbed) renderProfile(state.char, state.bio);
     renderSkins();
     renderSkinDetails();
+    if (isPet) {
+      const {bindPet} = await import("./pet-voices.js");
+      state.petVoice = bindPet(state,currentSkin());
+    }
     await loadSelectedMode();
   } catch (err) {
     if (state.stage) state.stage.setOverlay(err.message);

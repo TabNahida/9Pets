@@ -206,10 +206,28 @@ body:not(.embed-mode) .portrait .bg-dark::after {
 #garmentCount { margin-left: auto; font: 12px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
 .portrait .skin-list { position: relative; flex-direction: row; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .portrait .skin-item { flex: 0 0 clamp(63px, 5vw, 78px); padding: 0; aspect-ratio: 1; overflow: hidden; background: #211f1d; }
-.portrait .skin-item img { width: 100%; height: 100%; border: 0; object-fit: cover; object-position: top; transition: transform .2s; }
+.portrait .skin-item { position: relative; display: block; }
+.portrait .skin-item img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: top; transition: transform .2s; }
 .portrait .skin-item:hover img { transform: scale(1.09); }
 .portrait .skin-item.active { background: #393023; border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
 .portrait .skin-item-info { display: none; }
+.portrait .skin-item.active::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:var(--accent); }
+.portrait .dl-meta span:first-child { overflow-wrap:anywhere; }
+.portrait .dl-meta span:last-child { white-space:nowrap; }
+.portrait-actions { flex-wrap:wrap; gap:3px 13px; }
+.portrait-actions .model-zoom { display:flex; align-items:center; }
+.portrait-actions .model-zoom .btn { font:21px var(--font-sans); width:34px; height:38px; }
+.portrait-actions #openPet { color:var(--accent); }
+#petBar:not([hidden]) { position:fixed; z-index:10; top:10px; right:10px; display:flex; gap:6px; align-items:start; }
+#petBar .btn { background:#171612ed; border-color:#655541; color:var(--accent); cursor:pointer; }
+#petBar summary { list-style:none; }
+.pet-settings { position:absolute; top:calc(100% + 6px); right:0; padding:14px; display:grid; gap:12px; width:min(315px,94vw); font-size:13px; background:#171612f5; border:1px solid #655541; border-radius:6px; }
+.pet-settings label { display:grid; grid-template-columns:30% minmax(0,1fr); align-items:center; }
+.pet-settings select { width:100%; color:var(--text); background:#29261f; border:1px solid #766142; padding:6px; }
+#petHint { color:var(--accent); }
+body.pet-mode .canvas-viewport { background:radial-gradient(ellipse at center,#34302a,#100f0e) !important; }
+@media(max-width:1160px) { .portrait-actions .stage-hint { display:none; } }
+@media(max-width:640px) { .portrait-actions { gap:1px 5px; } .portrait-actions .btn { font-size:12px; } }
 .portrait .skin-lore { margin-top: 13px; padding: 0; border: 0; background: none; font-size: 14px; font-style: normal; }
 .voice-archive .voice-heading h2 { margin: 0 auto 0 0; }
 .portrait .voice-filters > * { background: #191816; padding: 9px 10px; }
@@ -236,6 +254,8 @@ body.embed-mode .portrait-actions, body.embed-mode .portrait-resources, body.emb
   .portrait .stage-topbar { order: -4; border-top: 1px solid var(--border); }
   .portrait .canvas-viewport { order: -3; }
   .portrait-actions { order: -2; }
+  .portrait .wardrobe { order:-1; }
+  .portrait:not(.profile-only) #profileStats { order:0; }
   .portrait .portrait-resources { margin-top: 0; }
   .portrait .motion-drawer { order: 1; padding: 18px 0; }
 }

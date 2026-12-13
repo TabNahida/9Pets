@@ -14,77 +14,165 @@
     "thumb": "reslib/cubism42/316201/portrait.webp",
     "skins": [
       {
-        "skinId": "316201",
-        "skinSlug": "Default",
-        "skinNameEn": "Default",
         "skinNameZh": "初始衣着",
+        "skinNameEn": "Default",
+        "skinId": "316201",
         "isDefault": true,
+        "skinSlug": "Default",
+        "skinDescription": "本能地生长，旷野蔓延自她曾到达的地方。",
         "thumb": "reslib/cubism42/316201/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316201/model.model3.json",
+            "localPath": "models/live2d/316201/v4a2_316201_ngqz.model3.json",
+            "entryFile": "v4a2_316201_ngqz.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 12,
+              "Idle": 2,
               "TapBody": 3,
               "Special": 3,
-              "Idle": 2
+              "Talk": 12
             },
             "motionsTotal": 20,
             "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316201/room/316201_ngqz_room.skel",
+                "localAtlas": "models/spine-chibi/316201/room/316201_ngqz.atlas",
+                "resourceDir": "reslib/rigs42/316201/",
+                "skelFile": "316201_ngqz_room.skel",
+                "atlasFile": "316201_ngqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316201/fight/316201_ngqz_fight.skel",
+                "localAtlas": "models/spine-chibi/316201/fight/316201_ngqz.atlas",
+                "resourceDir": "reslib/rigs42/316201/",
+                "skelFile": "316201_ngqz_fight.skel",
+                "atlasFile": "316201_ngqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316201.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316201.zip",
-            "bytes": 3059090,
-            "sha256": "04bea5ab155f1523a6a6d754a42791460ff79013023f43f0e5948c5d3b321312"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ogail-Default-316201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ogail-Default-316201.zip",
+            "bytes": 6897132,
+            "sha256": "5a5c3e6733a65a11de842da2e9a32e14d2ae053a6eba6f2b6a2c5145cf769f39"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ogail-Default-316201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ogail-Default-316201.zip",
+            "bytes": 2193917,
+            "sha256": "84f9930fd77b410e31b08daea335779ce102c5bf1b87b80815fcaac796744a35"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       },
       {
+        "skinNameZh": "童年的呼吸",
+        "skinNameEn": "Her Sprouting Years",
         "skinId": "316202",
-        "skinSlug": "Insight-II",
-        "skinNameEn": "Insight II",
-        "skinNameZh": "洞悉Ⅱ",
         "isDefault": false,
+        "skinSlug": "Her-Sprouting-Years",
+        "skinDescription": "彼时万物光亮如新，枝叶的断口处滴落着奇迹。",
         "thumb": "reslib/cubism42/316202/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316202/model.model3.json",
+            "localPath": "models/live2d/316202/v4a2_316202_ngqz.model3.json",
+            "entryFile": "v4a2_316202_ngqz.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 12,
-              "TapBody": 3,
               "Idle": 2,
-              "Special": 5
+              "TapBody": 3,
+              "Special": 5,
+              "Talk": 12
             },
             "motionsTotal": 22,
             "expressionsTotal": 6
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316202/room/316202_ngqz_room.skel",
+                "localAtlas": "models/spine-chibi/316202/room/316202_ngqz.atlas",
+                "resourceDir": "reslib/rigs42/316202/",
+                "skelFile": "316202_ngqz_room.skel",
+                "atlasFile": "316202_ngqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316202/fight/316202_ngqz_fight.skel",
+                "localAtlas": "models/spine-chibi/316202/fight/316202_ngqz.atlas",
+                "resourceDir": "reslib/rigs42/316202/",
+                "skelFile": "316202_ngqz_fight.skel",
+                "atlasFile": "316202_ngqz.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316202.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316202.zip",
-            "bytes": 3419624,
-            "sha256": "7bc4364b271e7f14d5f5c09274513ee1d25f804e160372f1f2edf9396fbed354"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Ogail-Her-Sprouting-Years-316202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Ogail-Her-Sprouting-Years-316202.zip",
+            "bytes": 7292908,
+            "sha256": "e0cd6adfdd9c8ce813e8e5b3889bb8249992dff083f2cbd61e7800bcac911f5b"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Ogail-Her-Sprouting-Years-316202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ogail-Her-Sprouting-Years-316202.zip",
+            "bytes": 1913216,
+            "sha256": "f8769711d93215e971c6651555ea6f594d003f1a7d61ba379757dc71c350c4fc"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

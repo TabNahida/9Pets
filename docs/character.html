@@ -29,6 +29,18 @@
       </div>
     </header>
 
+    <div id="petBar" hidden>
+      <button type="button" id="petMute" class="btn"></button>
+      <details><summary class="btn" data-i18n="petVoices">语音绑定</summary>
+        <div class="pet-settings">
+          <span id="petHint" role="status"></span>
+          <label><span data-i18n="petTap">轻触</span><select id="petTap"></select></label>
+          <label><span data-i18n="petDrag">拖动</span><select id="petDrag"></select></label>
+          <label><span data-i18n="petIdle">闲置 60 秒</span><select id="petIdle"></select></label>
+          <div id="petAudio"></div>
+        </div>
+      </details>
+    </div>
     <main class="container portrait">
       <a class="breadcrumb" href="index.html">
         <span>←</span>
@@ -53,6 +65,11 @@
           </div>
           <div class="portrait-actions">
             <div class="stage-hint" data-i18n="stageHint">滚轮缩放 · 拖拽移动 · 点击下方动作播放</div>
+            <div class="model-zoom">
+              <button type="button" class="btn" id="zoomOut" aria-label="Zoom out">−</button>
+              <button type="button" class="btn" id="zoomIn" aria-label="Zoom in">+</button>
+            </div>
+            <button type="button" class="btn" id="openPet" data-i18n="petMode">桌宠</button>
             <button id="resetViewBtn" class="btn" type="button" data-i18n="resetView">重置视角</button>
             <button id="snapBtn" class="btn" type="button" data-i18n="snapshot">透明截图</button>
             <button id="copyObsBtn" class="btn" type="button" data-i18n="copyObs">OBS 链接</button>

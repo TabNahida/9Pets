@@ -184,41 +184,85 @@
         }
       },
       {
+        "skinNameZh": "穿行于圣吉尔斯",
+        "skinNameEn": "Through St. Giles' Fair",
         "skinId": "315703",
-        "skinSlug": "Garment-315703",
-        "skinNameEn": "Garment 315703",
-        "skinNameZh": "衣着 315703",
         "isDefault": false,
+        "skinSlug": "Through-St-Giles-Fair",
+        "skinDescription": "兔子，兔子，兔子！——那么，会在本月的集市上迎来好运吗？",
         "thumb": "reslib/cubism42/315703/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/315703/model.model3.json",
+            "localPath": "models/live2d/315703/v4a2_315703_nxss.model3.json",
+            "entryFile": "v4a2_315703_nxss.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Special": 17,
               "Idle": 2,
+              "TapBody": 5,
+              "Special": 17,
               "Mood": 10,
-              "Talk": 6,
-              "TapBody": 5
+              "Talk": 6
             },
             "motionsTotal": 40,
             "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/315703/room/315703_nxss_room.skel",
+                "localAtlas": "models/spine-chibi/315703/room/315703_nxss.atlas",
+                "resourceDir": "reslib/rigs42/315703/",
+                "skelFile": "315703_nxss_room.skel",
+                "atlasFile": "315703_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/315703/fight/315703_nxss_fight.skel",
+                "localAtlas": "models/spine-chibi/315703/fight/315703_nxss.atlas",
+                "resourceDir": "reslib/rigs42/315703/",
+                "skelFile": "315703_nxss_fight.skel",
+                "atlasFile": "315703_nxss.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-315703.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-315703.zip",
-            "bytes": 4489291,
-            "sha256": "d12bca30d950eb94837971579f8590b5dbf1a1f41bf8e130eae58b5199c2d328"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Narcissus-Through-St-Giles-Fair-315703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Narcissus-Through-St-Giles-Fair-315703.zip",
+            "bytes": 8194860,
+            "sha256": "f55681a36c25e700e551db78a70ee43be2386c64971c97405dacf9ccc3ba3faa"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Narcissus-Through-St-Giles-Fair-315703.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Through-St-Giles-Fair-315703.zip",
+            "bytes": 3541005,
+            "sha256": "abd7c529e695e2702790c66942b4dd5cec9d666dfb0eda25a12e7efffa05c93e"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

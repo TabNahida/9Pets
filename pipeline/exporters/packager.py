@@ -111,6 +111,6 @@ def stage_codex_zip(
 def release_tag_for_format(format_id: str) -> str:
     if format_id == "live2d-std":
         return RELEASE_TAG_LIVE2D
-    if format_id in ("spine-standing", "spine-chibi"):
+    if format_id in ("spine-standing", "spine-chibi", "spine-sd"):
         return RELEASE_TAG_SPINE
     return RELEASE_TAG_CODEX

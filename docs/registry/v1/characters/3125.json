@@ -325,41 +325,85 @@
         }
       },
       {
+        "skinNameZh": "直到传奇成真",
+        "skinNameEn": "The Legend-to-Be",
         "skinId": "312505",
-        "skinSlug": "Garment-312505",
-        "skinNameEn": "Garment 312505",
-        "skinNameZh": "衣着 312505",
         "isDefault": false,
+        "skinSlug": "The-Legend-to-Be",
+        "skinDescription": "一点笛身与指尖的颤抖，借此，你吹出一首无惧的歌儿。",
         "thumb": "reslib/cubism42/312505/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/312505/model.model3.json",
+            "localPath": "models/live2d/312505/v4a2_312505_ysm.model3.json",
+            "entryFile": "v4a2_312505_ysm.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 16,
-              "Special": 15,
               "Idle": 2,
               "TapBody": 3,
-              "Mood": 2
+              "Special": 15,
+              "Mood": 2,
+              "Talk": 16
             },
             "motionsTotal": 38,
             "expressionsTotal": 10
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/312505/room/312505_ysm_room.skel",
+                "localAtlas": "models/spine-chibi/312505/room/312505_ysm.atlas",
+                "resourceDir": "reslib/rigs42/312505/",
+                "skelFile": "312505_ysm_room.skel",
+                "atlasFile": "312505_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/312505/fight/312505_ysm_fight.skel",
+                "localAtlas": "models/spine-chibi/312505/fight/312505_ysm.atlas",
+                "resourceDir": "reslib/rigs42/312505/",
+                "skelFile": "312505_ysm_fight.skel",
+                "atlasFile": "312505_ysm.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-312505.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-312505.zip",
-            "bytes": 5234510,
-            "sha256": "d139c020ab279719935208e822d51fd7dcd17682796ecf28ba719d5ebcce18ce"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Rubuska-The-Legend-to-Be-312505.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Rubuska-The-Legend-to-Be-312505.zip",
+            "bytes": 9379186,
+            "sha256": "b63172fbbd5717b1fd00c72880595bbac97217df98805cbab39e6fff37178580"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Rubuska-The-Legend-to-Be-312505.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rubuska-The-Legend-to-Be-312505.zip",
+            "bytes": 1250637,
+            "sha256": "0371bc1235f9830f3e4818fd915b64552b4ab1a734c2e594cdf7256b294d7f1d"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

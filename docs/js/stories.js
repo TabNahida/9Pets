@@ -24,6 +24,7 @@ const characters = new Map();
 const portraits = new Map();
 function thumbnail(id,badge=false,original=true){
   const card=portraits.get(String(id));
+  if(original&&card?.cardThumb)return card.cardThumb;
   if(original&&card?.thumb)return card.thumb;
   if(original&&card?.profileImage)return resUrl(card.profileImage);
   const symbol=card?.afflatus?.toLowerCase();

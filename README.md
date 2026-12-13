@@ -12,14 +12,14 @@ Standardized **Reverse: 1999** Live2D Cubism & Spine character model extraction,
 
 - 145 profiles, including 3 metadata and portrait entries for 4.2. The supplied model library covers 142 profiles and 436 skins. Aisling has a separate story Live2D model with 14 motions and 17 voiced lines in Chinese and English. All three lack battle rigs in this snapshot.
 - 140 distinct combatants, 430 distinct battle outfits and 1,290 skill previews. The gallery omits the test actor, the APPLe alias and three identical outfit rigs. It includes 226 scene backdrops, original animation timing and 24 cinematic clips.
-- 319 Live2D models, 119 standing Spine models, 436 chibi Spine models and 618 desktop pet packages in the registry.
+- 329 Live2D models, 120 standing Spine models, 447 chibi Spine models and 618 desktop pet packages in the registry.
 - 2,344 accessible story scripts, 79 branching choices, 634 birthday passages and 8 prologue films. Matched spoken lines use extracted recordings.
 
 ## Streaming site
 
 Open [37's voice archive](https://9pets.tab.homes/character.html?id=3066&skin=306601&mode=live2d), [Aisling](https://9pets.tab.homes/character.html?id=3161), the [skill gallery](https://9pets.tab.homes/battle.html?mode=skills), or [Stories](https://9pets.tab.homes/stories.html). Press play to enable sound. Unvoiced lines keep their subtitles.
 
-[Pages](.github/workflows/pages.yml) deploys on changes to the web files, deployment tools or [pinned archive hashes](pipeline/stream-packs.json) on main. It pulls the smaller [streaming archives](https://github.com/TabNahida/9Pets/releases/tag/assets-stream-v1) at build time. Browsers request individual recordings, scenes and models as needed. Regular character models use the existing upstream hosts. For a media update, see the [build instructions](MEDIA_GUIDE.md).
+[Pages](.github/workflows/pages.yml) deploys on changes to the web files, deployment tools or [pinned archive hashes](pipeline/stream-packs-v42.json) on main. It pulls the [streaming archives](https://github.com/TabNahida/9Pets/releases/tag/assets-stream-v1) and [4.2 media](https://github.com/TabNahida/9Pets/releases/tag/assets-voices-v42) at build time. Browsers request individual recordings, scenes and models as needed. Regular character models use the existing upstream hosts. For a media update, see the [build instructions](MEDIA_GUIDE.md).
 
 ## Commands
 

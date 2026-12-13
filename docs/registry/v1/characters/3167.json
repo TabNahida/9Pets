@@ -14,79 +14,167 @@
     "thumb": "reslib/cubism42/316701/portrait.webp",
     "skins": [
       {
-        "skinId": "316701",
-        "skinSlug": "Default",
-        "skinNameEn": "Default",
         "skinNameZh": "初始衣着",
+        "skinNameEn": "Default",
+        "skinId": "316701",
         "isDefault": true,
+        "skinSlug": "Default",
+        "skinDescription": "可以和她聊聊泥土。",
         "thumb": "reslib/cubism42/316701/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316701/model.model3.json",
+            "localPath": "models/live2d/316701/v4a2_316701_bzd.model3.json",
+            "entryFile": "v4a2_316701_bzd.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Mood": 10,
-              "Special": 10,
+              "Idle": 2,
               "TapBody": 2,
-              "Talk": 3,
-              "Idle": 2
+              "Special": 10,
+              "Mood": 10,
+              "Talk": 3
             },
             "motionsTotal": 27,
             "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316701/room/316701_bzd_room.skel",
+                "localAtlas": "models/spine-chibi/316701/room/316701_bzd.atlas",
+                "resourceDir": "reslib/rigs42/316701/",
+                "skelFile": "316701_bzd_room.skel",
+                "atlasFile": "316701_bzd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316701/fight/316701_bzd_fight.skel",
+                "localAtlas": "models/spine-chibi/316701/fight/316701_bzd.atlas",
+                "resourceDir": "reslib/rigs42/316701/",
+                "skelFile": "316701_bzd_fight.skel",
+                "atlasFile": "316701_bzd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316701.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316701.zip",
-            "bytes": 4705940,
-            "sha256": "860a6ecee51f29ba7be06dd24faed8dfe291a28205221f20799b13bc893553b5"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Bozzetto-Default-316701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Bozzetto-Default-316701.zip",
+            "bytes": 8724809,
+            "sha256": "123592ed9dd82f6bf00b5cbe09c4385708e68c7ababfa79233d490884a35f185"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bozzetto-Default-316701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bozzetto-Default-316701.zip",
+            "bytes": 1404807,
+            "sha256": "0cc11b8e0c69bcb3a4f47dd5dbdc89e48a23afc3f9fb79376182add206862227"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       },
       {
+        "skinNameZh": "“可塑”",
+        "skinNameEn": "\"Plasticity\"",
         "skinId": "316702",
-        "skinSlug": "Insight-II",
-        "skinNameEn": "Insight II",
-        "skinNameZh": "洞悉Ⅱ",
         "isDefault": false,
+        "skinSlug": "Plasticity",
+        "skinDescription": "此刻，她尚未受到雕琢，万事万物遥远，还无需考虑。",
         "thumb": "reslib/cubism42/316702/portrait.webp",
         "models": {
           "live2d": {
             "modelClass": "portrait-live2d",
             "resourcePath": "cubism42/316702/model.model3.json",
+            "localPath": "models/live2d/316702/v4a2_316702_bzd.model3.json",
+            "entryFile": "v4a2_316702_bzd.model3.json",
             "texturesKept": 2,
+            "bloomReplaced": 0,
+            "missingReplaced": 0,
             "motionGroups": {
-              "Talk": 3,
-              "Special": 11,
-              "TapBody": 2,
               "Idle": 2,
-              "Mood": 10
+              "TapBody": 2,
+              "Special": 11,
+              "Mood": 10,
+              "Talk": 3
             },
             "motionsTotal": 28,
             "expressionsTotal": 8
+          },
+          "chibiSpine": {
+            "modelClass": "ingame-sd-spine",
+            "spineVersions": [
+              "4.2.36"
+            ],
+            "variants": [
+              {
+                "name": "room",
+                "localSkel": "models/spine-chibi/316702/room/316702_bzd_room.skel",
+                "localAtlas": "models/spine-chibi/316702/room/316702_bzd.atlas",
+                "resourceDir": "reslib/rigs42/316702/",
+                "skelFile": "316702_bzd_room.skel",
+                "atlasFile": "316702_bzd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              },
+              {
+                "name": "fight",
+                "localSkel": "models/spine-chibi/316702/fight/316702_bzd_fight.skel",
+                "localAtlas": "models/spine-chibi/316702/fight/316702_bzd.atlas",
+                "resourceDir": "reslib/rigs42/316702/",
+                "skelFile": "316702_bzd_fight.skel",
+                "atlasFile": "316702_bzd.atlas",
+                "spineVersion": "4.2.36",
+                "pma": false
+              }
+            ]
           }
         },
         "artifacts": [
           {
             "formatId": "live2d-std",
-            "releaseTag": "assets-voices-v42",
-            "filename": "9Pets-Live2D-316702.zip",
-            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316702.zip",
-            "bytes": 3872609,
-            "sha256": "7fcc6f0dd8d5c394ec1f69b38344bd60d7a20fe87b904de34240fc8dc416f998"
+            "releaseTag": "assets-live2d-v2",
+            "filename": "9Pets-Live2D-Bozzetto-Plasticity-316702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-live2d-v2/9Pets-Live2D-Bozzetto-Plasticity-316702.zip",
+            "bytes": 7819680,
+            "sha256": "9f0612ab4727a8d1d2aa1d38edb4011ca4e9aa0285d736ff21fa815b97b76a05"
+          },
+          {
+            "formatId": "spine-sd",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-SD-Bozzetto-Plasticity-316702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bozzetto-Plasticity-316702.zip",
+            "bytes": 1483873,
+            "sha256": "a2a5563a4a8c7f90b0c1ccd3fd090fbfc263cce73c85da69b92948f921ee3e2f"
           }
         ],
         "qa": {
           "standingType": "live2d",
-          "hasChibi": false
+          "hasChibi": true,
+          "spineVersions": [
+            "4.2.36"
+          ]
         }
       }
     ],

@@ -10,7 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "pipeline/stream-packs.json"
 DEFAULT = ROOT / "release-assets/assets-stream-v1"
-ALLOWED = {".json", ".webp", ".webm", ".ogg", ".wav", ".png", ".moc3", ".woff2", ".ttf", ".txt"}
+ALLOWED = {".json", ".webp", ".webm", ".ogg", ".wav", ".png", ".moc3", ".skel", ".atlas", ".woff2", ".ttf", ".txt"}
 MAX_SITE = 990_000_000
 
 
@@ -45,7 +45,7 @@ def inventory(src):
 def destination(name):
     p = PurePosixPath(name)
     if (not name.startswith("reslib/") or "\\" in name or ":" in name or ".." in p.parts
-            or p.suffix not in ALLOWED or p.as_posix() != name):
+            or (p.suffix not in ALLOWED and not name.endswith(".moc3.gz")) or p.as_posix() != name):
         raise ValueError(f"Invalid media path: {name}")
     if name.startswith("reslib/site/fonts/"):
         return Path("assets/fonts") / p.name

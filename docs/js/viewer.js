@@ -227,8 +227,7 @@ export class ModelStage {
     this.baseScale = 1;
     this.baseX = 0;
     this.baseY = 0;
-    this.dragging = false;
-    this.dragStart = { x: 0, y: 0 };
+    this.pointers = new Map();
     this.blobUrls = [];
     this.loadToken = 0;
     this._motionCache = new Map();
@@ -238,62 +237,98 @@ export class ModelStage {
   }
 
   _bindInteractions() {
-    this.viewport.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.1 : 0.91;
-        this.zoom = Math.max(0.25, Math.min(4.5, this.zoom * factor));
-        this._applyTransform();
-      },
-      { passive: false }
-    );
-
-    this.viewport.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || e.button !== 0) return;
-      this.dragging = true;
-      this.tapStart = { x: e.clientX, y: e.clientY, pointer: e.pointerId };
-      this.dragStart = { x: e.clientX - this.panX, y: e.clientY - this.panY };
-      this.viewport.setPointerCapture(e.pointerId);
-    });
-
-    this.viewport.addEventListener("pointermove", (e) => {
-      if (!this.dragging || this.tapStart?.pointer !== e.pointerId) return;
-      if (Math.hypot(e.clientX - this.tapStart.x, e.clientY - this.tapStart.y) > 6) this.tapStart.moved = true;
-      this.panX = e.clientX - this.dragStart.x;
-      this.panY = e.clientY - this.dragStart.y;
-      this._applyTransform();
-    });
-
-    const endDrag = (e) => {
-      if (this.tapStart?.pointer !== e.pointerId) return;
-      if (e.type === "pointerup" && !this.tapStart.moved) this.onCallbacks.onTap?.();
-      this.tapStart = null;
-      this.dragging = false;
+    const points = this.pointers;
+    const view = this.viewport;
+    const measure = () => {
+      const [a, b = a] = points.values();
+      return { x:(a.x+b.x)/2, y:(a.y+b.y)/2, distance:Math.hypot(a.x-b.x,a.y-b.y) };
     };
-    this.viewport.addEventListener("pointerup", endDrag);
-    this.viewport.addEventListener("pointercancel", endDrag);
-    this.viewport.addEventListener("lostpointercapture", endDrag);
-
+    view.addEventListener("wheel", e => {
+      e.preventDefault();
+      this.zoomBy(e.deltaY < 0 ? 1.1 : 1/1.1, e.clientX, e.clientY);
+    }, {passive:false});
+    view.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || points.size >= 2) return;
+      const point = {x:e.clientX, y:e.clientY};
+      this.tapStart = points.size ? null : point;
+      this.didPinch = points.size > 0;
+      points.set(e.pointerId,point);
+      view.setPointerCapture(e.pointerId);
+    });
+    view.addEventListener("pointermove", e => {
+      if (!points.has(e.pointerId)) return;
+      const prev = measure();
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      const next = measure();
+      if (this.tapStart && Math.hypot(next.x-this.tapStart.x,next.y-this.tapStart.y)>6) this.tapStart = null;
+      this.panX += next.x-prev.x;
+      this.panY += next.y-prev.y;
+      this.zoomBy(prev.distance && next.distance ? next.distance/prev.distance : 1,next.x,next.y);
+    });
+    const finish = e => {
+      if (!points.delete(e.pointerId) || points.size) return;
+      if (e.type === "pointerup" && !this.didPinch) {
+        if (this.tapStart) this.onCallbacks.onTap?.();
+        else this.onCallbacks.onDragEnd?.();
+      }
+      this.tapStart = null;
+    };
+    for (const event of ["pointerup","pointercancel","lostpointercapture"]) view.addEventListener(event,finish);
     this._resizeObserver = new ResizeObserver(() => this._handleResize());
-    this._resizeObserver.observe(this.viewport);
+    this._resizeObserver.observe(view);
+    window.addEventListener("resize", () => this._handleResize());
+  }
+
+  zoomBy(factor, clientX, clientY) {
+    const rect = this.viewport.getBoundingClientRect();
+    const x = clientX == null ? rect.width/2 : clientX-rect.left;
+    const y = clientY == null ? rect.height/2 : clientY-rect.top;
+    const zoom = Math.max(.25,Math.min(this.maxZoom || 6,this.zoom*factor));
+    const ratio = zoom/this.zoom;
+    // Cubism measures y from the midpoint. Pixi uses the top edge.
+    const originY = this.mode === "live2d" ? rect.height/2 + this.baseY*this._projection() : this.baseY;
+    this.panX += (x-this.baseX-this.panX)*(1-ratio);
+    this.panY += (y-originY-this.panY)*(1-ratio);
+    this.zoom = zoom;
+    this._applyTransform();
+  }
+
+  _projection() {
+    const c = this.live2dCanvas;
+    return c && this.live2dModel?.model?.getCanvasWidth() > 1 ? Math.min(1,c.width/c.height) : 1;
+  }
+
+  _resolution(w,h) {
+    // Supersample standard displays, respect high-density phones and bound GPU memory.
+    return Math.min(Math.max(2,window.devicePixelRatio || 1),3,4096/w,4096/h,Math.sqrt(5200000/(w*h)));
   }
 
   _handleResize() {
-    const rect = this.viewport.getBoundingClientRect();
-    const w = Math.max(200, Math.round(rect.width));
-    const h = Math.max(200, Math.round(rect.height));
-    if (this.mode === "live2d" && this.live2dCanvas) {
-      this.live2dCanvas.width = w;
-      this.live2dCanvas.height = h;
-      this.baseScale = Math.min(w, h) / 720;
-      this.baseX = w / 2;
-      this.baseY = h * 0.22;
+    const w = this.viewport.clientWidth, h = this.viewport.clientHeight;
+    if (!w || !h) return;
+    const resolution = this._resolution(w,h);
+    if (this.mode === "live2d" && this.live2dModel) {
+      const c = this.live2dCanvas;
+      // The bundled renderer sets its drawing buffer back to CSS pixels on load.
+      // Update its logical projection first, then allocate the physical buffer.
+      if (this.logicalWidth !== w || this.logicalHeight !== h) {
+        this.live2dModel.resize();
+        this.logicalWidth = w;
+        this.logicalHeight = h;
+      }
+      const width = Math.round(w*resolution), height = Math.round(h*resolution);
+      if (c.width !== width) c.width = width;
+      if (c.height !== height) c.height = height;
+      this.baseScale = Math.min(w,h)/720;
+      this.baseX = w/2;
+      this.baseY = h*.22;
       this._applyTransform();
-    } else if (this.mode === "spine" && this.spineApp?.renderer) {
-      this.spineApp.renderer.resize(w, h);
-      this.baseX = w / 2;
-      this.baseY = h * 0.82;
+    } else if (this.mode === "spine" && this.spineApp?.renderer && this.spineObj) {
+      this.spineApp.renderer.resize(w,h,resolution);
+      const {bw,bh,standing} = this.spineFit;
+      this.baseScale = Math.min(w*.78/bw,h*(standing ? .88 : .62)/bh,standing?1:1.6);
+      this.baseX = w/2;
+      this.baseY = h*(standing ? .94 : .78);
       this._applyTransform();
     }
   }
@@ -301,14 +336,48 @@ export class ModelStage {
   _applyTransform() {
     if (this.mode === "live2d" && this.live2dModel) {
       this.live2dModel.scale = this.baseScale * this.zoom;
-      this.live2dModel.x = this.baseX + this.panX;
-      this.live2dModel.y = this.baseY + this.panY;
+      const c = this.live2dCanvas, projection = this._projection();
+      // The Cubism camera's X axis faces left. Keep all gesture math in CSS pixels.
+      this.live2dModel.x = c.width/2 - this.panX/projection*(c.width/this.logicalWidth);
+      this.live2dModel.y = (this.baseY + this.panY/projection)*(c.height/this.logicalHeight);
     } else if (this.mode === "spine" && this.spineObj) {
       const s = this.baseScale * this.zoom;
       this.spineObj.scale.set(s, s);
       this.spineObj.x = this.baseX + this.panX;
       this.spineObj.y = this.baseY + this.panY;
     }
+  }
+
+  fitPortrait(pet) {
+    const width = this.logicalWidth, height = this.logicalHeight;
+    if (!width || !height) return;
+    // Measure the visible silhouette once. Rigs have different amounts of empty
+    // space around the character, especially in tall companion windows.
+    this.maxZoom = 12;
+    this.zoom = .78/this.baseScale;
+    this.panX = 0;
+    this.panY = height*.34 - this.baseY*this._projection();
+    this._applyTransform();
+    const side=160, sample=document.createElement("canvas");
+    sample.width=sample.height=side;
+    const ctx=sample.getContext("2d");
+    this.live2dModel.update();
+    ctx.drawImage(this.live2dCanvas,0,0,side,side);
+    const rgba=ctx.getImageData(0,0,side,side).data;
+    let left=side, right=0, top=side, bottom=0;
+    for(let i=0;i<side*side;i++){
+      if(rgba[4*i+3]<90) continue;
+      const x=i%side, y=Math.floor(i/side);
+      left=Math.min(x,left); right=Math.max(x,right);
+      top=Math.min(y,top); bottom=Math.max(y,bottom);
+    }
+    if(right-left<5 || bottom-top<8) return;
+    const factor=Math.min(3,.91*side/(right-left+1),(pet ? .79 : .87)*side/(bottom-top+1));
+    this.zoomBy(factor);
+    this.panX+=width*factor*(.5-(left+right+1)/(2*side));
+    this.panY+=height*(factor*(.5-(top+bottom+1)/(2*side))+(pet ? .045 : 0));
+    this.maxZoom=Math.max(6,this.zoom*4);
+    this._applyTransform();
   }
 
   resetView() {
@@ -336,6 +405,9 @@ export class ModelStage {
 
   destroyCurrent() {
     this.stopVoice();
+    this.pointers.clear();
+    this.maxZoom = 6;
+    this.logicalWidth = this.logicalHeight = 0;
     for (const url of this.blobUrls) {
       URL.revokeObjectURL(url);
     }
@@ -556,7 +628,11 @@ export class ModelStage {
           resolve(relPath, primaryDir),
           resolve(relPath, fallbackDir)
         );
-        const blob = await res.blob();
+        let blob = await res.blob();
+        if (relPath.endsWith(".moc3.gz")) {
+          const head = new Uint8Array(await blob.slice(0,2).arrayBuffer());
+          if (head[0]===31 && head[1]===139) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+        }
         bumpProgress();
         return this._trackBlobUrl(blob);
       } catch {
@@ -617,6 +693,7 @@ export class ModelStage {
     const model = new Live2DCubismModel(canvas, {
       autoAnimate: true,
       autoInteraction: false,
+      enablePan: false, zoomEnabled: false, doubleClickReset: false,
       tapInteraction: false,
       randomMotion: false,
       cubismCorePath: cubismCoreUrl,
@@ -668,7 +745,7 @@ export class ModelStage {
     this.panX = 0;
     this.panY = 0;
     this.live2dModel = model;
-    this._applyTransform();
+    this._handleResize();
 
     if (idleBlobUrl) {
       try {
@@ -721,10 +798,17 @@ export class ModelStage {
     const baseMsg = this.onCallbacks.loadingText || "Loading Spine...";
     this.setOverlay(baseMsg);
 
+    const asset = (local, file) => {
+      if (info.resourceDir) {
+        const url = new URL(info.resourceDir + file, window.location.href).href;
+        return {primary:url, fallback:url};
+      }
+      return this._resolveBaseUrls(local, info.upstreamDir, file, upstreamRawBase, upstreamCdnBase);
+    };
     const [{ Application, Assets, Spine }, skelResInfo, atlasResInfo] = await Promise.all([
       loadSpineRuntime(),
-      this._resolveBaseUrls(info.localSkel, info.upstreamDir, info.skelFile, upstreamRawBase, upstreamCdnBase),
-      this._resolveBaseUrls(info.localAtlas, info.upstreamDir, info.atlasFile, upstreamRawBase, upstreamCdnBase),
+      asset(info.localSkel,info.skelFile),
+      asset(info.localAtlas,info.atlasFile),
     ]);
     if (token !== this.loadToken) return;
     if (!skelResInfo.primary || !atlasResInfo.primary) {
@@ -755,6 +839,7 @@ export class ModelStage {
     await app.init({
       width: w,
       height: h,
+      resolution: this._resolution(w,h),
       backgroundAlpha: 0,
       antialias: true,
       preserveDrawingBuffer: true,
@@ -795,16 +880,12 @@ export class ModelStage {
     const bounds = spine.getBounds();
     const bw = Math.max(100, bounds.width || 400);
     const bh = Math.max(100, bounds.height || 400);
-    const targetH = isStanding ? h * 0.88 : h * 0.62;
-    const targetW = w * 0.78;
-    this.baseScale = Math.min(targetW / bw, targetH / bh, isStanding ? 1.0 : 1.6);
-    this.baseX = w / 2;
-    this.baseY = isStanding ? h * 0.94 : h * 0.78;
+    this.spineFit = {bw,bh,standing:isStanding};
     this.zoom = 1;
     this.panX = 0;
     this.panY = 0;
     this.spineObj = spine;
-    this._applyTransform();
+    this._handleResize();
 
     this.setOverlay("");
     if (this.onCallbacks.onReady) {
