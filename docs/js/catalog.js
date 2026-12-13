@@ -1,5 +1,6 @@
 // Catalog page logic (Pure Vanilla ES Module — zero TypeScript, zero Vite)
 import { applyStaticI18n, bindLangToggle, getLang, t } from "./i18n.js";
+import { isCombatRole } from "./combat-roster.js";
 import { profileImage } from "./profile-image.js";
 
 const AFF_LABEL_KEY = {
@@ -63,6 +64,7 @@ function matchesSearch(ch, query) {
     ch.nameZh,
     ch.charId,
     ch.slug,
+    ...(ch.charId === "3028" ? ["3999", "残留影像"] : []),
     ch.afflatus,
     ch.releaseVersion,
     ch.releaseVersion && "v" + ch.releaseVersion,
@@ -114,9 +116,12 @@ function createCard(ch) {
   const media = document.createElement("div");
   media.className = "card-media";
 
-  if (ch.thumb) {
+  if (ch.cardThumb || ch.thumb) {
     const img = document.createElement("img");
-    img.src = ch.thumb;
+    if (ch.cardThumb && ch.thumb) {
+      img.addEventListener("error", () => { img.src = ch.thumb; }, {once:true});
+    }
+    img.src = ch.cardThumb || ch.thumb;
     img.alt = primaryName;
     img.width = 480;
     img.height = 640;
@@ -151,7 +156,7 @@ function createCard(ch) {
 
   const titleEl = document.createElement("h2");
   titleEl.className = "card-name";
-  if (!ch.profileOnly && AFF_ICON_SRC[ch.afflatus]) {
+  if (AFF_ICON_SRC[ch.afflatus]) {
     const icon = document.createElement("img");
     icon.src = AFF_ICON_SRC[ch.afflatus];
     icon.alt = t(AFF_LABEL_KEY[ch.afflatus]);
@@ -170,13 +175,6 @@ function createCard(ch) {
 
   const badges = document.createElement("div");
   badges.className = "badge-row";
-
-  if (ch.charId === "3999") {
-    const shared = document.createElement("span");
-    shared.className = "badge";
-    shared.textContent = lang === "zh" ? "复用 APPLe 模型" : "APPLe models";
-    badges.append(shared);
-  }
 
   if (ch.profileOnly) {
     const badge = document.createElement("span");
@@ -244,14 +242,6 @@ function renderGrid() {
   }
 
   let idx = 0;
-  // Keep the newest text-only profiles compact, so that the portrait
-  // gallery still starts above the fold. Preserve individual sort order.
-  if (state.sort === "version" && list[0].profileOnly) {
-    const strip = document.createElement("div");
-    strip.className = "profile-strip";
-    while (list[idx]?.profileOnly) strip.append(createCard(list[idx++]));
-    els.grid.append(strip);
-  }
   const step = () => {
     if (token !== state.renderToken) return;
     const frag = document.createDocumentFragment();
@@ -269,8 +259,8 @@ function renderStats() {
   if (!state.stats) return;
   els.statChars.textContent = state.stats.characters ?? 0;
   els.statSkins.textContent = state.stats.skins ?? 0;
-  els.statLive2d.textContent = (state.stats.live2dModels ?? 0) + (state.stats.storyLive2dModels ?? 0);
-  els.statSpine.textContent = (state.stats.standingSpineModels ?? 0) + (state.stats.chibiSpineModels ?? 0);
+  els.statLive2d.textContent = state.stats.live2d;
+  els.statSpine.textContent = state.stats.spine;
 }
 
 function renderSkeletons() {
@@ -339,11 +329,22 @@ async function init() {
   renderSkeletons();
 
   try {
-    const res = await fetch("registry/v1/index.json");
+    const res = await fetch("registry/v1/index.json?v=cards42", {cache:"no-cache"});
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    state.characters = data.characters || [];
-    state.stats = data.stats || {};
+    // The registry retains shared records for historical links. The gallery
+    // lists each character once, matching the roster used by the simulator.
+    const entries = data.characters || [];
+    state.characters = entries.filter(ch => isCombatRole(ch.charId));
+    const duplicates = entries.filter(ch => !isCombatRole(ch.charId));
+    const sharedSpine = duplicates.reduce((n, ch) =>
+      n + ch.skinCount * (Number(ch.hasStandingSpine) + Number(ch.hasChibiSpine)), 0);
+    state.stats = {
+      characters: state.characters.length,
+      skins: state.characters.reduce((n,ch) => n + ch.skinCount, 0),
+      live2d: (data.stats.live2dModels ?? 0) + (data.stats.storyLive2dModels ?? 0),
+      spine: (data.stats.standingSpineModels ?? 0) + (data.stats.chibiSpineModels ?? 0) - sharedSpine,
+    };
     renderStats();
     renderGrid();
   } catch (err) {

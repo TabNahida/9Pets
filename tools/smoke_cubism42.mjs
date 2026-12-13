@@ -51,7 +51,7 @@ try {
    await enter("306601");
    await play("en");
    await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
-   await page.waitForSelector('img[src*="cubism42/316101"]');
+   await page.waitForSelector('img[src*="cards/316101"]');
    await capture('cast42');
    await page.goto(origin+"/stories.html?story=101501",{waitUntil:"domcontentloaded"});
    await page.evaluate(async()=>{window.hub=(await import("./js/audio-hub.js")).audioHub});

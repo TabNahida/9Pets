@@ -12,9 +12,18 @@ def load(f):
 def read(f):
     return json.loads(load(f))
 
+def package_cards(web, lib):
+    # Card art is rendered independently of the square garment selector icons.
+    with ZipFile(web / "web-cards-01.zip", "w") as archive:
+        for card in sorted(read(Path("docs/registry/v1/index.json"))["characters"], key=lambda x: x["charId"]):
+            if thumb := card.get("cardThumb"):
+                archive.write(lib / thumb.removeprefix("reslib/"), thumb)
+
+
 def package(web):
     base=Path("release-assets/assets-stream-v1")
     lib=Path("dist/reslib")
+    package_cards(web, lib)
     files=set()
     for f in sorted(web.glob("web-voices-*.zip")):
         with ZipFile(f) as z:

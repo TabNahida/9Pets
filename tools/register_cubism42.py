@@ -66,6 +66,8 @@ def update():
             if not row.get("thumb"):
                 row["thumb"] = char["skins"][0]["thumb"]
         card.pop("profileModel", None)
+        if (CUBISM.parent / "cards" / f"{cid}01.webp").is_file():
+            card["cardThumb"] = f"reslib/cards/{cid}01.webp"
         card.update(hasLive2D=True, skinCount=len(skins),
                     skinNames=[s["skinNameEn"]+" "+s["skinNameZh"] for s in skins.values() if not s["isDefault"]])
         index["stats"]["live2dModels"] += len(skins)-before
