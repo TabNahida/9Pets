@@ -415,14 +415,18 @@ export function anchors(layer,s,age,scale,projection=formationProjection(layer,s
       return [mix(x,tx,f),mix(y,ty,f)-lift];
     });
   }
-  const [x,y]=offset([source.x,source.feet],origin,scale);
+  // A flight cannot inherit a landscape-size muzzle offset on a small rig.
+  // Keep the path endpoints and particles in the same model-space units.
+  const local=s.heroId==="3066" && !s.ult;
+  const unit=Math.min(scale,source.height*(local ? .32 : .5));
+  const [x,y]=offset([source.x,source.feet],origin,unit);
   const at=([tx,ty])=>[mix(x,tx,f),mix(y,ty,f)-lift];
   if (projection?.destination) return [at(projection.destination)];
   // A field-directed shot travels once. A targeted shot ends at the
   // indicated mount, with the authored offset measured in world units.
   if (name==="1" || name==="4") return [at(field(s,flight.dest,scale))];
   const target=name==="2" ? "mountbody" : name.startsWith("mount") ? name : "mountroot";
-  return targets.map((p,i)=>at(offset(mount(units[i],p,target,false),flight.dest,scale)));
+  return targets.map((p,i)=>at(offset(mount(units[i],p,target,false),flight.dest,local ? Math.min(unit,p.height*.087) : Math.min(unit,p.height*.5))));
 }
 
 const floorDepth=.155;
@@ -637,15 +641,25 @@ export function drawTimeline(ctx,s,behind) {
     let units=layer.extent ? Math.min(scale,s.h*.57/layer.extent) : scale;
     const projection=formationProjection(layer,s,scale);
     if (projection?.units) units=projection.units;
+    else if (layer.type===6) units=Math.min(units,s.source.height*(s.heroId==="3066" ? .32 : .5));
+    else if (layer.type===8 && s.targets.length) units=Math.min(units,Math.max(...s.targets.map(p=>p.height))*.48);
     let points=anchors(layer,s,age,scale,projection);
     // 37's final cut lives above its underwater set. The prefab offsets the
     // second field by (-6.16,22.8); the animated rig contains the triangle.
     // Map the upper particles to its center, leaving the lower field intact.
-    const upper=layer.key==="v1a4_37/37_unique_01" && age>=6.8;
+    const theorem=s.theorem && /37(?:_bnr)?_unique_01$/.test(layer.key);
+    const upper=theorem && age>=6.8;
+    const prism=layer.key.startsWith("v3a7_37/");
+    if (theorem) {
+      // The root is in a separate diorama, not at the caster's feet.
+      units=s.source.height/5.2;
+      points=[[s.source.x+6.16*units,s.source.y+2.1*units]];
+    }
     // The triangle is in the rig, so its halo must follow the rig's size.
     // Viewport height alone would quadruple the glow on a portrait phone.
     const upperUnit=upper ? s.source.height/26 : 0;
-    const upperCenter=upper && [s.source.x+6.16*upperUnit,s.source.y+23*upperUnit];
+    const upperCenter=upper && [s.source.x+6.16*upperUnit,
+      s.source.y+(prism?24.3:22.8)*upperUnit-s.source.height*1.37*ramp(7.25,8.52,time)];
     if (layer.key==="v1a4_6/6_unique_02") {
       // This set is stacked vertically, 275 world units above the battlefield.
       // Reframe the two levels around the cuts in 6_unique_r_3_1.
@@ -672,6 +686,7 @@ export function drawTimeline(ctx,s,behind) {
           layer.type!==6 && (row[6]>.5 || row[7]>9 || row[15]===2);
         if (behind!==back) continue;
         const high=upper && row[5]>20;
+        if (theorem && !high && (Math.abs(row[4]+6.16)>4.5 || row[5]>8)) continue;
         drawn+=paintEmitter(ctx,s,row,high?upperCenter:point,high?upperUnit:units,
           age,high?edge*7:edge,s.seed+1709*i,budget-drawn,projection,heading);
       }

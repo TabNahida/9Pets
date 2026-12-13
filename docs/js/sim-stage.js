@@ -980,7 +980,7 @@ export class BattleStage {
     const s = this._shot = createShot(event,caster,targets,theme,timing,speed,this._reduced.matches);
     if (native) {
       s.native = native;
-      if (this.allyUnits.length === 4 && !s.ult) s.squad = this.allyUnits;
+      if (this.allyUnits.length >= 3 && !s.ult) s.squad = this.allyUnits;
       this.viewport.dataset.timeline = native.name;
       s.beats = native.hits.map(t=>t/native.length*s.end).filter(t=>t<s.hit-.04);
       timing.animationSpeed = s.rate*native.length/s.end;
@@ -1043,7 +1043,7 @@ export class BattleStage {
       } else if (event.healTotal > 0 || (!hits.length && event.buffs?.length)) {
         const heal = event.healTotal > 0;
         this.sfx.play("heal");
-        if (caster) this._spawnSupportDom(s.source.x,s.source.y-s.source.height*.5-14,
+        if (caster && !s.theorem) this._spawnSupportDom(s.source.x,s.source.y-s.source.height*.5-14,
           heal ? "+" + Math.round(event.healTotal).toLocaleString() + " HP" : event.buffs[0], heal ? "heal" : "buff");
       }
       s.connected = true;

@@ -7,7 +7,7 @@
     <meta name="description" content="Reverse: 1999 pre-battle squad preparation, official character cards, 140 arcanists (430 skins, real P0-P5, Euphoria), 123 Psychubes, 523 monsters, Monte Carlo lab, and Best-Squad Optimizer.">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/combat.css">
-    <link rel="stylesheet" href="css/preparation.css">
+    <link rel="stylesheet" href="css/preparation.css?v=formation42">
   </head>
   <body>
     <header class="site-header">
@@ -32,10 +32,10 @@
     <main class="container preparation">
       <section class="prep-hero">
         <div class="prep-hero-left">
-          <div class="prep-eyebrow">ST. PAVLOV &nbsp; / &nbsp; FORMATION</div>
+
           <h1 data-i18n="navSimulator">配队模拟</h1>
           <p>
-            <span lang="zh">选择预设阵容，或点选角色调整衣着、心相与养成。</span><span lang="en">Choose a preset or select a character to edit their outfit, psychube and stats.</span>
+
             <a href="battle.html?mode=skills" class="prep-showcase"><span lang="zh">全角色技能演出</span><span lang="en">All skill previews</span> →</a>
             <a href="battle.html?mode=showcase" class="prep-showcase"><span lang="zh">观看演出精选</span><span lang="en">Watch highlights</span> →</a>
           </p>
@@ -96,6 +96,7 @@
             <button id="squadSize4Btn" class="seg-btn active" type="button" data-i18n="simAddSlot4">4人队 (4 AP)</button>
           </div>
         </div>
+        <p id="presetNote"></p>
         <div id="formationBench" class="formation-bench"></div>
 
         <!-- Focused Arcanist Tactile Inspector (ZERO native <select> dropdowns) -->
@@ -349,6 +350,6 @@
       </p>
     </footer>
 
-    <script type="module" src="js/simulator.js"></script>
+    <script type="module" src="js/simulator.js?v=formation42"></script>
   </body>
 </html>

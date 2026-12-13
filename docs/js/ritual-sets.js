@@ -81,7 +81,32 @@ function backplate(c,s,key,opacity) {
     c.fillRect(0,0,bar,h);
     c.fillRect(w-bar,0,bar,h);
   }
+  if (high<h && s.theorem) {
+    // Continue the sky and water through the portrait margins without
+    // enlarging the principal image or moving the actor's contact point.
+    c.save();
+    c.globalAlpha*=.55;
+    c.filter="blur(16px)";
+    c.drawImage(image,-24,-24,w+48,h+48);
+    c.restore();
+  }
   c.drawImage(image,(w-wide)*.5+dx,(h-high)*.5+dy,wide,high);
+  if (s.theorem && key==="v3a7_37/37_unique_01") {
+    const reveal=ramp(3.85,4.65,s.clock)*(1-ramp(9.88,10.48,s.clock));
+    const horizon=h/2+Math.min(h,w*.72)*(.12+.2*ramp(7.25,8.5,s.clock));
+    const sky=c.createLinearGradient(0,0,0,horizon);
+    sky.addColorStop(0,"#161329cc");
+    sky.addColorStop(.81,"#30224399");
+    sky.addColorStop(1,"#eedfff");
+    c.globalAlpha*=reveal;
+    c.fillStyle=sky;
+    c.fillRect(0,0,w,horizon);
+    const sea=c.createLinearGradient(0,horizon,0,h);
+    sea.addColorStop(0,"#fffcffed");
+    sea.addColorStop(1,"#c9e6fbb5");
+    c.fillStyle=sea;
+    c.fillRect(0,horizon,w,h-horizon);
+  }
   c.restore();
 }
 

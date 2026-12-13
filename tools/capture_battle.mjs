@@ -85,8 +85,10 @@ try {
     }
     if (url.pathname.startsWith("/reslib/")) {
       const rel = decodeURIComponent(url.pathname.slice(8));
-      const dir = rel.startsWith("audio/") ? path.join(root,"assets","audio-extracted") : path.join(root,"dist","reslib");
-      const asset = path.resolve(dir,rel.replace(/^audio\//,""));
+      const local = path.join(root,"dist","reslib");
+      const fallback = rel.startsWith("audio/") && !existsSync(path.join(local,rel));
+      const dir = fallback ? path.join(root,"assets","audio-extracted") : local;
+      const asset = path.resolve(dir,fallback ? rel.slice(6) : rel);
       return asset.startsWith(dir + path.sep) && existsSync(asset)
         ? route.fulfill({path:asset}) : route.fulfill({status:404});
     }

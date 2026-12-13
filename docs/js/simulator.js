@@ -1,3 +1,5 @@
+import {mountResonance} from "./resonance-editor.js";
+import {boardFor} from "./resonance.js";
 import { combatRoster, distinctSlots } from "./combat-roster.js";
 import { skillIconUrl } from "./reslib.js";
 // Reverse: 1999 Pre-Battle Formation Deck & Monte Carlo Theorycraft Workbench (Pure Vanilla ES Module)
@@ -253,10 +255,9 @@ function makeDefaultSlot(charId, extra = {}) {
     insight: ch.stats?.insight ?? 3,
     psychubeId: extra.psychubeId ?? pickDefaultPsychubeId(ch),
     psychubeAmp: extra.psychubeAmp ?? 1,
-    resonance: extra.resonance ?? 10,
-    resProfile: "crit",
+    resonance: boardFor(ch.id,extra.resonance).level,
     portray: extra.portray ?? 0,
-    euphoriaLevel: 0,
+    euphoriaLevel: extra.euphoriaLevel ?? 0,
     overrides: { flatAtk: 0, critRate: 0, multScale: 1.0 },
   };
 }
@@ -295,6 +296,8 @@ function tryLoadSavedConfig() {
     if (validSlots.length < 3 || !validEnemies.length) return false;
     state.squadSize = Math.min(4, Math.max(3, Number(cfg.squadSize) || validSlots.length));
     state.slots = validSlots;
+    state.activePresetId = state.presets.find(p=>p.memberIds.length===state.squadSize &&
+      p.memberIds.every((id,i)=>id===validSlots[i]?.charId))?.id ?? null;
     while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
     state.enemySlots = validEnemies.slice(0, 4);
     state.enemyOverrides = cfg.enemyOverrides || {};
@@ -372,6 +375,10 @@ function setActiveTab(tab) {
 
 function renderPresets() {
   const lang = getLang();
+  const selected=state.presets.find(p=>p.id===state.activePresetId);
+  document.getElementById("presetNote").textContent = selected
+    ? (lang==="zh" ? selected.descZh : selected.descEn)
+    : (lang==="zh" ? "自定义阵容" : "Custom squad");
   const label = els.presetStrip.querySelector(".preset-label");
   els.presetStrip.textContent = "";
   if (label) els.presetStrip.appendChild(label);
@@ -393,7 +400,7 @@ function applyPreset(presetId) {
   state.activePresetId = preset.id;
   state.squadSize = Math.min(4, Math.max(3, preset.memberIds.length));
   state.focusedSlotIdx = 0;
-  state.slots = preset.memberIds.map((cid) => makeDefaultSlot(cid));
+  state.slots = preset.memberIds.map(cid => makeDefaultSlot(cid,{euphoriaLevel:preset.euphoria?.[cid]}));
   while (state.slots.length < 4) {
     state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
   }
@@ -414,6 +421,12 @@ function applyPreset(presetId) {
 }
 
 function renderFormationBench() {
+  const selected = state.presets.find(p=>p.id===state.activePresetId);
+  if (selected && (selected.memberIds.length!==state.squadSize ||
+      selected.memberIds.some((id,i)=>id!==state.slots[i]?.charId))) {
+    state.activePresetId=null;
+    renderPresets();
+  }
   const primaryEnemy = getEffectiveEnemies()[0];
   els.squadSize3Btn.classList.toggle("active", state.squadSize === 3);
   els.squadSize4Btn.classList.toggle("active", state.squadSize === 4);
@@ -428,7 +441,7 @@ function renderFormationBench() {
     const slot = state.slots[i];
     const ch = state.charById.get(slot.charId) || state.characters[0];
     const psy = state.psychById.get(Number(slot.psychubeId)) || null;
-    const combatant = buildMemberCombatant(slot, ch, psy);
+    slot.resonance=boardFor(ch.id,slot.resonance).level;
     const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus);
     const ribbon = primaryAffRibbon(ch.afflatus);
     const rar = rarityNum(ch.rarity);
@@ -440,9 +453,9 @@ function renderFormationBench() {
     card.className = `r1999-official-card form-wave-card wave-${i % 2} rar-${rar}${i === state.focusedSlotIdx ? " selected" : ""}`;
     const advLabel =
       affRel.state === "strong"
-        ? `<div class="r1999-adv-strip strong">${getLang() === "zh" ? "克制 Stronger +30%" : "Stronger +30%"}</div>`
+        ? `<div class="r1999-adv-strip strong">${getLang() === "zh" ? "克制 +30%" : "Stronger +30%"}</div>`
         : affRel.state === "weak"
-          ? `<div class="r1999-adv-strip weak">${getLang() === "zh" ? "弱势 Weaker -30%" : "Weaker -30%"}</div>`
+          ? `<div class="r1999-adv-strip weak">${getLang() === "zh" ? "弱势 -30%" : "Weaker -30%"}</div>`
           : "";
 
     card.innerHTML = `
@@ -462,13 +475,17 @@ function renderFormationBench() {
         <div class="r1999-card-en">${ch.nameEn || ""}</div>
         <div class="r1999-card-psy-slot">
           <img src="${equipIconUrl(psy?.icon)}" alt="" title="${psy ? psychDisplayName(psy) : ""}" onerror="this.src='assets/fight/card-empty.webp'">
-          <span>P${slot.portray} · R${slot.resonance}${slot.euphoriaLevel > 0 ? ` · 狂${slot.euphoriaLevel}` : ""}</span>
+          <span>P${slot.portray} · R${slot.resonance}${slot.euphoriaLevel > 0 ? ` · ${getLang()==='zh'?'狂':'E'}${slot.euphoriaLevel}` : ""}</span>
         </div>
         ${advLabel}
       </div>
       <div class="r1999-rar-bar rar-bar-${rar}"></div>
     `;
 
+    card.tabIndex=0;
+    card.addEventListener("keydown", e=>{
+      if (e.target===card && ["Enter"," "].includes(e.key)) { e.preventDefault();card.click(); }
+    });
     card.addEventListener("click", (e) => {
       if (e.target.closest(".js-swap-char")) {
         openPicker("char", i);
@@ -489,6 +506,7 @@ function renderFocusedInspector() {
   const lang = getLang();
   const ch = state.charById.get(slot.charId) || state.characters[0];
   const psy = state.psychById.get(Number(slot.psychubeId)) || null;
+  slot.resonance=boardFor(ch.id,slot.resonance).level;
   const combatant = buildMemberCombatant(slot, ch, psy);
   const maxIns = ch.stats?.insight ?? 3;
   const effAtk = Math.round(combatant.baseAtk * (1 + combatant.staticAtkPct));
@@ -616,23 +634,12 @@ function renderFocusedInspector() {
         ${activePortrayObj ? `<div class="portray-desc-box"><strong>P${slot.portray}：</strong>${activePortrayObj.descZh}</div>` : ""}
       </div>
 
-      <div>
-        <div class="inspector-label">
-          <span>${t("simResonance")}: R${slot.resonance}</span>
-          <div class="seg-group">
-            ${[0, 5, 10, 12, 15].map((lv) => `<button type="button" class="seg-btn${slot.resonance === lv ? " active" : ""}" data-res="${lv}">R${lv}</button>`).join("")}
-          </div>
-        </div>
-        <div class="res-slider-row">
-          <input class="js-res-range" type="range" min="0" max="15" step="1" value="${slot.resonance}">
-        </div>
-      </div>
-
-      <div>
-        <div class="inspector-label"><span>${t("simSkillsHeading")}</span></div>
-        <div class="inspector-skills-grid">${skillsHtml}</div>
-      </div>
     </div>
+    <section class="resonance-panel"></section>
+    <details class="skill-notes">
+      <summary>${t("simSkillsHeading")}</summary>
+      <div class="inspector-skills-grid">${skillsHtml}</div>
+    </details>
   `;
 
   els.focusedInspector.querySelector(".js-insp-swap").addEventListener("click", () => openPicker("char", i));
@@ -677,19 +684,7 @@ function renderFocusedInspector() {
       onMutate();
     });
   }
-  for (const btn of els.focusedInspector.querySelectorAll("[data-res]")) {
-    btn.addEventListener("click", () => {
-      slot.resonance = Number(btn.dataset.res);
-      onMutate();
-    });
-  }
-  const rangeEl = els.focusedInspector.querySelector(".js-res-range");
-  if (rangeEl) {
-    rangeEl.addEventListener("change", () => {
-      slot.resonance = Math.max(0, Math.min(15, Number(rangeEl.value) || 10));
-      onMutate();
-    });
-  }
+  mountResonance(els.focusedInspector.querySelector(".resonance-panel"),slot,onMutate);
 }
 
 /* =====================================================================
@@ -1608,7 +1603,7 @@ async function boot() {
     fetch("registry/v1/combat/characters.json").then((r) => r.json()),
     fetch("registry/v1/combat/psychubes.json").then((r) => r.json()),
     fetch("registry/v1/combat/enemies.json").then((r) => r.json()),
-    fetch("registry/v1/combat/presets.json").then((r) => r.json()),
+    fetch("registry/v1/combat/presets.json?v=formation42").then((r) => r.json()),
   ]);
 
   state.characters = combatRoster(charsPayload.characters || []);

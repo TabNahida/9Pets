@@ -7,7 +7,7 @@ Extracts directly from official client config tables & upstream asset maps:
   - 123 official 5*-6* Psychubes (`equip.json` + strengthen/break/skill tables).
   - ALL ~560 verified unique monsters & bosses with upstream Spine paths, official
     headicons, stats, and REAL enemy skills (`monster_skill_template.json`).
-  - 6 curated meta team presets.
+  - curated team presets.
 
 Outputs (static JSON under docs/registry/v1/combat/):
   - characters.json
@@ -1134,121 +1134,18 @@ def build_enemies() -> list[dict[str, Any]]:
 
 
 def build_presets(characters: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    by_en = {c["nameEn"].lower(): c for c in characters}
-    by_zh = {c["nameZh"]: c for c in characters}
-
-    def pick(*names: str) -> str | None:
-        for n in names:
-            if n in by_zh:
-                return by_zh[n]["id"]
-            if n.lower() in by_en:
-                return by_en[n.lower()]["id"]
-        return None
-
-    specs = [
-        {
-            "id": "star-fua",
-            "nameZh": "星系本源追击队",
-            "nameEn": "Star Eureka Follow-Up",
-            "descZh": "37 本源暴击与灵光补充算式为核心，配合纸信圈儿全队追击增伤、牙仙乳牙减暴防与维拉治疗增伤。",
-            "descEn": "37 Eureka Genesis Crit core paired with Flutterpage FUA aura, Tooth Fairy Crit DEF shred, and Vila.",
-            "enemyIds": ["enemy_dummy_single"],
-            "members": [
-                ("37",),
-                ("纸信圈儿", "Flutterpage", "红弩箭", "Lilya"),
-                ("牙仙", "Tooth Fairy"),
-                ("维拉", "Vila"),
-            ],
-        },
-        {
-            "id": "dynamo-lucy",
-            "nameZh": "智灵电能追击队",
-            "nameEn": "Intellect Dynamo Squad",
-            "descZh": "露西跨灵感清场 + 乌尔里希 + 环状水星 + 维拉，对群对单兼具极高期望。",
-            "descEn": "Lucy cross-afflatus Dynamo squad backed by Ulrich, Mercuria, and Vila.",
-            "enemyIds": ["enemy_dummy_aoe"],
-            "members": [
-                ("露西", "Lucy"),
-                ("乌尔里希", "Ulrich"),
-                ("环状水星", "Mercuria"),
-                ("维拉", "Vila"),
-            ],
-        },
-        {
-            "id": "mental-windsong",
-            "nameZh": "北方哨歌精神核爆",
-            "nameEn": "Windsong Mental Crit Burst",
-            "descZh": "北方哨歌溢出暴击转暴伤，搭配维拉精神专拐、卡卡尼亚承伤与环状水星增伤。",
-            "descEn": "Windsong crit-overflow nuke amplified by Vila, Kakania, and Mercuria.",
-            "enemyIds": ["m_610410"],
-            "members": [
-                ("北方哨歌", "Windsong"),
-                ("维拉", "Vila"),
-                ("卡卡尼亚", "Kakania"),
-                ("环状水星", "Mercuria"),
-            ],
-        },
-        {
-            "id": "mineral-jiu",
-            "nameZh": "岩系曲娘追击队",
-            "nameEn": "Mineral Jiu Niangzi FUA",
-            "descZh": "曲娘酒浆追击 + 6 多维增益 + 伊索尔德燃烧减防 + 牙仙暴击拐。",
-            "descEn": "Jiu Niangzi follow-ups backed by 6 buffs, Isolde Burn shred, and Tooth Fairy.",
-            "enemyIds": ["m_6404051"],
-            "members": [
-                ("曲娘", "Jiu Niangzi"),
-                ("6",),
-                ("伊索尔德", "Isolde"),
-                ("牙仙", "Tooth Fairy"),
-            ],
-        },
-        {
-            "id": "plant-poison",
-            "nameZh": "木系蓝手帕毒爆队",
-            "nameEn": "Plant Poison Core",
-            "descZh": "蓝手帕 + 笃笃骨 + 苏芙比持续叠加无视防御的中毒本源创伤，专克高防团本 Boss。",
-            "descEn": "Tuesday, Willow, and Sotheby stacking defense-ignoring Genesis Poison DoTs.",
-            "enemyIds": ["enemy_dummy_raid"],
-            "members": [
-                ("笃笃骨", "Willow"),
-                ("蓝手帕", "Tuesday"),
-                ("苏芙比", "Sotheby"),
-                ("卡卡尼亚", "Kakania"),
-            ],
-        },
-        {
-            "id": "bloodtithe",
-            "nameZh": "诺谛卡·塞梅尔维斯薪血队",
-            "nameEn": "Bloodtithe Core",
-            "descZh": "诺谛卡 + 塞梅尔维斯 + 图图石子 + 纸信圈儿薪血追击体系。",
-            "descEn": "Nautika & Semmelweis Bloodtithe archetype with Fatutu and Flutterpage.",
-            "enemyIds": ["m_690402"],
-            "members": [
-                ("诺谛卡", "Nautika"),
-                ("塞梅尔维斯", "Semmelweis"),
-                ("图图石子", "Fatutu"),
-                ("纸信圈儿", "Flutterpage"),
-            ],
-        },
-    ]
-
-    presets: list[dict[str, Any]] = []
-    for sp in specs:
-        picked: list[str] = []
-        for cand_tuple in sp["members"]:
-            cid = pick(*cand_tuple)
-            if cid and cid not in picked:
-                picked.append(cid)
-        if len(picked) >= 3:
-            presets.append({
-                "id": sp["id"],
-                "nameZh": sp["nameZh"],
-                "nameEn": sp["nameEn"],
-                "descZh": sp["descZh"],
-                "descEn": sp["descEn"],
-                "enemyIds": sp["enemyIds"],
-                "memberIds": picked,
-            })
+    # December 2026 lineups. Keep module IDs and Euphoria levels explicit.
+    path = Path(__file__).with_name("formation_presets.json")
+    presets = json.loads(path.read_text(encoding="utf-8"))
+    roster = {str(c["id"]): c for c in characters}
+    for team in presets:
+        members = team["memberIds"]
+        if len(set(members)) != 4 or not set(members) <= roster.keys():
+            raise ValueError(f"Invalid formation {team['id']}")
+        for cid, level in team["euphoria"].items():
+            levels = (roster[cid].get("euphoria") or {}).get("levels", [])
+            if cid not in members or level > len(levels):
+                raise ValueError(f"Invalid Euphoria for {cid}")
     return presets
 
 

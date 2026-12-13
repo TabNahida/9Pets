@@ -1,3 +1,4 @@
+import { resonanceStats, boardFor } from "./resonance.js";
 // Reverse: 1999 Core Combat Engine, Interactive Card Battle Session, Monte Carlo Runner & Best-Squad Optimizer
 // Pure Vanilla ES Module — zero TypeScript, zero bundler.
 
@@ -10,12 +11,6 @@ const ADVANTAGE_MAP = {
   Star: "Mineral",
   Spirit: "Intellect",
   Intellect: "Spirit",
-};
-
-const RESONANCE_PROFILES = {
-  crit: { atkPct: 0.20, hpPct: 0.16, critRate: 0.24, critDmg: 0.26, dmgBonus: 0.10 },
-  atk: { atkPct: 0.28, hpPct: 0.16, critRate: 0.14, critDmg: 0.16, dmgBonus: 0.14 },
-  balanced: { atkPct: 0.22, hpPct: 0.22, critRate: 0.18, critDmg: 0.20, dmgBonus: 0.10 },
 };
 
 export function mulberry32(seed) {
@@ -55,19 +50,6 @@ export function getAfflatusRelation(attackerAff, defenderAff) {
   return { mult: 1.0, state: "neutral" };
 }
 
-export function computeResonanceBonus(level = 10, profile = "crit") {
-  const lv = Math.max(0, Math.min(15, Number(level) || 0));
-  const base = RESONANCE_PROFILES[profile] || RESONANCE_PROFILES.crit;
-  const factor = lv <= 10 ? lv / 10 : 1 + (lv - 10) * 0.056;
-  return {
-    atkPct: base.atkPct * factor,
-    hpPct: base.hpPct * factor,
-    critRate: base.critRate * factor,
-    critDmg: base.critDmg * factor,
-    dmgBonus: base.dmgBonus * factor,
-  };
-}
-
 function interpolatePsychubeAmp(psychube, ampLevel = 1) {
   if (!psychube) return {};
   const lv = Math.max(1, Math.min(5, Number(ampLevel) || 1));
@@ -103,7 +85,8 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
   const insight = Math.max(0, Math.min(maxInsight, slotCfg.insight ?? maxInsight));
   const insCheckpoint = charData.insightStats?.[`i${insight}`] || charData.stats;
 
-  const res = computeResonanceBonus(slotCfg.resonance ?? 10, slotCfg.resProfile || "crit");
+  const resonance = boardFor(charData.id,slotCfg.resonance).level;
+  const res = resonanceStats(charData.id,resonance,slotCfg.resTiles);
   const portray = Math.max(0, Math.min(5, Number(slotCfg.portray) || 0));
   const euphoriaLv = Math.max(0, Math.min(4, Number(slotCfg.euphoriaLevel) || 0));
 
@@ -175,13 +158,12 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
   const baseCritRate = technic / 3000.0;
   const baseCritDmg = 1.30 + technic / 2000.0;
 
-  const baseAtk = (insCheckpoint.atk || 1000) + (pStats.atk || 0) + (Number(custom.flatAtk) || 0);
-  const baseHp = Math.round(((insCheckpoint.hp || 5000) + (pStats.hp || 0)) * (1 + res.hpPct));
-  const baseDef = (insCheckpoint.def || 450) + (pStats.def || 0);
-  const baseMdef = (insCheckpoint.mdef || 450) + (pStats.mdef || 0);
+  const baseAtk = Math.round((insCheckpoint.atk || 1000) * (1 + (res.atk || 0))) + (pStats.atk || 0) + (Number(custom.flatAtk) || 0);
+  const baseHp = Math.round((insCheckpoint.hp || 5000) * (1 + (res.hp || 0))) + (pStats.hp || 0);
+  const baseDef = Math.round((insCheckpoint.def || 450) * (1 + (res.def || 0))) + (pStats.def || 0);
+  const baseMdef = Math.round((insCheckpoint.mdef || 450) * (1 + (res.mdef || 0))) + (pStats.mdef || 0);
 
   const staticAtkPct =
-    res.atkPct +
     (pBreak.atkPct || 0) +
     (pAmp.atkPct || 0) +
     (passiveMods.atkPct || 0) +
@@ -189,7 +171,7 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
 
   const staticCritRate =
     baseCritRate +
-    res.critRate +
+    (res.cri || 0) +
     (pBreak.critRate || 0) +
     (pAmp.critRate || 0) +
     (passiveMods.critRate || 0) +
@@ -197,14 +179,14 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
 
   const staticCritDmg =
     baseCritDmg +
-    res.critDmg +
+    (res.cri_dmg || 0) +
     (pBreak.critDmg || 0) +
     (pAmp.critDmg || 0) +
     (passiveMods.critDmg || 0) +
     (Number(custom.critDmg) || 0);
 
   const staticDmgBonus =
-    res.dmgBonus +
+    (res.add_dmg || 0) +
     (pBreak.dmgBonus || 0) +
     (pAmp.dmgBonus || 0) +
     (passiveMods.dmgBonus || 0) +
@@ -243,7 +225,7 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     psychubeNameZh: psychubeData?.nameZh || "",
     psychubeNameEn: psychubeData?.nameEn || "",
     insight,
-    resonance: slotCfg.resonance ?? 10,
+    resonance,
     portray,
     euphoriaLevel: euphoriaLv,
     portrayScale: implicitPortrayMult,
@@ -260,6 +242,9 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     staticUltMight,
     staticPenetration,
     staticHealBonus,
+    staticReduction: res.drop_dmg || 0,
+    staticCritResist: res.recri || 0,
+    staticCritDef: res.cri_def || 0,
     staticExtraDmg,
     hasHealOrShield,
     hasTeamBuff,
@@ -476,10 +461,10 @@ function computeEnemyAttackOnAlly(enemy, enemySkill, ally, allyBuffs, rng) {
     Math.max(0.3, 1 + (enemy.dmgType === "mental" ? aMods.mdefPct : aMods.defPct));
   const basePool = Math.max(atk * 0.12, atk - allyDef);
   const aff = getAfflatusRelation(enemy.afflatus, ally.afflatus);
-  const dmgRed = Math.max(-0.3, Math.min(0.7, aMods.dmgRed || 0));
-  const isCrit = rng() < 0.12;
+  const dmgRed = Math.max(-0.3, Math.min(0.7, (aMods.dmgRed || 0) + (ally.staticReduction || 0)));
+  const isCrit = rng() < 0.12 - (ally.staticCritResist || 0);
   // Balanced scaling so endgame bosses genuinely threaten non-healer teams over 10-12 turns
-  const total = Math.round(basePool * mult * aff.mult * (1 - dmgRed) * (isCrit ? 1.25 : 1) * 0.62);
+  const total = Math.round(basePool * mult * aff.mult * (1 - dmgRed) * (isCrit ? Math.max(1,1.25-(ally.staticCritDef || 0)) : 1) * 0.62);
   return { total, isCrit, affState: aff.state };
 }
 

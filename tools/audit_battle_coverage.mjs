@@ -6,7 +6,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { combatRoster } from "../docs/js/combat-roster.js";
-import { effectActor, resolveTimeline } from "../docs/js/native-effects.js";
+import {actionTiming, createShot, blockActors, shotCamera} from "../docs/js/battle-direction.js";
+import { effectActor, resolveTimeline, anchors, applyPlacement } from "../docs/js/native-effects.js";
 import { buildMemberCombatant } from "../docs/js/sim-engine.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -36,6 +37,39 @@ const base = count(), all = count();
 const check = (path) => {
   if (!present(root, path)) missing.add(path);
 };
+// Sample actual timeline tracks on two aspect ratios with neutral actor bounds.
+// A projection audit catches bad transforms. It cannot judge the rendered art.
+const tracks = runReels ? json(media,"scenery/staging.json") : null;
+const placement = runReels ? json(media,"scenery/placement.json") : null;
+let projections=0;
+function checkGeometry(event,scene) {
+  for (const [w,h] of [[1280,720],[390,844]]) {
+    const height=Math.min(h*.28,w*.22);
+    const actor=f=>({visualX:w*f,visualY:h*.67,visualWidth:height*.65,visualHeight:height,
+      anims:scene.animations.map(a=>a.name)});
+    const caster=actor(.73);
+    const targets=event.skillTarget==="self" ? [caster] : [actor(.22),actor(.36)];
+    const timing=actionTiming(event,0,1,scene.cue);
+    const s=createShot(event,caster,targets,{style:""},timing,1,false);
+    s.native=scene;
+    s.beats=scene.hits;
+    for (const t of new Set([.1,.3,.46,.56,.72,.86,.94,s.hit/s.end])) {
+      s.t=t*s.end;
+      blockActors(s,w,h);
+      const camera=s.camera=shotCamera(s);
+      const all=[camera.x,camera.y,camera.zoom,s.source.x,s.source.y];
+      for (const layer of scene.layers) {
+        const age=s.clock-layer.start;
+        if(age>=0 && age<layer.dur) all.push(...anchors(layer,s,age,s.stageScale).flat());
+      }
+      projections++;
+      if (!all.every(Number.isFinite) || camera.zoom<=0) {
+        reelErrors.push([event.skinId,event.skillSlot,w,t,"invalid geometry"]);
+        return;
+      }
+    }
+  }
+}
 async function checkReel(ch, skin, pack) {
   // skill-reel reads the page query on import. Create an isolated instance
   // for each URL just as navigating to that skin would in the browser.
@@ -58,7 +92,7 @@ async function checkReel(ch, skin, pack) {
     const scene = resolveTimeline(pack, event);
     if (event.actorId !== ch.id || event.skinId !== skin.skinId || !scene?.sounds.size) {
       reelErrors.push([ch.id, skin.skinId, event.skillSlot, event.actorId, event.skinId]);
-    } else reelCount++;
+    } else { checkGeometry(event,scene); reelCount++; }
   }
 }
 function verifySound(id) {
@@ -71,7 +105,7 @@ function verifySound(id) {
   }
   for (const lang of ["common", "zh", "en"]) {
     const variants = [event[lang] || [], event.layers?.[lang] || []].flat(Infinity);
-    for (const file of variants) check("assets/audio-extracted/" + file);
+    for (const file of variants) if (!present(media,"audio",file)) check("assets/audio-extracted/" + file);
   }
 }
 function tally(summary, scene) {
@@ -98,6 +132,7 @@ function tally(summary, scene) {
 for (const ch of characters) {
   const id = effectActor(ch.id);
   const pack = effects.has(id) ? { ...json(fx, id + ".json"), cues } : null;
+  if (pack && runReels) {pack.tracks=tracks;applyPlacement(pack,placement[id]);}
   check("dist/reslib/effects/" + id + ".webp");
   if (!pack || !ch.skins.length || ch.skills.length !== 3) unresolved.add(ch.id);
   for (const [i, skin] of ch.skins.entries()) {
@@ -136,7 +171,7 @@ console.log(JSON.stringify({
   defaultSkin: base, allSkins: all,
   distinctVideos: movies.size,
   unusedVideoCues: Object.entries(cues.videos).filter(([, [id]]) => !movies.has(id)).map(([name, [id]]) => [name, id]),
-  ...(runReels ? {reelEvents: reelCount, reelErrors: reelErrors.length, reelSample: reelErrors.slice(0, 5)} : {}),
+  ...(runReels ? {reelEvents: reelCount, projections, reelErrors: reelErrors.length, reelSample: reelErrors.slice(0, 5)} : {}),
   distinctSoundIds: soundIds.size,
   noParticleTrack: [...noParticles],
   noPoseTrack: [...noPose],

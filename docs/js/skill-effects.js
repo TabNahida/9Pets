@@ -1,3 +1,4 @@
+import {anchors} from "./native-effects.js";
 // Timeline materials and animated rigs carry the action. Only compensate for
 // unsupported optical geometry and give non-animated status events a brief light.
 const TAU=Math.PI*2;
@@ -84,13 +85,103 @@ function refraction(c,shot,targets) {
   c.restore();
 }
 
+// Reconstruct the refractive surfaces that are absent from the particle atlas.
+// Work in stage coordinates so the prism and the animated rig share a camera.
+function theorem(c,s) {
+  const {x,y,height:h}=s.source;
+  const t=s.clock;
+  const gate=(a,b)=>smooth(progress(t,a,b));
+  const opacity=gate(.28,.94)*(1-gate(10.03,10.57));
+  if (!opacity) return;
+  const charge=gate(1.5,2.32)*(1-gate(4.35,5.15));
+  const rise=gate(7.25,8.52);
+  const flash=gate(9.29,9.85)*(1-gate(9.93,10.46));
+  const violet=s.native.name.includes("306605");
+  const hue=violet?"#bca0ff":"#6ddaff";
+  c.save();
+  c.translate(x,y);
+  c.scale(h,h);
+  c.globalAlpha=opacity;
+  const triangle=(r,rotation,alpha,stroke,width)=>{
+    c.save();
+    c.globalAlpha*=alpha;
+    c.rotate(rotation);
+    c.beginPath();
+    for(let n=0;n<3;n++) {
+      const a=n*TAU/3;
+      c.lineTo(sin(a)*r,cos(a)*r);
+    }
+    c.closePath();
+    c.strokeStyle=stroke;
+    c.lineWidth=width;
+    c.stroke();
+    c.restore();
+  };
+  const size=.54+.25*charge+.26*(1-gate(1.99,2.26));
+  const spin=Math.PI*(1-gate(1.92,4.75));
+  const reveal=1-gate(4.6,5.24);
+  light(c,0,0,1.14,1.14,hue,.44+charge*.48);
+  for(let n=0;n<5;n++) {
+    triangle(size*(1+n*.13),spin+n*.22*charge,reveal*(n===0?.93:.56/n),n%2?hue:ivory,n===0?.014:.004);
+  }
+  const facet=gate(5.72,6.82);
+  for(let n=0;n<3;n++) triangle(.42-n*.096,0,facet*(.88-.16*n),n===0?ivory:hue,.009);
+  for(let n=0;n<26;n++) {
+    const p=(n*.618+t*.24)%1,a=n*2.4+t*.41,r=.33+p*(.82+charge);
+    star(c,cos(a)*r,sin(a)*r,.006,.024*(1-p),n%3?hue:ivory);
+  }
+  light(c,0,0,.42,.42,ivory,charge+facet*.85);
+  if(rise>0) {
+    const top=-1.37*rise;
+    light(c,0,top/2,.12,.97*rise,ivory,.98*rise);
+    c.fillStyle=ivory;
+    c.fillRect(-.009,top,.018,-top);
+    c.translate(0,top);
+    c.scale(1,.48+.52*flash);
+    for(let i=1;i<=9;i++) triangle((.13*i+.035*t)*rise,.16*i+t*.36,.7*rise,i%2?hue:ivory,.005);
+    light(c,0,0,1.1+flash*4,.94+flash*4,ivory,rise);
+    star(c,0,0,1.6*rise,.14,ivory);
+    star(c,0,0,.07,1.08*rise,ivory);
+    if (flash) light(c,0,0,8,8,ivory,flash);
+  }
+  c.restore();
+}
+
+function formula(c,s) {
+  const h=s.source.height;
+  const t=s.clock;
+  for(const layer of s.native.layers) {
+    const u=(t-layer.start)/layer.dur;
+    if(layer.type!==6 || u<0 || u>1) continue;
+    for (const p of anchors(layer,s,t-layer.start,s.stageScale)) {
+      c.save();
+      c.translate(...p);
+      c.rotate((u-.55)*2.8);
+      c.globalAlpha*=sin(Math.PI*u);
+      const r=h*(s.slot==="s1"?.13:.23);
+      light(c,0,0,r*2.5,r*2.5,"#95bbff",.88);
+      c.strokeStyle=ivory;
+      c.lineWidth=max(1,h*.012);
+      c.beginPath();
+      c.moveTo(-r,0);c.lineTo(.5*r,-.866*r);c.lineTo(.5*r,.866*r);
+      c.closePath();c.stroke();
+      star(c,0,0,r*.46,r*.46,ivory);
+      c.restore();
+    }
+  }
+}
+
 export function drawSkillEffects(ctx,shot) {
   const {source,t,hit,end,theme,heroId}=shot;
   if (!source || t>=end) return;
   const targets=shot.targets.length ? shot.targets : [source];
   ctx.save();
   ctx.globalCompositeOperation="lighter";
-  if (!shot.reduced && shot.ult && (heroId==="3028" || heroId==="3999")) {
+  if (shot.theorem) {
+    theorem(ctx,shot);
+  } else if (heroId==="3066" && !shot.ult && !shot.reduced && shot.native) {
+    formula(ctx,shot);
+  } else if (!shot.reduced && shot.ult && (heroId==="3028" || heroId==="3999")) {
     refraction(ctx,shot,targets);
   } else if (!shot.native || shot.reduced || shot.dot) {
     const life=progress(t,hit,Math.min(end,hit+.33));

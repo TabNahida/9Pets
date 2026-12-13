@@ -180,7 +180,7 @@ export function blockActors(s,w,h) {
     authored>=a.start && authored<a.start+a.dur && from.anims?.includes(a.name));
   s.stageScale=Math.min(w/22,h/11.6);
   s.groupX=s.units.reduce((v,u)=>v+u.visualX,0)/Math.max(1,s.units.length);
-  const theorem=film && s.heroId==="3066";
+  const theorem=s.theorem=film && s.heroId==="3066" && !s.native.video;
   s.rig=cameraKey(s);
   s.ascent=film && s.heroId==="3079" ? ramp(3.7,5.03,authored)*(1-ramp(7.31,7.57,authored)) : 0;
   const arrival=s.beats?.[0] ?? hit;
@@ -199,7 +199,7 @@ export function blockActors(s,w,h) {
   const moveScale=reduced||dot||!s.enemy ? 0:1;
   // In 37's second rig, the character flies in from screen right. Keep her
   // clear of the team, then pull back for the group effect when she lands.
-  const entrance=theorem ? ramp(4.38,5.57,authored)*(1-ramp(8.72,9.72,authored)) : 0;
+  const entrance=theorem ? ramp(2.12,2.82,authored)*(1-ramp(9.72,10.55,authored)) : 0;
   const [rootX,rootY]=actorPath(s,from,true);
   const dx=s.native ? rootX+facing*body*.86*entrance :
     facing*(move*stride-body*.042*lean)*moveScale;
@@ -223,7 +223,7 @@ export function blockActors(s,w,h) {
   }
   s.targets=s.units.map(u=>u===from?s.source:point(u,...actorPath(s,u,false)));
   s.intensity=ramp(0,Math.min(.24,hit*.58),t)*(1-ramp(Math.max(hit,Math.min(s.recover,end*.85)),end,t));
-  s.travel=theorem ? ramp(8.74,9.75,authored)
+  s.travel=theorem ? ramp(9.77,10.64,authored)
     : s.ascent ? ramp(7.27,7.57,authored) : ramp(launch*.84,arrival,t);
   if (s.native && !theorem && !s.ascent) {
     const [x]=s.rig;
@@ -259,7 +259,7 @@ export function blockActors(s,w,h) {
 // within that range. Bounds use idle dimensions, never the animated props.
 function frameActors(s,cam) {
   const {w,h,mask,body,targets,source,intensity}=s;
-  if (!s.native || !intensity || s.ascent || (s.ult && s.heroId==="3066")) return cam;
+  if (!s.native || !intensity || s.ascent || s.theorem || s.native.video) return cam;
   const solo=mask?.opponents===0;
   const actors=solo ? [] : targets.filter(p=>p!==source);
   if (solo || mask?.allies!==0 || s.replacement) actors.push(body);
@@ -322,9 +322,21 @@ export function shotCamera(s) {
   const margin=w<640 ? .055 : targets.length>1 ? .065 : .12;
   const castX=w*(.5+bias*(native ? (solo ? .034 : .115) : margin));
   const aimX=w*(.5-bias*(s.support?-.055 : margin));
-  const offset=ult && s.native && s.heroId==="3066" ? source.height*.83*ramp(.39,.48,t/s.end) : 0;
-  const castPos=castX-w*.5-(source.x+offset-w*.5)*castZoom;
-  const castStrength=native && !solo && !offset ? (ult ? .59+.41*focus : .18+.68*focus) : 1;
+  if (s.theorem) {
+    // The second rig contains both the triangle and the moving actor. Keep
+    // the triangle in frame and reserve headroom for the dive and final ray.
+    const cut = ramp(2.08,2.58,s.clock);
+    const dive = ramp(4.12,4.83,s.clock)*(1-ramp(5.24,6.18,s.clock));
+    const rise = ramp(7.25,8.52,s.clock);
+    const amount = intensity*(1-travel);
+    const size = Math.min(h*.43,w*.335) * (1-.255*dive-.32*rise);
+    const z = mix(1,clamp(size/source.height,.78,2.5),amount);
+    return {zoom:z,
+      x:(-w*.055*cut-(source.x-w*.5)*z)*amount,
+      y:((.125*dive+.145*rise)*Math.min(h,w*.72)-(source.y-h*.5)*z)*amount};
+  }
+  const castPos=castX-w*.5-(source.x-w*.5)*castZoom;
+  const castStrength=native && !solo ? (ult ? .59+.41*focus : .18+.68*focus) : 1;
   const x=mix(castPos*castStrength,aimX-w*.5-(center-w*.5)*endZoom,travel);
   const lift=elevated && s.native ? ramp(2.34,3.1,t)*(1-ramp(5.95,6.35,t)) : 0;
   const castY=(h*.5-source.y)*castZoom+(elevated?h*(.075+.13*lift) : 0);

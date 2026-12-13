@@ -319,9 +319,8 @@ function loadConfigOrPreset() {
         psychubeId: recPsy,
         psychubeAmp: 1,
         resonance: 10,
-        resProfile: "crit",
         portray: 0,
-        euphoriaLevel: 0,
+        euphoriaLevel: pr?.euphoria?.[cid] ?? 0,
         overrides: { flatAtk: 0, critRate: 0, multScale: 1.0 },
       };
     });
@@ -1370,7 +1369,7 @@ async function boot() {
     fetch("registry/v1/combat/characters.json").then((r) => r.json()),
     fetch("registry/v1/combat/psychubes.json").then((r) => r.json()),
     fetch("registry/v1/combat/enemies.json").then((r) => r.json()),
-    fetch("registry/v1/combat/presets.json").then((r) => r.json()),
+    fetch("registry/v1/combat/presets.json?v=formation42").then((r) => r.json()),
     audioHub.loadResAudio(),
   ]);
 

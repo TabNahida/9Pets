@@ -1,0 +1,95 @@
+[
+  {
+    "id": "insight-37",
+    "nameZh": "洞知队",
+    "nameEn": "Insight",
+    "descZh": "狩勋女巫红弩箭与狂想 37 双核输出，小瑞安侬和佩施塔负责增益与续航。",
+    "descEn": "Huntsworn Lilya and Euphoria 37 share damage duties, with support from Rhiannon and Perchta.",
+    "memberIds": [
+      "3155",
+      "3066",
+      "3146",
+      "3159"
+    ],
+    "euphoria": {
+      "3066": 4
+    },
+    "enemyIds": [
+      "enemy_dummy_single"
+    ]
+  },
+  {
+    "id": "twins",
+    "nameZh": "术具队",
+    "nameEn": "Tools",
+    "descZh": "回声谣和赫多涅维持循环，双生舞伶负责输出。",
+    "descEn": "Everecho and Hedone support the Twins as the main damage dealer.",
+    "memberIds": [
+      "3145",
+      "3156",
+      "3146",
+      "3149"
+    ],
+    "euphoria": {},
+    "enemyIds": [
+      "enemy_dummy_single"
+    ]
+  },
+  {
+    "id": "afterglow",
+    "nameZh": "余晖队",
+    "nameEn": "Afterglow",
+    "descZh": "德雷克与狂想贝丽尔搭配洛伦兹蝴蝶、玛尔纱，适合持续输出。",
+    "descEn": "Drake and Euphoria Beryl lead a sustained damage team.",
+    "memberIds": [
+      "3158",
+      "3134",
+      "3139",
+      "3127"
+    ],
+    "euphoria": {
+      "3134": 4
+    },
+    "enemyIds": [
+      "enemy_dummy_single"
+    ]
+  },
+  {
+    "id": "shift",
+    "nameZh": "位移队",
+    "nameEn": "Shift",
+    "descZh": "伊芙琳主攻，搭配狂想百夫长、鬃毛沙砾和 J。",
+    "descEn": "Evelyn leads alongside Centurion, Shamane and J.",
+    "memberIds": [
+      "3160",
+      "3032",
+      "3072",
+      "3094"
+    ],
+    "euphoria": {
+      "3032": 4,
+      "3072": 4,
+      "3094": 4
+    },
+    "enemyIds": [
+      "enemy_dummy_single"
+    ]
+  },
+  {
+    "id": "dynamo",
+    "nameZh": "电能队",
+    "nameEn": "Dynamo",
+    "descZh": "哑谜与卡戎搭档，小瑞安侬和灰调蓝提供支援。",
+    "descEn": "Enigma and Charon lead, supported by Rhiannon and Brume.",
+    "memberIds": [
+      "3143",
+      "3128",
+      "3146",
+      "3135"
+    ],
+    "euphoria": {},
+    "enemyIds": [
+      "enemy_dummy_single"
+    ]
+  }
+]
