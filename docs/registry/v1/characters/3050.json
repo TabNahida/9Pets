@@ -167,6 +167,14 @@
             "sha256": "1fec7a212e0212fbfddbbf91349125acf4569ac5a5fb04cd4363e3cadf2adea8"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Darley-Clatter-Elegant-Dance-Steps.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Darley-Clatter-Elegant-Dance-Steps.zip",
+            "bytes": 631501,
+            "sha256": "313fbbbf4193bb0e0154ce0c6571e4484e310b0d9fca00f732891a6b0e643242"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Darley-Clatter-Elegant-Dance-Steps.zip",

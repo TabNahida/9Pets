@@ -290,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Stranger-Waltz-of-the-Depths-314704.zip",
             "bytes": 1329378,
             "sha256": "27c54122477ef72cad1f9da1178944cefb826972621e493bdbf8d37aafd8d17c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Stranger-Waltz-of-the-Depths.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Stranger-Waltz-of-the-Depths.zip",
+            "bytes": 675220,
+            "sha256": "eb92a49984ba3ba53078cb77bae3f5e527903ee44652f4c3f106e5ed01e8de4e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ms-Stranger-Waltz-of-the-Depths.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ms-Stranger-Waltz-of-the-Depths.zip",
+            "bytes": 543921,
+            "sha256": "4afc951eaa8185d0745f950b0354aef34a41a28f60a37ea8e6269d2159ebe9d6"
           }
         ],
         "qa": {

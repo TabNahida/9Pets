@@ -395,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Coppelia-A-World-Through-the-Porthole-314404.zip",
             "bytes": 1347222,
             "sha256": "07d6452f2505c9ed927643a83bc868f04cb5c84a401d347e6affb7d3ead0120b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Coppelia-A-World-Through-the-Porthole.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Coppelia-A-World-Through-the-Porthole.zip",
+            "bytes": 571703,
+            "sha256": "57e1b55b2e54aa244df85cb395311ea8ed328a5e09575c2265341f4598733af5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Coppelia-A-World-Through-the-Porthole.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Coppelia-A-World-Through-the-Porthole.zip",
+            "bytes": 678205,
+            "sha256": "9a14d733496d88696deed4dd215028a3497cc95a9136748e33786261ec1d416c"
           }
         ],
         "qa": {

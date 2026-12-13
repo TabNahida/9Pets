@@ -83,6 +83,9 @@ def spine(root, src, folder, sid, options, standing=False):
         name = obj.peek_name() if obj.type.name in ('TextAsset','Texture2D') else ''
         if not name or Path(name).name != name:
             continue
+        # Door's outfit also contains another actor's half-length skeleton.
+        if standing and sid == '305903' and not name.startswith('305903_m_p'):
+            continue
         if name.endswith(('.skel','.atlas')):
             (src/name).write_bytes(obj.read().m_Script.encode('utf8','surrogateescape'))
         elif obj.type.name == 'Texture2D' and 'bloom' not in name:
@@ -142,7 +145,34 @@ def garment(root, char, sid, values, work):
                                              hasChibi=True,spineVersions=models['chibiSpine']['spineVersions']))
 
 
+def register_door(root):
+    file = REG/'characters/3059.json'
+    data = read(file)
+    char = data['character']
+    skin = next(s for s in char['skins'] if s['skinId']=='305903')
+    sid = skin['skinId']
+    if 'standingSpine' in skin['models']:
+        return
+    opts = dict(char_name=char['nameEn']+' ('+char['nameZh']+')',
+                skin_name=skin['skinNameEn']+' ('+skin['skinNameZh']+')',
+                meta_extra=dict(charId='3059',charNameZh=char['nameZh'],charNameEn=char['nameEn'],
+                                skinId=sid,skinNameZh=skin['skinNameZh'],skinNameEn=skin['skinNameEn'],isDefault=False))
+    with TemporaryDirectory(dir=ROOT/'dist') as tmp:
+        model = spine(root, Path(tmp)/'standing', 'v4a1_305903_m', sid, opts, True)
+    skin['models']['standingSpine'] = model
+    stem = f"Spine-Standing-{char['slug']}-{skin['skinSlug']}-{sid}"
+    pack = artifact(CANON/'spine-standing'/sid, stem, 'spine-standing')
+    skin['artifacts'].insert(0,pack)
+    skin['qa']['standingType']='spine'
+    index=read(REG/'index.json')
+    index['stats']['standingSpineModels']+=1
+    save(file,data)
+    save(REG/'index.json',index,True)
+    print(pack)
+
+
 def update(root):
+    register_door(root)
     index = read(REG/'index.json')
     cards = {r['charId']:r for r in index['characters']}
     records = {}
@@ -152,8 +182,10 @@ def update(root):
         card, char = cards[cid], record['character']
         skins = {s['skinId']:s for s in char['skins']}
         before = skins.get(sid, {}).get('models', {})
+        pets = [a for a in skins.get(sid, {}).get('artifacts', []) if a['formatId'].startswith('codex-')]
         with TemporaryDirectory(dir=ROOT/'dist') as tmp:
             skins[sid] = garment(root, char, sid, values, Path(tmp))
+        skins[sid]['artifacts'].extend(pets)
         for key in ['live2d','standingSpine','chibiSpine']:
             index['stats'][key+'Models'] += int(key in skins[sid]['models'])-int(key in before)
         char['skins'] = list(skins.values())

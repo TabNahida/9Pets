@@ -36,7 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download assets-stream-v1 --repo "$GITHUB_REPOSITORY" --pattern 'web-effects-*' --pattern 'web-icons-*' --pattern 'web-profile-*' --pattern 'web-scenery-*' --pattern 'web-site-*' --pattern 'web-video-*' --dir "$RUNNER_TEMP/9pets"
-          gh release download assets-voices-v42 --repo "$GITHUB_REPOSITORY" --pattern 'web-voices-*.zip' --pattern 'web-dialogue-*.zip' --pattern 'web-models-*.zip' --pattern 'web-cinema-*.zip' --pattern 'web-movies-*.zip' --pattern 'web-cards-*.zip' --dir "$RUNNER_TEMP/9pets"
+          gh release download assets-voices-v42 --repo "$GITHUB_REPOSITORY" --pattern 'web-voices-*.zip' --pattern 'web-dialogue-04.zip' --pattern 'web-models-*.zip' --pattern 'web-cinema-*.zip' --pattern 'web-movies-*.zip' --pattern 'web-cards-*.zip' --pattern 'web-wardrobe-03.zip' --dir "$RUNNER_TEMP/9pets"
       - name: Verify every archive and build the site
         run: python3 tools/prepare_pages.py --manifest pipeline/stream-packs-v42.json --source "$RUNNER_TEMP/9pets" --site docs
       - uses: actions/upload-pages-artifact@v4

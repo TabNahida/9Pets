@@ -290,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Beryl-Plucking-the-Strings-of-Fate-313403.zip",
             "bytes": 1882302,
             "sha256": "3ef70d46e6db5ea1a8c97110795b4576d8f3ee0584733960e73122ca9a2f0c9c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Beryl-Plucking-the-Strings-of-Fate.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Beryl-Plucking-the-Strings-of-Fate.zip",
+            "bytes": 500489,
+            "sha256": "264490f5baa7e1eff56180c099ca853e932f358d5b38e1f050ee128b985cd840"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Beryl-Plucking-the-Strings-of-Fate.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Beryl-Plucking-the-Strings-of-Fate.zip",
+            "bytes": 499153,
+            "sha256": "f4b9d84df114ed798f74ed0c51239b6e4ed2ad2397b3a7f1825c6f2e54ddd216"
           }
         ],
         "qa": {

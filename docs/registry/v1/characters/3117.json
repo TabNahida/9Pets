@@ -499,6 +499,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kiperina-Star-Shepherdess-311705.zip",
             "bytes": 1832496,
             "sha256": "db545ed3f45e314a8711147a73b220b918d6237c874b2291acbd6c63ca392dcb"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kiperina-Star-Shepherdess.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kiperina-Star-Shepherdess.zip",
+            "bytes": 764338,
+            "sha256": "4828d00630beab5ca849950e55eab5b8c47dad6b48bcc09b7dab1e63f9eb16c0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kiperina-Star-Shepherdess.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kiperina-Star-Shepherdess.zip",
+            "bytes": 650611,
+            "sha256": "3cef7478a6c3310ab7e228727eabbfdbc9924f88efed388996996e90d7a4a53e"
           }
         ],
         "qa": {

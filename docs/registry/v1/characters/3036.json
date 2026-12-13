@@ -167,6 +167,14 @@
             "sha256": "4b17f60493aa878f1ee9dfe5dc59052219e400840953f98e05430114d73da25f"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-John-Titor-Race-to-the-Finish-Line.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-John-Titor-Race-to-the-Finish-Line.zip",
+            "bytes": 366028,
+            "sha256": "70374d46f1e0dea356a593de5f0d89b751ba46343710db80767fb8df8a4383db"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-John-Titor-Race-to-the-Finish-Line.zip",

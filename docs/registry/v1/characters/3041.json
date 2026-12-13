@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-Default-304101.zip",
             "bytes": 594530,
             "sha256": "56a5564a7792ad5f39e6e279568aa201c1dde32fa6f9adf358f540349ea489e8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Matilda-Bouanich-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Matilda-Bouanich-Default.zip",
+            "bytes": 337399,
+            "sha256": "89fb7d698d5e477d2e590e48ba0e61b8f41a6743b9d445faba750fb4d8ab6f0c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Matilda-Bouanich-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Matilda-Bouanich-Default.zip",
+            "bytes": 425867,
+            "sha256": "8a08fca2b5571329f0233885732dd803c8c57300f43ddfdc87730c9ca7f00cfe"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-Eleve-Hyperdouee-304102.zip",
             "bytes": 523044,
             "sha256": "2c4f12c029282cd8020e792eff18e39b4858bbe7fa06836f2b37964150879936"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Matilda-Bouanich-Eleve-Hyperdouee.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Matilda-Bouanich-Eleve-Hyperdouee.zip",
+            "bytes": 280253,
+            "sha256": "2644a26f5555e06fbf73f27d5b7af6484360daf38e7e34195d2771b5b94b8c53"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Matilda-Bouanich-Eleve-Hyperdouee.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Matilda-Bouanich-Eleve-Hyperdouee.zip",
+            "bytes": 431997,
+            "sha256": "2b0fbff35ef74080ffc1f34e37cb1c39770988772485c1926ec4c0e9b2b66d85"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-The-Genius-s-Holiday-304103.zip",
             "bytes": 713574,
             "sha256": "1d6b97d5b99e01d853a72510778b3d84082897dc30c0130d912e51cbe0485e68"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Matilda-Bouanich-The-Genius-s-Holiday.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Matilda-Bouanich-The-Genius-s-Holiday.zip",
+            "bytes": 376925,
+            "sha256": "2b785b9191f88f7fd4587f0f10be84e4976844b9be1502ae448301d0def311c6"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Matilda-Bouanich-The-Genius-s-Holiday.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Matilda-Bouanich-The-Genius-s-Holiday.zip",
+            "bytes": 501221,
+            "sha256": "71b20b6e8f200079f7fd070d87783a1564436716aad45ad10000d7cd867b0801"
           }
         ],
         "qa": {
@@ -347,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Matilda-Bouanich-The-Great-Taste-Investigator-304104.zip",
             "bytes": 603721,
             "sha256": "a6cac8723850ebcf6bdd7c6385f8e03f01d81fe3419341c06ce997e37a5cd49a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Matilda-Bouanich-The-Great-Taste-Investigator.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Matilda-Bouanich-The-Great-Taste-Investigator.zip",
+            "bytes": 410367,
+            "sha256": "891e8947e7d98cd6133e7a76e0a2ade2cfc763f3cd93a8df1e9722b0c9c9084f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Matilda-Bouanich-The-Great-Taste-Investigator.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Matilda-Bouanich-The-Great-Taste-Investigator.zip",
+            "bytes": 479857,
+            "sha256": "182a192fad07839b44c103f9a6b13eb8b8e96d98bc79015cdc70a4725d2fbd98"
           }
         ],
         "qa": {

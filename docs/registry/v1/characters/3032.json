@@ -167,6 +167,14 @@
             "sha256": "6afaa0eeb0727f953df1c1c595dd3d9f3f441e71952a6fa5100d88c182ac251f"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Centurion-The-Great-Show.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Centurion-The-Great-Show.zip",
+            "bytes": 530507,
+            "sha256": "32978fc3bbc5de9903b420bb4e9e71cbad9eeaab4ddcafa4d2133e9600d08e8a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Centurion-The-Great-Show.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Centurion-The-Universal-Star-303203.zip",
             "bytes": 2105877,
             "sha256": "5b2ba08a831cbc4ceb610eed015eeae490bc412ffcd34a5297d1a91f067fb2ce"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Centurion-The-Universal-Star.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Centurion-The-Universal-Star.zip",
+            "bytes": 496979,
+            "sha256": "3e39a4f291be3dabf6d812ba0ed6b8d581ac2ef97313b107fe0288cd9b8dd14e"
           },
           {
             "formatId": "codex-cute",

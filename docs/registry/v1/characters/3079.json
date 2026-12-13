@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-Default-307901.zip",
             "bytes": 972540,
             "sha256": "9a7f4e39421b54044c34bf5ad772026e54298fb66e607c23a03cfa1249e72fcf"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Six-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Six-Default.zip",
+            "bytes": 344107,
+            "sha256": "99c6c84d4b2979514b2acc278427244c417517d980df4e2e6ecee10be3cb6ea8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Six-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Six-Default.zip",
+            "bytes": 441684,
+            "sha256": "93e2990a3b7be9de4f43ddbd2e7629574eaadbbc0b0ac1ecee10cc8942dab2f3"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-The-Perfect-Number-307902.zip",
             "bytes": 1149245,
             "sha256": "992b84a703c1525b2a70676dd355984c55409209070dc7f1badc18fbb2d119ed"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Six-The-Perfect-Number.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Six-The-Perfect-Number.zip",
+            "bytes": 389925,
+            "sha256": "d669ce9870bd6e8a7f9208bf7396bc50deb76ae779b0a12bbef2d93468a919c8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Six-The-Perfect-Number.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Six-The-Perfect-Number.zip",
+            "bytes": 452729,
+            "sha256": "a04b1dd025263f165f045d22f74b5f03c607db1f1e993ef6e5fa77aea01f927a"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-Time-and-Location-307903.zip",
             "bytes": 951540,
             "sha256": "a196e63e334e5412fdeeedab0cb716d36b81a14f353083a13675c3aa742e7178"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Six-Time-and-Location.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Six-Time-and-Location.zip",
+            "bytes": 65150,
+            "sha256": "ad3592c638492cbe5647ff07e844a9634332d2092493155c24148dd2215b3e4b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Six-Time-and-Location.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Six-Time-and-Location.zip",
+            "bytes": 393688,
+            "sha256": "bca03fe54c1de3f00abb58a58997002fa332bc9c2c7a1acce4ba101ccbceee4f"
           }
         ],
         "qa": {
@@ -347,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-By-the-Razed-Polis-307904.zip",
             "bytes": 1920430,
             "sha256": "3afbfa73c3205d486a34705e5c73295ab944e9bdba6f5b4c41a9a787d158a8fe"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Six-By-the-Razed-Polis.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Six-By-the-Razed-Polis.zip",
+            "bytes": 422500,
+            "sha256": "bfa75cd631ccea88332e7fb722aa70c0117a71df0d73ac6d32fdc89cc6da83fa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Six-By-the-Razed-Polis.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Six-By-the-Razed-Polis.zip",
+            "bytes": 564659,
+            "sha256": "dba1c7f9fb7e8060ae2b0ba6dd790e517f3ce14d1ad07c54d2593e1ff2da1b9b"
           }
         ],
         "qa": {
@@ -436,6 +500,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Six-A-Hymn-to-Seclusion-307905.zip",
             "bytes": 717076,
             "sha256": "afba15982f89a863b7091b4fa0161d5ed92c4e26bde33c7b87b3577f5e2bbcf7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Six-A-Hymn-to-Seclusion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Six-A-Hymn-to-Seclusion.zip",
+            "bytes": 432611,
+            "sha256": "ffa9147148da70f910784d067a1313bb5bd89f4512d9db4452c9e6b28fb71ec7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Six-A-Hymn-to-Seclusion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Six-A-Hymn-to-Seclusion.zip",
+            "bytes": 540814,
+            "sha256": "8e77c33dfd29b30ce4cc83545aea9856669f79f7585b5b2145d4ec0ec1cab6c0"
           }
         ],
         "qa": {

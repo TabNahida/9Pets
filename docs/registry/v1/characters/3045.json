@@ -167,6 +167,14 @@
             "sha256": "217dd22fef219a27aa4fcca7e1e5d7055956c2c6707f7354b2e102bd8d1c6114"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bette-A-Life-in-Frames.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bette-A-Life-in-Frames.zip",
+            "bytes": 320867,
+            "sha256": "fba7c09ed6acdc00a1c5669f611d63a1160e1a8630dc3a1d9ace215fa34be59a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Bette-A-Life-in-Frames.zip",

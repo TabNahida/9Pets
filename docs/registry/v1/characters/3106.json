@@ -285,6 +285,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brimley-THOUGHT-Ranger-310604.zip",
             "bytes": 608850,
             "sha256": "ba0bbc76d6ec5b6212f510a14fd374a79b96c8f161a3d85d80c45cfe418cb5f3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brimley-THOUGHT-Ranger.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brimley-THOUGHT-Ranger.zip",
+            "bytes": 751041,
+            "sha256": "5bf7e77e596096f6fb11052aa6547547cf3faddec9bafa5bff6831edda7f0247"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brimley-THOUGHT-Ranger.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brimley-THOUGHT-Ranger.zip",
+            "bytes": 636314,
+            "sha256": "5fe220f63aeb41cc7ee87175306c2342d39b297a157f8d232ec7835134386800"
           }
         ],
         "qa": {

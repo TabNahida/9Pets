@@ -85,6 +85,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bozzetto-Default-316701.zip",
             "bytes": 1404807,
             "sha256": "0cc11b8e0c69bcb3a4f47dd5dbdc89e48a23afc3f9fb79376182add206862227"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bozzetto-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bozzetto-Default.zip",
+            "bytes": 530508,
+            "sha256": "fd303677de62b47a8f25b0a2ab9d91d1e3d1264e9674f425a0de290e1558b54e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bozzetto-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bozzetto-Default.zip",
+            "bytes": 426116,
+            "sha256": "5bf4d58f31bf55984fbf3e0822d695c1148543fc11f2129d303a27010904bf88"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bozzetto-Plasticity-316702.zip",
             "bytes": 1483873,
             "sha256": "a2a5563a4a8c7f90b0c1ccd3fd090fbfc263cce73c85da69b92948f921ee3e2f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bozzetto-Plasticity.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bozzetto-Plasticity.zip",
+            "bytes": 524124,
+            "sha256": "06d7b96d6e7f40a303ebed334685a0d0b552b61194155a15a922a674e47123cc"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Bozzetto-Plasticity.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Bozzetto-Plasticity.zip",
+            "bytes": 455925,
+            "sha256": "1adb5ff720b5826353a89db8e74a9c6bbf61010f9db790edff12d672594983e7"
           }
         ],
         "qa": {

@@ -72,6 +72,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-Default-301301.zip",
             "bytes": 593537,
             "sha256": "9736a47dd5b93d9563e53c3b3a2012ef337f928692367ce6248deae0749f6be7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3013-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3013-Default.zip",
+            "bytes": 599378,
+            "sha256": "e7930e08c7e4ce22ac52f0109a63534f67c2c527b81495de044ef29d0e644e97"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3013-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3013-Default.zip",
+            "bytes": 495920,
+            "sha256": "11d09b54c5901e80fcdd00eb3d278b230921d71219f5741902b4dad04607b6ec"
           }
         ],
         "qa": {
@@ -149,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-The-Loner-301302.zip",
             "bytes": 666493,
             "sha256": "476c2f4803b37351b8da229d446f42dbca09aaeb7b59dd8cb5c70613dc4fd4ae"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3013-The-Loner.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3013-The-Loner.zip",
+            "bytes": 634922,
+            "sha256": "a6922aaed4cd2ef288c30d85a5dcb2dcb78813c2ce4c94625f6e035ccd279f82"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3013-The-Loner.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3013-The-Loner.zip",
+            "bytes": 396319,
+            "sha256": "dcc1650cb6139f223b0a0756eaee46473d4110f287310e29fc5b09c84cda5efd"
           }
         ],
         "qa": {
@@ -226,6 +258,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3013-A-Day-in-the-Mountain-301303.zip",
             "bytes": 874739,
             "sha256": "d5a952764ce5c8a6c7353db71e13e5e1be2decf9a715f5562351df27bbd68fea"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3013-A-Day-in-the-Mountain.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3013-A-Day-in-the-Mountain.zip",
+            "bytes": 528098,
+            "sha256": "0ee719ba3bf1e7cc8a45a3332e02e83d257c1d5e273de465fec53a75820afc60"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3013-A-Day-in-the-Mountain.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3013-A-Day-in-the-Mountain.zip",
+            "bytes": 572768,
+            "sha256": "bc8565145b14bbd70b7537e941fced0e47e003df40fdaaeafa46e75db5dc0a7f"
           }
         ],
         "qa": {

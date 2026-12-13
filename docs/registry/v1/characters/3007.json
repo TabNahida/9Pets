@@ -167,6 +167,14 @@
             "sha256": "9e6896dcd0e6f7f0a4097d8b10e0c5dae90b9458566113e527d1cfd47fe856a3"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-A-Knight-Order-of-St-Gabriel.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-A-Knight-Order-of-St-Gabriel.zip",
+            "bytes": 274481,
+            "sha256": "2962079076e68152e07540bf2fae0e7f8f867ae9bb9351aad4f8a56dd1f813e4"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-A-Knight-Order-of-St-Gabriel.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-A-Knight-Galloping-Across-the-Times-300703.zip",
             "bytes": 1818301,
             "sha256": "2d63c725298c53b8a61f5580be28fb03ba41b8721f83a2f86ed0c8d4e1047dd6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-A-Knight-Galloping-Across-the-Times.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-A-Knight-Galloping-Across-the-Times.zip",
+            "bytes": 321905,
+            "sha256": "780e4697d501280d647ed2eaa6d2cb1b22bcfbe14d9d41f4502219b9dcd42080"
           },
           {
             "formatId": "codex-cute",

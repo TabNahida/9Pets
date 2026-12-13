@@ -167,6 +167,14 @@
             "sha256": "9e81f9ad7a76303bbe1c2ea13250c80b53e68e7860c12fb77bd9343b09f924db"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pavia-My-Dear-Good-friends.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pavia-My-Dear-Good-friends.zip",
+            "bytes": 399766,
+            "sha256": "86e58c3c19229e1a56c34830a40c8a01eb6c270608c9dac8e1df622fd5465b13"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Pavia-My-Dear-Good-friends.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Pavia-The-Wolf-s-Leap-301503.zip",
             "bytes": 1361788,
             "sha256": "68e287af1b2b3a53d12dd5eabe200c6b4a9a9a42588ea2dd41c4b36c7c102e4a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pavia-The-Wolf-s-Leap.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pavia-The-Wolf-s-Leap.zip",
+            "bytes": 345518,
+            "sha256": "d26a234dde102d0b84382303bb155dda6d4541b09eab42c891f107a6269b22d5"
           },
           {
             "formatId": "codex-cute",

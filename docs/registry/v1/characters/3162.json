@@ -84,6 +84,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ogail-Default-316201.zip",
             "bytes": 2193917,
             "sha256": "84f9930fd77b410e31b08daea335779ce102c5bf1b87b80815fcaac796744a35"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ogail-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ogail-Default.zip",
+            "bytes": 666217,
+            "sha256": "8b32c4f171d93037cda303d08f06486f7c8d7729a7c907b2549fca444a9a2e3b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ogail-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ogail-Default.zip",
+            "bytes": 713503,
+            "sha256": "a478078cca9e3f684749317181c77cb6b5c3df6db162463a22fd01e9f4e7ae44"
           }
         ],
         "qa": {
@@ -165,6 +181,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ogail-Her-Sprouting-Years-316202.zip",
             "bytes": 1913216,
             "sha256": "f8769711d93215e971c6651555ea6f594d003f1a7d61ba379757dc71c350c4fc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ogail-Her-Sprouting-Years.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ogail-Her-Sprouting-Years.zip",
+            "bytes": 581368,
+            "sha256": "fe692bdbde77bd64e7e83e8ba909281bab34dda0c9e1672ce049361d53fada4e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ogail-Her-Sprouting-Years.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ogail-Her-Sprouting-Years.zip",
+            "bytes": 663932,
+            "sha256": "65c104e7c274da613df8e4fe3957e479cf9f5d81696cb205530ca57467d36c0c"
           }
         ],
         "qa": {

@@ -167,6 +167,14 @@
             "sha256": "82023715548de8b6abdc1b0670f1af1bf56efd6d93bcf210c9ee73127f99b356"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bunny-Bunny-Bunny-Girl-of-the-Year.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bunny-Bunny-Bunny-Girl-of-the-Year.zip",
+            "bytes": 392166,
+            "sha256": "0d22aaf8a14643b44e8213f16e6592c596c0681bca5c464c67fbd2427d2d45a1"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Bunny-Bunny-Bunny-Girl-of-the-Year.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bunny-Bunny-Service-Fit-for-Royalty-301403.zip",
             "bytes": 835805,
             "sha256": "1e202072b6d4e5f01ce6ba8cf7fd6be7865b88778eb926948eee8656276799b4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bunny-Bunny-Service-Fit-for-Royalty.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bunny-Bunny-Service-Fit-for-Royalty.zip",
+            "bytes": 508505,
+            "sha256": "e1c5b1b69b1b5be8f5ed7d6d9d120c0c5adcaccb1c5700d9bbf56f4c0ec18a87"
           },
           {
             "formatId": "codex-cute",

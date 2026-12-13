@@ -396,6 +396,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rubuska-The-Legend-to-Be-312505.zip",
             "bytes": 1250637,
             "sha256": "0371bc1235f9830f3e4818fd915b64552b4ab1a734c2e594cdf7256b294d7f1d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rubuska-The-Legend-to-Be.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rubuska-The-Legend-to-Be.zip",
+            "bytes": 637534,
+            "sha256": "d6056073be74238b6e4ddb3faa63bd3522aabd31c361855e3f50f1e27714fc68"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Rubuska-The-Legend-to-Be.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Rubuska-The-Legend-to-Be.zip",
+            "bytes": 707286,
+            "sha256": "36747ae2f24c028e783b853d69ed126105b89d7b12298cf03d212992aebcda5d"
           }
         ],
         "qa": {

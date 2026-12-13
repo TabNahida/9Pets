@@ -167,6 +167,14 @@
             "sha256": "fbc8d97599e44c6d76fff5da3e2c5e2fce70d0ee580b806b1406a57b4fa0b570"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eagle-The-Other-Path.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eagle-The-Other-Path.zip",
+            "bytes": 372149,
+            "sha256": "52e1f2c376bd4950de3749956cad88c75e663e52b29d84669e7d167f8567002d"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Eagle-The-Other-Path.zip",
@@ -252,6 +260,14 @@
             "sha256": "e66648b416572cb82b6b61c98ec7fd0f9b9f07e16ed5138a585eb381e86103ed"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eagle-Redrum.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eagle-Redrum.zip",
+            "bytes": 440032,
+            "sha256": "a5e651ccd8331b5f40285ba8c571ada1b312301ed62bf2e4b7740d8e6d849f7a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Eagle-Redrum.zip",
@@ -335,6 +351,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Eagle-Weekend-Excursion-300604.zip",
             "bytes": 429370,
             "sha256": "f5d524bb7ef4f4c01e2815d881ca24a0de7b8583198b9731bdbd8a003212d18d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Eagle-Weekend-Excursion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Eagle-Weekend-Excursion.zip",
+            "bytes": 430636,
+            "sha256": "7a258cbaeb1829466ff74145de405938b4b6c818fb400b011dbdd5f7e98f1739"
           },
           {
             "formatId": "codex-cute",

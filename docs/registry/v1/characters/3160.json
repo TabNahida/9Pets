@@ -79,6 +79,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Evelyn-Default-316001.zip",
             "bytes": 3060131,
             "sha256": "4f7fac571d679d21aa88ef9327b0354cc06ccb73b6376349d313d630a84e5e63"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Evelyn-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Evelyn-Default.zip",
+            "bytes": 586538,
+            "sha256": "cbdcca5df69f79ddfc62c9a4961dedbc9a5f9c27866209ec6138d8bb9f64d611"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Evelyn-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Evelyn-Default.zip",
+            "bytes": 522443,
+            "sha256": "3d866974448d4e976dd6befcbd82e3aeb165904a45e531287b3d077be9045278"
           }
         ],
         "qa": {
@@ -165,6 +181,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Evelyn-Mad-as-a-Riddle-316002.zip",
             "bytes": 2938934,
             "sha256": "afed602f4417ed794d5fb7685a3d3a8606b72b19cdafef2d58f26eabe3fd18be"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Evelyn-Mad-as-a-Riddle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Evelyn-Mad-as-a-Riddle.zip",
+            "bytes": 507556,
+            "sha256": "a30eac96da655639879ca309968b03ce8449378c27ad9bf135f998e8b4990b9a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Evelyn-Mad-as-a-Riddle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Evelyn-Mad-as-a-Riddle.zip",
+            "bytes": 388969,
+            "sha256": "fed9d7808284a356f3418831e1a55790f9000b402fd95830d92a90396d37e323"
           }
         ],
         "qa": {

@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-Default-315501.zip",
             "bytes": 1462887,
             "sha256": "082fb6fa7200ab1bdb1ac1ecc1be756554bcf11cb4de8cb7813808693309b997"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Huntsworn-Lilya-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Huntsworn-Lilya-Default.zip",
+            "bytes": 654513,
+            "sha256": "b917940ec349ceb7ffbf604e8d66895350f6ed236d0e28c24222cdc3e41f1930"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Huntsworn-Lilya-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Huntsworn-Lilya-Default.zip",
+            "bytes": 486953,
+            "sha256": "ea94b5705bd0dd7b186106e12c16aa6422f46c9d6ea1a4c488c6df07cc702386"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest-315502.zip",
             "bytes": 1477894,
             "sha256": "2c4cbd8c6a87e0a0c4693a33d5357c1aebe9f1a53e09e53d27d48d3b626c9072"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest.zip",
+            "bytes": 635710,
+            "sha256": "dee284a24f2cbe18297072516e86f1eaaf349f8db198edb2d210196edc13f77e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Huntsworn-Lilya-The-Arrow-That-Sunders-the-Tempest.zip",
+            "bytes": 488936,
+            "sha256": "f56408056bacb06736a956a1437b7faff7055f35aaff9fecb9149d72f9432365"
           }
         ],
         "qa": {
@@ -254,6 +286,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Huntsworn-Lilya-Rainbow-Colored-Crown-315503.zip",
             "bytes": 1601163,
             "sha256": "ea75dc487890f79e8a612bf0da52b839cf960cf75f198f50bd64b73a5cd3fc7a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Huntsworn-Lilya-Rainbow-Colored-Crown.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Huntsworn-Lilya-Rainbow-Colored-Crown.zip",
+            "bytes": 776891,
+            "sha256": "90828b93ad87b116780379bef679daf5a62d46eedddbb5886f0e4582d6e6fd05"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Huntsworn-Lilya-Rainbow-Colored-Crown.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Huntsworn-Lilya-Rainbow-Colored-Crown.zip",
+            "bytes": 562206,
+            "sha256": "af476095880a0acbe91b8b12907474eb63505b1892204d9f1114b5c99855a08f"
           }
         ],
         "qa": {

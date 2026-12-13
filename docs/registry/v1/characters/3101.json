@@ -167,6 +167,14 @@
             "sha256": "78fe7ac6d43196319587de7f9bebbf6d5dcd1e8782f45e70c0c4f89b33633241"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-White-Rum-Big-World-in-a-Small-Bottle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-White-Rum-Big-World-in-a-Small-Bottle.zip",
+            "bytes": 357014,
+            "sha256": "5c20388c6762f0f67ea6ed50a744b414483492b2deef4f061e4dc127ba16a96a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-White-Rum-Big-World-in-a-Small-Bottle.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-White-Rum-Sailing-Around-the-World-310103.zip",
             "bytes": 314487,
             "sha256": "99d34941d48c6f579fa68087d0bfdddf2fab1ec2f5561fe3b8e456d303623f1d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-White-Rum-Sailing-Around-the-World.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-White-Rum-Sailing-Around-the-World.zip",
+            "bytes": 528423,
+            "sha256": "dae31e33fde1d09a999f618ee785447ff367e0d9b610a42be3f372003fe85447"
           },
           {
             "formatId": "codex-cute",

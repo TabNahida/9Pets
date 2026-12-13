@@ -167,6 +167,14 @@
             "sha256": "66730e46a9c1a40e921edd217865fa170f1795154fe602c5fc7db2b3fcb6b42a"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-The-Fool-The-Shadow-Play-Master.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-The-Fool-The-Shadow-Play-Master.zip",
+            "bytes": 460689,
+            "sha256": "a4ec22f430453c27a9061bba05eb5524af7a0f44a73745f441a26c36ce481ba3"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-The-Fool-The-Shadow-Play-Master.zip",

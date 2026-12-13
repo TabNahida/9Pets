@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-Default-308201.zip",
             "bytes": 542295,
             "sha256": "dfc5fd481cfa61a56419f767ea8dea9ae077afe5dcbbdc549ab1af29326086f2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3082-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3082-Default.zip",
+            "bytes": 470163,
+            "sha256": "8d1cbd78d0405bafceea55821c69763f3075a8f40797b061fe7221114a8e8d0e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3082-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3082-Default.zip",
+            "bytes": 549075,
+            "sha256": "1decf0a403be715bf24436e8937a2c158c6002d239b72b62f2349d86a99c3d03"
           }
         ],
         "qa": {
@@ -168,6 +184,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-In-the-Same-River-308202.zip",
             "bytes": 606447,
             "sha256": "f35cce00c0a20d0f6848567ea0942f14b433fd927b460d804917d8750be8bbd7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3082-In-the-Same-River.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3082-In-the-Same-River.zip",
+            "bytes": 551367,
+            "sha256": "86dcbc55b342657f7dba444580ec6e94286356ecc3632f002fdef38751ae9f63"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3082-In-the-Same-River.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3082-In-the-Same-River.zip",
+            "bytes": 553531,
+            "sha256": "a495c02dd366eaec7e26db1bb1a6d32b503c2bf83aa76301cd2aef49058f6a6e"
           }
         ],
         "qa": {
@@ -259,6 +291,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3082-Around-the-Riverbend-308203.zip",
             "bytes": 564906,
             "sha256": "c331f2589f6dd4a52a3c360357f950add75a2af542123f8c5f3d819dd699e429"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3082-Around-the-Riverbend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3082-Around-the-Riverbend.zip",
+            "bytes": 563563,
+            "sha256": "9411846da4405dd322b130e50e1ff224b8b98d0f52fb7054135e54b8804715f5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3082-Around-the-Riverbend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3082-Around-the-Riverbend.zip",
+            "bytes": 538869,
+            "sha256": "81d873e1af869ae112cad60b70a7078037580d17fc0878b2f74e1a43059c1ba3"
           }
         ],
         "qa": {

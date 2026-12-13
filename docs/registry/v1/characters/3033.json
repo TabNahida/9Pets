@@ -167,6 +167,14 @@
             "sha256": "14d2c4db575c419fb468a82823c99a5accd69c0073ee884467738680c2739c35"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-TTT-The-Girl-in-the-Frame.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-TTT-The-Girl-in-the-Frame.zip",
+            "bytes": 296138,
+            "sha256": "3e57c3742b55ec047b8123773caf4fffbe69e9c13bb3ba8746353aad26028f6c"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-TTT-The-Girl-in-the-Frame.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-TTT-Saturday-Special-303303.zip",
             "bytes": 957903,
             "sha256": "3e61742971b5b9cb0d399f72e042efe93f22294d134372e0daefd30ab5b57498"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-TTT-Saturday-Special.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-TTT-Saturday-Special.zip",
+            "bytes": 370874,
+            "sha256": "28adac4406d5a691cbfa898c29004a68a37ff0e46355925fbd296d866563762a"
           },
           {
             "formatId": "codex-cute",

@@ -35,6 +35,25 @@ def pin(path):
     return meta
 
 
+def package_wardrobe(web):
+    reg = ROOT / 'docs/registry/v1'
+    index = json.loads((reg/'index.json').read_text('utf8'))
+    out = web/'web-wardrobe-03.zip'
+    with ZipFile(out, 'w') as z:
+        for card in index['characters']:
+            if card['charId'] in ('3999', '9998'):
+                continue
+            char = reg/f"characters/{card['charId']}.json"
+            for skin in json.loads(char.read_text('utf8'))['character']['skins']:
+                path = LIB/'wardrobe'/(skin['skinId']+'.webp')
+                with Image.open(path) as img:
+                    assert img.size == (240, 240) and img.getbbox(), path
+                z.write(path, 'reslib/wardrobe/'+path.name)
+        for path in sorted((LIB/'rigs42/305903').glob('*.*')):
+            z.write(path, 'reslib/rigs42/305903/'+path.name)
+    return out
+
+
 def build(web):
     out = web / 'web-cinema-01.zip'
     with ZipFile(web/'web-ambience-01.zip') as old, ZipFile(out, 'w', ZIP_DEFLATED, compresslevel=2) as z:
@@ -56,6 +75,8 @@ def build(web):
     with ZipFile(models, 'w', ZIP_DEFLATED) as z:
         for folder in ('cubism42','rigs42'):
             for f in sorted((LIB/folder).rglob('*.*')):
+                if f.parent == LIB/'rigs42/305903':
+                    continue
                 path = 'reslib/'+f.relative_to(LIB).as_posix()
                 if f.suffix == '.moc3':
                     z.writestr(path+'.gz', gzip.compress(f.read_bytes(), compresslevel=6, mtime=0))
@@ -68,9 +89,11 @@ def build(web):
     index = json.loads(MANIFEST.read_text('utf8'))
     for file in ('web-story-video-01.zip','web-ambience-01.zip','web-cubism-01.zip'):
         index.pop(file, None)
-    if 'web-dialogue-01.zip' in index:
-        index.pop('web-dialogue-02.zip', None)
-    for f in (out, movie, models):
+    for name in list(index):
+        if name.startswith('web-wardrobe-') or (name.startswith('web-dialogue-') and 'web-dialogue-01.zip' in index):
+            if name != 'web-dialogue-01.zip':
+                index.pop(name)
+    for f in (out, movie, models, package_wardrobe(web)):
         index[f.name] = pin(f)
     print('Total media', sum(meta['bytes'] for meta in index.values()))
     MANIFEST.write_text(json.dumps(index,indent=2,sort_keys=True)+'\n',encoding='utf8',newline='\n')

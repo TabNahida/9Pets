@@ -167,6 +167,14 @@
             "sha256": "90da36449a714c4052a32924d359ca90402b838c7ebd60a437497aeb6c80c498"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Pioneer-Idol-Fascinations.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Pioneer-Idol-Fascinations.zip",
+            "bytes": 318613,
+            "sha256": "643d7e926c0e1926bcfa8f41e5de11925f469eeb9f9fcec6ca1a0529466c1b46"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Pioneer-Idol-Fascinations.zip",

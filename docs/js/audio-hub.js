@@ -201,8 +201,10 @@ class AudioHub {
       .catch(()=>{ this.index = null; return {}; });
     const entries = (await this.index)[heroId] || [];
     const found = new Map();
+    // 37's past portrait has a rig but shares the default interaction lines.
+    const voiceSkin = Number(heroId)===3066 && Number(skinId)===30660001 ? 306601 : Number(skinId);
     for (const [audio,type,skins,different,mouth] of entries) {
-      if (!skinId || !skins.length || skins.includes(Number(skinId))) {
+      if (!skinId || !skins.length || skins.includes(voiceSkin)) {
         found.set(audio,{audio,type,skins,different:!!different,auto:mouth===1});
       }
     }
@@ -222,7 +224,11 @@ class AudioHub {
     if (!this.urls.has(row.key)) this.urls.set(row.key,URL.createObjectURL(row.file));
     return this.urls.get(row.key);
   }
-  getClip({heroId,skinId,audio,battleEvent}, captionLang=getLang(), lang=this.lang) {
+  sharedStorySound(id) {
+    const row=this.events[id];
+    return !!row?.common && Object.keys(row).length===1;
+  }
+  getClip({heroId,skinId,audio,battleEvent,script}, captionLang=getLang(), lang=this.lang) {
     if (!audio) return null;
     const prefix = "voice:"+lang+":"+audio+":";
     const row = this.items.get(prefix+(skinId||0)) || this.items.get(prefix+"0");
@@ -232,8 +238,10 @@ class AudioHub {
     const bonus=this.bonus.get(audio)?.[lang];
     if (bonus) return {audio, heroId, skinId, lang, url:resUrl("bonus/audio/"+bonus), subtitle:""};
     const eventId = bonusStoryIds.get(audio) ?? audio;
-    const path=this.pickPath(this.eventFiles(eventId,"voice",lang)[0],prefix,battleEvent);
-    return path ? {audio, heroId, skinId, lang, url:resUrl("audio/"+path),subtitle:""} : null;
+    // Non-verbal story cues (e.g. animal calls) use the shared sound bank.
+    const shared=!!script && this.sharedStorySound(eventId);
+    const path=this.pickPath(this.eventFiles(eventId,shared?"sfx":"voice",lang)[0],prefix,battleEvent);
+    return path ? {audio, heroId, skinId, lang, shared, url:resUrl("audio/"+path),subtitle:""} : null;
   }
   getStory(entry) { return this.items.get("story:"+entry)?.lines || []; }
   storySource(entry) { return this.items.get("story:"+entry)?.source || ""; }

@@ -167,6 +167,14 @@
             "sha256": "13a97ce947c39998876f982d6756ba7b2d4a76f157414ae68f2f0335ad39802a"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charlie-The-Tyrant-in-Illusion.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charlie-The-Tyrant-in-Illusion.zip",
+            "bytes": 440948,
+            "sha256": "c9d8187e5379a31cf1676f8fed6048cd6b6c54dc656de4f40a9d76118610b6ad"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Charlie-The-Tyrant-in-Illusion.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Charlie-Through-Mirrors-and-Curtains-301703.zip",
             "bytes": 968872,
             "sha256": "1c62947f53de63663a8a08f9f630f9f64114e6f0c92e50b6030780af18d3b7c5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Charlie-Through-Mirrors-and-Curtains.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Charlie-Through-Mirrors-and-Curtains.zip",
+            "bytes": 607146,
+            "sha256": "9bef1d4dbe6f1c97f9359293a9a16bb8bb043983cc79337e37f98176c031d2b3"
           },
           {
             "formatId": "codex-cute",

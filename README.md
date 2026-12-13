@@ -10,10 +10,10 @@ Standardized **Reverse: 1999** Live2D Cubism & Spine character model extraction,
 
 ## Coverage
 
-- 145 profiles, including 3 metadata and portrait entries for 4.2. The supplied model library covers 142 profiles and 436 skins. Aisling has a separate story Live2D model with 14 motions and 17 voiced lines in Chinese and English. All three lack battle rigs in this snapshot.
+- 143 public profiles with 444 outfits, including the 4.2 additions. Every outfit has a model-rendered wardrobe preview.
 - 140 distinct combatants, 430 distinct battle outfits and 1,290 skill previews. The gallery omits the test actor, the APPLe alias and three identical outfit rigs. It includes 226 scene backdrops, original animation timing and 24 cinematic clips.
-- 329 Live2D models, 120 standing Spine models, 447 chibi Spine models and 618 desktop pet packages in the registry.
-- 2,344 accessible story scripts, 79 branching choices, 634 birthday passages and 8 prologue films. Matched spoken lines use extracted recordings.
+- 329 Live2D, 118 standing Spine and 444 in-game Spine downloads in the public catalog. Each outfit has two Codex animation packages (888 total). Voice bindings for tap, drag and idle are available in the web pet. The imported Codex spritesheets are silent.
+- 2,409 listed story scripts, including 515 main story scripts with English and Chinese recordings for every localized cue. The archive shows English availability before playback. Select Voice in the player to change recordings independently of subtitles.
 
 ## Streaming site
 

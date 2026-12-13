@@ -499,6 +499,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Voyager-With-the-Surge-of-the-Cosmic-Tide-304805.zip",
             "bytes": 838751,
             "sha256": "59e10973e0ddd0eb5af9d6d0975666eddf7d4b73c646589a7c7115e65517e4fd"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Voyager-With-the-Surge-of-the-Cosmic-Tide.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Voyager-With-the-Surge-of-the-Cosmic-Tide.zip",
+            "bytes": 702802,
+            "sha256": "12b5d5172b4363e0ac7b8c3be5ad8e76ce6307eabc7d953e80511aef7297e8f1"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Voyager-With-the-Surge-of-the-Cosmic-Tide.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Voyager-With-the-Surge-of-the-Cosmic-Tide.zip",
+            "bytes": 693160,
+            "sha256": "3597b5474e8e4b381ac71c1e44d80af65e864c756591df5c0e579683200b2b66"
           }
         ],
         "qa": {

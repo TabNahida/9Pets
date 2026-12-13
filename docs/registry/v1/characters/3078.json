@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3078-Default-307801.zip",
             "bytes": 1563739,
             "sha256": "44fed7efaa4241f46cd721bc4d2f5b31612013fbe6daee9706de074fd5f4f214"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3078-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3078-Default.zip",
+            "bytes": 605016,
+            "sha256": "61f5c626c8bef17f709cbaeea297a638e218e1b3c18745a73b41d0be45e13627"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3078-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3078-Default.zip",
+            "bytes": 636195,
+            "sha256": "a5a26e7b8cd5e91f6165bd2057de76415e5991cfe89e8203b377dcee5296c493"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3078-His-Own-Corner-on-the-Square-307802.zip",
             "bytes": 1567060,
             "sha256": "55b3824cfc023aef26f51dc757344b0ebcf1a5ed6f0a5eda2551a2e06b81029d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3078-His-Own-Corner-on-the-Square.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3078-His-Own-Corner-on-the-Square.zip",
+            "bytes": 526546,
+            "sha256": "aab06b81f7843f17d408bae529f60b9f1a47c8b802cb1f5967370ed58edef1fa"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3078-His-Own-Corner-on-the-Square.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3078-His-Own-Corner-on-the-Square.zip",
+            "bytes": 686202,
+            "sha256": "f47999d12828c23d9f353a1ae0d46e5d8dc5723fb035c7d5859ae4f4082da5e7"
           }
         ],
         "qa": {

@@ -395,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Flutterpage-Atomic-Alarm-310504.zip",
             "bytes": 1982403,
             "sha256": "beb070239fb0c6983dcaa5de0036e7c4a135ea316cb58a58b6a5024f4245c2b8"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Flutterpage-Atomic-Alarm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Flutterpage-Atomic-Alarm.zip",
+            "bytes": 770036,
+            "sha256": "498d90986fb09b8e7badeb3bee9ae69322cc2d441782b4592bd0e057236eb87f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Flutterpage-Atomic-Alarm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Flutterpage-Atomic-Alarm.zip",
+            "bytes": 840658,
+            "sha256": "140d4f4905f15a2a42b0952449542a597313bfc0e8b472265fc20cd2623592e5"
           }
         ],
         "qa": {

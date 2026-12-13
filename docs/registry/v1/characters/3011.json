@@ -167,6 +167,14 @@
             "sha256": "f040823f795b63567af90f62297f3d2aa91e2d1fc90669f006c0fdfe4b7b78c7"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sweetheart-Sweet-Nighty-Night.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sweetheart-Sweet-Nighty-Night.zip",
+            "bytes": 590984,
+            "sha256": "524c934e753a30d548e8a61022c403fc660775880e0a8c4945fdd123116748fd"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Sweetheart-Sweet-Nighty-Night.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sweetheart-The-Preaching-of-Venus-301103.zip",
             "bytes": 2673226,
             "sha256": "c5d619ab0bc26925a3559b7affd458cb3467e5f66a32aeecdc14c267ecb2ec8a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sweetheart-The-Preaching-of-Venus.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sweetheart-The-Preaching-of-Venus.zip",
+            "bytes": 597976,
+            "sha256": "b236f7ae42f9dd0d81f299acb70dc82238b0e28533838449dd7ce33bc78c5464"
           },
           {
             "formatId": "codex-cute",

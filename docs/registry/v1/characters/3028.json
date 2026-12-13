@@ -167,6 +167,14 @@
             "sha256": "c8c6911fde6dedafb396eca92e84b2a8c21c4b6a5a87486aa05669cd9198ffa7"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-APPLe-Erudite-and-Juicy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-APPLe-Erudite-and-Juicy.zip",
+            "bytes": 196647,
+            "sha256": "fea78d3a01f87b88022dedd7a9a8e40f368acfc7042a2bac913c60f4ea9d4d69"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-APPLe-Erudite-and-Juicy.zip",
@@ -252,6 +260,14 @@
             "sha256": "5232f5f438ffada9fdad2dfda52aec52ebfae5f5e9e8857856b34398c31ab16f"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-APPLe-Echoing-to-Woodstock.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-APPLe-Echoing-to-Woodstock.zip",
+            "bytes": 275085,
+            "sha256": "2805211b5cdf291b52b7f24c9414b17786491fcb67e342d3fd30cc3bbe243afd"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-APPLe-Echoing-to-Woodstock.zip",
@@ -335,6 +351,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-APPLe-The-Fruit-of-Wisdom-302804.zip",
             "bytes": 430172,
             "sha256": "02436720cfe1c28d63948a9ecaec53d95b3cc7b69354c4306615b198df143912"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-APPLe-The-Fruit-of-Wisdom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-APPLe-The-Fruit-of-Wisdom.zip",
+            "bytes": 585155,
+            "sha256": "de05f8f2767b46312c8b8f2175a1afe6d84cd93b210182ab657de92b0b61ac7a"
           },
           {
             "formatId": "codex-cute",

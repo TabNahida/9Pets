@@ -72,6 +72,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Schneider-Default-302901.zip",
             "bytes": 616139,
             "sha256": "c10e2b551f11f2e7e3dcc44678f4a145c6b3e2ec8786efd6b640dbbdd43033ff"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Schneider-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Schneider-Default.zip",
+            "bytes": 394873,
+            "sha256": "0048f849b081e1a444d6ad4dc5be4ab37225a43e813116d11c12d2710cdf963d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Schneider-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Schneider-Default.zip",
+            "bytes": 382506,
+            "sha256": "8ad17452146bbc045672cc0cf647b3f0f923bf0d4e65d1cf99ac49edcf95d255"
           }
         ],
         "qa": {
@@ -149,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Schneider-Skin-302902-302902.zip",
             "bytes": 616199,
             "sha256": "782cf111855bb25240e2c47bcd622a96f22c7c934019d5501843eb31f8927446"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Schneider-Skin-302902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Schneider-Skin-302902.zip",
+            "bytes": 394904,
+            "sha256": "66bcbf0b72dbcb4b4a5e6c5da5c6ad2cff57d44389dffc755ef0dc673394b1b4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Schneider-Skin-302902.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Schneider-Skin-302902.zip",
+            "bytes": 382537,
+            "sha256": "6b41290f1779c5a6f1f1cb92e1b712676da6cc708ed072e1c8b1ede54ac7c009"
           }
         ],
         "qa": {

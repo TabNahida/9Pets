@@ -74,6 +74,14 @@
             "sha256": "b46a20db9118bc2123ba37cb86a22fc9c103cd2acf0806196ce5712ab92e149b"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Baby-Blue-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Baby-Blue-Default.zip",
+            "bytes": 805184,
+            "sha256": "a888e7001631db9d65dd629c77951332968ea3cb28c9465ef46b7a00e7012f37"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Baby-Blue-Default.zip",
@@ -159,6 +167,14 @@
             "sha256": "37c8d7dea2b522ea7c8c23099cb27e1d44d4bf8865348701dcb339490fda4d95"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Baby-Blue-The-New-Red-Queen.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Baby-Blue-The-New-Red-Queen.zip",
+            "bytes": 903985,
+            "sha256": "8345179335f87302f7843e88d9c568aeb39fc7ed14006515ee9bc1538dc53ce0"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Baby-Blue-The-New-Red-Queen.zip",
@@ -242,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Baby-Blue-On-the-Sparrow-Hills-301603.zip",
             "bytes": 1440500,
             "sha256": "55a53d3ad11902609913c8e07421c7e6b32f832622b066b51e2b263d656e6664"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Baby-Blue-On-the-Sparrow-Hills.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Baby-Blue-On-the-Sparrow-Hills.zip",
+            "bytes": 953946,
+            "sha256": "f3a339582426ca6698681d8f6d3497be7b48fc54a16bb9b6eb3120a7603f6ea3"
           },
           {
             "formatId": "codex-cute",

@@ -167,6 +167,14 @@
             "sha256": "1a154431b1a6d405fb5b8645fefb7b7f32a97042fbbd35a7bd194f79f8431d79"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cristallo-Bouquet-for-the-Bold.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cristallo-Bouquet-for-the-Bold.zip",
+            "bytes": 662978,
+            "sha256": "99c9b5939553a2734d14f71aa1ef8c11eeeeb53caccfd8e47a667a7e202c5eec"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Cristallo-Bouquet-for-the-Bold.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cristallo-A-Dream-in-Stained-Glass-303103.zip",
             "bytes": 784239,
             "sha256": "3b72e436279d8ea05c8d695dd43f98a4e167b21655f4a3d9b3044ddbf9c451fa"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cristallo-A-Dream-in-Stained-Glass.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cristallo-A-Dream-in-Stained-Glass.zip",
+            "bytes": 546554,
+            "sha256": "0619d143b56259cbd4c110f769248f107720414cebb6ed6f9f9622c4e2c2d708"
           },
           {
             "formatId": "codex-cute",

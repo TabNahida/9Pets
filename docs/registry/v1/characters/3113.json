@@ -391,6 +391,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aleph-In-His-Palace-311304.zip",
             "bytes": 1919509,
             "sha256": "2c06a4fa36034da82c68feec91979877e51a51b50b3e7690979e58783cb5dda2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aleph-In-His-Palace.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aleph-In-His-Palace.zip",
+            "bytes": 430228,
+            "sha256": "7c0b927158914ca4637e7fc0b23805b83cc4d05c78fb48b00cb86d3c6b911d2a"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aleph-In-His-Palace.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aleph-In-His-Palace.zip",
+            "bytes": 604114,
+            "sha256": "99ff74f9d9d5829b96a654173a519677606d561aebfc75d6a8b041beb81ab463"
           }
         ],
         "qa": {

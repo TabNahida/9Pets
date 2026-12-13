@@ -290,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cheng-Heguang-The-Third-Second-313703.zip",
             "bytes": 1601471,
             "sha256": "008766444136843a6b4bc4b70b6630b64915a7f0f272cd7f9f98c5c7b3c719c0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cheng-Heguang-The-Third-Second.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cheng-Heguang-The-Third-Second.zip",
+            "bytes": 418561,
+            "sha256": "5aaafe3e2b0da3c06a2920adc41b008473e4e534fb9f43887497f543cdfe4318"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cheng-Heguang-The-Third-Second.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cheng-Heguang-The-Third-Second.zip",
+            "bytes": 475321,
+            "sha256": "168111ce7f2a3708190af1c7be289c696ec3c41e2a0df85bc911f1986b601608"
           }
         ],
         "qa": {

@@ -395,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Moldir-Repose-Amidst-the-Roses-312104.zip",
             "bytes": 2655267,
             "sha256": "a97eeb4ab73c6673516d65a8f08311a1fe1c93d493299c37704d2de1f348d298"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Moldir-Repose-Amidst-the-Roses.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Moldir-Repose-Amidst-the-Roses.zip",
+            "bytes": 506603,
+            "sha256": "f88b54fc46708d7fb568b661428e68a675c3ff09a53169b5d61ae13f0e516340"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Moldir-Repose-Amidst-the-Roses.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Moldir-Repose-Amidst-the-Roses.zip",
+            "bytes": 624484,
+            "sha256": "9f848e0b002bac7fdb966b83a3088e34e8c8ca7f0f7ce3280d7aee7d957b1af7"
           }
         ],
         "qa": {

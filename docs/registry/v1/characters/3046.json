@@ -167,6 +167,14 @@
             "sha256": "3b7662d069bdaa3d5a9bba1a1ee140d2145808e19c142b21f010ce7f7a84bed0"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Poltergeist-Summertime-Shyness.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Poltergeist-Summertime-Shyness.zip",
+            "bytes": 356934,
+            "sha256": "d8967dcb5bfa9b71ef322c35d4c3a601f8ba92e0a5594b6877b755500eb5637a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Poltergeist-Summertime-Shyness.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Poltergeist-Under-a-Different-Sea-304603.zip",
             "bytes": 809765,
             "sha256": "27935abe7a4ce8d2445f4c6c620a45d82cf8ba06415b92e665fe8f305c1495ee"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Poltergeist-Under-a-Different-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Poltergeist-Under-a-Different-Sea.zip",
+            "bytes": 495984,
+            "sha256": "7453e40bfc3756bc39f75e426d850f61a6a0b7fd945c67a7234da1d8653d7154"
           },
           {
             "formatId": "codex-cute",

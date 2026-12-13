@@ -394,6 +394,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-An-an-Lee-Symbiotic-Lee-ly-303904.zip",
             "bytes": 1082755,
             "sha256": "694b99c0660b3979334a4ce0be65a93c9b5b333c9447cadb17b43a073c48ce6b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-An-an-Lee-Symbiotic-Lee-ly.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-An-an-Lee-Symbiotic-Lee-ly.zip",
+            "bytes": 668808,
+            "sha256": "30d0529827d6d0a38267405ba4a27b2afaa9a806ffa730498b9cb744c179be15"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-An-an-Lee-Symbiotic-Lee-ly.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-An-an-Lee-Symbiotic-Lee-ly.zip",
+            "bytes": 694344,
+            "sha256": "66c4d0e06f9975ebf646e555d0427a2a975526b3af00f801eea1057922035632"
           }
         ],
         "qa": {

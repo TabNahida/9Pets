@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-Default-311001.zip",
             "bytes": 816986,
             "sha256": "e8b151178e1a8225623b1b79e24ed965b89445c0327d42cb86411be3c6deedd9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Liang-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Liang-Default.zip",
+            "bytes": 374574,
+            "sha256": "2e7cf1e1da8840dc42ce510b87364e8e2a40f085a9954428d8a8229c47f698a9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Liang-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Liang-Default.zip",
+            "bytes": 435414,
+            "sha256": "a8f58eaad15868b2a2b39e71d5cf92e46f9f0e21a47f559ea6c8a24add29ae6a"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-Above-the-Green-Tiles-311002.zip",
             "bytes": 1672355,
             "sha256": "1d69469883cf32df366b01ae2e5665f73f76b10d94acb8f1ba14cb1fd647981a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Liang-Above-the-Green-Tiles.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Liang-Above-the-Green-Tiles.zip",
+            "bytes": 740301,
+            "sha256": "62a2d2c28f1e3fc59587de508ad6e0d09a4a009dfb3bdec32fe8e1341e755c50"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Liang-Above-the-Green-Tiles.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Liang-Above-the-Green-Tiles.zip",
+            "bytes": 577271,
+            "sha256": "6cec175a062ae0b70d97d5231467f8d0a4a5a8070195590f6f4a386134724df8"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Liang-The-Moon-s-Reflection-311003.zip",
             "bytes": 1891144,
             "sha256": "4652e8fd4cf4b8157c76bf7379dea5d4d452c602613f8f2be08e1305da8adc85"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Liang-The-Moon-s-Reflection.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Liang-The-Moon-s-Reflection.zip",
+            "bytes": 655906,
+            "sha256": "9d32607f5c8d03d9317f4463f92fdd763e595add849058846c0c7351c771852f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Liang-The-Moon-s-Reflection.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Liang-The-Moon-s-Reflection.zip",
+            "bytes": 750067,
+            "sha256": "3a8819758ac4cc3fa739a655a5b9deb6aab4062a55128b3789714fb861fe2bbf"
           }
         ],
         "qa": {

@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Default-315701.zip",
             "bytes": 3054214,
             "sha256": "c3e654862fe32dc0522154e89c432d0b943e0436d9531074fe70d37298a374bc"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Narcissus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Narcissus-Default.zip",
+            "bytes": 681110,
+            "sha256": "79e4c6ceb071580f3daad0a72636bca4414cbb46bad9295d8b181cb8a691321e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Narcissus-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Narcissus-Default.zip",
+            "bytes": 693826,
+            "sha256": "12cdc6cba46f951fee5f1591fdc7e5575328c0eb5d3a96facb0872f60816a65a"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Ripples-Yet-to-Bloom-315702.zip",
             "bytes": 3012609,
             "sha256": "e46d5b10ceb2b636bab94956c4733de9fd7dc60e4b3637780c0a2af93adb4876"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Narcissus-Ripples-Yet-to-Bloom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Narcissus-Ripples-Yet-to-Bloom.zip",
+            "bytes": 720678,
+            "sha256": "8f16f884c5386c7a158ee277a560f6743829705b59ceb0ecf868662ab6d94468"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Narcissus-Ripples-Yet-to-Bloom.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Narcissus-Ripples-Yet-to-Bloom.zip",
+            "bytes": 711019,
+            "sha256": "de8fca9945fde2d6176a371d44974776fcd8e781012e57a2923df01433e9df49"
           }
         ],
         "qa": {
@@ -255,6 +287,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Narcissus-Through-St-Giles-Fair-315703.zip",
             "bytes": 3541005,
             "sha256": "abd7c529e695e2702790c66942b4dd5cec9d666dfb0eda25a12e7efffa05c93e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Narcissus-Through-St-Giles-Fair.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Narcissus-Through-St-Giles-Fair.zip",
+            "bytes": 722715,
+            "sha256": "97c9cc9441afe4ae083fdb00479d84df968242d3f237ac59a809db04e770587e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Narcissus-Through-St-Giles-Fair.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Narcissus-Through-St-Giles-Fair.zip",
+            "bytes": 629876,
+            "sha256": "38a46eb96bfec8d69b578235877b05a04c6342f99901090e35451f60b82d2ffd"
           }
         ],
         "qa": {

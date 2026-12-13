@@ -72,6 +72,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-NORA-Default-315101.zip",
             "bytes": 1248829,
             "sha256": "5f0abf7c14263e8592e1468d1752e68461c59b4895fd489ca26a0f65fb1b2dc0"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-NORA-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-NORA-Default.zip",
+            "bytes": 179050,
+            "sha256": "edc6a636d7d74aef70f26c9f10eb8adb1e8634391b11448e4b9b4eb469a16338"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-NORA-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-NORA-Default.zip",
+            "bytes": 275246,
+            "sha256": "7a28b23b9fa1f6d1acb7e058dd12119d3cca1511fdd61ab0ef81614389aae1e2"
           }
         ],
         "qa": {
@@ -149,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-NORA-Nest-of-Love-315102.zip",
             "bytes": 1367109,
             "sha256": "bf57dd7bf85b3b91c00a37a3362c4e18fbc8ce103205bd9b45c9e3c8a91cbb81"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-NORA-Nest-of-Love.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-NORA-Nest-of-Love.zip",
+            "bytes": 200651,
+            "sha256": "426f5c8e3b9b3fa49b0060a221cb906dcad8a9e086899b10efb3e4151857c9fe"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-NORA-Nest-of-Love.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-NORA-Nest-of-Love.zip",
+            "bytes": 315527,
+            "sha256": "e5bf84641df25b1174a1a2321a416bfee45ced792230e9ce66ca7d2be56a04d0"
           }
         ],
         "qa": {

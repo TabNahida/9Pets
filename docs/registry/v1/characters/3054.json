@@ -165,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-ONiON-Front-Page-Exclusive-305403.zip",
             "bytes": 1356673,
             "sha256": "98c1ab5fdf4198c1da914e83c838b631e07202e6b262f37a5730a488dbb43a72"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-ONiON-Front-Page-Exclusive.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-ONiON-Front-Page-Exclusive.zip",
+            "bytes": 376210,
+            "sha256": "3becad3c593e96d36fddd56232074022d27b8264ebfa42e3c75525ffc431339b"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-ONiON-Front-Page-Exclusive.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-ONiON-Front-Page-Exclusive.zip",
+            "bytes": 459498,
+            "sha256": "5ef0edabf09bf3daa46567b0300a967328b55f6e529ef300c61a296a1df0ab2a"
           }
         ],
         "qa": {

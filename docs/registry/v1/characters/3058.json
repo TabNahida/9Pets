@@ -167,6 +167,14 @@
             "sha256": "53b86cea1376f1417ce5345c7e89f0e251f98687eb1e2aee332418abdbc10fdb"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Erick-The-Great-Jarl-Erick.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Erick-The-Great-Jarl-Erick.zip",
+            "bytes": 634006,
+            "sha256": "1f327c63e547968e5e1441d9458fa3880eb430aea14b886934ffac5e06200ab4"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Erick-The-Great-Jarl-Erick.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Erick-Oaths-and-Bonuses-305803.zip",
             "bytes": 770577,
             "sha256": "af2d281cd70588953764befb4dbaa6b14071e949b9f1e2745e278cc810c085d7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Erick-Oaths-and-Bonuses.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Erick-Oaths-and-Bonuses.zip",
+            "bytes": 636144,
+            "sha256": "8ff3a22f6b16b1c9e084a670d90f924023b2fcf310defaa3a84e1358a1943bdd"
           },
           {
             "formatId": "codex-cute",

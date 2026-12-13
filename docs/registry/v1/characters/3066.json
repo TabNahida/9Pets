@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Default-306601.zip",
             "bytes": 6615830,
             "sha256": "07ffd02332a70e930c6a744510c34139b58b70a76eaf6834fa5e3f6dc38d7fa6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-Default.zip",
+            "bytes": 581545,
+            "sha256": "8725eebd6cb8ab51402a80b03ab7dd28bc6f9a3cc8066b0e051c1e097b972274"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-Default.zip",
+            "bytes": 478145,
+            "sha256": "b3c6042cea8a8002c01bf18d1cf1235ce260a55776b6c162646b4a8e10c79334"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-A-Prime-Number-306602.zip",
             "bytes": 7110835,
             "sha256": "dc2cbc1b789945364c45f61fde49e8327691bbc989d42d28e9d042c4b576dfa9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-A-Prime-Number.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-A-Prime-Number.zip",
+            "bytes": 571976,
+            "sha256": "0a7d709c60444efcfa1b3775c6bdd95b6897c7818d4035c79b67a115cbc9ac67"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-A-Prime-Number.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-A-Prime-Number.zip",
+            "bytes": 490754,
+            "sha256": "1c2157d1567b67d5c38e967947725dce5ce09b5ca36d6990a06d96693b7dd57e"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Happy-Bird-Catcher-306603.zip",
             "bytes": 6979225,
             "sha256": "e5bc150e8566961e96768a788952172c9ca24e22a039650b957c0e72843328be"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-Happy-Bird-Catcher.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-Happy-Bird-Catcher.zip",
+            "bytes": 746758,
+            "sha256": "7c011cb2ae8ec97b071d43e715aefdffac249ddfa5724b8764854d4484f04b94"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-Happy-Bird-Catcher.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-Happy-Bird-Catcher.zip",
+            "bytes": 827409,
+            "sha256": "a9617ccf2e47e5fc24506c4afeb0d335c7d136aefe003f37726c6b03172cc79d"
           }
         ],
         "qa": {
@@ -347,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Down-in-the-Grotto-306604.zip",
             "bytes": 1072400,
             "sha256": "2c515e4d2af9954f0ccf622dd12fd3f819fc61250eb1fe1c354d62fd77e91c48"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-Down-in-the-Grotto.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-Down-in-the-Grotto.zip",
+            "bytes": 740452,
+            "sha256": "3e014b4ce1595fa4b1f5206e31ffdaa234211e9bc31ecf7a9ae29ffd540024de"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-Down-in-the-Grotto.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-Down-in-the-Grotto.zip",
+            "bytes": 596311,
+            "sha256": "62bb5619c72ea833f31c83aa50fcca4dd8cc16b60ca50d71b3fccf205c5ffea8"
           }
         ],
         "qa": {
@@ -436,6 +500,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-A-Gift-of-Nourishment-306605.zip",
             "bytes": 8268811,
             "sha256": "42701f7cfe55aa8b8b386ce383379ff8a64ba533741cb07cf21504d127b4b6b4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-A-Gift-of-Nourishment.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-A-Gift-of-Nourishment.zip",
+            "bytes": 751264,
+            "sha256": "97b487ba5ed53e39c4ca43494b9a83a9095c7c326597c68bcb5b88a3e9ab990f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-A-Gift-of-Nourishment.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-A-Gift-of-Nourishment.zip",
+            "bytes": 627979,
+            "sha256": "c680b7f17279ae133554f2db26577879ba74ca6eeb9be934a05117f70547fd32"
           }
         ],
         "qa": {
@@ -517,6 +597,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Thirty-seven-Portrait-of-the-Past-30660001.zip",
             "bytes": 6616078,
             "sha256": "795642f96de820a23a8a52c24262962f5d92d51884075aba518a8b366cc80d5a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Thirty-seven-Portrait-of-the-Past.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Thirty-seven-Portrait-of-the-Past.zip",
+            "bytes": 528557,
+            "sha256": "9c55e8edf942539876a6e7cfe09d270aec917965f4177133482e0452d02affd0"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Thirty-seven-Portrait-of-the-Past.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Thirty-seven-Portrait-of-the-Past.zip",
+            "bytes": 478248,
+            "sha256": "9d31d213263e6e5dd45b2cf127633e4de1fc9bc226cf9851e3b8229733c82191"
           }
         ],
         "qa": {

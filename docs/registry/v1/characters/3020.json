@@ -167,6 +167,14 @@
             "sha256": "23af4ba65210873f734f7959068a152a9928744f980bcac05f5340f89f9390f1"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bkornblume-The-Misfit.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bkornblume-The-Misfit.zip",
+            "bytes": 631738,
+            "sha256": "4d63a7b816849f1338a8d75d8ed662e0170ac75171d79557616b589cc22bcefc"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Bkornblume-The-Misfit.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Bkornblume-Truth-of-the-Dark-Red-302003.zip",
             "bytes": 945318,
             "sha256": "aaa003be23994caa1606480983bdfc87a50739c0ecb35318425d9a221a4914f5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Bkornblume-Truth-of-the-Dark-Red.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Bkornblume-Truth-of-the-Dark-Red.zip",
+            "bytes": 494433,
+            "sha256": "d1d6d590a7ea820e280ab81c784c4d09a8130aa5901e6a40745f297a0e190293"
           },
           {
             "formatId": "codex-cute",

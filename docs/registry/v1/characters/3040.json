@@ -167,6 +167,14 @@
             "sha256": "caa324c56aa32434ba5edfdd1c37aca32270f47cfacc66d55c3405519a0207df"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Twins-Sleep-The-Pawn-s-Promotional-Waltz.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Twins-Sleep-The-Pawn-s-Promotional-Waltz.zip",
+            "bytes": 821966,
+            "sha256": "944036f575fe8a0ba5342b567c7a2c2d5c10a6b6d94d1045f1b04ce39eacc63e"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Twins-Sleep-The-Pawn-s-Promotional-Waltz.zip",

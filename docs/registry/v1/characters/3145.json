@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-Default-314501.zip",
             "bytes": 1137762,
             "sha256": "8bc3380d7f1ffe1ab3390a6606a4842220dcf7eaaf5756556bd48bec152aac5e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Everecho-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Everecho-Default.zip",
+            "bytes": 821854,
+            "sha256": "6b3c146109d7fac8dcd3d7dbb04a64f55d8ae1dc0136f57cc41ad785239f2c34"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Everecho-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Everecho-Default.zip",
+            "bytes": 838825,
+            "sha256": "cb02d98f6add5995d3a2a9a68d25f89e822c09549a79d7d1f9b68fd2d1540b8f"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-Silence-and-Light-314502.zip",
             "bytes": 965642,
             "sha256": "0bbee2673f5a9988da236dec17f00876fb39bebaf0f78e68c46652dce2a6475c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Everecho-Silence-and-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Everecho-Silence-and-Light.zip",
+            "bytes": 964397,
+            "sha256": "754abbf5875c511410c449bfe30e0d07f3ebbcd4faba73be1291b77c44aac62c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Everecho-Silence-and-Light.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Everecho-Silence-and-Light.zip",
+            "bytes": 775964,
+            "sha256": "c11c644766bd33f4f1bb11ccc9b65eaacb3b2221e763427287520e0b84697cb2"
           }
         ],
         "qa": {
@@ -254,6 +286,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Everecho-A-Lullaby-for-the-Spirits-314503.zip",
             "bytes": 1159980,
             "sha256": "5cbcf689dc915f0ab16706d9783d8fc554f718f6a4367d5a36c7d13149897371"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Everecho-A-Lullaby-for-the-Spirits.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Everecho-A-Lullaby-for-the-Spirits.zip",
+            "bytes": 970242,
+            "sha256": "c5ccdb8378e2ece9c70dc1236d9ab2560b75bcca0bd28e49d10d28f1730c0069"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Everecho-A-Lullaby-for-the-Spirits.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Everecho-A-Lullaby-for-the-Spirits.zip",
+            "bytes": 842336,
+            "sha256": "f42f454dc4ceb065d2dd3288af914d6aa8899ac8c891c2a1c29a62da9a522811"
           }
         ],
         "qa": {

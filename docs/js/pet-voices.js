@@ -3,7 +3,7 @@ import {getLang} from "./i18n.js";
 
 const $ = id => document.getElementById(id);
 const tr = (zh,en) => getLang()==="zh" ? zh : en;
-const triggers = {petTap:[13,12,17], petDrag:[25,23,24,12,13], petIdle:[16,20,21,15]};
+export const triggers = {petTap:[13,12,17], petDrag:[25,23,24,12,13], petIdle:[16,20,21,15]};
 
 export function bindPet(state, skin) {
   const heroId = state.char.charId, skinId = skin.skinId;
@@ -19,6 +19,7 @@ export function bindPet(state, skin) {
     mute.textContent = prefs.muted ? tr("开启语音","Unmute") : tr("静音","Mute");
     mute.setAttribute("aria-pressed",String(!!prefs.muted));
     $("petHint").textContent = !rows.length ? tr("当前语言暂无录音，请切换配音。","No recordings. Choose another voice language.")
+      : Number(skinId)===30660001 ? tr("沿用 37 初始衣着录音，绑定单独保存。","Uses 37’s default recordings with separate bindings.")
       : tr("轻触角色开始互动，绑定按衣着保存。","Tap to begin. Bindings are saved per garment.");
   }
   function schedule() {

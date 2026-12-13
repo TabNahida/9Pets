@@ -500,6 +500,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Windsong-Silver-Isoheight-307705.zip",
             "bytes": 3990229,
             "sha256": "b8cd59433104c89aa2b13d29f4d2069e198d8668e45883500755de4e8a5d4386"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Windsong-Silver-Isoheight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Windsong-Silver-Isoheight.zip",
+            "bytes": 366057,
+            "sha256": "042d7b0fe8b6fb107e512840b72db2f19cbc0b5ee0fad8904b8f1fdf36470112"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Windsong-Silver-Isoheight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Windsong-Silver-Isoheight.zip",
+            "bytes": 522075,
+            "sha256": "5627c07515b0e2169662e890faca95b6542473cd2d8eab5d1cb8ddf0bbffddac"
           }
         ],
         "qa": {

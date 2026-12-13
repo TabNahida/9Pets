@@ -395,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Sentinel-Weighing-Sin-and-Justice-312606.zip",
             "bytes": 1262817,
             "sha256": "02dab547467c3c4ae8f5a942ef986e33bf916855cf0935bbb9eec38a367593f5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sentinel-Weighing-Sin-and-Justice.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sentinel-Weighing-Sin-and-Justice.zip",
+            "bytes": 746078,
+            "sha256": "9d4f602b44521e797d85c3755319d83dd29300f1909c7ac8de80b1d6541ad9a9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Sentinel-Weighing-Sin-and-Justice.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Sentinel-Weighing-Sin-and-Justice.zip",
+            "bytes": 627483,
+            "sha256": "59f6697ad75f8e6d0f3848e7d921cbd9e75e1b731c8f306ca8b9788075881b51"
           }
         ],
         "qa": {

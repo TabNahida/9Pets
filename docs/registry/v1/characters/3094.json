@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-Default-309401.zip",
             "bytes": 2107792,
             "sha256": "ce7bfd130e7b2c8b1f6ff74a9e70a69bc2d00e7a5a9948e8a02895a5ea09cca5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Joe-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Joe-Default.zip",
+            "bytes": 455705,
+            "sha256": "9050f81b7614ee5c860d75ce182cfe2c7067095db97f0eac23c1b584f3f12e26"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Joe-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Joe-Default.zip",
+            "bytes": 471268,
+            "sha256": "87f2e51adffc9d3f1a75d685f6c5ade5c094c9c0c3ede0a5dcb60530d82196b7"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-Top-Speed-Rider-309402.zip",
             "bytes": 2232577,
             "sha256": "5e9e8959578b0544b555a38da4b9cb34dfc02f2d9051dd0f93c38829d7a5e2e4"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Joe-Top-Speed-Rider.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Joe-Top-Speed-Rider.zip",
+            "bytes": 468841,
+            "sha256": "d89e681439e14d20be829351307d34b489402b736941607b81f08cdd988ffe45"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Joe-Top-Speed-Rider.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Joe-Top-Speed-Rider.zip",
+            "bytes": 502434,
+            "sha256": "3a7101571ef9a1dea57a04b8bc9e228aed12ea8b5b229cc0e590fc9d6c6404c8"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Joe-The-Lone-Wolf-s-Howl-309403.zip",
             "bytes": 3509261,
             "sha256": "c7ecbc01b5ecb6a44eed98aa1d921c21f096d15084ae4d260a518a78e3ea0931"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Joe-The-Lone-Wolf-s-Howl.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Joe-The-Lone-Wolf-s-Howl.zip",
+            "bytes": 578540,
+            "sha256": "14c91d923382e5c89ab95ec6f6a2455d57f4c3159e7fe0d12e668e218cd86036"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Joe-The-Lone-Wolf-s-Howl.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Joe-The-Lone-Wolf-s-Howl.zip",
+            "bytes": 494395,
+            "sha256": "e6f2134fb6372f758804e836b31865e21a7609a8d5db6070ecc237dd3940135a"
           }
         ],
         "qa": {

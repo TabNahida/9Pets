@@ -290,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Enigma-To-Fathom-the-Depths-314303.zip",
             "bytes": 1798807,
             "sha256": "5bbd6a53b3b513c36af9db4cfa4514df86978bc21079fec6e606292a94591ab3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Enigma-To-Fathom-the-Depths.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Enigma-To-Fathom-the-Depths.zip",
+            "bytes": 685785,
+            "sha256": "1046b3a9b61b441d7c5fce25eca428ec342eb1b0cb87e3323f9cd609a0ed8669"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Enigma-To-Fathom-the-Depths.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Enigma-To-Fathom-the-Depths.zip",
+            "bytes": 626497,
+            "sha256": "4f3bebdcda9977f01cbd2f8e11595d6490de2a499610ddda249bb7bed9cfa862"
           }
         ],
         "qa": {

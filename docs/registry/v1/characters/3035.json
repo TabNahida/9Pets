@@ -167,6 +167,14 @@
             "sha256": "b31cd89131c0d84a71d5d3ba44a38ee5e4ec42bba8adbafacb6e88814dff3781"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Leilani-The-Adventure-on-The-Mountains.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Leilani-The-Adventure-on-The-Mountains.zip",
+            "bytes": 397993,
+            "sha256": "91e07b2b436eec62ad1464e26a1a2661f23f37f59c6eca8e43bd95179a279ef0"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Leilani-The-Adventure-on-The-Mountains.zip",

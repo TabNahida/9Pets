@@ -33,7 +33,7 @@ function thumbnail(id,badge=false,original=true){
 let chapters=[], selected, section="all", lastRead, entries=[], entry, lines=[], cursor=0;
 let catalog=[], birthdayVolume, notes={}, linkedSearch=false;
 let imageUrl, templateUrl, actor="", ctrl, auto=false, timer, seq=0, awaiting=false;
-let scripts={},cast={},backgrounds={},videos={},reels,decisions={},opening=0,musicId,backdropURL;
+let scripts={},coverage={},cast={},backgrounds={},videos={},reels,decisions={},opening=0,musicId,backdropURL;
 let loading,hasAudio=false,voiceEvents,gate=false;
 const cues=new Set();
 const reelIds = row => row.storyIds?.filter(id=>scripts[id])||[];
@@ -98,7 +98,41 @@ function buildBirthdays(bios){
   entries.sort((a,b)=>dateKey(a)-dateKey(b)||a.name.localeCompare(b.name,"zh"));
   return {id:70001,kind:"birthday",title:tr("生日故事","Birthday stories"),entries};
 }
+// Counts are per scripted audio cue, including alternate branches. Narration
+// without a recording ID is excluded from the denominator.
+function englishCoverage(ids){
+  let total=0, en=0;
+  for(const id of ids){
+    if(!coverage[id])return null;
+    total+=coverage[id][0];
+    en+=coverage[id][2];
+  }
+  return {total,en};
+}
+function recordingLabel(ids){
+  const counts=englishCoverage(ids);
+  if(!counts)return tr("播放对白 →","Play dialogue →");
+  if(!counts.total)return tr("文字阅读 →","Read text →");
+  if(!counts.en)return tr("暂无英文录音 →","No English audio →");
+  return tr("英文配音 ","EN voice ")+counts.en+"/"+counts.total+" →";
+}
+const langNames=["中文","English","日本語","한국어"];
+function syncVoice(){
+  $("storyVoice").options[0].text=tr("跟随页面 · 中文","Follow page · English");
+  $("storyVoice").value=audioHub.settings.lang;
+  $("storyVoiceControl").hidden=!reels||!lines.length;
+  if(!reels)return;
+  const cues=lines.filter(line=>line.audio&&!audioHub.sharedStorySound(line.audio));
+  const count=cues.filter(line=>audioHub.getClip(line)).length;
+  $("voiceCount").textContent=cues.length ? count+"/"+cues.length : tr("纯文字","Text only");
+  $("voiceCount").title=tr("当前剧情路线可用录音 / 有录音编号的对白","Available recordings / scripted cues on this path");
+}
 function matches(chapter,row,q) {
+  const filter=$("voiceFilter").value;
+  if(filter){
+    const count=englishCoverage(reelIds(row));
+    if(!count?.en || (filter==="full"&&count.en<count.total))return false;
+  }
   const content=lookupLines(row);
   if(section==="local"&&(row.lines||!content.length))return false;
   return !q||[chapter.id,chapter.hero,chapter.heroId,chapter.title,row.name,row.born,row.episode,row.id,...row.storyIds,
@@ -229,7 +263,7 @@ function drawNav(reset=false){
     const film=scriptsReady.some(id=>videos[id]?.length)?tr(" · 含过场"," · Cutscene"):"";
     add(btn,"span",total?total+tr(" 句"," lines")+film:row.storyIds.length?"ID  "+row.storyIds.join(" · "):c.kind==="cg"?tr("插图索引","CG index"):tr("剧情组","Story group"));
     const lineCount=lookupLines(row).length;
-    const state=add(btn,"span",lineCount?lineCount+tr(" 句 · 阅读 →"," lines · Read →"):total?tr("播放对白 →","Play dialogue →"):tr("查看资料 →","View sources →"));
+    const state=add(btn,"span",lineCount?lineCount+tr(" 句 · 阅读 →"," lines · Read →"):total?recordingLabel(scriptsReady):tr("查看资料 →","View sources →"));
     if(lineCount||total)state.className="ready";
     btn.onclick=()=>launch(row);
   }
@@ -246,7 +280,7 @@ async function launch(row,{start=0,choices={},script=null,mode="line"}={}) {
   setAuto(false);stopLine();releaseScene();audioHub.music(null);
   cinema.close();
   $("entryTitle").textContent=row.name;
-  for(const id of ["missing","playback","watch","editStory","retryScene"])$(id).hidden=true;
+  for(const id of ["missing","playback","watch","editStory","retryScene","storyVoiceControl"])$(id).hidden=true;
   $("sceneLoad").hidden=false;
   $("sceneLoad").setAttribute("aria-busy","true");
   $("loadStatus").textContent=tr("正在载入剧情和配音…","Loading scene and audio…");
@@ -417,6 +451,7 @@ function drawChoices(line){
     btn.onclick=()=>{
       decisions[line.key]=n;
       lines=readReels();
+      syncVoice();
       showLine(Math.min(cursor+1,lines.length-1));
     };
   });
@@ -430,6 +465,7 @@ function noVoice(line){
   if(!audioHub.settings.voice)return tr("配音已静音","Voice muted");
   if(reels&&!hasAudio)return tr("声音索引未载入，请刷新后重试","Audio index unavailable. Reload to try again.");
   if(audioHub.events?.[line.audio]?.[audioHub.lang])return tr("这句录音暂不可用","This recording is unavailable");
+  if(reels&&!languages.some(lang=>audioHub.getClip(line,getLang(),lang)))return tr("这句尚未收录配音","No recording for this line");
   if(audioHub.lang==="en")return tr("这句暂无英文配音","No recording in English");
   return tr("当前语言暂无这句配音","No recording in this language");
 }
@@ -497,7 +533,7 @@ function showLine(i,perform=false,direct=false) {
     $("startSound").hidden=offerChinese&&!film;
     $("startSound").textContent=film?tr("播放过场","Play cutscene"):clip&&!muted?tr("播放原声","Play voice"):tr("开始演出","Play scene");
     const track={zh:tr("中文配音","Chinese voice"),en:tr("英文配音","English voice"),ja:tr("日文配音","Japanese voice"),ko:tr("韩文配音","Korean voice")};
-    status(clip&&!muted?track[audioHub.lang]:noVoice(line));
+    status(clip&&!muted?(clip.shared?tr("共用音效","Shared sound"):track[audioHub.lang]):noVoice(line));
     return;
   }
   if(reels&&!needsGesture)soundStage(line);
@@ -534,6 +570,7 @@ function openEntry(row,start=0,editing=false,{parts=null,choices={},mode="line"}
   const source=audioHub.storySource(row.id);
   entry=row;
   lines=editing?[]:reels?readReels():row.lines||lookupLines(row);
+  syncVoice();
   $("reader").classList.toggle("performed",!!reels);
   $("sceneLoad").hidden=true;
   $("watch").hidden=!reels?.some(part=>videos[part.id]?.length);
@@ -595,6 +632,12 @@ function translate(){
   $("find").placeholder=tr("章节、角色、编号或对白","Title, character, ID or line");
   $("find").ariaLabel=$("find").placeholder;
   $("mobileChapter").ariaLabel=tr("选择章节","Choose a chapter");
+  $("voiceLabel").textContent=tr("配音","Voice");
+  $("voiceFilter").ariaLabel=tr("筛选英文录音","English recording filter");
+  const filters=[tr("全部剧情","All stories"),tr("有英文配音（含部分）","Any English voice"),tr("英文配音齐全","Full English voice")];
+  filters.forEach((text,i)=>$("voiceFilter").options[i].text=text);
+  syncVoice();
+  langNames.forEach((name,i)=>$("subtitles").options[i+1].text=tr("字幕 · ","Text · ")+name);
   $("subtitles").ariaLabel=tr("字幕语言","Subtitles");
   $("rate").ariaLabel=tr("播放速度","Playback speed");
   $("cueSeek").ariaLabel=tr("跳转到对白","Jump to a line");
@@ -605,10 +648,19 @@ function translate(){
 }
 async function start(){
   $("archiveStatus").textContent=tr("正在载入剧情目录…","Loading story archive…");
-  const [data,bios,index,reading,library,images,films]=await Promise.all([json("registry/v1/media/stories.json"),birthdayCatalog(),
+  const [data,bios,index,reading,library,images,films,counts]=await Promise.all([json("registry/v1/media/stories.json"),birthdayCatalog(),
     json("registry/v1/index.json"),json("registry/v1/media/reading-notes.json").catch(()=>({})),
     json(resUrl("story/index.json")).catch(()=>({})),json(resUrl("story/backgrounds.json")).catch(()=>({})),
-    json(resUrl("story-video/index.json")).catch(()=>({})),audioHub.ready]);
+    json(resUrl("story-video/index.json")).catch(()=>({})),
+    json("registry/v1/media/story-coverage.json").catch(()=>({})),audioHub.ready]);
+  coverage=counts;
+  $("voiceFilter").hidden=!Object.keys(counts).length;
+  $("voiceFilter").onchange=()=>drawNav(true);
+  $("storyVoice").onchange=e=>{
+    audioHub.setVoiceLanguage(e.target.value);
+    if(cinema.active)cinema.replay();
+    else if(reels)showLine(cursor);
+  };
   scripts=library.scripts||{};
   cast=library.cast||{};
   backgrounds=images;
@@ -638,7 +690,7 @@ async function start(){
   audioHub.mount($("audioSettings"));
   const subtitles=$("subtitles");
   subtitles.add(new Option("",""));
-  languages.forEach((lang,i)=>subtitles.add(new Option(["中文","English","日本語","한국어"][i],lang)));
+  languages.forEach((lang,i)=>subtitles.add(new Option(langNames[i],lang)));
   try { subtitles.value=localStorage.getItem("ninepets-reading-language")||""; } catch {}
   subtitles.onchange=()=>{
     try { localStorage.setItem("ninepets-reading-language",subtitles.value); } catch {}
@@ -654,7 +706,7 @@ async function start(){
   $("mobileChapter").onchange=e=>{selected=chapters.find(c=>String(c.id)===e.target.value);drawNav()};
   $("continue").onclick=()=>{
     const c=chapters.find(ch=>ch.entries.some(e=>e.id===lastRead.entry));
-    selected=c;section="all";linkedSearch=false;$("find").value="";drawNav();
+    selected=c;section="all";$("voiceFilter").value="";linkedSearch=false;$("find").value="";drawNav();
     launch(c.entries.find(e=>e.id===lastRead.entry),{start:lastRead.index,choices:lastRead.decisions,script:lastRead.script});
   };
   $("loadPack").onclick=$("moviePacks").onclick=$("mediaPacks").onclick=openMediaPacks;
@@ -689,6 +741,7 @@ async function start(){
     $("pastedStory").focus();
   };
   $("reader").onkeydown=e=>{
+    if(e.target.closest("select,textarea,input"))return;
     if(!$("sceneLoad").hidden)return;
     if(cinema.active){
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
@@ -697,7 +750,7 @@ async function start(){
       }
       return;
     }
-    if(!lines.length||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest("select,textarea,input"))return;
+    if(!lines.length||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
       e.preventDefault();
       $(e.key==="ArrowLeft"?"back":"forward").click();
@@ -766,6 +819,7 @@ async function start(){
   };
   audioHub.on("change",change=>{
     if(change?.language&&reels)lines=readReels();
+    syncVoice();
     drawNav();
   });
   audioHub.on("voice",event=>{
@@ -777,7 +831,7 @@ async function start(){
     const token=seq;
     voiceEvents=new AbortController();
     const playing=()=>{
-      if(token===seq)status(tr("配音播放中","Playing"),"playing");
+      if(token===seq)status(event.clip.shared?tr("音效播放中","Playing sound"):tr("配音播放中","Playing"),"playing");
     };
     event.element.addEventListener("playing",playing,{signal:voiceEvents.signal});
     event.element.addEventListener("waiting",()=>{

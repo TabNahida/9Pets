@@ -167,6 +167,14 @@
             "sha256": "e7a2fab0d5f10dee618f616803bbc09548eefb901aefc545491e4c7658afcfaf"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-La-Source-Antinomies.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-La-Source-Antinomies.zip",
+            "bytes": 400961,
+            "sha256": "46bd82e8792425874e3e809fd506126e12121d722641a71a882234e1481b13f2"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-La-Source-Antinomies.zip",

@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-Default-314001.zip",
             "bytes": 1484634,
             "sha256": "fa728c0ecf9e1d7e7041b38d8ce2006f7b1dc05f8b4e15286cdaffb431893d88"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cornerstone-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cornerstone-Default.zip",
+            "bytes": 707393,
+            "sha256": "d308baf0991d22f3732069cf947a4f56432d9569e5c3293d0a7e099fa8c52293"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cornerstone-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cornerstone-Default.zip",
+            "bytes": 622384,
+            "sha256": "54320420cce8c8413ec496f9251cb2bc24d236b0f1babab9fbf5ed98506b584f"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-Grounded-in-Imagination-314002.zip",
             "bytes": 1446705,
             "sha256": "58277b092c0f66df652a78642a90f9803de5bd36ace2ade81625493f4f5daee6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cornerstone-Grounded-in-Imagination.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cornerstone-Grounded-in-Imagination.zip",
+            "bytes": 730797,
+            "sha256": "ba07f1dbf5b65f55cd5b397d7563b5a3b6c5edf0baa47873c18b4e4ee9238742"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cornerstone-Grounded-in-Imagination.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cornerstone-Grounded-in-Imagination.zip",
+            "bytes": 629060,
+            "sha256": "cabd5cf38a51bae62821a5f6745a8938f89700cbb62aff1321b8eb9d691d9b03"
           }
         ],
         "qa": {
@@ -254,6 +286,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Cornerstone-The-Cabinet-of-Vivification-314003.zip",
             "bytes": 1594572,
             "sha256": "4e3bcbbbed794aaabf7c7518516e0c4d35077ed52435d294820d97d10df81be3"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cornerstone-The-Cabinet-of-Vivification.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cornerstone-The-Cabinet-of-Vivification.zip",
+            "bytes": 646111,
+            "sha256": "5b1430312e0750d51703a17f07556315346d0e409e6f061d6d1ea37218c3f8f8"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Cornerstone-The-Cabinet-of-Vivification.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Cornerstone-The-Cabinet-of-Vivification.zip",
+            "bytes": 814632,
+            "sha256": "b3c1aa907970ae24782fd8bf268be8ea610808e874e2e833e85b43a173e95f02"
           }
         ],
         "qa": {

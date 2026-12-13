@@ -74,6 +74,14 @@
             "sha256": "cd6c7b74a971bf63e25d05bc2c8280d51a8e1f506fa97a7b4cac40dfcfd070eb"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Balloon-Party-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Balloon-Party-Default.zip",
+            "bytes": 451096,
+            "sha256": "54409cc9776e66fe188bc2a5f889b266f5649c322b4e2dbbf3fd9fea961c1dd7"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Balloon-Party-Default.zip",
@@ -159,6 +167,14 @@
             "sha256": "ba24bfcb1e76d2720d02f2844c22f26164236e52ca89f9fb6a0629edee8504b8"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Balloon-Party-An-Uninvited-Guest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Balloon-Party-An-Uninvited-Guest.zip",
+            "bytes": 558813,
+            "sha256": "c3c385c4f92aa880b49f0e915fc4b7974a0b73fba340dcae78ca2f983f80909e"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Balloon-Party-An-Uninvited-Guest.zip",
@@ -242,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Balloon-Party-The-Folk-Song-of-Silver-Butterfly-302403.zip",
             "bytes": 2167699,
             "sha256": "27ede07bc6d91fc495b7eedb05cb4a6cc926559538fd7e59ceb0eb7707c22214"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Balloon-Party-The-Folk-Song-of-Silver-Butterfly.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Balloon-Party-The-Folk-Song-of-Silver-Butterfly.zip",
+            "bytes": 539823,
+            "sha256": "6d475a54b4d052669874e4ca13ee946bc39bf580fd11245e807df32e488bd8a7"
           },
           {
             "formatId": "codex-cute",

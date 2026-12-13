@@ -319,6 +319,10 @@ export class ModelStage {
       const width = Math.round(w*resolution), height = Math.round(h*resolution);
       if (c.width !== width) c.width = width;
       if (c.height !== height) c.height = height;
+      // Rigs without a mask pass keep the original CSS-sized GL viewport.
+      // Cover the actual drawing buffer after changing the canvas dimensions.
+      const gl = c.getContext("webgl") || c.getContext("webgl2");
+      gl?.viewport(0,0,c.width,c.height);
       this.baseScale = Math.min(w,h)/720;
       this.baseX = w/2;
       this.baseY = h*.22;

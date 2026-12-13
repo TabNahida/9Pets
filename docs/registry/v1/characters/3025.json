@@ -167,6 +167,14 @@
             "sha256": "07f357e2d85f02f60a4e674ea6e93c3b05501f739a4821b300856dc454e7d19a"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Regulus-A-Flaring-Star.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Regulus-A-Flaring-Star.zip",
+            "bytes": 501354,
+            "sha256": "3916b03d32baa853e19a3777dd9b77b5926842387f197231bee93d6ce93c10da"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Regulus-A-Flaring-Star.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-The-Fierce-Fan-302503.zip",
             "bytes": 1570070,
             "sha256": "26a16bdd09d5392c3519ca0aca1d763588051dfaae349bf502e7d5d53bf8b37a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Regulus-The-Fierce-Fan.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Regulus-The-Fierce-Fan.zip",
+            "bytes": 620804,
+            "sha256": "95e0fccd93e437707d95e4d9f638bcdadccc68392c0106848c44fc043bdfdffb"
           },
           {
             "formatId": "codex-cute",
@@ -448,6 +464,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Regulus-The-Greatest-Chord-302507.zip",
             "bytes": 1714049,
             "sha256": "19b72d1a2ddcf089426bcf9e6ce427039bdee06a4620c0d1d77391e449fa4e03"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Regulus-The-Greatest-Chord.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Regulus-The-Greatest-Chord.zip",
+            "bytes": 618589,
+            "sha256": "d46e41f3f869174506fb814c63e686fe496f0b48ea612334585cd1e2b559ecdd"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Regulus-The-Greatest-Chord.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Regulus-The-Greatest-Chord.zip",
+            "bytes": 328008,
+            "sha256": "a6a60ae01923a748a016e1639c1c2dac378412b6c7b0bc2f54a0e535952d616d"
           }
         ],
         "qa": {

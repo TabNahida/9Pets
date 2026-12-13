@@ -499,6 +499,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Kakania-The-Gourmet-Counselor-308005.zip",
             "bytes": 979770,
             "sha256": "8952c5be6ef6cdde5650e5d372eac1df68c02e3d507c5c5b917097a4eb2fed7f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Kakania-The-Gourmet-Counselor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Kakania-The-Gourmet-Counselor.zip",
+            "bytes": 535592,
+            "sha256": "795733992e2658592ee986f2fad1579b000148e83f8a3c611bac503123359c30"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Kakania-The-Gourmet-Counselor.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Kakania-The-Gourmet-Counselor.zip",
+            "bytes": 617785,
+            "sha256": "d6d932ddb9edf3b7851d49330199ba853321601379d3eba6defde47df341d11a"
           }
         ],
         "qa": {

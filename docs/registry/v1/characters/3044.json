@@ -167,6 +167,14 @@
             "sha256": "583f4748c0357402f80ffea23a9c230bff87e6fab7b764c55c653f7856d92f28"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Moissan-Another-Answer.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Moissan-Another-Answer.zip",
+            "bytes": 485234,
+            "sha256": "0b25c80401bf8e516d43851a84d0acf4bc64a665f954955fc59b6bf78753c2c5"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Ms-Moissan-Another-Answer.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ms-Moissan-Outside-the-Church-304403.zip",
             "bytes": 994103,
             "sha256": "d1e45d4de65101b9d8b26053227a67ce4c743e716a0bbc64772109dc2f5eff06"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Moissan-Outside-the-Church.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Moissan-Outside-the-Church.zip",
+            "bytes": 614259,
+            "sha256": "914b19cbba45910939ba61edb77d7c881b298ea4843ae1dd7ffe3522827df171"
           },
           {
             "formatId": "codex-cute",

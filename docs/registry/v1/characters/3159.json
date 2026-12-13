@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Perchta-Default-315901.zip",
             "bytes": 1675953,
             "sha256": "e3a96ec8bf2bd3ca60b45a5ab3100ed8f3d8c51fc7dd9a8fccf3700d42096646"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Perchta-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Perchta-Default.zip",
+            "bytes": 608755,
+            "sha256": "564926d2537bd054474a65549d7eba37c5da564f6ecff0b8f643b2ce19577238"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Perchta-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Perchta-Default.zip",
+            "bytes": 548832,
+            "sha256": "38e127a279949a73884b44fd0469d8e9202d4c8fc2c549b73e46889f9656f72b"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Perchta-Once-Upon-a-Runaway-315902.zip",
             "bytes": 1773573,
             "sha256": "73ac41ce685747ffee68d43a5e0a467aaa40ae9ce0bbe0b7a948ece40d69ceeb"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Perchta-Once-Upon-a-Runaway.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Perchta-Once-Upon-a-Runaway.zip",
+            "bytes": 625217,
+            "sha256": "2e1e9ecfe96a22e5b01e606864633d83398332a9bba1fdd067c90fe0cfac14d7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Perchta-Once-Upon-a-Runaway.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Perchta-Once-Upon-a-Runaway.zip",
+            "bytes": 526216,
+            "sha256": "4586737a550ab4b9acaf308c004b0bd3ace6f49948ccc663fdf95503519e2ba3"
           }
         ],
         "qa": {

@@ -167,6 +167,14 @@
             "sha256": "68549e79332856c5b05cf297ffb08f1bdcab0aad71a976f56e8fe1a52b9fb9c4"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Sputnik-Eek-Eek.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Sputnik-Eek-Eek.zip",
+            "bytes": 562185,
+            "sha256": "6f29fed709de381f1355f458ece13237d345c07241c8c7feaaf646e0e0f72570"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Sputnik-Eek-Eek.zip",

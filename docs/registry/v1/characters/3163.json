@@ -72,6 +72,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Glyndwr-Default-316301.zip",
             "bytes": 1404991,
             "sha256": "55cd0a7f20394ac57aa5c1806c45cffa4350694f8630cb7b2d289efd3138fe52"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Glyndwr-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Glyndwr-Default.zip",
+            "bytes": 373075,
+            "sha256": "085a76b0af6961f76b447870f4290d4c13bd606c0351381ee32d1a7dd0ecf494"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Glyndwr-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Glyndwr-Default.zip",
+            "bytes": 439291,
+            "sha256": "936c772c78130a404e90b5abe6631994d4d468559b5cea27f44e4525367b1581"
           }
         ],
         "qa": {
@@ -149,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Glyndwr-Till-the-Wind-Ceases-316302.zip",
             "bytes": 1457107,
             "sha256": "cdd770bdac32c30e5ce8cc912e90dd86c6dfafc1526030c1f3ac9bdd14e023c1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Glyndwr-Till-the-Wind-Ceases.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Glyndwr-Till-the-Wind-Ceases.zip",
+            "bytes": 332010,
+            "sha256": "358cfd073f0b58628c4553b93a5e208ce552152c94c4bb7bf37a4f3b57b8be31"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Glyndwr-Till-the-Wind-Ceases.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Glyndwr-Till-the-Wind-Ceases.zip",
+            "bytes": 454306,
+            "sha256": "55ac794c355abb3a2e9f4cadc46bf2c55cdc97373679cde23c05d0635efedfb4"
           }
         ],
         "qa": {

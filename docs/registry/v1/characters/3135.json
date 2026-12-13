@@ -290,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Brume-Full-Quack-Ahead-313503.zip",
             "bytes": 2631436,
             "sha256": "032b253e89859416ca156d424d1e143c81081f27b3fb36cf1e0e8786433439d7"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Brume-Full-Quack-Ahead.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Brume-Full-Quack-Ahead.zip",
+            "bytes": 718315,
+            "sha256": "47f588403adab273651b18b6b59e1f6cc71235502f50bba06d48d3fcfd5cd2f7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Brume-Full-Quack-Ahead.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Brume-Full-Quack-Ahead.zip",
+            "bytes": 745482,
+            "sha256": "c03b10dee5bf096cc79cc1cc2949d737b2a161ec3921075ce1bce25fde693ddc"
           }
         ],
         "qa": {

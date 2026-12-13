@@ -110,7 +110,7 @@ export function moviePlayer(tr, subtitleLanguage) {
       const at=times[lang]??times.zh;
       const next=cut.cues[n+1]?.[1]||cut.length;
       if(frame.text){
-        const clip=audioHub.getClip(frame);
+        const clip=audioHub.getClip({...frame,script:true});
         captions.push({frame,at,end:next[lang]??next.zh,missing:frame.audio&&!clip});
         addSound(clip?.url,at+(frame.delay?.[channel]||0),audioHub.settings.voice,true);
       }
@@ -225,6 +225,7 @@ export function moviePlayer(tr, subtitleLanguage) {
   return {
     get active(){return active},
     unlock,
+    replay(){if(active){unlock();play(index)}},
     show(sequence,onComplete){
       complete=onComplete;
       cuts=sequence.filter(c=>c.files[audioHub.lang]||c.files.common||c.files.zh||c.files.en);

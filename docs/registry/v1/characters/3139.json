@@ -393,6 +393,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lorentz-Butterfly-The-Beast-Within-Me-313904.zip",
             "bytes": 1218674,
             "sha256": "ca15053f4841c2f82e6013f4a4de05f33617afb9ffda1d10dc31b519fe69f401"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lorentz-Butterfly-The-Beast-Within-Me.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lorentz-Butterfly-The-Beast-Within-Me.zip",
+            "bytes": 776386,
+            "sha256": "a92445d2f945bdb2cdb059427cead483eb3241f6d35f3e4ab3262e9d4f879c61"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lorentz-Butterfly-The-Beast-Within-Me.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lorentz-Butterfly-The-Beast-Within-Me.zip",
+            "bytes": 694785,
+            "sha256": "8acea2885bbac7316be7e528f791b0655ec2827459cfef226372450b9ed3fcc1"
           }
         ],
         "qa": {

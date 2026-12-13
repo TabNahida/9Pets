@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Drake-Default-315801.zip",
             "bytes": 1844393,
             "sha256": "3669ddbac1488d5e7212ea542db0ae878e6d396f16a02e775ce0ea3fcc8f3a20"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Drake-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Drake-Default.zip",
+            "bytes": 569387,
+            "sha256": "008cc4c5b51514bb39b3bd36b4eac9b47f555cf57a42e290ca2eb861f1858416"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Drake-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Drake-Default.zip",
+            "bytes": 413596,
+            "sha256": "cd0e5ba6f7e0cc42ec17bd6f212fb6de998623be747d1cf94b7188fcd92e8442"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Drake-Idylls-of-the-Knight-315802.zip",
             "bytes": 1923501,
             "sha256": "0bac9d87a06f81186795ff84998a492d054b2168ded73c52f89c477e8d9245bd"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Drake-Idylls-of-the-Knight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Drake-Idylls-of-the-Knight.zip",
+            "bytes": 566247,
+            "sha256": "17b384a56a8910da26405faf0be67f1d73d1837dd94ae18853988a0a85275e13"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Drake-Idylls-of-the-Knight.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Drake-Idylls-of-the-Knight.zip",
+            "bytes": 410705,
+            "sha256": "8d6ba7f77b5099355c0f28fbdd91d1ebfd1785e10dccdec0b711e86f4d764839"
           }
         ],
         "qa": {

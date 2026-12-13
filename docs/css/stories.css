@@ -6,12 +6,13 @@
 .story-layout {display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr);gap:26px}
 .story-nav {background:rgba(18,16,14,.84);border:1px solid var(--border);border-radius:5px;position:sticky;top:82px;align-self:start}
 .story-tools {padding:16px;border-bottom:1px solid var(--border)}
-.story-tools input,#mobileChapter {width:100%;padding:10px 12px;background:var(--bg);font-size:14px;border:1px solid var(--border);border-radius:3px}
+.story-tools input,#voiceFilter,#mobileChapter {width:100%;padding:10px 12px;background:var(--bg);font-size:14px;border:1px solid var(--border);border-radius:3px}
+#voiceFilter {margin-top:10px}
 #mobileChapter {display:none;margin-top:10px}
 #sections {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:12px}
 #sections button {padding:0 5px;font-size:12px;flex-grow:1;white-space:nowrap;background:none;border-color:transparent;font-weight:500}
 #sections .active {background:var(--accent-soft);border-color:var(--border)}
-#chapters {max-height:calc(100dvh - 252px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+#chapters {max-height:calc(100dvh - 306px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
 #chapters button,#entries button,#log button {
   width:100%;display:grid;gap:12px;align-items:center;text-align:left;background:none;
   font-size:14px;border:0;border-bottom:1px solid var(--border);padding:14px 16px;cursor:pointer
@@ -53,7 +54,14 @@
 #scene {background:#0e0c0a center/cover;position:relative;isolation:isolate}
 #cast {height:clamp(330px,52vh,620px)}
 .line-box {position:absolute;inset:auto 0 0;z-index:2;padding:44px clamp(20px,5vw,58px) 24px;background:linear-gradient(transparent,#090806d9 28%,#090806f2);max-height:66%;overflow:auto}
-#subtitles,#rate {padding:6px 8px;font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:3px}
+#storyVoiceControl {display:flex;align-items:center;gap:9px;font-size:13px;color:var(--accent)}
+#voiceCount {font:12px var(--font-mono);color:var(--text-muted)}
+@media(max-width:760px){
+  #reader .reader-top {flex-wrap:wrap}
+  #storyVoiceControl {order:1;flex-basis:100%}
+  #storyVoice {flex:1;min-width:0}
+}
+#storyVoice,#subtitles,#rate {padding:6px 8px;font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:3px}
 #speaker {font:600 18px var(--font-serif);color:var(--accent)}
 #text {margin:9px 0;white-space:pre-line;line-height:1.7;font-size:clamp(16px,1.6vw,20px);overflow-wrap:anywhere}
 #auto[aria-pressed=true] {border-color:var(--accent);color:var(--accent)}

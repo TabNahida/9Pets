@@ -167,6 +167,14 @@
             "sha256": "04a4d8e3227e32e0edc508666eaf58b804eb5f4a59e44861efe76055fa5fe88d"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ulu-Flammy-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ulu-Flammy-s-Dream.zip",
+            "bytes": 846375,
+            "sha256": "c4ca5258aad6082c36044524578f0f034d1fdbafa0df829d9f8edc1c214ab6a2"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Ulu-Flammy-s-Dream.zip",

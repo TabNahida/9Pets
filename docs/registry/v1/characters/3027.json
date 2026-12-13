@@ -167,6 +167,14 @@
             "sha256": "23323b08b2c4ded4838b3caa71979413469ebdd9d8a87f7876063788ac4759b0"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ms-Radio-Lifeline-of-the-Battlefield.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ms-Radio-Lifeline-of-the-Battlefield.zip",
+            "bytes": 643300,
+            "sha256": "ff35ccf7eb16cc624e6765558aaf21de697c059f4f7b67a6f6e2cdaba083f69a"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Ms-Radio-Lifeline-of-the-Battlefield.zip",

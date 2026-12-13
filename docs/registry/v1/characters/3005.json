@@ -167,6 +167,14 @@
             "sha256": "7bc9fc4139b03d8a8407724a59f8d48ef1aece612ac382d6f6c63213f5525807"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nick-Bottom-A-Midsummer-Night-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nick-Bottom-A-Midsummer-Night-s-Dream.zip",
+            "bytes": 300082,
+            "sha256": "52c4d67e4fd43720ef29eb3fc533c372228ed57fa0c61a1bd2881de16360c3d7"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Nick-Bottom-A-Midsummer-Night-s-Dream.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Nick-Bottom-Bottom-s-Dream-300503.zip",
             "bytes": 497832,
             "sha256": "f8ab9b9054efd4dfb6b31be5be58c24e93eaed96bdabc69684b2897ea206cd9d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Nick-Bottom-Bottom-s-Dream.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Nick-Bottom-Bottom-s-Dream.zip",
+            "bytes": 319949,
+            "sha256": "8a396565c7893c57062df21c19b97bf8d4fa08c9a74d9a1fe3edaca1caff3a0b"
           },
           {
             "formatId": "codex-cute",

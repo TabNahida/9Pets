@@ -72,6 +72,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-Default-313601.zip",
             "bytes": 567809,
             "sha256": "69b6f0764ead3136c6c547cbc135c70348ae148ad72e5ef1f94dfc158de66647"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lady-by-the-Lake-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lady-by-the-Lake-Default.zip",
+            "bytes": 755718,
+            "sha256": "a4996df1523e84fdea4860526c137de7c3234a571c80b0eb6c60ed45fb837d81"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lady-by-the-Lake-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lady-by-the-Lake-Default.zip",
+            "bytes": 595160,
+            "sha256": "abb7af86aee35f97cc6bdef4c82a35e3d9d759840540a9d9ab3df13dbe3518fc"
           }
         ],
         "qa": {
@@ -149,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-Memories-of-Spring-313602.zip",
             "bytes": 553774,
             "sha256": "946bb6742bdf33cfa39789db97b37d32cc32528d4af21d71cdb21cbe0fe18d5e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lady-by-the-Lake-Memories-of-Spring.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lady-by-the-Lake-Memories-of-Spring.zip",
+            "bytes": 665770,
+            "sha256": "841f82c1cead84a50ae472d17fa6fef048174b685bf8033f25044441735deef3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lady-by-the-Lake-Memories-of-Spring.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lady-by-the-Lake-Memories-of-Spring.zip",
+            "bytes": 615185,
+            "sha256": "29ba57ddbd892b1d92dbff9ca0a9087fd88ebbbbeb6164e00ba3484553a9009e"
           }
         ],
         "qa": {
@@ -227,6 +259,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Lady-by-the-Lake-A-Portrait-in-Polka-313603.zip",
             "bytes": 531521,
             "sha256": "bfa9fb1056ac23256829e7eacaaf7d3d6e477c6944937f150e42c7dff224ee73"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Lady-by-the-Lake-A-Portrait-in-Polka.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Lady-by-the-Lake-A-Portrait-in-Polka.zip",
+            "bytes": 805734,
+            "sha256": "4aa58e9044ca352e1b5d8edb2cd0cf3fc14da0c6f9b35fb18c5edd4cc9598788"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Lady-by-the-Lake-A-Portrait-in-Polka.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Lady-by-the-Lake-A-Portrait-in-Polka.zip",
+            "bytes": 653804,
+            "sha256": "76d78c0cfedd59830ff81d634c14db545c6c548471d41fca14c0e5bbda4bc97a"
           }
         ],
         "qa": {

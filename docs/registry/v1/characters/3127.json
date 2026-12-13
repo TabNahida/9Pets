@@ -395,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Marsha-Solace-for-the-Lost-312704.zip",
             "bytes": 1474222,
             "sha256": "027fbb6dde619f28c75de3dbe0577206b95c340eea81016a58b04b55f76f0033"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Marsha-Solace-for-the-Lost.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Marsha-Solace-for-the-Lost.zip",
+            "bytes": 504727,
+            "sha256": "7d8c499bd96101f6a126ef2e11e27d45def1d3be6268903b492128d23695c1df"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Marsha-Solace-for-the-Lost.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Marsha-Solace-for-the-Lost.zip",
+            "bytes": 597996,
+            "sha256": "9ec4b26edd22800dcd919f1afa6a694e11776c54d153575b380cfcdbe5a95bdf"
           }
         ],
         "qa": {

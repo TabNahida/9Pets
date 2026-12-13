@@ -167,6 +167,14 @@
             "sha256": "063797d05b22c890c9950ca89625fd1abea4c5934c726e5c5f5d0613db58adcc"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rabies-Catcher-in-the-Rye.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rabies-Catcher-in-the-Rye.zip",
+            "bytes": 487913,
+            "sha256": "79f0da192e3517199d0923c0d958d1cae702f6cfc7082cd09f0012eda85f33d0"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Rabies-Catcher-in-the-Rye.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Rabies-Space-Traveler-304203.zip",
             "bytes": 933802,
             "sha256": "0780069aa4e527bf8a6052a3ae7b088f3fc6647e97c3e50729f42576ddd9ea7c"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Rabies-Space-Traveler.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Rabies-Space-Traveler.zip",
+            "bytes": 540342,
+            "sha256": "f7b3e4a3a134d17437e214cda640d648cedc7a3a83adb256f68a1d8577c5c626"
           },
           {
             "formatId": "codex-cute",

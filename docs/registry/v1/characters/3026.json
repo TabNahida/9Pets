@@ -167,6 +167,14 @@
             "sha256": "522eaec855efb8f8ea871a2486bfffca9783079321392e97a20b25b88464684b"
           },
           {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mondlicht-Black-Rifle.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mondlicht-Black-Rifle.zip",
+            "bytes": 707349,
+            "sha256": "7e3a3355b973fc50ad301a8716a3945dc3131de0deae7fbbe1be59e5bcfe07d5"
+          },
+          {
             "formatId": "codex-cute",
             "releaseTag": "assets-codex-v2",
             "filename": "9Pets-Cute-Mondlicht-Black-Rifle.zip",
@@ -250,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mondlicht-Silver-Schirm-302603.zip",
             "bytes": 467327,
             "sha256": "d901d616706f765bbd69c71c9918263644067ec3a229b2a3a9e897bb5d83970e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mondlicht-Silver-Schirm.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mondlicht-Silver-Schirm.zip",
+            "bytes": 516488,
+            "sha256": "c58f02072abc75082cfad4d897d83670f593caef6525b4798210c212df91662c"
           },
           {
             "formatId": "codex-cute",

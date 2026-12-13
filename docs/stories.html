@@ -40,6 +40,9 @@
           <div class="story-tools">
             <input id="find" type="search" autocomplete="off">
             <div id="sections"></div>
+            <select id="voiceFilter" hidden>
+              <option value=""></option><option value="any"></option><option value="full"></option>
+            </select>
             <select id="mobileChapter"></select>
           </div>
           <div id="chapters"></div>
@@ -74,6 +77,14 @@
     <dialog id="reader" aria-labelledby="entryTitle">
       <div class="story-row reader-top">
         <h2 id="entryTitle"></h2>
+        <label id="storyVoiceControl" hidden>
+          <span id="voiceLabel">配音</span>
+          <select id="storyVoice">
+            <option value="auto"></option><option value="zh">中文</option><option value="en">English</option>
+            <option value="ja">日本語</option><option value="ko">한국어</option>
+          </select>
+          <small id="voiceCount"></small>
+        </label>
         <button class="btn" id="watch" hidden>观看过场</button>
         <button class="btn" id="editStory" hidden></button>
         <button class="btn" id="close">×</button>

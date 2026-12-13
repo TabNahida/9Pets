@@ -137,9 +137,27 @@
                 "pma": false
               }
             ]
+          },
+          "standingSpine": {
+            "modelClass": "portrait-spine",
+            "localSkel": "models/spine-standing/305903/standing/305903_m_p.skel",
+            "localAtlas": "models/spine-standing/305903/standing/305903_m_p.atlas",
+            "resourceDir": "reslib/rigs42/305903/",
+            "skelFile": "305903_m_p.skel",
+            "atlasFile": "305903_m_p.atlas",
+            "spineVersion": "4.2.36",
+            "pma": false
           }
         },
         "artifacts": [
+          {
+            "formatId": "spine-standing",
+            "releaseTag": "assets-spine-v2",
+            "filename": "9Pets-Spine-Standing-Door-Reflection-of-the-Self-305903.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-Standing-Door-Reflection-of-the-Self-305903.zip",
+            "bytes": 1497036,
+            "sha256": "fa6baaebf683cb9e79800894c55e1f09d8bf2261e8da70e3b186196047ec93cb"
+          },
           {
             "formatId": "spine-sd",
             "releaseTag": "assets-spine-v2",
@@ -147,11 +165,27 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Door-Reflection-of-the-Self-305903.zip",
             "bytes": 375417,
             "sha256": "76e9774d14e5a930fe2df55c149a515a1e576d535cb0351294a8215cff2a7f8f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Door-Reflection-of-the-Self.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Door-Reflection-of-the-Self.zip",
+            "bytes": 538029,
+            "sha256": "294e969a85314493b28589ef1a8fb63187646b030a3c81352898e1843c5a41e4"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Door-Reflection-of-the-Self.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Door-Reflection-of-the-Self.zip",
+            "bytes": 603726,
+            "sha256": "6db1788869d0ce1d6857372f9778567c42d5a87e13d63d402333f89c387b65c6"
           }
         ],
         "qa": {
           "grade": "B",
-          "standingType": "none",
+          "standingType": "spine",
           "hasChibi": true,
           "spineVersions": [
             "4.2.36"

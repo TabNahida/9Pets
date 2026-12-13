@@ -79,6 +79,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Default-314901.zip",
             "bytes": 2549750,
             "sha256": "5312d5199d3bdcb0bcffaecac1b2bee66a8baadb100f65afb4732fa29cf5e59e"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-The-Twins-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-The-Twins-Default.zip",
+            "bytes": 728848,
+            "sha256": "9878b5cb14260fb68e6d76570e725bd71d21f29cc18e285c2ef0dd5a9a29116c"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-The-Twins-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-The-Twins-Default.zip",
+            "bytes": 527952,
+            "sha256": "c86d828f72c56edc761fed261d7e668acdcd1acbb924ff576fc13386b90575ec"
           }
         ],
         "qa": {
@@ -165,6 +181,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Visitors-from-Utopia-314902.zip",
             "bytes": 2619673,
             "sha256": "6690abb4d8752b90f929ffb724f5182c178acf243b22053f061bccae6ce38dea"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-The-Twins-Visitors-from-Utopia.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-The-Twins-Visitors-from-Utopia.zip",
+            "bytes": 845239,
+            "sha256": "320cef2a1de5c0fa76918d7d9c6164cddb8c9cb18a8f80dc827096269adbc50d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-The-Twins-Visitors-from-Utopia.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-The-Twins-Visitors-from-Utopia.zip",
+            "bytes": 617238,
+            "sha256": "a44f88ed7adb9d9dda410595c78f1fe2656e83eec1e2c44f84fb8744e39d3826"
           }
         ],
         "qa": {
@@ -251,6 +283,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-The-Twins-Programmed-Eulogy-314903.zip",
             "bytes": 3295793,
             "sha256": "bd74eb461137206949c8c79f986b1123f2f767d1b2dd9ce5a804470f51f19a83"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-The-Twins-Programmed-Eulogy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-The-Twins-Programmed-Eulogy.zip",
+            "bytes": 1074173,
+            "sha256": "dab3032664c818809a7d38da73e06e4d04002aa99e8c06d1f74e3dab1a291990"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-The-Twins-Programmed-Eulogy.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-The-Twins-Programmed-Eulogy.zip",
+            "bytes": 834997,
+            "sha256": "5135ed5db057a7314d99d5291d0660e4f48746c72f96d18f9da4c60eef033a9a"
           }
         ],
         "qa": {

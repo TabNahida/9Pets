@@ -515,7 +515,11 @@ function renderSkins() {
     btn.className = `skin-item${idx === state.skinIndex ? " active" : ""}`;
 
     const img = document.createElement("img");
-    img.src = skin.thumb || ch.thumb || "";
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = skin.thumb || ch.thumb || "";
+    };
+    img.src = "reslib/wardrobe/" + skin.skinId + ".webp";
     img.alt = skin.skinNameEn;
 
     const info = document.createElement("div");

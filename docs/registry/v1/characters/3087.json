@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Default-308701.zip",
             "bytes": 2312689,
             "sha256": "d429bb677925e132c8a4c5e469a78f14b864435d2f9537081648a2f1c84b72fa"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3087-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3087-Default.zip",
+            "bytes": 658721,
+            "sha256": "dde86e00c9d145712fc206a9f2ec16e055ba61855f33cc841f2ba101b2e1e627"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3087-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3087-Default.zip",
+            "bytes": 516114,
+            "sha256": "5280018310fcef16baa006ad9420df1305c666f24a1c9ae649a1744af23402e2"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Towards-the-Ideal-Life-308702.zip",
             "bytes": 2502627,
             "sha256": "2612ad02be510c8660ee6b1b7170ff0d3f913ebb27cd8febaec8c4b0de0eddf1"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3087-Towards-the-Ideal-Life.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3087-Towards-the-Ideal-Life.zip",
+            "bytes": 704143,
+            "sha256": "06df4786d8cf4d111efe57aef03f5c1b2c3d77a9db729339c94b61daf839cf52"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3087-Towards-the-Ideal-Life.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3087-Towards-the-Ideal-Life.zip",
+            "bytes": 610325,
+            "sha256": "cdb5a07e4438f1660f447d07c9ef316ec6c99dc1070a33a108fd748462b090d7"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-By-the-Painted-City-308703.zip",
             "bytes": 1684579,
             "sha256": "ed6673fd57dcc71c348ab7e5eb6fc2899a2841e8b151284ecbf9945c27e36216"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3087-By-the-Painted-City.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3087-By-the-Painted-City.zip",
+            "bytes": 594420,
+            "sha256": "ed4e373a78f2ab8a9b40e5b11c8d71f2bc4b587106eb83f117c779c56279186f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3087-By-the-Painted-City.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3087-By-the-Painted-City.zip",
+            "bytes": 726711,
+            "sha256": "4d77829a92de1ed7a30eea464d6d5c426b65c912fd5de41785ccd583c1edf9e8"
           }
         ],
         "qa": {
@@ -347,6 +395,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-char-3087-Daughter-of-the-Wine-Dark-Sea-308704.zip",
             "bytes": 1464180,
             "sha256": "b2f1626bf83f69077cecaf575ffee5846648cd82170a2a93bc538f7b16560f2f"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-char-3087-Daughter-of-the-Wine-Dark-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-char-3087-Daughter-of-the-Wine-Dark-Sea.zip",
+            "bytes": 690306,
+            "sha256": "8ff0d7747cb92d3a3d0ec3a861dbdfbaffc2bdee3c8085089b4b248734d6ebe2"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-char-3087-Daughter-of-the-Wine-Dark-Sea.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-char-3087-Daughter-of-the-Wine-Dark-Sea.zip",
+            "bytes": 621498,
+            "sha256": "dbf2b701ee1fe5efa7446d7af7a397a9a0f85147cd4f3b256c435c676a90c139"
           }
         ],
         "qa": {

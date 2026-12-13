@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Default-307001.zip",
             "bytes": 962544,
             "sha256": "bed303effd314b71f60741854de74126695d6ab8330d533b65aafbb358ec268d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Black-Dwarf-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Black-Dwarf-Default.zip",
+            "bytes": 376798,
+            "sha256": "b33b90ab4128b7774dce63d8b1f123013d158fbba46e1a247fa88ea78aee7f3d"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Black-Dwarf-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Black-Dwarf-Default.zip",
+            "bytes": 500399,
+            "sha256": "2114ec7712abad55a8386da3935cebfddceb0a9d9a9316c94e6a61f16f9db237"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-The-Star-Reader-307002.zip",
             "bytes": 1040348,
             "sha256": "f052255eba1cd56e8d1a2db237de060adb4e45fd4e516f94acde9a615058ad51"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Black-Dwarf-The-Star-Reader.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Black-Dwarf-The-Star-Reader.zip",
+            "bytes": 420706,
+            "sha256": "5df4cb2f2f63f62a5c6dce3802d0d22152bcf17b7d53d2307b65d92f952f8ef2"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Black-Dwarf-The-Star-Reader.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Black-Dwarf-The-Star-Reader.zip",
+            "bytes": 535117,
+            "sha256": "8b5d80709a9a1fc3e0749416b13538be788e17a81d8b113a1a1e85fb9d27ae12"
           }
         ],
         "qa": {
@@ -258,6 +290,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Swing-Rise-Suspend-307003.zip",
             "bytes": 1037158,
             "sha256": "5199c551906e1aa4765e1660cdd025b1aa4b597515307aa6d1bef29b4ac2f65a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Black-Dwarf-Swing-Rise-Suspend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Black-Dwarf-Swing-Rise-Suspend.zip",
+            "bytes": 312962,
+            "sha256": "77e309c958dfbbf8ca44f3beb97ff8c31acdbc962ae9637ae4e72decf84d8148"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Black-Dwarf-Swing-Rise-Suspend.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Black-Dwarf-Swing-Rise-Suspend.zip",
+            "bytes": 450294,
+            "sha256": "70415f3196e8ba3d61de9f41effa3379cf7dba576c6f36601b877c587d93500b"
           }
         ],
         "qa": {
@@ -346,6 +394,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Black-Dwarf-Till-the-Sun-Falls-307004.zip",
             "bytes": 1009814,
             "sha256": "2e7fcda0a1b1fd687febdfc74eed3d60029d516bbd578f10a97b9252c84e9276"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Black-Dwarf-Till-the-Sun-Falls.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Black-Dwarf-Till-the-Sun-Falls.zip",
+            "bytes": 465760,
+            "sha256": "c158c2fdf1b773a991fc78662d1c2c2ad0464c8a2e2ff9e4ee29cf535f29f3bf"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Black-Dwarf-Till-the-Sun-Falls.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Black-Dwarf-Till-the-Sun-Falls.zip",
+            "bytes": 510860,
+            "sha256": "f82c0454113ee426345644f95406cf961e6a12e6b185b566c61cd5bf67debe47"
           }
         ],
         "qa": {

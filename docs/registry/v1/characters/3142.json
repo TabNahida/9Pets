@@ -289,6 +289,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Ramona-Before-Dawn-s-Break-314203.zip",
             "bytes": 2632483,
             "sha256": "1e8ea0a2b83923c3640c53638db6a0a937ed100a3d29eb5ca3dd759d20778f64"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Ramona-Before-Dawn-s-Break.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Ramona-Before-Dawn-s-Break.zip",
+            "bytes": 598506,
+            "sha256": "02c96b34792ee0f3c4f2566c7b027341ac013df01ed3ad6849fbd2bae03fe2a3"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Ramona-Before-Dawn-s-Break.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Ramona-Before-Dawn-s-Break.zip",
+            "bytes": 617051,
+            "sha256": "9f7f970368d97e884998f323f8c724fa70b8c1bc5744a479073f895c75a95b86"
           }
         ],
         "qa": {

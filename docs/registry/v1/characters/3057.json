@@ -165,6 +165,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mesmer-Jr-The-Instrumentalist-Rationalist-305702.zip",
             "bytes": 487387,
             "sha256": "f86693f1bde1ec07b1ac6c8dd9084b63a7a92fb052164803553daa346343e5b2"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mesmer-Jr-The-Instrumentalist-Rationalist.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mesmer-Jr-The-Instrumentalist-Rationalist.zip",
+            "bytes": 423193,
+            "sha256": "6c1a6e572e439ca46b856226d1f9817a8b965eb025c273706eb3159087a7c427"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Mesmer-Jr-The-Instrumentalist-Rationalist.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Mesmer-Jr-The-Instrumentalist-Rationalist.zip",
+            "bytes": 500727,
+            "sha256": "6f59a110683018fb48b588131c31bd6fed2c1326c5864675827a181209dd60e0"
           }
         ],
         "qa": {
@@ -242,6 +258,14 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Mesmer-Jr-A-Day-to-Rest-305703.zip",
             "bytes": 522070,
             "sha256": "4b5e698462753580d3de40f0d0c044b1ff7b19883d299a5f9bc8be7eb7b05845"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Mesmer-Jr-A-Day-to-Rest.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Mesmer-Jr-A-Day-to-Rest.zip",
+            "bytes": 374537,
+            "sha256": "7609230fc5804a03a60ca0d4c167225b9febfc69b6a60771a10b7f29deb89653"
           },
           {
             "formatId": "codex-cute",

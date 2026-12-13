@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Default-305601.zip",
             "bytes": 983854,
             "sha256": "705a6374f1227d3091d3f46d41e3110aab94b03e9c340bd7d8d3648b3558364d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Changeling-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Changeling-Default.zip",
+            "bytes": 541065,
+            "sha256": "81609a717b1d01c3dbe7990fbddad10fcea9ec83d6a55b86dd5704d8afbe8862"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Changeling-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Changeling-Default.zip",
+            "bytes": 539208,
+            "sha256": "c6bc3f574679d8e144b3c3199634bc362769272674756c60e0bc398d26a02b7f"
           }
         ],
         "qa": {
@@ -169,6 +185,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Hide-and-Seek-305602.zip",
             "bytes": 747907,
             "sha256": "cd9d31cc402e5c89369a0cbb1795d89dd8dd2240864899555347865e858629a5"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Changeling-Hide-and-Seek.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Changeling-Hide-and-Seek.zip",
+            "bytes": 577917,
+            "sha256": "008998a67c884816cdcf2f677a5fb2f0e7a2972dc48b982314b9efd52b1a7768"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Changeling-Hide-and-Seek.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Changeling-Hide-and-Seek.zip",
+            "bytes": 589367,
+            "sha256": "17918e17b77bde000ee5574951d58a8b28bf081b73f4b89bba57b228e5f72946"
           }
         ],
         "qa": {
@@ -261,6 +293,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-Voyage-from-your-Bed-305603.zip",
             "bytes": 1367207,
             "sha256": "2ea5506e49d7d947ee88f667cb4fb0629e8617f72d4ba776b06cf087dfdc213a"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Changeling-Voyage-from-your-Bed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Changeling-Voyage-from-your-Bed.zip",
+            "bytes": 659499,
+            "sha256": "b6ecd4a547de3086a557ac748b23317672d1ba5a461558d7e4f974d6ba2122f7"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Changeling-Voyage-from-your-Bed.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Changeling-Voyage-from-your-Bed.zip",
+            "bytes": 589853,
+            "sha256": "562fbca989362e137d6ca0b88adbd6e9b64c78514fbd18cd2db8f2445d722b50"
           }
         ],
         "qa": {
@@ -350,6 +398,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Changeling-The-Sound-of-Paradise-305604.zip",
             "bytes": 1414275,
             "sha256": "d5757427f6d560274284fcb55ac4bb93a7e0d4241b05ea643c10632e2d05633b"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Changeling-The-Sound-of-Paradise.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Changeling-The-Sound-of-Paradise.zip",
+            "bytes": 732833,
+            "sha256": "4290c152b0cb99b83927e5580fc18d3dab88763e7c5b3ccbfafe024cca52e08e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Changeling-The-Sound-of-Paradise.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Changeling-The-Sound-of-Paradise.zip",
+            "bytes": 692956,
+            "sha256": "19dd242610961865afc6fb6e8275b8f7ea95689ceef811d377e89b24a873c653"
           }
         ],
         "qa": {

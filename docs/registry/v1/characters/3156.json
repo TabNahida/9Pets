@@ -80,6 +80,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-Default-315601.zip",
             "bytes": 2390046,
             "sha256": "e30d2c9f451d3487c279af7ccfb11ffc387850b7551572c965de36bd2dbfcf01"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hedone-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hedone-Default.zip",
+            "bytes": 584868,
+            "sha256": "216d25dc0807f75df9ec90b80bd77891f8374804adaf3d4e38b2c4d92872b77e"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hedone-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hedone-Default.zip",
+            "bytes": 684241,
+            "sha256": "fc472249c99b0c1a296a57d4236e871315d6d49f6d90db5fc22e8709edd7353c"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-A-Cheers-to-the-Past-315602.zip",
             "bytes": 2565789,
             "sha256": "8617e44f277fd85afa2e3cf9231d9845a95c832cd5d75188e3559c11370e238d"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hedone-A-Cheers-to-the-Past.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hedone-A-Cheers-to-the-Past.zip",
+            "bytes": 603082,
+            "sha256": "dfff88cbbff8a8b46a7733d3593e0df0d870b1fd29497f00d319ad2f5169138f"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hedone-A-Cheers-to-the-Past.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hedone-A-Cheers-to-the-Past.zip",
+            "bytes": 647828,
+            "sha256": "f8e805863f680e6e0b56e877f636185f3f56a5224479c8bb9833e0fca1f0ea83"
           }
         ],
         "qa": {
@@ -255,6 +287,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Hedone-Beneath-the-Burning-Glow-315603.zip",
             "bytes": 2283332,
             "sha256": "5146b30d58e06011588d8eb95af968ee374185dbbe3dd5e7ee898355409c6078"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Hedone-Beneath-the-Burning-Glow.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Hedone-Beneath-the-Burning-Glow.zip",
+            "bytes": 581586,
+            "sha256": "86b6afeffc0bd375b129b4ad859776409f4733b7aaae2d1acc7d0c8fa961d3c5"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Hedone-Beneath-the-Burning-Glow.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Hedone-Beneath-the-Burning-Glow.zip",
+            "bytes": 593700,
+            "sha256": "6b9db3dc9515aed7d92e03b960f4ee9d65e3784a9183a55abe281c6c29a477ad"
           }
         ],
         "qa": {

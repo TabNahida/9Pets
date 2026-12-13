@@ -85,6 +85,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aisling-Default-316101.zip",
             "bytes": 1958823,
             "sha256": "40e1d1704ac58070bc96ce427a4feeb4782ecefbfc76c73e098f91d75a91f3d6"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aisling-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aisling-Default.zip",
+            "bytes": 647316,
+            "sha256": "8ee7094b83869ce2fcc79a60e0683523e0b3c3d5093ff03dd1f4fe7474dbe584"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aisling-Default.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aisling-Default.zip",
+            "bytes": 486568,
+            "sha256": "61b57b29f4592663bf7f2752987a87068ee412520213fca89c2a9f2ea01a7b80"
           }
         ],
         "qa": {
@@ -167,6 +183,22 @@
             "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-spine-v2/9Pets-Spine-SD-Aisling-In-the-Rising-Winds-316102.zip",
             "bytes": 1711873,
             "sha256": "cf4f1780117e2090d751dc4358a0bf6cc647ca3c30681a891256126621791ea9"
+          },
+          {
+            "formatId": "codex-normal",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Aisling-In-the-Rising-Winds.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Aisling-In-the-Rising-Winds.zip",
+            "bytes": 669128,
+            "sha256": "54f6ba0f5703aed50f6909bf3829fc65e97e91f9d2da03aa358ff7e0b72f76f9"
+          },
+          {
+            "formatId": "codex-cute",
+            "releaseTag": "assets-codex-v2",
+            "filename": "9Pets-Cute-Aisling-In-the-Rising-Winds.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-codex-v2/9Pets-Cute-Aisling-In-the-Rising-Winds.zip",
+            "bytes": 472798,
+            "sha256": "5ca33eb9d3fe54b57dded3255350d5bad7fe7711e390bb2918a0e0dd616f4a4f"
           }
         ],
         "qa": {
