@@ -2,7 +2,7 @@
 .shared-model-note { color:var(--accent); }
 .profile-only:not(.has-story-model) .stage-panel, .profile-only .wardrobe, .profile-only .voice-archive,
 .profile-only .portrait-resources { display:none; }
-.profile-only.has-story-model #profileSkills { grid-column:1/-1; order:3; max-width:820px; }
+.portrait #profileSkills:not([hidden]) { grid-column:1/-1; order:3; max-width:820px; }
 .profile-only.has-story-model #profileSkills article:first-child { border-top:1px solid var(--border); padding-top:16px; }
 .profile-only.has-story-model .stage-panel { order:-1; }
 body.embed-mode #profileSkills { display:none; }

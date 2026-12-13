@@ -25,7 +25,14 @@ def test_profile_data():
         assert row["releaseVersion"] == "4.2" and row["nameZh"] == name
         assert birthdays[cid]["name"] == name and len(birthdays[cid]["lines"]) >= 3
         if not row.get("profileOnly"):
-            continue  # A newer model bundle superseded this profile.
+            profile = load(f"characters/{cid}.json")["character"]
+            assert row["hasLive2D"] and not row.get("profileModel")
+            assert len(profile["skins"]) == row["skinCount"] >= 2
+            for skin in profile["skins"][:2]:
+                live = skin["models"]["live2d"]
+                assert live["motionsTotal"] and live["expressionsTotal"]
+                assert skin["skinId"] in live.get("resourcePath", live.get("localPath", ""))
+            continue
         assert cid not in playable
         assert not row["thumb"] and not row["skinCount"] and not row["hasChibiSpine"]
         profile = load(f"characters/{cid}.json")["character"]

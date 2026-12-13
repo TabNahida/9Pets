@@ -435,8 +435,8 @@ class AudioHub {
     const save=()=>this.save();
     locale.onchange=()=>this.setVoiceLanguage(locale.value);
     const coverage=make("p","");
-    const updateCoverage=()=>coverage.textContent=this.lang==="en"
-      ? tr("部分角色和剧情仅有中文录音。缺少英文时可在播放处切换中文配音。","Some lines only have Chinese recordings. You can switch to Chinese where a clip is missing.")
+    const updateCoverage=()=>coverage.textContent=["ja","ko"].includes(this.lang)
+      ? tr("日语与韩语录音仅覆盖部分联动角色。其他角色可切换中文或英文。","Japanese and Korean recordings cover select crossover characters. Choose Chinese or English for other characters.")
       : "";
     updateCoverage();
     locale.addEventListener("change",updateCoverage);

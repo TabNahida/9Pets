@@ -57,3 +57,23 @@ def test_exact_speaker_and_bank_identity_with_deduplicated_locales():
     assert build(catalog, stories, events, included) == {
         "3004": [[101401, 1, 1]], "3155": [[101401, 2, 2]],
     }
+
+
+def test_new_archive_aliases_require_matching_recordings():
+    cast = [{"nameZh": "诺格青枝", "charId": "3162"}, {"nameZh": "爱丝琳", "charId": "3161"}]
+    events = {
+        "1": {"en": "en/plotvoc_hero3162chapter15/1.ogg"},
+        "2": {"zh": "zh/plotvoc_hero3004chapter15/2.ogg"},
+        "3": {"zh": "zh/plotvoc_npc539503chapter14/3.ogg"},
+        "4": {"en": "en/plotvoc_npc539503chapter14/4.ogg"},
+    }
+    stories = [
+        (101435, {"start": 1, "frames": {"1": line("？", 3)}}),
+        (101503, {"start": 1, "frames": {
+            "1": line("安琪蕾特", 1, next=2), "2": line("安琪蕾特", 2, next=3),
+            "3": line("？", 4),
+        }}),
+    ]
+    assert build(cast, stories, events, {1, 2, 3, 4}) == {
+        "3161": [[101435, 1, 3]], "3162": [[101503, 1, 1]],
+    }

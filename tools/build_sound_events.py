@@ -283,6 +283,13 @@ def main():
         report[table] = dict(total=len(keys), matched=len(keys & matches.keys()), **counts)
     print(json.dumps(report, indent=2))
     print("Mapped", len(matches), "unique numbers. Multiple ID definitions:", sum(len(v)>1 for v in names.values()))
+    # Keep Wwise bank directory names in file paths, but expose the same
+    # language keys used by the browser, story tracks and imported clips.
+    for row in matches.values():
+        for channels in (row, row.get("layers", {})):
+            for bank, locale in (("jp", "ja"), ("kr", "ko")):
+                if bank in channels:
+                    channels[locale] = channels.pop(bank)
     write_json(opts.out, {"version":1, "revision":REVISION, "events":dict(sorted(matches.items()))})
 
 

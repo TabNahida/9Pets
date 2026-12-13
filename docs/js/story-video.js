@@ -174,10 +174,10 @@ export function moviePlayer(tr, subtitleLanguage) {
     $("movieBack").textContent=index?tr("上一幕","Previous"):tr("重播","Replay");
     $("movieStatus").textContent=tr("正在载入影片…","Loading clip…");
     prepare(cut);
-    const offerChinese=audioHub.lang==="en" && audioHub.settings.voice &&
+    const offerChinese=audioHub.lang!=="zh" && audioHub.settings.voice &&
       captions.some(c=>c.missing && audioHub.getClip(c.frame,"zh","zh"));
     $("movieChinese").hidden=!offerChinese;
-    $("movieChinese").textContent=tr("缺英文 · 切换中文重播","Missing English · Replay in Chinese");
+    $("movieChinese").textContent=tr("部分配音缺失 · 切换中文重播","Missing lines · Replay in Chinese");
     movie.loop=!!cut.loop;
     movie.volume=audioHub.settings.effects;
     movie.onended=next;

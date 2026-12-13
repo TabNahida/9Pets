@@ -486,7 +486,7 @@ function showLine(i,perform=false,direct=false) {
   setActor(line);
   const clip=audioHub.getClip(line);
   const muted=!audioHub.settings.voice;
-  const offerChinese=!clip&&!muted&&audioHub.lang==="en"&&!!audioHub.getClip(line,getLang(),"zh");
+  const offerChinese=!clip&&!muted&&audioHub.lang!=="zh"&&!!audioHub.getClip(line,getLang(),"zh");
   $("lineChinese").hidden=!offerChinese;
   $("replay").hidden=!clip||muted;
   $("rate").hidden=!clip||muted;

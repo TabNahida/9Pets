@@ -85,8 +85,8 @@ class NinePetsHandler(SimpleHTTPRequestHandler):
         clean = unquote(path.split("?", 1)[0].split("#", 1)[0])
         for prefix, base in (
             ("/models/", CANONICAL_DIR),
-            ("/reslib/audio/", ROOT / "assets/audio-extracted"),
             ("/reslib/", DIST_DIR / "reslib"),
+            ("/reslib/audio/", ROOT / "assets/audio-extracted"),
         ):
             if not clean.startswith(prefix):
                 continue
@@ -97,7 +97,7 @@ class NinePetsHandler(SimpleHTTPRequestHandler):
             if candidate.is_file():
                 return str(candidate)
             # Release archives also work when extracted directly into docs/.
-            break
+            continue
         return super().translate_path(path)
 
 

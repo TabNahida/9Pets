@@ -11,9 +11,85 @@
     "afflatus": "Mineral",
     "releaseVersion": "4.2",
     "releaseSortKey": 402,
-    "thumb": "",
-    "skins": [],
-    "profileOnly": true,
+    "thumb": "reslib/cubism42/316701/portrait.webp",
+    "skins": [
+      {
+        "skinId": "316701",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "isDefault": true,
+        "thumb": "reslib/cubism42/316701/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316701/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Mood": 10,
+              "Special": 10,
+              "TapBody": 2,
+              "Talk": 3,
+              "Idle": 2
+            },
+            "motionsTotal": 27,
+            "expressionsTotal": 8
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316701.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316701.zip",
+            "bytes": 4705940,
+            "sha256": "860a6ecee51f29ba7be06dd24faed8dfe291a28205221f20799b13bc893553b5"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      },
+      {
+        "skinId": "316702",
+        "skinSlug": "Insight-II",
+        "skinNameEn": "Insight II",
+        "skinNameZh": "洞悉Ⅱ",
+        "isDefault": false,
+        "thumb": "reslib/cubism42/316702/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316702/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 3,
+              "Special": 11,
+              "TapBody": 2,
+              "Idle": 2,
+              "Mood": 10
+            },
+            "motionsTotal": 28,
+            "expressionsTotal": 8
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316702.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316702.zip",
+            "bytes": 3872609,
+            "sha256": "7fcc6f0dd8d5c394ec1f69b38344bd60d7a20fe87b904de34240fc8dc416f998"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      }
+    ],
     "profileImage": "profile/3167.png",
     "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E6%B3%A2%E6%B3%BD%E8%92%82",
     "intro": "眷恋洞穴的泥滩人鱼，尝试躲避外界的隐匿学徒，你最羞涩的朋友之一。",

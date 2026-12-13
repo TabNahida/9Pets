@@ -13,7 +13,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "dist/reslib"
 REGISTRY = ROOT / "docs/registry/v1"
-LANGUAGES = ("zh", "en")
+LANGUAGES = ("zh", "en", "ja", "ko")
 HERO_BANK = re.compile(r"hero_?(3\d{3})", re.I)
 # Story captions keep these characters' ordinary names after a costume change.
 # The bank ID distinguishes the two separate playable identities.
@@ -76,7 +76,16 @@ def build(characters, stories, events, included):
             event = events.get(str(audio), {})
             if not any(event.get(l) for l in LANGUAGES):
                 continue
-            owners = names.get(frame.get("names", {}).get("zh"), set())
+            caption = frame.get("names", {}).get("zh")
+            owners = names.get(caption, set())
+            # Chapter 15 credits Ògail as Angelica. Only accept the alias
+            # when the localized recording itself identifies the same hero.
+            if (caption == "安琪蕾特" and "3162" in valid_roles and not owners
+                    and any("hero3162" in str(event.get(l, "")) for l in LANGUAGES)):
+                owners = {"3162"}
+            if (script_id == 101435 and "3161" in valid_roles and not owners
+                    and any("/plotvoc_npc539503chapter14/" in str(event.get(l, "")) for l in LANGUAGES)):
+                owners = {"3161"}
             if len(owners) != 1:
                 continue
             role = speaker(next(iter(owners)), event)

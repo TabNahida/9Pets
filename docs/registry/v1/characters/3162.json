@@ -11,9 +11,83 @@
     "afflatus": "Plant",
     "releaseVersion": "4.2",
     "releaseSortKey": 402,
-    "thumb": "",
-    "skins": [],
-    "profileOnly": true,
+    "thumb": "reslib/cubism42/316201/portrait.webp",
+    "skins": [
+      {
+        "skinId": "316201",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "isDefault": true,
+        "thumb": "reslib/cubism42/316201/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316201/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 12,
+              "TapBody": 3,
+              "Special": 3,
+              "Idle": 2
+            },
+            "motionsTotal": 20,
+            "expressionsTotal": 6
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316201.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316201.zip",
+            "bytes": 3059090,
+            "sha256": "04bea5ab155f1523a6a6d754a42791460ff79013023f43f0e5948c5d3b321312"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      },
+      {
+        "skinId": "316202",
+        "skinSlug": "Insight-II",
+        "skinNameEn": "Insight II",
+        "skinNameZh": "洞悉Ⅱ",
+        "isDefault": false,
+        "thumb": "reslib/cubism42/316202/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316202/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 12,
+              "TapBody": 3,
+              "Idle": 2,
+              "Special": 5
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316202.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316202.zip",
+            "bytes": 3419624,
+            "sha256": "7bc4364b271e7f14d5f5c09274513ee1d25f804e160372f1f2edf9396fbed354"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      }
+    ],
     "profileImage": "profile/3162.png",
     "huijiUrl": "https://res1999.huijiwiki.com/wiki/%E8%AF%BA%E6%A0%BC%E9%9D%92%E6%9E%9D",
     "intro": "摸索生命本质的学徒，尚在成长中的柔韧枝条，你最善于前行的朋友之一。",

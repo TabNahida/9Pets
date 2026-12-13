@@ -145,7 +145,9 @@ export function renderProfile(ch, bio) {
   const damage = ch.damage === "mental" ? tr("精神创伤", "Mental DMG") : tr("现实创伤", "Reality DMG");
   add(document.getElementById("dossierTags"), "span", damage, "dossier-pill");
   add(sidebar, "p", ch.intro, "profile-intro");
-  if (ch.profileModel) {
+  if (ch.skins?.length) {
+    main.hidden = !data && !bio?.lines?.length;
+  } else if (ch.profileModel) {
     add(sidebar, "small", tr("可查看剧情立绘和剧情录音。尚无战斗模型与技能配音。", "Story portrait and dialogue only. No battle rig or skill voices."));
   } else {
     add(sidebar, "small", tr("当前资源包未收录该角色的模型和录音。", "This pack has no model or recordings for this character."));

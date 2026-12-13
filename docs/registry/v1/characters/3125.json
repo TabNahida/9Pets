@@ -323,6 +323,44 @@
           "warnings": [],
           "errors": []
         }
+      },
+      {
+        "skinId": "312505",
+        "skinSlug": "Garment-312505",
+        "skinNameEn": "Garment 312505",
+        "skinNameZh": "衣着 312505",
+        "isDefault": false,
+        "thumb": "reslib/cubism42/312505/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/312505/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 16,
+              "Special": 15,
+              "Idle": 2,
+              "TapBody": 3,
+              "Mood": 2
+            },
+            "motionsTotal": 38,
+            "expressionsTotal": 10
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-312505.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-312505.zip",
+            "bytes": 5234510,
+            "sha256": "d139c020ab279719935208e822d51fd7dcd17682796ecf28ba719d5ebcce18ce"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
       }
     ],
     "rarity": 6,

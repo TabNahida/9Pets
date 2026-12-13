@@ -1,6 +1,12 @@
 .workbench > * { min-width: 0; }
 .voice-archive { font-size: 13px; }
 .voice-archive [hidden] { display:none; }
+.voice-languages { display:flex; gap:2px; margin:12px 0; padding:3px; border:1px solid var(--border); border-radius:5px; }
+.voice-languages button { flex:1 1 auto; padding:6px 2px; border:0; border-radius:3px; font:inherit; font-size:12px; background:none; color:var(--text-muted); cursor:pointer; }
+.voice-languages button:hover:enabled { color:var(--accent); }
+.voice-languages button[aria-pressed="true"] { background:#e0be82; color:#211a14; }
+.voice-languages button[aria-pressed="true"]:hover:enabled { color:#211a14; }
+.voice-languages button:disabled { opacity:.5; cursor:default; }
 #voiceCount { background:none; border:0; padding:7px 0; cursor:pointer; }
 #voiceCount::after { content:" ▾"; }
 #voiceCount[aria-expanded=true]::after { content:" ▴"; }

@@ -954,10 +954,10 @@ function updateSkillLanguage() {
   if (!button) return;
   const sounds=state.stage?._shot?.native?.sounds;
   const ids=sounds?[...sounds.values()].flatMap(group=>[...group]):[];
-  button.hidden=!(audioHub.lang==="en" && audioHub.settings.voice &&
+  button.hidden=!(audioHub.lang!=="zh" && audioHub.settings.voice &&
     ids.some(id=>audioHub.hasEvent(id,"voice","zh")) &&
-    !ids.some(id=>audioHub.hasEvent(id,"voice","en")));
-  button.textContent=getLang()==="zh"?"缺英文 · 中文重播":"No EN voice · Replay in Chinese";
+    !ids.some(id=>audioHub.hasEvent(id,"voice",audioHub.lang)));
+  button.textContent=getLang()==="zh"?"当前配音缺失 · 中文重播":"Voice unavailable · Replay in Chinese";
 }
 
 function buildReplayTrace() {

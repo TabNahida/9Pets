@@ -11,9 +11,85 @@
     "afflatus": "Spirit",
     "releaseVersion": "4.2",
     "releaseSortKey": 402,
-    "thumb": "",
-    "skins": [],
-    "profileOnly": true,
+    "thumb": "reslib/cubism42/316101/portrait.webp",
+    "skins": [
+      {
+        "skinId": "316101",
+        "skinSlug": "Default",
+        "skinNameEn": "Default",
+        "skinNameZh": "初始衣着",
+        "isDefault": true,
+        "thumb": "reslib/cubism42/316101/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316101/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 9,
+              "Mood": 2,
+              "Special": 4,
+              "TapBody": 5,
+              "Idle": 2
+            },
+            "motionsTotal": 22,
+            "expressionsTotal": 6
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316101.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316101.zip",
+            "bytes": 3203617,
+            "sha256": "146e558c1f82ccc98ea8e66ebdbc6897281d6f7a707e40fa824b57e25892f669"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      },
+      {
+        "skinId": "316102",
+        "skinSlug": "Insight-II",
+        "skinNameEn": "Insight II",
+        "skinNameZh": "洞悉Ⅱ",
+        "isDefault": false,
+        "thumb": "reslib/cubism42/316102/portrait.webp",
+        "models": {
+          "live2d": {
+            "modelClass": "portrait-live2d",
+            "resourcePath": "cubism42/316102/model.model3.json",
+            "texturesKept": 2,
+            "motionGroups": {
+              "Talk": 9,
+              "Special": 5,
+              "Idle": 2,
+              "TapBody": 5,
+              "Mood": 2
+            },
+            "motionsTotal": 23,
+            "expressionsTotal": 6
+          }
+        },
+        "artifacts": [
+          {
+            "formatId": "live2d-std",
+            "releaseTag": "assets-voices-v42",
+            "filename": "9Pets-Live2D-316102.zip",
+            "downloadUrl": "https://github.com/TabNahida/9Pets/releases/download/assets-voices-v42/9Pets-Live2D-316102.zip",
+            "bytes": 5945723,
+            "sha256": "d056426d63635095b6d3127d3a2dc0d1ec722e546bcd081d90054ef629ff035d"
+          }
+        ],
+        "qa": {
+          "standingType": "live2d",
+          "hasChibi": false
+        }
+      }
+    ],
     "profileImage": "profile/3161.png",
     "profileModel": "profile/3161/model.model3.json",
     "profileVoices": "profile/3161/lines.json",

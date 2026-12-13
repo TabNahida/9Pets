@@ -87,8 +87,9 @@ def main():
     parser.add_argument("--inventory", action="store_true", help="Pin generated archives after validating against original packs")
     parser.add_argument("--source", type=Path, default=DEFAULT)
     parser.add_argument("--site", type=Path)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args()
-    index = inventory(args.source) if args.inventory else json.loads(MANIFEST.read_text(encoding="utf-8"))
+    index = inventory(args.source) if args.inventory else json.loads(args.manifest.read_text(encoding="utf-8"))
     print(f"{len(index)} archives, {sum(x['bytes'] for x in index.values()):,} bytes")
     if args.site:
         extract(args.source, args.site, index)

@@ -36,7 +36,7 @@ export async function renderDialogue(heroId, skinId, current) {
   let total=0, onlyChinese=0;
   for(const [script,step,audio] of data) {
     if (!audioHub.hasEvent(audio)) {
-      if (audioHub.lang==="en" && audioHub.hasEvent(audio,"voice","zh")) onlyChinese++;
+      if (audioHub.lang!=="zh" && audioHub.hasEvent(audio,"voice","zh")) onlyChinese++;
       continue;
     }
     if (!groups.has(script)) groups.set(script,[]);
@@ -46,11 +46,11 @@ export async function renderDialogue(heroId, skinId, current) {
   if (!current() || !(total || onlyChinese)) return;
   panel.hidden=false;
   panel.querySelector("summary").textContent=tr("剧情语音","Story dialogue")+" · "+
-    (total || tr("仅有中文","Chinese only"));
+    (total || tr("可切换中文","Chinese available"));
   const notice=panel.querySelector(".voice-notice");
   notice.hidden=!onlyChinese;
   if (onlyChinese) {
-    notice.textContent=tr("仅有中文录音","Chinese only")+" · "+onlyChinese;
+    notice.textContent=tr("当前配音缺失，可听中文","Unavailable in the selected language, Chinese available")+" · "+onlyChinese;
     const button=document.createElement("button");
     button.type="button";
     button.className="voice-switch";

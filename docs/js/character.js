@@ -147,10 +147,11 @@ function renderVoiceList() {
         ? localize("此筛选下暂无可播放的配音。", "No playable clips for this selection.")
         : "";
   const missing=result.filter(r=>!r.clip);
-  const chineseOnly = new Set(audioHub.lang==="en" ? missing.filter(row=>audioHub.getClip(voiceKey(row),getLang(),"zh")) : []);
+  const chineseOnly = new Set(audioHub.lang!=="zh" ? missing.filter(row=>audioHub.getClip(voiceKey(row),getLang(),"zh")) : []);
   if (chineseOnly.size) {
+    const locale = {en:["英文","English"],ja:["日文","Japanese"],ko:["韩文","Korean"]}[audioHub.lang];
     voice.notice.textContent=localize(
-      missing.length+" 条暂无英文录音。",missing.length+" "+(missing.length===1?"line has":"lines have")+" no English recording.");
+      missing.length+" 条暂无"+locale[0]+"录音。",missing.length+" "+(missing.length===1?"line has":"lines have")+" no "+locale[1]+" recording.");
     const change=document.createElement("button");
     change.type="button";
     change.className="voice-switch";
@@ -220,11 +221,37 @@ function markVoiceRow() {
   }
 }
 
+function renderVoiceLanguages(rows) {
+  const bar = document.getElementById("voiceLanguages");
+  bar.replaceChildren();
+  bar.setAttribute("aria-label", localize("配音语言", "Voice language"));
+  const options = [["auto",localize("跟随页面","Auto")],["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"]];
+  for (const [lang,label] of options) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.lang = lang;
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(audioHub.settings.lang === lang));
+    const code = lang==="auto" ? getLang() : lang;
+    // Shared instrumental clips do not imply a localized voice pack.
+    const count = rows.filter(row => {
+      const clip = audioHub.getClip(voiceKey(row),getLang(),code);
+      return clip && !clip.url.includes("/hero3084_mainsfx/");
+    }).length;
+    button.title = label+" · "+count+localize(" 条可播放"," playable");
+    button.disabled = !count && lang !== "auto";
+    button.onclick = () => audioHub.setVoiceLanguage(lang);
+    bar.append(button);
+  }
+  bar.hidden = !rows.length;
+}
+
 async function refreshVoices() {
   if (isEmbed || !currentSkin()) return;
   const rev = ++voice.revision;
   const selected = voice.type.value;
   voice.rows = [];
+  document.getElementById("voiceLanguages").hidden = true;
   document.getElementById("roleDialogue").hidden=true;
   voice.list.replaceChildren();
   voice.touch.disabled = voice.idle.disabled = true;
@@ -251,6 +278,7 @@ async function refreshVoices() {
     voice.rows = rows.map((row) => ({ ...row, clip: audioHub.getClip(voiceKey(row)) }))
       .sort((a, b) => Number(!!b.clip) - Number(!!a.clip) || Number(!!a.bonus)-Number(!!b.bonus) || a.type - b.type || a.audio - b.audio);
     const ready = voice.rows.filter((row) => row.clip);
+    renderVoiceLanguages(rows);
     voice.touch.disabled = !ready.some((r) => touchTypes.includes(r.type));
     voice.idle.disabled = !ready.some((r) => idleTypes.includes(r.type));
     voice.next.hidden = !ready.length;
@@ -606,7 +634,7 @@ function renderTechInfo() {
   const qa = skin?.qa || {};
   const cells = [
     ["Skin ID", skin.skinId],
-    ["QA Grade", qa.grade || "B"],
+    ["QA Grade", qa.grade || "—"],
     ["Standing Type", qa.standingType || "none"],
     ["Spine Version", (qa.spineVersions || []).join(", ") || "N/A"],
     ["Auto Fixes", (qa.fixesApplied || []).join(", ") || "Clean source"],
@@ -795,6 +823,7 @@ async function init() {
     for (const b of els.bgButtons) b.title = b.textContent;
     renderVoiceLabels();
     renderHeader();
+    if (state.char.intro && !isEmbed) renderProfile(state.char, state.bio);
     renderSkins();
     renderSkinDetails();
   });
@@ -845,6 +874,10 @@ async function init() {
     });
     bindStageTools();
     bindVoiceArchive();
+    if (state.char.intro && !isEmbed) {
+      state.bio = (await birthdayCatalog())[charId];
+      document.querySelector(".side-stack").append(document.getElementById("profileStats"));
+    }
 
     const reqSkin = params.get("skin");
     if (reqSkin) {
@@ -855,6 +888,7 @@ async function init() {
     if (reqMode) state.mode = reqMode;
 
     renderHeader();
+    if (state.char.intro && !isEmbed) renderProfile(state.char, state.bio);
     renderSkins();
     renderSkinDetails();
     await loadSelectedMode();

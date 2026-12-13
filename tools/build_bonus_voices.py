@@ -20,7 +20,8 @@ else:
 
 BANKS = ROOT / "assets/audios/Android"
 OUT = LIB / "bonus"
-LANGUAGES = ("zh", "en")
+LANGUAGES = ("zh", "en", "ja", "ko")
+BANK_CODES = {"ja": "jp", "ko": "kr"}
 HERO = re.compile(r"hero_?(3\d{3})(?!\d)")
 
 
@@ -83,7 +84,7 @@ def collect(named, roster, used):
     for bank, events in lookup.items():
         sources = {}
         for lang in LANGUAGES:
-            rel = f"{lang}/{bank}.bnk"
+            rel = f"{BANK_CODES.get(lang,lang)}/{bank}.bnk"
             if rel not in extracted:
                 continue
             file = BANKS / rel
@@ -93,10 +94,11 @@ def collect(named, roster, used):
         for key, (event, role, kind) in events.items():
             row = {"event": event, "type": kind}
             for lang, matches in sources.items():
-                src = matches.get(key, {}).get(lang)
+                folder = BANK_CODES.get(lang, lang)
+                src = matches.get(key, {}).get(folder)
                 if not isinstance(src, str) or src in used:
                     continue
-                if not src.startswith(f"{lang}/{bank}/") or not src.endswith((".ogg", ".wav")):
+                if not src.startswith(f"{folder}/{bank}/") or not src.endswith((".ogg", ".wav")):
                     continue
                 if not (AUDIO / src).resolve().is_relative_to(AUDIO.resolve()):
                     raise ValueError(src)

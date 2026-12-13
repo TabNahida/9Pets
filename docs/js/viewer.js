@@ -470,6 +470,7 @@ export class ModelStage {
   }
 
   async loadLive2D(info, upstreamRawBase, upstreamCdnBase) {
+    if (info.resourcePath) return this.loadProfileLive2D(info.resourcePath);
     const token = ++this.loadToken;
     this.destroyCurrent();
     const baseMsg = this.onCallbacks.loadingText || "Loading Live2D...";
