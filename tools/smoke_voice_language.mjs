@@ -102,6 +102,14 @@ try {
   await page.locator("#roleDialogue summary").click();
   await page.locator("#dialogueList [data-audio='614001978']").click();
   await current("en",614001978);
+  await enter("/character.html?id=3014");
+  await page.click("[data-audio='play_hero3014_mainstory_39']");
+  await current("en","play_hero3014_mainstory_39");
+  await enter("/character.html?id=3003");
+  await page.click("#voiceLanguages [data-lang=zh]");
+  await page.click("[data-audio='play_plotvoc_hero3003_2389_2']");
+  await current("zh","play_plotvoc_hero3003_2389_2");
+  console.log("PASS bonus recordings shared with scenes and alternate takes");
   assert.deepEqual(errors,[]);
   console.log("PASS legacy defaults preserve volume, Aisling dialogue follows page");
 } finally { await browser.close(); }

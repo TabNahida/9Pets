@@ -12,6 +12,17 @@ const defaults = { lang:"auto", voice:0.85, effects:0.55, music:0.3, captions:tr
 const target = new EventTarget();
 function emit(type, payload) { target.dispatchEvent(new CustomEvent(type, {detail:payload})); }
 
+// Exact event IDs from story_audio_main / story_role_audio. Some bonus rows
+// omit a locale when the same clip also belongs to a scene, or when Wwise
+// supplies multiple takes. Resolve those locales through the event library.
+const bonusStoryIds = new Map([
+  ["play_plotvoc_hero3003_2389_2", 610001168],
+  ["play_plotvoc_hero3029_2035_2", 610001027],
+  ["play_hero3053_mainstory_46_2", 6205309],
+  ["play_hero3014_mainstory_39", 6201405],
+  ["play_hero3014_mainstory_40", 6201406],
+]);
+
 class AudioHub {
   constructor() {
     this.settings = { ...defaults };
@@ -220,7 +231,8 @@ class AudioHub {
     }
     const bonus=this.bonus.get(audio)?.[lang];
     if (bonus) return {audio, heroId, skinId, lang, url:resUrl("bonus/audio/"+bonus), subtitle:""};
-    const path=this.pickPath(this.eventFiles(audio,"voice",lang)[0],prefix,battleEvent);
+    const eventId = bonusStoryIds.get(audio) ?? audio;
+    const path=this.pickPath(this.eventFiles(eventId,"voice",lang)[0],prefix,battleEvent);
     return path ? {audio, heroId, skinId, lang, url:resUrl("audio/"+path),subtitle:""} : null;
   }
   getStory(entry) { return this.items.get("story:"+entry)?.lines || []; }
