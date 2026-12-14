@@ -1,7 +1,7 @@
 // The editor writes the scene graph out of order. Only follow reachable steps.
 // Keep paths deterministic so saving a branch and a line number can restore it.
 const languageIndex = {zh:0,en:2,ja:4,ko:6};
-const cueDelay = (seconds,lang) => Math.max(0,Number(seconds?.[languageIndex[lang]] ?? seconds?.[0]) || 0);
+const cueDelay = (seconds,lang) => Math.max(0,Number(typeof seconds==="number"?seconds:seconds?.[languageIndex[lang]] ?? seconds?.[0]) || 0);
 const normalize = name => name?.trim().toLowerCase();
 
 function track(channels,lang) {
@@ -23,18 +23,25 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
   }
   const lines=[];
   for(const {id,start,frames} of reels){
-    let step=start, bg="", fx=[], music=[];
+    let step=start, bg="", music=[], stages=[];
+    const startIndex=lines.length;
     const visited=new Set();
     while(frames[step]&&!visited.has(step)){
       visited.add(step);
       const frame=frames[step];
       bg=frame.bg||bg;
-      for(const [audio,op,delays,gain] of frame.fx||[]){
-        const delay=cueDelay(delays,lang);
-        if(op===0)music=[{audio,delay},...music.filter(m=>m.audio!==audio)];
-        if(op===1&&gain>0)fx.push({audio,delay});
+      const fx=[], events=[];
+      for(const [audio,op,delays,gain,ramp] of frame.fx||[]){
+        const cue={audio,op,gain:gain??1,fade:cueDelay(ramp,lang),delay:cueDelay(delays,lang)};
+        events.push(cue);
+        if(op===0)music=[cue,...music.filter(m=>m.audio!==audio)];
+        if(op===1&&gain>0)fx.push(cue);
         if(op===2)music=music.filter(m=>m.audio!==audio);
+        if(op===3)music=music.map(m=>m.audio===audio?{...m,gain}:m);
       }
+      const timing={hold:cueDelay(frame.hold,lang),read:cueDelay(frame.read,lang),
+        textDelay:cueDelay(frame.textDelay,lang),fade:cueDelay(frame.fade,lang),card:frame.card,events};
+      if(!frame.text)stages.push({step,bg,fx,music,...timing});
       if(frame.text){
         const speaker=frame.names?.zh||"";
         // This character's name is withheld for the first meeting. Keep the
@@ -47,8 +54,9 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
         const heroId=masked?"3161":slot||solo?byName.get(normalize(speaker)):undefined;
         const animation=slot?{mouth:track(slot[2],lang),motion:track(slot[3],lang),face:track(slot[4],lang)}:null;
         lines.push({script:id,step,speaker,names:frame.names,text:frame.text,title:!!frame.title,heroId,
-          animation,position:slot?.[1]??1,audio:frame.audio,delay:cueDelay(frame.delay,lang),bg,fx,music});
-        fx=[];
+          animation,position:slot?.[1]??1,audio:frame.audio,delay:cueDelay(frame.delay,lang),bg,fx,music,
+          ...timing,stages,translated:frame.translated});
+        stages=[];
       }
       const key=id+"-"+step;
       let next=frame.next;
@@ -62,6 +70,7 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
       }
       step=next;
     }
+    if(stages.length && lines.length>startIndex)lines.at(-1).outro=stages;
   }
   return lines;
 }

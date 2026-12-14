@@ -30,7 +30,7 @@ try {
     await page.waitForFunction(({lang,audio})=>{
       const a=window.hub.current;
       return a && (!audio || String(a.audio)===String(audio)) && a.clip.lang===lang && !a.element.paused &&
-        a.element.currentTime>.02 && a.element.currentSrc.includes('/audio/'+lang+'/');
+        a.element.currentTime>.02 && (a.element.currentSrc.includes('/audio/'+lang+'/') || a.element.hq && a.element.currentSrc.includes('/assets-sound-v1/'));
     },{lang,audio});
   };
   const select=async (panel,lang)=>{

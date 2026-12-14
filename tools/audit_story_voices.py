@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 import csv
+import gzip
 import hashlib
 import json
 import sys
@@ -60,7 +61,9 @@ def audit(web):
                 scripts = json.loads(z.read('reslib/story/index.json'))['scripts']
                 refs = {}
                 for sid in scripts:
-                    frames = json.loads(z.read(f'reslib/story/steps/{sid}.json'))['frames']
+                    path=f'reslib/story/steps/{sid}.json'
+                    body=z.read(path) if path in z.NameToInfo else gzip.decompress(z.read(path+'.gz'))
+                    frames=json.loads(body)['frames']
                     refs[sid] = [str(f['audio']) for f in frames.values() if f.get('audio') and f.get('text')]
             for member in z.namelist():
                 if member.startswith('reslib/audio/'):

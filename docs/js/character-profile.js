@@ -1,4 +1,5 @@
 // Local CN records with no playable battle skin yet.
+import {translation} from "./reading.js";
 import { getLang } from "./i18n.js";
 import { audioHub } from "./audio-hub.js";
 import { resUrl } from "./reslib.js";
@@ -144,7 +145,8 @@ export function renderProfile(ch, bio) {
   const data = ch.battleProfile;
   const damage = ch.damage === "mental" ? tr("精神创伤", "Mental DMG") : tr("现实创伤", "Reality DMG");
   add(document.getElementById("dossierTags"), "span", damage, "dossier-pill");
-  add(sidebar, "p", ch.intro, "profile-intro");
+  const english=translation(ch.charId);
+  add(sidebar, "p", tr(ch.intro,english.intro||ch.intro), "profile-intro");
   if (ch.skins?.length) {
     main.hidden = !data && !bio?.lines?.length;
   } else if (ch.profileModel) {
@@ -161,7 +163,8 @@ export function renderProfile(ch, bio) {
     add(sidebar, "p", tr("当前版本的技能与属性仍是占位数据，暂不展示。", "The available skills and stats are placeholders and have been omitted."));
     if (bio?.lines?.length) {
       add(main, "h2", tr("生日故事", "Birthday stories"));
-      for (const text of bio.lines) add(main, "p", text);
+      for (const text of tr(bio.lines,english.lines||bio.lines)) add(main, "p", text);
+      if(getLang()==="en"&&english.lines)add(main,"small","Unofficial English translation");
     }
   }
   if (bio?.lines?.length) {

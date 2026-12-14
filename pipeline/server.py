@@ -85,6 +85,7 @@ class NinePetsHandler(SimpleHTTPRequestHandler):
         clean = unquote(path.split("?", 1)[0].split("#", 1)[0])
         for prefix, base in (
             ("/models/", CANONICAL_DIR),
+            ("/reslib/", DIST_DIR / "edition" / "reslib"),
             ("/reslib/", DIST_DIR / "reslib"),
             ("/reslib/audio/", ROOT / "assets/audio-extracted"),
         ):

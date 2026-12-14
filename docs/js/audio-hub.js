@@ -2,13 +2,15 @@ import { getLang, showToast } from "./i18n.js";
 import { languages, library, localText, readPack } from "./media-library.js";
 import { resUrl, openMediaPacks, hasLocalResource } from "./reslib.js";
 
+import {soundIndex,SoundClip,hasTrack,prepare,primeTracks} from "./soundtrack.js";
+
 const names = {
   zh: "其他 编队 进入战斗 一、二阶咒语 三阶咒语 至终的仪式 受击 战斗结算 退场 获得衣着 突破 召唤 特殊触碰 普通触碰 天气变化 主界面欢迎 主界面闲置 问候 技能 缩略图问候 特殊闲置一 特殊闲置二 限定入场 特殊互动 特殊回应 拖动回应 多段语音 第三技能牌".split(" "),
   en: "Other|Formation|Enter battle|Rank 1–2|Rank 3|Ultimate|Hit|Result|Retreat|Garment|Breakthrough|Summon|Special touch|Touch|Weather|Welcome|Idle|Greeting|Skill|Portrait|Idle I|Idle II|Entrance|Interaction|Response|Drag|Dialogue|Third skill".split("|"),
 };
 const tr = (zh,en) => getLang() === "zh" ? zh : en;
 const prefsKey = "9pets-audio-v1";
-const defaults = { lang:"auto", voice:0.85, effects:0.55, music:0.3, captions:true };
+const defaults = { hq:true, lang:"auto", voice:0.85, effects:0.55, music:0.3, captions:true };
 const target = new EventTarget();
 function emit(type, payload) { target.dispatchEvent(new CustomEvent(type, {detail:payload})); }
 
@@ -75,6 +77,7 @@ class AudioHub {
     const element = this.voiceElement ??= new Audio();
     this.voiceUnlocked = true;
     element.src = "data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    if(this.settings.hq)primeTracks(element.src);
     element.play().catch(() => { if (!this.current) this.voiceUnlocked = false; });
   }
 
@@ -105,6 +108,7 @@ class AudioHub {
     // A mounted core ZIP carries all IDs. Prefer the server's coverage list
     // when present so a partial set of local packs doesn't enable dead links.
     const hostedURL = new URL("../reslib/events.json",import.meta.url);
+    const tracks=soundIndex();
     return this.resLoading ??= fetch(hostedURL)
       .then(r => r.ok ? r.json() : null)
       .catch(()=>null)
@@ -113,13 +117,25 @@ class AudioHub {
           data = await fetch(resUrl("events.json")).then(r => r.json());
           data.hosted = [];
         }
+        await tracks;
         this.events = data?.events || {};
         this.hosted = data?.hosted ? new Set(data.hosted) : null;
         return !!data;
       }).catch(() => false);
   }
   available(file) {
-    return file && (!this.hosted || this.hosted.has(file) || hasLocalResource("audio/"+file));
+    return file && (!this.hosted || this.hosted.has(file) || hasTrack(file) || hasLocalResource("audio/"+file));
+  }
+  high(key) {
+    return this.hosted && key && hasTrack(key) && (this.settings.hq || !this.hosted.has(key))
+      && !hasLocalResource("audio/"+key);
+  }
+  warm(id,channel="voice"){
+    for(const group of this.eventFiles(id,channel))if(this.high(group[0]))prepare(group[0]);
+  }
+  track(path) {
+    const url=resUrl("audio/"+path);
+    return this.high(path)?new SoundClip(path,this.hosted.has(path)?url:null):new Audio(url);
   }
   eventFiles(id, channel="voice", voiceLang=this.lang) {
     const row = this.events[id];
@@ -141,7 +157,7 @@ class AudioHub {
     chosen?.set(id,path);
     return path;
   }
-  async playEvent(id, {channel="voice", onended, battleEvent, loop, speed=1}={}) {
+  async playEvent(id, {channel="voice", onended, battleEvent, loop, speed=1, gain=1, fade=0}={}) {
     if (channel==="voice") return this.cue({audio:id,inline:true,onended,battleEvent,speed});
     const music = channel==="music";
     const version = music ? ++this.musicVersion : this.effectVersion;
@@ -149,25 +165,45 @@ class AudioHub {
     if (version !== (music ? this.musicVersion : this.effectVersion)) return false;
     const groups=this.eventFiles(id,channel);
     if (!groups.length || !(music ? this.settings.music : this.settings.effects)) return false;
-    if (music) this.bgm?.pause();
+    if (music) {this.bgm?.pause();this.bgm?.dispose?.()}
     const results=await Promise.all(groups.map(async (options,idx)=>{
       const path=this.pickPath(options,channel+":"+id+":"+idx,battleEvent);
-      const el = new Audio(resUrl("audio/"+path));
+      const el = this.track(path);
+      el.eventId=id;
+      el.gain=fade?0:gain;
       el.playbackRate=speed;
       el.loop=loop??music;
       if (music) this.bgm=el;
       else this.effects.add(el);
       const done=()=>{
+        clearInterval(el.ramp);
+        el.dispose?.();
         if(this.bgm===el) this.bgm=null;
         this.effects.delete(el);
         if (!idx) onended?.();
       };
       el.onended=el.onerror=done;
       this.mix();
-      try { await el.play(); return true; }
-      catch { this.effects.delete(el); if(this.bgm===el) this.bgm=null; return false; }
+      try { await el.play(); if(fade)this.ramp(el,gain,fade); return true; }
+      catch { el.dispose?.();this.effects.delete(el); if(this.bgm===el) this.bgm=null; return false; }
     }));
     return results.some(Boolean);
+  }
+  ramp(el,gain,seconds,stop=false){
+    if(!el)return;
+    clearInterval(el.ramp);
+    const from=el.gain??1,start=performance.now();
+    const tick=()=>{
+      const t=seconds?Math.min(1,(performance.now()-start)/(seconds*1000)):1;
+      el.gain=from+t*(gain-from);
+      this.mix();
+      if(t>=1){
+        clearInterval(el.ramp);
+        if(stop&&this.bgm===el)this.stopEvent("music");
+      }
+    };
+    if(seconds)el.ramp=setInterval(tick,40);
+    tick();
   }
   stopEvent(channel) {
     if(channel==="voice") return this.stopVoice();
@@ -175,7 +211,8 @@ class AudioHub {
     for(const el of music ? [this.bgm] : this.effects) {
       if (!el) continue;
       el.onended=el.onerror=null;
-      el.pause();
+      clearInterval(el.ramp);
+      el.pause();el.dispose?.();
       this.paused.delete(el);
     }
     if(music){this.musicVersion++;this.bgm=null;}
@@ -236,12 +273,12 @@ class AudioHub {
       return { ...row, url:this.url(row), subtitle:localText(row.subtitle, captionLang) };
     }
     const bonus=this.bonus.get(audio)?.[lang];
-    if (bonus) return {audio, heroId, skinId, lang, url:resUrl("bonus/audio/"+bonus), subtitle:""};
+    if (bonus) return {audio, heroId, skinId, lang, path:hasTrack(bonus)?bonus:"bonus/"+bonus, url:resUrl("bonus/audio/"+bonus), subtitle:""};
     const eventId = bonusStoryIds.get(audio) ?? audio;
     // Non-verbal story cues (e.g. animal calls) use the shared sound bank.
     const shared=!!script && this.sharedStorySound(eventId);
     const path=this.pickPath(this.eventFiles(eventId,shared?"sfx":"voice",lang)[0],prefix,battleEvent);
-    return path ? {audio, heroId, skinId, lang, shared, url:resUrl("audio/"+path),subtitle:""} : null;
+    return path ? {audio, heroId, skinId, lang, shared, path, url:resUrl("audio/"+path),subtitle:""} : null;
   }
   getStory(entry) { return this.items.get("story:"+entry)?.lines || []; }
   storySource(entry) { return this.items.get("story:"+entry)?.source || ""; }
@@ -273,8 +310,9 @@ class AudioHub {
     const clip = this.getClip({...request,audio});
     if (!clip || ticket!==this.version) return false;
     this.releaseVoice();
-    const element = this.voiceElement ??= new Audio();
-    element.src = clip.url;
+    const hq=this.high(clip.path)&&!clip.url.startsWith("blob:");
+    const element = hq ? new SoundClip(clip.path,clip.url) : (this.voiceElement ??= new Audio());
+    if(!hq)element.src = clip.url;
     if (request.dialogue) clip.subtitle ||= request.dialogue;
     const active = {clip,element,heroId,skinId,type,audio,analyser:null,dialogue:!!request.dialogue};
     this.current = active;
@@ -288,7 +326,8 @@ class AudioHub {
     };
     element.onended = finish;
     element.onerror = finish;
-    try {
+    if(hq)active.analyser=element.meter(this.context);
+    else try {
       this.context ??= new AudioContext();
       if (this.context.state === "suspended") {
         this.context.resume().catch(()=>{});
@@ -329,9 +368,10 @@ class AudioHub {
     this.current=null;
     active.element.onended=active.element.onerror=null;
     active.element.pause();
+    active.element.dispose?.();
     this.paused.delete(active.element);
     active.source?.disconnect();
-    active.analyser?.disconnect();
+    active.analyser?.disconnect?.();
     if(this.caption) this.caption.hidden=true;
     this.mix();
     emit("stop",active);
@@ -345,9 +385,9 @@ class AudioHub {
     this.urls.clear();
   }
   mix() {
-    if(this.bgm) this.bgm.volume=this.settings.music*(this.current?0.32:1);
+    if(this.bgm) this.bgm.volume=Math.min(1,this.settings.music*(this.bgm.gain??1)*(this.current?0.32:1));
     if(this.current) this.current.element.volume=this.settings.voice;
-    for(const effect of this.effects) effect.volume=this.settings.effects;
+    for(const effect of this.effects) effect.volume=Math.min(1,this.settings.effects*(effect.gain??1));
   }
   async music(scene) {
     this.scene=scene;
@@ -357,7 +397,7 @@ class AudioHub {
     if(this.scene!==scene || version!==this.musicVersion) return;
     const track=this.items.get("music:"+scene);
     if(!this.settings.music) return;
-    let url;
+    let url,stream;
     if(track) url=this.url(track);
     else if(scene==="battle"){
       await this.loadResAudio();
@@ -365,9 +405,9 @@ class AudioHub {
       // Wwise's transition cues in this playlist are short one-shots.
       const loop=this.events[3410001]?.common?.find?.(p=>p.endsWith("/23622818.ogg"));
       if(!this.available(loop)) return;
-      url=resUrl("audio/"+loop);
+      stream=this.track(loop);
     } else return;
-    const bgm=this.bgm=new Audio(url);
+    const bgm=this.bgm=stream||new Audio(url);
     bgm.loop=true;
     this.mix();
     bgm.play().catch(()=>{ /* retry on a user gesture */ });
@@ -383,7 +423,7 @@ class AudioHub {
     if(!this.settings.effects) return true;
     const effect=new Audio(this.url(item));
     this.effects.add(effect);
-    effect.volume=this.settings.effects;
+    effect.volume=Math.min(1,this.settings.effects*(effect.gain??1));
     effect.onended=effect.onerror=()=>this.effects.delete(effect);
     effect.play().catch(()=>this.effects.delete(effect));
     return true;
@@ -454,6 +494,9 @@ class AudioHub {
     locale.value=this.settings.lang;
     const save=()=>this.save();
     locale.onchange=()=>this.setVoiceLanguage(locale.value);
+    const hq=make("input","",make("label",tr("高清音质（消耗更多流量）","High quality (uses more data)")));
+    hq.type="checkbox";hq.checked=this.settings.hq;
+    hq.onchange=()=>{this.settings.hq=hq.checked;save()};
     const coverage=make("p","");
     const updateCoverage=()=>coverage.textContent=["ja","ko"].includes(this.lang)
       ? tr("日语与韩语录音仅覆盖部分联动角色。其他角色可切换中文或英文。","Japanese and Korean recordings cover select crossover characters. Choose Chinese or English for other characters.")

@@ -63,7 +63,9 @@ export function moviePlayer(tr, subtitleLanguage) {
     c.request=new AbortController();
     const timeout=setTimeout(()=>c.request.abort(),10000);
     try {
-      const response=await fetch(c.path,{signal:c.request.signal});
+      const original=c.path.replace("/reslib/audio/","/reslib/sync/");
+      let response=await fetch(original,{signal:c.request.signal});
+      if(!response.ok && original!==c.path)response=await fetch(c.path,{signal:c.request.signal});
       if(!response.ok)throw Error(response.status);
       c.buffer=await mix.decodeAudioData(await response.arrayBuffer());
     }catch{c.unavailable=true}
@@ -117,7 +119,7 @@ export function moviePlayer(tr, subtitleLanguage) {
       for(const [id,op,delay,gain] of frame.fx||[]){
         if(op!==1)continue;
         for(const group of audioHub.eventFiles(id,"sfx")){
-          addSound(resUrl("audio/"+group[0]),at+(delay[channel]||0),audioHub.settings.effects*gain);
+          addSound(resUrl("audio/"+group[0]),at+(typeof delay==="number"?delay:delay[channel]||0),audioHub.settings.effects*gain);
         }
       }
     }

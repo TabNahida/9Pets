@@ -1,3 +1,4 @@
+import {translation} from "./reading.js";
 let birthdays;
 export function birthdayCatalog() {
   birthdays ??= fetch(new URL("../registry/v1/media/birthdays.json", import.meta.url))
@@ -8,7 +9,8 @@ export function birthdayCatalog() {
 }
 
 export function birthdayLines(id, bio) {
-  return (bio?.lines || []).map(text => ({
-    speaker: bio.name, text, heroId: Number(id)
+  const en=translation(id);
+  return (bio?.lines || []).map((text,i) => ({
+    speaker:bio.name, names:{zh:bio.name,en:en.name}, text:{zh:text,en:en.lines?.[i]},translated:true,heroId:Number(id)
   }));
 }

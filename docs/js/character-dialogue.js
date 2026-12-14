@@ -1,5 +1,6 @@
 // Archive lines belong to an outfit. Story lines belong to a speaker and
 // retain their script/step IDs, so they never enter idle, touch or battle pools.
+import {title,readStep} from "./reading.js";
 import { audioHub } from "./audio-hub.js";
 import { getLang } from "./i18n.js";
 import { localText } from "./media-library.js";
@@ -73,13 +74,18 @@ export async function renderDialogue(heroId, skinId, current) {
     const id=Number(select.value), ticket=++version;
     link.href="stories.html?story="+id;
     list.textContent=tr("正在载入对白…","Loading dialogue…");
-    scripts ??= json(resUrl("story/index.json")).then(data=>data.scripts).catch(()=>null);
+    scripts ??= json(resUrl("story/index.json")).catch(()=>null);
     try {
-      const [{frames}, names]=await Promise.all([json(resUrl("story/steps/"+id+".json")),scripts]);
+      const info=await scripts, names=info?.scripts;
+      const {frames}=await readStep(id,info?.compressed);
       if (!current() || version!==ticket) return;
       for(const option of select.options) {
         const name=names?.[option.value]?.name;
-        if(name) option.text=name+" · "+groups.get(Number(option.value)).length;
+        if(name) option.text=title(name)+" · "+groups.get(Number(option.value)).length;
+      }
+      if(getLang()==="en" && Object.values(frames).some(f=>f.translated)){
+        notice.hidden=false;
+        notice.textContent="Includes machine-translated dialogue.";
       }
       list.replaceChildren();
       for (const [step,audio] of groups.get(id)) {

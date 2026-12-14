@@ -2,12 +2,20 @@
 
 打开 [9Pets](https://9pets.tab.homes/)，在角色页点一条语音，或在剧情页点「开始演出」。网页按需载入录音和画面，无需预先下载或导入 ZIP。配音默认跟随页面语言。英文录音缺失且有中文录音时，可以在角色页、剧情对白、过场和技能预览里切换中文。手动选择会保存在当前浏览器，界面和字幕设置保持不变。点「音频设置 → 配音语言 → 跟随页面」可恢复自动切换。
 
+## 英文阅读和高清音质
+
+英文界面会显示英文衣着说明、简介、生日故事和剧情。剧本已有的英文保留原文，缺少英文的部分由本机翻译并在阅读器中标注。补译内容可能与录音措辞不同。要听英文配音并看中文字幕，可在剧情窗口上方选择 English，下方选择「字幕 · 中文」。
+
+在[《缺席》](https://9pets.tab.homes/stories.html?story=306612)点「播放原声」，可以看到标题和地点牌，再进入第一句对白。「跳过转场」可直接进入该句。默认 1× 使用剧本中的分步时长和声音延迟。对白会等录音播完，并保留阅读时间。缺少的录音不会用合成语音替代。
+
+网页默认使用[高清分段音轨](https://github.com/TabNahida/9Pets/releases/tag/assets-sound-v1)，按时间定位到对应片段。显示 HQ 时正在用高清音轨。网络慢时，有轻量版的录音会自动回退。可在「音频设置」取消「高清音质」，下一次播放生效。部分环境音只有高清版本。
+
 ## 直接观看
 
 - [全角色技能演出](https://9pets.tab.homes/battle.html?mode=skills)中点「选角色」，输入角色名、编号或衣着。点击衣着后可分别播放两个技能与终结技。勾选「仅有过场视频」可筛选带影片的衣着。首次进入若浏览器阻止声音，点「从头有声播放」。
 - [37 · 泉眼深处](https://9pets.tab.homes/battle.html?mode=skills&hero=3066&skin=306604&skill=ult)和 [3155 的短版](https://9pets.tab.homes/battle.html?mode=skills&hero=3155&skin=315501&skill=ult&cut=short)可直接观看带配音的终结技。短版可单独播放，正常战斗使用完整版本。
 - [序章](https://9pets.tab.homes/stories.html?story=100001)从过场开始，播放完毕后自动进入对白，也可以直接切至对白。开启自动播放后会等该句录音结束再翻页。分支需要点选，试试[第一章的选项](https://9pets.tab.homes/stories.html?story=100101)。
-- [爱丝琳](https://9pets.tab.homes/character.html?id=3161)、[诺格青枝](https://9pets.tab.homes/character.html?id=3162)和[波泽蒂](https://9pets.tab.homes/character.html?id=3167)已有资料及头像。爱丝琳有剧情 Live2D、14 个动作和 17 句中英文剧情录音。另两名角色缺少完整的立绘和录音。三人的战斗模型均未收录。
+- [爱丝琳](https://9pets.tab.homes/character.html?id=3161)、[诺格青枝](https://9pets.tab.homes/character.html?id=3162)和[波泽蒂](https://9pets.tab.homes/character.html?id=3167)均可查看衣着、播放语音和打开网页桌宠。
 
 ## 高清下载与本机预览（可选）
 

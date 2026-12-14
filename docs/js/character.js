@@ -2,6 +2,7 @@
 import { applyStaticI18n, bindLangToggle, formatBytes, getLang, showToast, t } from "./i18n.js";
 import { ModelStage } from "./viewer.js";
 import { audioHub } from "./audio-hub.js";
+import { readingReady, translation } from "./reading.js";
 import { birthdayCatalog } from "./birthdays.js";
 import { renderProfile, mountProfileDialogue } from "./character-profile.js";
 import { profileImage } from "./profile-image.js";
@@ -388,7 +389,7 @@ function bindVoiceArchive() {
     const displayId=audioHub.bonus.has(event.audio)
       ? voice.rows.filter(row=>row.type===event.type).findIndex(row=>row.audio===event.audio)+1
       : event.audio;
-    voice.title.textContent = (event.dialogue ? localize("剧情语音","Story dialogue") : audioHub.typeName(event.type)) + " · " + displayId;
+    voice.title.textContent = (event.dialogue ? localize("剧情语音","Story dialogue") : audioHub.typeName(event.type)) + " · " + displayId + (event.element.hq?" · HQ":"");
     voice.next.hidden=false;
     voice.next.textContent = localize("下一条","Next clip");
     voice.pause.textContent = localize("暂停","Pause");
@@ -667,7 +668,7 @@ function renderTechInfo() {
 function renderSkinDetails() {
   const skin = currentSkin();
   if (els.skinLore) {
-    const desc = (skin?.skinDescription || "").trim();
+    const desc = (getLang()==="en" && translation(state.char.charId).garments?.[skin?.skinId] || skin?.skinDescription || "").trim();
     if (desc) {
       els.skinLore.textContent = `“${desc}”`;
       els.skinLore.style.display = "";
@@ -853,6 +854,7 @@ async function init() {
     const idxRes = await fetch("registry/v1/index.json");
     if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
     state.indexData = await idxRes.json();
+    if (!isEmbed) await readingReady;
 
     const charId = await resolveCharacterId(state.indexData);
     if (!charId) throw new Error("Character not found in registry.");
