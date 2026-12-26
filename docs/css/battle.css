@@ -479,3 +479,19 @@ body.skill-preview .battle-viewport .active-cast-card-box { display:none }
 }
 .unit-hud-ally .unit-overhead { max-width:var(--squad-label,none); }
 .unit-hud-ally .unit-name-micro { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+
+/* A cutaway should take the whole view. Reveal transport controls on
+   pointer activity, touch or keyboard navigation, even during a long shot. */
+.in-shot .unit-hud-enemy.targeted .unit-ground-ring,
+.in-ultimate :is(.enemy-reticle,.unit-ground-ring,.unit-overhead) { visibility:hidden }
+.battle-viewport-edge .hud-float-replay {transition:opacity .2s}
+.battle-viewport-edge.in-ultimate:not(.shot-paused,.show-controls)
+  :is(.hud-float-tc,.hud-float-tl,.hud-float-tr,.hud-float-replay,.hud-float-bl):not(:has(:focus-visible)),
+.battle-viewport-edge.movie-playing :is(.active-cast-card-box,.hit-stack,.float-dmg) {opacity:0}
+.battle-viewport-edge.in-ultimate.show-controls .hud-float-replay {opacity:1}
+.battle-fx-layer .hit-stack, .battle-fx-layer .hit-stack.float-dmg {
+  font-size:max(12px,var(--hit-size,2.55vw));
+  font-style:italic;
+  line-height:1;
+}
+.hit-stack div { filter:drop-shadow(-3px 2px 3px #fff4dc55) }

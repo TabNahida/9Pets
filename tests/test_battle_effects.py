@@ -48,3 +48,56 @@ assert.equal(resolveTimeline(pack,{...event,side:"enemy"}),null);
         ["node", "--input-type=module"], cwd=Path(__file__).resolve().parents[1],
         encoding="utf-8", input=script, check=True, timeout=15,
     )
+
+
+def test_cold_cinematic_selection():
+    script = r"""
+import assert from "node:assert/strict";
+import { loadEffects, mountVideo, syncVideo } from "./docs/js/native-effects.js";
+import { blockActors, shotCamera } from "./docs/js/battle-direction.js";
+
+const calls=[];
+globalThis.fetch=async url=>{
+  calls.push(url);
+  if (url.endsWith("/cues.json")) return Response.json({
+    actors:{3066:{"37_306604_unique":[8,[]],"37_306605_unique":[11,[]]}},
+    videos:{"37_306604_unique":["movie37",0,8]}
+  });
+  if (url.endsWith(".webm")) return new Response("local clip");
+  return new Response("",{status:404});
+};
+await loadEffects("3066","306605");
+await loadEffects("3066","306604",true);
+assert.equal(calls.filter(x=>x.endsWith(".webm")).length,0);
+const pack=await loadEffects("3066","306604");
+assert.equal(calls.filter(x=>x.endsWith(".webm")).length,1);
+globalThis.document={createElement:()=>({
+  dataset:{},canPlayType:()=>"probably",setAttribute(){},pause(){},remove(){},removeAttribute(){},load(){}
+})};
+const s={native:{pack,length:8,video:{key:"movie37",start:0,duration:8}},rate:1,end:8,t:0};
+mountVideo({append(){}},s);
+await Promise.resolve();
+assert.ok(s.movie.src.startsWith("blob:"));
+assert.equal(calls.filter(x=>x.endsWith(".webm")).length,1);
+syncVideo(s,true,true);
+assert.equal(s.movie,null);
+for (const [w,h] of [[870,400],[390,844],[1920,1080]]) {
+  const shot={heroId:"3066",ult:true,kind:"buff",support:true,units:[],facing:-1,
+    t:4.62,end:11,hit:8.36,launch:5.768,recover:9.469,
+    caster:{visualX:w*.68,visualY:h*.64,visualHeight:Math.min(w*.24,h*.29)},
+    native:{name:"37_306605_unique",length:11,layers:[],animations:[]}};
+  blockActors(shot,w,h);
+  assert.ok(shot.prism);
+  const camera=shotCamera(shot);
+  // The descending rig extends approximately 1.92 body heights above the prism.
+  const top=h/2+(shot.source.y-h/2-1.92*shot.source.height)*camera.zoom+camera.y;
+  assert.ok(top>h*.1 && top<h*.5);
+  shot.native.video={key:"movie37"};
+  blockActors(shot,w,h);
+  assert.ok(!shot.prism);
+}
+"""
+    subprocess.run(
+        ["node", "--input-type=module"], cwd=Path(__file__).resolve().parents[1],
+        encoding="utf-8", input=script, check=True, timeout=15,
+    )

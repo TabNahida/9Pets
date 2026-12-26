@@ -229,6 +229,14 @@ function affIconsMarkup(afflatus) {
 export class BattleStage {
   constructor(viewportEl, fxLayerEl, vfxCanvasEl, callbacks = {}) {
     this.viewport = viewportEl;
+    this._revealControls = () => {
+      if (!this._shot?.ult) return;
+      this.viewport.classList.add("show-controls");
+      clearTimeout(this._controlsTimer);
+      this._controlsTimer = setTimeout(() => this.viewport.classList.remove("show-controls"), 1800);
+    };
+    for (const type of ["pointermove","pointerdown","keydown"])
+      viewportEl.addEventListener(type,this._revealControls);
     this.fxLayer = fxLayerEl;
     this.vfxCanvas = vfxCanvasEl;
     this.vfxCtx = vfxCanvasEl ? vfxCanvasEl.getContext("2d") : null;
@@ -540,6 +548,8 @@ export class BattleStage {
   async loadScene(members, enemies, options = {}) {
     const token = ++this.loadToken;
     this.onStatus("loading", { alliesLoaded: 0, enemiesLoaded: 0 });
+    // Load the selected timelines and backplates alongside Pixi startup.
+    const sceneEffects=Promise.all(members.map(m=>loadEffects(m.id,m.skinId,this._reduced.matches)));
     await this.ensureApp();
     if (token !== this.loadToken) return;
 
@@ -568,7 +578,7 @@ export class BattleStage {
     const [enemyRes, allyRes, effects] = await Promise.all([
       Promise.all(enemyPromises),
       Promise.all(allyPromises),
-      Promise.all(members.map(m=>loadEffects(m.id,m.skinId))),
+      sceneEffects,
     ]);
     if (token !== this.loadToken) return;
     this._effects = effects;
@@ -787,15 +797,20 @@ export class BattleStage {
     const worldScale = Math.min(h / 740, w / 1380) * .94;
 
     const nEnemies = this.enemyUnits.length;
-    const enemyMaxH = h * (nEnemies === 1 && !party ? .44 : .36);
+    // In multi-wave fights the opposing line also has a shared ground plane.
+    // Bound each projected silhouette by its lane, including short wide rigs.
+    const enemyMaxH = h * (nEnemies === 1 ? (party ? .36 : .44) : .275);
     const enemyScale = nEnemies === 1 ? worldScale * 1.04 : worldScale * 0.92;
+    const lane = Math.min(h * .18, w * .25 / Math.max(1,nEnemies-1));
     this.enemyUnits.forEach((u, i) => {
       const x =
         nEnemies === 1
           ? (party ? w * .5 - Math.min(w * .235, h * .245) : w * .24)
-          : w * (0.12 + (i / Math.max(1, nEnemies - 1)) * 0.25);
-      const y = groundY + (nEnemies === 1 ? 4 : i % 2 === 0 ? -18 : 14);
-      this._placeUnit(u, x, y, enemyScale, enemyMaxH, !u.flipX);
+          : w * .26 + (i - (nEnemies-1)/2) * lane;
+      const y = groundY + h * (nEnemies === 1 ? .007 : i % 2 === 0 ? -.016 : .053);
+      const fit = nEnemies === 1 ? enemyScale :
+        Math.min(enemyScale, Math.max(lane * 1.28, w * .10) / (u.idleWidth || 180));
+      this._placeUnit(u, x, y, fit, enemyMaxH, !u.flipX);
     });
 
     // Use one scale for the whole squad so short and tall rigs retain their
@@ -815,11 +830,16 @@ export class BattleStage {
             [0.74, -24],
             [0.86, 12],
           ]
-        : [
+        : nEnemies === 1 ? [
             [front, h*.012],
             [front + gap, -h*.012],
             [front + gap*2, h*.017],
             [front + gap*3, -h*.008],
+          ] : [
+            [front, h*.083],
+            [front + gap, h*.043],
+            [front + gap*2, h*.095],
+            [front + gap*3, h*.041],
           ];
     this.allyUnits.forEach((u, i) => {
       const [xr, dy] = allyCoords[i] || [0.60 + i * 0.10, 0];
@@ -1120,6 +1140,7 @@ export class BattleStage {
     this._camX=cam.x;
     this._camY=cam.y;
     syncVideo(s,this._pausedAt!=null);
+    this.viewport.classList.toggle("movie-playing", Number(s.movie?.style.opacity) > .04);
     const stacks=s.stacks||[];
     const gap=Math.min(w/Math.max(1,stacks.length),clamp(w*.185,118,275));
     let prevX=-Infinity;
@@ -1130,7 +1151,7 @@ export class BattleStage {
       // Leave the target's face clear. Narrow screens have headroom above
       // the rig, wide shots have an open lane towards the middle.
       const narrow=h>w;
-      const y=clamp(p.y-(narrow?h*.091:0),h*.304,h*.65);
+      const y=clamp(p.y-h*(narrow ? .091 : .074),h*.24,h*.6);
       // An early hit may be followed by a long cut back to the caster.
       // Avoid pinning detached damage numbers to the edge during the cut.
       const stale=!stack.classList.contains("float-dmg") && (s.t-lastPartTime>.96 || unit.spine?.visible===false);
@@ -1140,6 +1161,7 @@ export class BattleStage {
         clamp((.5-p.x/w)*4,-1,1)*Math.min(w*.16,unit.visualWidth*.5*cam.zoom+gap*.33);
       const x=clamp(p.x+offset,Math.max(prevX+gap,gap*.5),w-gap*(stacks.length-i-.5));
       stack.style.left=x+"px";
+      stack.style.setProperty("--hit-size",Math.min(42,h*.049,gap*.16)+"px");
       prevX=x;
       stack.style.top=y+"px";
     }
@@ -1185,7 +1207,7 @@ export class BattleStage {
     s.title?.remove();
     this._shot=null;
     delete this.viewport.dataset.timeline;
-    this.viewport.classList.remove("in-shot","in-ultimate","enemy-cast","at-contact");
+    this.viewport.classList.remove("in-shot","in-ultimate","enemy-cast","at-contact","movie-playing");
     for(const u of this._units) {
       const sp=u.spine;
       if (!sp) continue;
@@ -1277,8 +1299,6 @@ export class BattleStage {
     const bx=clamp(this._camX*.31,-w*(bgScale-1)*.49,w*(bgScale-1)*.49);
     const by=clamp(this._camY*.34,-h*(bgScale-1)*.49,h*(bgScale-1)*.49);
     this._set.style.transform="translate3d("+bx+"px,"+by+"px,0) scale("+bgScale+")";
-    const blur=s && !s.ult && !s.reduced && !s.dot ? Math.round(s.intensity*3) : 0;
-    this._set.style.filter=blur ? "blur("+blur+"px)" : "";
     for (const u of this._units) {
       if (!u.hudEl) continue;
       const dx = u.spine ? u.spine.x - u.baseX : 0;
@@ -1308,6 +1328,9 @@ export class BattleStage {
   }
 
   destroy() {
+    clearTimeout(this._controlsTimer);
+    for (const type of ["pointermove","pointerdown","keydown"])
+      this.viewport.removeEventListener(type,this._revealControls);
     this.clearPendingActions();
     this._set.remove();
     this._depth.remove();

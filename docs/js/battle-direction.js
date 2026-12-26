@@ -181,6 +181,7 @@ export function blockActors(s,w,h) {
   s.stageScale=Math.min(w/22,h/11.6);
   s.groupX=s.units.reduce((v,u)=>v+u.visualX,0)/Math.max(1,s.units.length);
   const theorem=s.theorem=film && s.heroId==="3066" && !s.native.video;
+  s.prism=theorem && s.native.name==="37_306605_unique";
   s.rig=cameraKey(s);
   s.ascent=film && s.heroId==="3079" ? ramp(3.7,5.03,authored)*(1-ramp(7.31,7.57,authored)) : 0;
   const arrival=s.beats?.[0] ?? hit;
@@ -323,6 +324,21 @@ export function shotCamera(s) {
   const castX=w*(.5+bias*(native ? (solo ? .034 : .115) : margin));
   const aimX=w*(.5-bias*(s.support?-.055 : margin));
   if (s.theorem) {
+    if (s.prism) {
+      // The dive is already in unique_1. Pull back before the actor enters
+      // from above, then tilt past the waterline towards the upper prism.
+      const t=s.clock, unit=Math.min(h,w*.78);
+      const tunnel=ramp(.95,2.26,t)*(1-ramp(4.05,4.55,t));
+      const near=ramp(4.5,6.25,t);
+      const lift=ramp(6.78,7.54,t);
+      const tilt=ramp(7.48,9.38,t);
+      const size=unit*(.315+.55*tunnel-.126*ramp(4.08,4.55,t)+.128*near-.208*lift);
+      const amount=intensity*(1-travel);
+      const z=mix(1,clamp(size/source.height,.28,4.6),amount);
+      const x=-w*.048*near*(1-lift);
+      const y=unit*(.09*ramp(4.12,4.53,t)+.21*lift+.44*tilt);
+      return {zoom:z,x:(x-(source.x-w*.5)*z)*amount,y:(y-(source.y-h*.5)*z)*amount};
+    }
     // The second rig contains both the triangle and the moving actor. Keep
     // the triangle in frame and reserve headroom for the dive and final ray.
     const cut = ramp(2.08,2.58,s.clock);

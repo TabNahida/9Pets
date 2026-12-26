@@ -9,10 +9,10 @@
     "entries": 4296,
     "sha256": "c107f724c23d4d07101ef73b5111c3924ed475df566347b37e5fcf4b4ee0fc75"
   },
-  "web-dialogue-05.zip": {
-    "bytes": 65463113,
+  "web-dialogue-06.zip": {
+    "bytes": 65232121,
     "entries": 7489,
-    "sha256": "ef54daafefc68b42d794e8ed74194088bbbea913ec91dff1179bb159d65264a4"
+    "sha256": "56ebdd6979ceefd0d37c38127297739313d432c9f5a677ad66fa6be127797222"
   },
   "web-effects-01.zip": {
     "bytes": 71985882,
@@ -48,6 +48,11 @@
     "bytes": 8003052,
     "entries": 229,
     "sha256": "c43809f7fd15670e565cad68423212690da9047c6cf78d33edc4f35b0eec40bb"
+  },
+  "web-scenery-02.zip": {
+    "bytes": 1041124,
+    "entries": 1,
+    "sha256": "c092e9bf789f70ecbfedf09978b0ff9040a89ffc69ed4952a2a9553ee26d59b6"
   },
   "web-site-01.zip": {
     "bytes": 1593665,

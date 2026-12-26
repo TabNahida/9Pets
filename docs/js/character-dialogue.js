@@ -1,6 +1,6 @@
 // Archive lines belong to an outfit. Story lines belong to a speaker and
 // retain their script/step IDs, so they never enter idle, touch or battle pools.
-import {title,readStep} from "./reading.js";
+import {title,readStep,englishSource} from "./reading.js";
 import { audioHub } from "./audio-hub.js";
 import { getLang } from "./i18n.js";
 import { localText } from "./media-library.js";
@@ -83,10 +83,6 @@ export async function renderDialogue(heroId, skinId, current) {
         const name=names?.[option.value]?.name;
         if(name) option.text=title(name)+" · "+groups.get(Number(option.value)).length;
       }
-      if(getLang()==="en" && Object.values(frames).some(f=>f.translated)){
-        notice.hidden=false;
-        notice.textContent="Includes machine-translated dialogue.";
-      }
       list.replaceChildren();
       for (const [step,audio] of groups.get(id)) {
         const frame=frames[step];
@@ -98,7 +94,8 @@ export async function renderDialogue(heroId, skinId, current) {
         btn.dataset.audio=audio;
         btn.setAttribute("aria-pressed",String(audioHub.current?.audio===audio));
         const label=document.createElement("span");
-        label.textContent=text;
+        label.textContent=getLang()==="en"&&!frame.text?.en?"[中文] "+text:text;
+        if(getLang()==="en")btn.title=englishSource(frame);
         btn.append(label);
         btn.onclick=()=>{
           if (audioHub.current?.audio===audio) return audioHub.stopVoice();

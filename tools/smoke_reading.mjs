@@ -28,6 +28,27 @@ try {
     console.log(await page.evaluate(()=>[hub.current.clip.lang,hub.current.element.currentSrc.split('/').pop(),hub.current.element.currentTime,hub.current.element.duration]));
     assert.ok(await page.evaluate(()=>hub.current.element.hq));
  };
+ if(process.argv.includes('--subtitles')){
+   for(const [id,pattern,source] of [
+     [306612,/Zone C/,/Story Compendium/],
+     [101401,/1935/,/game data/],
+     [204106,/不。/,/Chinese original/],
+     [100001,/raining/,/^$/]
+   ]){
+     await enter('/stories.html?story='+id);
+     await page.waitForSelector('#startSound');
+     assert.match(await page.textContent('#text'),pattern);
+     assert.match(await page.textContent('#translationNote'),source);
+     await page.selectOption('#subtitles','zh');
+     assert.match(await page.textContent('#text'),/[\u4e00-\u9fff]/);
+     assert.equal(await page.textContent('#translationNote'),'');
+     await page.selectOption('#subtitles','');
+     assert.match(await page.textContent('#text'),pattern);
+     await page.setViewportSize({width:390,height:844});
+   }
+   assert.deepEqual(errors,[]);
+   console.log('PASS Global subtitles, transcript, bundled EN and Chinese fallback');
+ }else{
  await enter('/character.html?id=3162');
  await page.waitForSelector('.profile-intro');
  assert.match(await page.textContent('.profile-intro'),/apprentice/);
@@ -49,7 +70,8 @@ try {
  await enter('/stories.html?story=306612');
  await page.waitForSelector('#startSound');
  console.log(await page.textContent('#text'));
- assert.match(await page.textContent('#text'),/Section C/);
+ assert.match(await page.textContent('#text'),/Zone C/);
+ assert.match(await page.textContent('#translationNote'),/Story Compendium/);
  await page.evaluate(()=>{
     const play=hub.playEvent.bind(hub), start=performance.now();
     window.trace=[];
@@ -81,7 +103,7 @@ try {
  await page.selectOption("#subtitles","zh");
  assert.match(await page.textContent("#text"),/特别展区/);
  await page.selectOption("#subtitles","");
- assert.match(await page.textContent("#text"),/Section C/);
+ assert.match(await page.textContent("#text"),/Zone C/);
  await page.click("#startSound");
  await page.waitForSelector("#sceneCard");
  await page.click("#forward");
@@ -90,4 +112,5 @@ try {
  await shot('hq-mobile');
  assert.deepEqual(errors,[]);
  console.log('PASS reading edition, HQ, playback cleanup');
+ }
 }finally{await browser.close()}

@@ -6,7 +6,7 @@ import { birthdayCatalog, birthdayLines } from "./birthdays.js";
 import { parseStoryInput } from "./text-import.js";
 import { resUrl, openMediaPacks } from "./reslib.js";
 import { expandReels, extraChapters, sceneCuts } from "./story-reel.js";
-import {readingReady,readStep,title} from "./reading.js";
+import {readingReady,readStep,title,englishSource,englishSourceURL} from "./reading.js";
 import { moviePlayer } from "./story-video.js";
 
 const $ = id => document.getElementById(id);
@@ -509,8 +509,15 @@ function label(line){
 function drawText(){
   $("speaker").textContent=label(lines[cursor]);
   $("text").textContent=lineText(lines[cursor]);
-  const translated=lines[cursor]?.translated&&($("subtitles").value||getLang())==="en";
-  $("translationNote").textContent=translated?(entry.born?"Unofficial translation":"Unofficial · machine-assisted translation"):"";
+  const note=$("translationNote"), line=lines[cursor];
+  const english=($("subtitles").value||getLang())==="en";
+  note.textContent=english?(entry.born&&line.translated?"Unofficial translation":englishSource(line)):"";
+  if(english&&line.english&&englishSourceURL()){
+    const link=document.createElement("a");
+    link.href=englishSourceURL();link.target="_blank";link.rel="noopener noreferrer";
+    link.textContent=note.textContent+" ↗";
+    note.replaceChildren(link);
+  }
   $("text").parentElement.scrollTop=0;
   $("log").replaceChildren();
   for(let n=0;n<=cursor;n++){

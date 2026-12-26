@@ -55,7 +55,7 @@ export function expandReels(reels, decisions, cast, catalog, lang) {
         const animation=slot?{mouth:track(slot[2],lang),motion:track(slot[3],lang),face:track(slot[4],lang)}:null;
         lines.push({script:id,step,speaker,names:frame.names,text:frame.text,title:!!frame.title,heroId,
           animation,position:slot?.[1]??1,audio:frame.audio,delay:cueDelay(frame.delay,lang),bg,fx,music,
-          ...timing,stages,translated:frame.translated});
+          ...timing,stages,english:frame.english});
         stages=[];
       }
       const key=id+"-"+step;

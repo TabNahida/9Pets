@@ -88,21 +88,61 @@ export function effectActor(hero) {
   return String(hero)==="3999" ? "3028" : String(hero);
 }
 
-export async function loadEffects(hero,skinId) {
+const skyKey="37-prism-sky";
+
+async function movieBlob(url,signal) {
+  const response=await fetch(url,{signal});
+  if (!response.ok) throw Error(response.status);
+  return response.blob();
+}
+
+async function prepareCuts(pack,hero,skinId) {
+  const available=Object.keys(pack.timelines);
+  const skin=skinId && available.some(key=>key.includes("_"+skinId+"_")) ? skinId : hero+"01";
+  const selected=available.filter(key=>key.includes("_"+skin+"_"));
+  if (pack.art) {
+    for (const key of selected) primeSet(pack,key);
+    if (selected.includes("37_306605_unique")) {
+      const sky=new Image();
+      sky.src=resUrl("scenery/"+skyKey+".png");
+      pack.art.set(skyKey,sky);
+    }
+  }
+  const jobs=[];
+  for (const [key,image] of pack.art || []) {
+    jobs.push(image.decode().catch(()=>pack.art.delete(key)));
+  }
+  // Keep just the current outfit's cut in the active scene. Installed ZIP
+  // entries already have local Blob URLs and need no network prefetch.
+  pack.movies=new Map();
+  for (const name of selected) {
+    const key=pack.cues?.videos?.[name]?.[0];
+    if (!key || !/^[\w-]+$/.test(key) || pack.movies.has(key)) continue;
+    const url=resUrl("video/"+key+".webm");
+    if (url.startsWith("blob:")) continue;
+    const request=movieBlob(url).catch(()=>{pack.movies.delete(key);return null;});
+    pack.movies.set(key,request);
+    jobs.push(request);
+  }
+  // Optional media must not prevent the formation from appearing offline.
+  if (jobs.length) {
+    let timer;
+    await Promise.race([Promise.all(jobs),new Promise(done=>{timer=setTimeout(done,1800);})]);
+    clearTimeout(timer);
+  }
+}
+
+export async function loadEffects(hero,skinId,reduced=false) {
   hero=effectActor(hero);
   if (!/^3\d{3}$/.test(hero)) return null;
   cueRequest ??= fetch(resUrl("video/cues.json"))
     .then(r=>r.ok?r.json():null).catch(()=>null);
   const [pack,cues,tables]=await Promise.all([loadAtlas(hero),cueRequest,loadStageTables()]);
-  if (pack) {
-    Object.assign(pack,tables,{cues,art:new Map()});
-    const available=Object.keys(pack.timelines);
-    const skin=available.some(key=>key.includes("_"+skinId+"_")) ? skinId : hero+"01";
-    for (const key of available) if (key.includes("_"+skin+"_")) primeSet(pack,key);
-    return pack;
-  }
   const timelines=cues?.actors?.[hero];
-  return timelines ? {timelines,cues,systems:{}} : null;
+  const result=pack ? Object.assign(pack,tables,{cues,art:new Map()}) :
+    timelines ? {timelines,cues,systems:{}} : null;
+  if (result && !reduced) await prepareCuts(result,hero,skinId);
+  return result;
 }
 
 function timelineName(pack, event) {
@@ -231,10 +271,9 @@ export function mountVideo(parent,s) {
     // Simple local servers may not implement byte ranges. Decode a single
     // seekable Blob so resuming and clock corrections work there too.
     const controller=s.videoRequest=new AbortController();
-    fetch(url,{signal:controller.signal}).then(r=>{
-      if (!r.ok) throw Error(r.status);
-      return r.blob();
-    }).then(blob=>{
+    const warm=s.native.pack.movies?.get(clip.key);
+    (warm || movieBlob(url,controller.signal)).then(blob=>{
+      if (!blob) throw Error(clip.key);
       if (s.movie===el) el.src=s.movieUrl=URL.createObjectURL(blob);
     }).catch(()=>syncVideo(s,true,true));
   }
@@ -619,6 +658,127 @@ function drawStatus(ctx,s,behind,mark) {
   });
 }
 
+// 306605 uses a lower pool and a separate overhead field. The original
+// cloud cards sit above the first baked view, outside its camera frustum.
+// Draw their UVs in screen space, retaining the stage's device pixel ratio.
+function prismPass(ctx,s,behind,time) {
+  const {w,h,camera,source}=s;
+  const z=camera.zoom;
+  const x=w/2+(source.x-w/2)*z+camera.x;
+  const y=h/2+(source.y-h/2)*z+camera.y;
+  const u=Math.min(h,w*.78);
+  const rise=ramp(6.78,7.54,time);
+  const tilt=ramp(7.48,9.38,time);
+  const apex=h/2+u*(-.17+.076*tilt);
+  const sky=s.native.pack.art?.get(skyKey);
+  const tunnel=ramp(.3,1.8,time)*(1-ramp(4.04,4.48,time));
+  const pool=ramp(4.1,4.58,time)*(1-rise);
+  const upper=rise*(1-ramp(9.86,10.57,time));
+  ctx.save();
+  ctx.translate(w/2,h/2);
+  ctx.scale(1/z,1/z);
+  ctx.translate(-w/2-camera.x,-h/2-camera.y);
+  if (behind) {
+    ctx.globalCompositeOperation="source-over";
+    ctx.fillStyle="#0a071a";
+    ctx.globalAlpha=.84*tunnel;
+    ctx.fillRect(0,0,w,h);
+    if (upper) {
+      const horizon=h/2+u*(.32+.34*tilt);
+      const bg=ctx.createLinearGradient(0,0,0,horizon);
+      bg.addColorStop(0,"#22253f");
+      bg.addColorStop(.64,"#101324");
+      bg.addColorStop(.97,"#080914");
+      bg.addColorStop(1,"#836f78");
+      ctx.fillStyle=bg;
+      ctx.globalAlpha=upper;
+      ctx.fillRect(0,0,w,horizon);
+      ctx.fillStyle="#ece8df";
+      ctx.fillRect(0,horizon,w,h);
+      if (sky?.naturalWidth) {
+        // The bank nearest the viewer drifts furthest during the upward tilt.
+        ctx.globalCompositeOperation="lighter";
+        for (const side of [-1,1]) {
+          ctx.save();
+          ctx.translate(x,apex);
+          ctx.scale(side,1);
+          for (let i=0;i<3;i++) {
+            const width=(.34+.105*i)*w*(1+.26*tilt);
+            const dx=(.034+.062*i+.065*tilt)*w;
+            const dy=(.035-.14*i+.072*tilt*(i+1)+side*.02*(i+1))*u;
+            ctx.globalAlpha=upper*(.98-.18*i);
+            const uv=(i+(side>0))%2 ? [510,670,345,139] : [18,671,397,135];
+            for (let n=0;n<2;n++) ctx.drawImage(sky,...uv,dx,dy,width,width*.3);
+          }
+          ctx.restore();
+        }
+      }
+    }
+    ctx.globalCompositeOperation="lighter";
+    statusLight(ctx,x,y,u*1.05,u*.78,"110,78,203",tunnel*.64);
+    if (pool) {
+      const water=y+source.height*z*.46;
+      statusLight(ctx,x,water,u*.22,u*.053,"255,232,188",pool*.33);
+      for (let i=0;i<3;i++) {
+        const p=((time-4)*.77+i/3)%1;
+        ctx.strokeStyle="#fff5df";
+        ctx.globalAlpha=pool*(1-p);
+        ctx.lineWidth=1.4;
+        ctx.beginPath();
+        ctx.ellipse(x,water,u*(.06+.17*p),u*(.012+.032*p),0,0,Math.PI*2);
+        ctx.stroke();
+      }
+    }
+  } else {
+    if (pool) statusLight(ctx,x,y,u*.12,u*.14,"255,192,92",pool*.82);
+    if (upper) {
+      const width=u*(.011+.004*tilt);
+      const ray=ctx.createLinearGradient(x-width,0,x+width,0);
+      ray.addColorStop(0,"#ffb78400");
+      ray.addColorStop(.44,"#fff5d4");
+      ray.addColorStop(.56,"#ffffff");
+      ray.addColorStop(1,"#ffb78400");
+      ctx.globalAlpha=upper;
+      ctx.fillStyle=ray;
+      ctx.fillRect(x-width,apex,2*width,y-apex);
+      // The stacked wireframes in the upper set face down the column.
+      // Project each plane separately as the camera pushes into the apex.
+      ctx.save();
+      ctx.translate(x,apex);
+      for (let i=0;i<10;i++) {
+        const depth=(i/10+.14*tilt)%1;
+        const radius=u*.17/(1.06-depth);
+        const angle=time*.33+i*.48;
+        ctx.globalAlpha=upper*(.29+.52*tilt)*(1-ramp(.85,1,depth));
+        ctx.strokeStyle=i%2 ? "#cec9ff" : "#ffeed7";
+        ctx.lineWidth=Math.max(.6,u*.0019);
+        ctx.beginPath();
+        for (let j=0;j<3;j++) {
+          const a=angle+j*Math.PI*2/3;
+          const perspective=1/(1+.28*Math.sin(a));
+          ctx.lineTo(radius*Math.cos(a)*perspective,
+            radius*(Math.sin(a)*.45-.21)*perspective+u*(.12-.14*depth));
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+      statusLight(ctx,x,apex,u*.57,u*.54,"248,168,147",upper*(.42+.31*tilt));
+      statusLight(ctx,x,apex,u*.15,u*.18,"255,215,192",upper);
+      statusLight(ctx,x,apex,u*(.56+.41*tilt),u*.014,"255,246,235",upper);
+      statusLight(ctx,x,apex,u*.009,u*.38,"255,246,235",upper);
+    }
+    // Two very short exposure transitions hide the skeleton swaps.
+    const flash=ramp(3.98,4.21,time)*(1-ramp(4.22,4.52,time))+
+      ramp(9.46,9.83,time)*(1-ramp(10.52,10.86,time));
+    ctx.globalAlpha=flash;
+    ctx.fillStyle="#fffdfb";
+    ctx.fillRect(0,0,w,h);
+  }
+  ctx.restore();
+  return {y,apex,upper,u,z};
+}
+
 // Two canvases flank the opaque Spine render. Large scenic layers are sent
 // behind actors. Bursts and projectiles can cross their silhouettes.
 export function drawTimeline(ctx,s,behind) {
@@ -629,6 +789,7 @@ export function drawTimeline(ctx,s,behind) {
   let drawn=0;
   ctx.save();
   ctx.globalCompositeOperation="lighter";
+  const sky=s.prism && prismPass(ctx,s,behind,time);
   const mark=s.native.name==="aergusi_309701_skill2" && s.kind==="debuff";
   if (mark || s.native.name==="nimengdishi_303901_skill2") drawStatus(ctx,s,behind,mark);
   for (const layer of s.native.layers) {
@@ -657,9 +818,10 @@ export function drawTimeline(ctx,s,behind) {
     }
     // The triangle is in the rig, so its halo must follow the rig's size.
     // Viewport height alone would quadruple the glow on a portrait phone.
-    const upperUnit=upper ? s.source.height/26 : 0;
+    const upperUnit=upper ? sky ? mix(s.source.height/26,sky.u*.009/sky.z,sky.upper) : s.source.height/26 : 0;
     const upperCenter=upper && [s.source.x+6.16*upperUnit,
-      s.source.y+(prism?24.3:22.8)*upperUnit-s.source.height*1.37*ramp(7.25,8.52,time)];
+      s.source.y+(prism?24.3:22.8)*upperUnit-(sky ? (sky.y-sky.apex)*sky.upper/sky.z :
+        s.source.height*1.37*ramp(7.25,8.52,time))];
     if (layer.key==="v1a4_6/6_unique_02") {
       // This set is stacked vertically, 275 world units above the battlefield.
       // Reframe the two levels around the cuts in 6_unique_r_3_1.

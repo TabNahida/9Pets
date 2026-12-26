@@ -40,6 +40,17 @@ for(const [i,u] of party.allyUnits.entries()) {
 }
 assert.ok(Math.abs(party.allyUnits[0].visualHeight-140)<4);
 assert.ok(Math.abs(party.enemyUnits[0].visualX-505)<3);
+// A four-enemy wave uses the deeper two-line formation from Lucidscape III.
+const wave = formation(1304,600);
+wave.allyUnits = [342,327,252,281].map(idleHeight=>({idleHeight}));
+wave.enemyUnits = [155,200,190,180].map(idleWidth=>({idleWidth,idleHeight:290}));
+wave._layoutUnits();
+for(const [i,u] of wave.allyUnits.entries())
+  assert.ok(Math.abs(u.visualY-[440,416,447,415][i])<3);
+for(const [i,u] of wave.enemyUnits.entries()) {
+  assert.ok(Math.abs(u.visualX-[177,285,393,501][i])<4);
+  assert.ok(u.visualHeight<=165 && u.visualWidth<=139);
+}
 const shared = {
   caster:party.allyUnits[0], units:party.enemyUnits, squad:party.allyUnits,
   heroId:"3065", kind:"arcane", t:2, end:3, hit:2, launch:1, recover:2.6, facing:-1,
