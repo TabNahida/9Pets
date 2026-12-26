@@ -217,7 +217,7 @@ console.log("JS_V2_OK", Math.round(opt.topSquads[0].mean), opt.topSquads[0].memb
         ["node", "--input-type=module", "-e", js_test],
         cwd=str(ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",  # Node writes UTF-8 Chinese squad names even on GBK Windows.
         check=True,
     )
     assert "JS_V2_OK" in proc.stdout

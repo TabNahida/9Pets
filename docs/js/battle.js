@@ -53,6 +53,7 @@ const state = {
 
   members: [],
   enemiesWave: [],
+  scenario: null,
   turns: 12,
   policy: "smart",
   seed: 1999,
@@ -298,6 +299,7 @@ function loadConfigOrPreset() {
     enemyOverrides = cfg.enemyOverrides || {};
     state.turns = Math.max(3, Math.min(30, Number(cfg.turns) || 12));
     state.policy = cfg.policy || "smart";
+    state.scenario = cfg.scenario || null;
     state.seed = Number.isFinite(Number(cfg.seed)) ? Number(cfg.seed) : 1999;
     state.skillTimings = cfg.skillTimings || {};
     state.stopOnKill = Boolean(cfg.stopOnKill);
@@ -418,6 +420,7 @@ function initInteractiveBattle() {
     {
       members: state.members,
       enemies: state.enemiesWave,
+      scenario: state.scenario,
       turns: state.turns,
       policy: state.policy,
       stopOnKill: state.stopOnKill,
@@ -969,6 +972,7 @@ function buildReplayTrace() {
     // An explicitly labelled demo is still available before the first manual turn.
     const config = {
       members: state.members, enemies: state.enemiesWave, turns: state.turns,
+      scenario: state.scenario,
       policy: state.policy, stopOnKill: state.stopOnKill, enemyAttacks: state.enemyAttacks,
     };
     state.replayEvents = isSkillReel ? skillEvents(config,state.seed) : runSingleBattle(config, state.seed, true).events;

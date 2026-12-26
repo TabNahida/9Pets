@@ -1,6 +1,10 @@
 import {mountResonance} from "./resonance-editor.js";
 import {boardFor} from "./resonance.js";
 import { combatRoster, distinctSlots } from "./combat-roster.js";
+import { mountAccountRoster } from "./account-roster.js";
+import { scenarioRules } from "./challenge.js";
+import {stageFor, stageEnemies, stages42} from "./challenge-stages.js";
+import { compareTraining } from "./training.js";
 import { skillIconUrl } from "./reslib.js";
 // Reverse: 1999 Pre-Battle Formation Deck & Monte Carlo Theorycraft Workbench (Pure Vanilla ES Module)
 // - Authentic tall Reverse: 1999 Character Cards (official 2*-6* rarity frames & Afflatus ribbons)
@@ -11,6 +15,7 @@ import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.j
 import { audioHub } from "./audio-hub.js";
 import {
   buildMemberCombatant,
+  levelCap,
   getAfflatusRelation,
   optimizeBestSquadAsync,
   runMonteCarloAsync,
@@ -53,6 +58,10 @@ const AFF_LABEL_KEY = {
 
 const state = {
   characters: [],
+  imported: new Map(),
+  scenario: {mode: "standard"},
+  encounters: new Map(),
+  revision: 0,
   charById: new Map(),
   psychubes: [],
   psychById: new Map(),
@@ -249,17 +258,76 @@ function pickDefaultPsychubeId(ch) {
 
 function makeDefaultSlot(charId, extra = {}) {
   const ch = state.charById.get(charId) || state.characters[0];
+  extra = {...extra, ...state.imported.get(ch.id)};
+  const insight = extra.insight ?? ch.stats?.insight ?? 3;
   return {
     charId: ch.id,
     skinId: ch.skins?.[0]?.skinId || "",
-    insight: ch.stats?.insight ?? 3,
+    insight,
+    level: extra.level ?? levelCap(insight),
     psychubeId: extra.psychubeId ?? pickDefaultPsychubeId(ch),
     psychubeAmp: extra.psychubeAmp ?? 1,
-    resonance: boardFor(ch.id,extra.resonance).level,
+    resonance: boardFor(ch.id,extra.resonance ?? (state.imported.size ? Math.min(insight * 5, 10) : 10)).level,
     portray: extra.portray ?? 0,
     euphoriaLevel: extra.euphoriaLevel ?? 0,
     overrides: { flatAtk: 0, critRate: 0, multScale: 1.0 },
   };
+}
+
+function fillBench() {
+  const taken = new Set(state.slots.map(s => s.charId));
+  for (const ch of state.characters) {
+    if (state.slots.length >= 4) break;
+    if (!taken.has(ch.id)) state.slots.push(makeDefaultSlot(ch.id));
+  }
+}
+
+const byId = id => document.getElementById(id);
+const local = (zh,en) => getLang() === "zh" ? zh : en;
+
+function onRosterChange(slots) {
+  state.imported = new Map(slots.map(s => [s.charId, s]));
+  state.characters = slots.length ? slots.map(s => state.charById.get(s.charId)) : [...state.charById.values()];
+  state.revision++;
+  state.lockedOptIds.clear();
+  state.lastResult = null;
+  byId("optResults").replaceChildren();
+  closePicker();
+  const blocked = state.characters.length < 3;
+  for (const btn of byId("scenarioModes").querySelectorAll("button")) btn.disabled = blocked;
+  for (const el of document.querySelectorAll(".workspace-tabs,.ws-pane,.prep-presets-bar")) el.hidden = blocked;
+  els.launchBattleBtn.disabled = els.launchReplayBtn.disabled = blocked;
+  els.squadSize4Btn.disabled = state.characters.length < 4;
+  renderScope();
+  byId("scenarioRules").hidden = blocked;
+  if (blocked) return;
+  renderScenario();
+  if (slots.length) {
+    state.slots = state.slots.filter(s => state.imported.has(s.charId)).map(s => makeDefaultSlot(s.charId));
+    state.squadSize = Math.min(state.squadSize, slots.length);
+  }
+  fillBench();
+  state.focusedSlotIdx = 0;
+  saveBattleConfig();
+  renderPresets();
+  renderFormationBench();
+  renderFocusedInspector();
+  renderOptimizerLocks();
+  runSimulation();
+}
+
+function renderScope() {
+  const count = state.characters.length;
+  byId("rosterWarning").textContent = count < 3
+    ? local("模拟至少需要 3 名角色。请补充导入名单或取消仅用已导入角色。",
+      "At least 3 characters required. Import more or turn off Imported only.") : "";
+  byId("optPoolCount").textContent = local(count + " 角色", count + " units");
+  byId("optTierControl").hidden = !!state.imported.size;
+  byId("insightFilter").hidden = !state.imported.size;
+  byId("optScope").textContent = state.imported.size
+    ? local("按导入练度选人。缺项默认满洞悉满级、P0、推荐心相增幅 1、狂想关闭。共鸣按洞悉 0 至 3 分别预设 R0、R5、R10、R10。手动试调只用于本队试算。",
+      "Use imported builds. Missing fields default to max Insight and level, P0, recommended A1 Psychube and no Euphoria. Resonance defaults to 0/5/10/10 for I0–I3. Manual changes apply to the current trial squad only.")
+    : local("按统一练度筛选候选队伍，再用 150 次模拟复试前七队。", "Screen uniform builds, then retest seven finalists over 150 trials.");
 }
 
 function saveBattleConfig() {
@@ -270,6 +338,8 @@ function saveBattleConfig() {
       enemySlots: state.enemySlots.slice(0, 4),
       enemyOverrides: state.enemyOverrides,
       turns: state.turns,
+      scenario: state.scenario,
+      encounters: Object.fromEntries(state.encounters),
       policy: state.policy,
       seed: state.seed,
       stopOnKill: state.stopOnKill,
@@ -298,10 +368,22 @@ function tryLoadSavedConfig() {
     state.slots = validSlots;
     state.activePresetId = state.presets.find(p=>p.memberIds.length===state.squadSize &&
       p.memberIds.every((id,i)=>id===validSlots[i]?.charId))?.id ?? null;
-    while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
+    fillBench();
     state.enemySlots = validEnemies.slice(0, 4);
     state.enemyOverrides = cfg.enemyOverrides || {};
-    state.turns = Math.max(3, Math.min(30, Number(cfg.turns) || 12));
+    state.turns = Math.trunc(Math.max(3, Math.min(30, Number(cfg.turns) || 12)));
+    state.scenario = normalizeScenario(cfg.scenario);
+    for (const mode of ["standard","bulletin","flashback"]) {
+      const encounter = cfg.encounters?.[mode];
+      if (!Array.isArray(encounter?.enemySlots) || !encounter.enemySlots.length ||
+          !encounter.enemySlots.every(id => state.enemyById.has(id))) continue;
+      state.encounters.set(mode, {
+        enemySlots: encounter.enemySlots.slice(0,4),
+        enemyOverrides: encounter.enemyOverrides || {},
+        scenario: normalizeScenario({...encounter.scenario, mode}),
+        turns: Math.trunc(Math.max(3, Math.min(30, Number(encounter.turns) || 12))),
+      });
+    }
     state.policy = cfg.policy || "smart";
     state.seed = Number(cfg.seed) || 1999;
     state.stopOnKill = Boolean(cfg.stopOnKill);
@@ -321,7 +403,7 @@ function launchDedicatedBattle(mode = "play") {
 }
 
 function getEffectiveEnemies() {
-  return state.enemySlots.map((eid, idx) => {
+  const wave = state.enemySlots.map((eid, idx) => {
     const base = state.enemyById.get(eid) || state.enemies[0];
     if (idx !== 0) return { ...base, count: 1, stats: { ...base.stats } };
     const ov = state.enemyOverrides;
@@ -342,6 +424,7 @@ function getEffectiveEnemies() {
       },
     };
   });
+  return stageEnemies(wave, stageFor(state.scenario));
 }
 
 function getActiveCombatants() {
@@ -357,12 +440,14 @@ function setActiveTab(tab) {
   for (const btn of els.wsTabs) {
     btn.classList.toggle("active", btn.dataset.wstab === tab);
   }
-  for (const key of ["squad", "analytics", "optimizer"]) {
+  for (const key of ["squad", "analytics", "optimizer", "training"]) {
     const pane = document.getElementById(`pane-${key}`);
     if (pane) pane.classList.toggle("active", key === tab);
   }
+  if (tab === "training") runTraining();
   if (tab === "analytics" && state.lastResult) {
     requestAnimationFrame(() => {
+      if (!state.lastResult) return;
       drawHistogram(state.lastResult);
       drawTurnCurve(state.lastResult);
     });
@@ -386,6 +471,7 @@ function renderPresets() {
   for (const preset of state.presets) {
     const btn = document.createElement("button");
     btn.type = "button";
+    btn.disabled = !!state.imported.size && preset.memberIds.some(id => !state.imported.has(id));
     btn.className = `preset-btn${state.activePresetId === preset.id ? " active" : ""}`;
     btn.textContent = lang === "zh" ? preset.nameZh : preset.nameEn;
     btn.title = lang === "zh" ? preset.descZh : preset.descEn;
@@ -401,14 +487,14 @@ function applyPreset(presetId) {
   state.squadSize = Math.min(4, Math.max(3, preset.memberIds.length));
   state.focusedSlotIdx = 0;
   state.slots = preset.memberIds.map(cid => makeDefaultSlot(cid,{euphoriaLevel:preset.euphoria?.[cid]}));
-  while (state.slots.length < 4) {
-    state.slots.push(makeDefaultSlot(state.characters.find(ch=>!state.slots.some(s=>s.charId===ch.id)).id));
-  }
+  fillBench();
 
   const firstE = state.enemyById.get(preset.enemyIds?.[0]) || state.enemies[0];
   const cnt = Math.min(4, Math.max(1, firstE?.count || 1));
-  state.enemySlots = Array.from({ length: cnt }, () => firstE.id);
-  state.enemyOverrides = {};
+  if (state.scenario.mode === "standard") {
+    state.enemySlots = Array.from({ length: cnt }, () => firstE.id);
+    state.enemyOverrides = {};
+  }
   state.lockedOptIds.clear();
 
   saveBattleConfig();
@@ -442,11 +528,11 @@ function renderFormationBench() {
     const ch = state.charById.get(slot.charId) || state.characters[0];
     const psy = state.psychById.get(Number(slot.psychubeId)) || null;
     slot.resonance=boardFor(ch.id,slot.resonance).level;
-    const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus);
+    const affRel = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus, primaryEnemy.weaknesses);
     const ribbon = primaryAffRibbon(ch.afflatus);
     const rar = rarityNum(ch.rarity);
     const cardArt = charCardArtUrl(ch, slot.skinId);
-    const lvNum = slot.insight >= 3 ? 60 : slot.insight === 2 ? 50 : slot.insight === 1 ? 40 : 30;
+    const lvNum = slot.level ?? levelCap(slot.insight);
     const insIcon = slot.insight > 0 ? `<img class="r1999-card-ins" src="assets/fight/insight-${slot.insight}.webp" alt="I${slot.insight}">` : "";
 
     const card = document.createElement("div");
@@ -625,6 +711,10 @@ function renderFocusedInspector() {
           <div class="inspector-label"><span>${t("simInsight")}</span></div>
           <div class="seg-group">${insightHtml}</div>
         </div>
+        <div>
+          <label class="inspector-label" for="levelInput">${local("等级（插值估算）","Level (estimated)")}</label>
+          <input id="levelInput" class="sim-input" type="number" min="1" max="${levelCap(slot.insight)}" value="${combatant.level}">
+        </div>
         ${euphHtml}
       </div>
 
@@ -660,9 +750,14 @@ function renderFocusedInspector() {
       renderFocusedInspector();
     });
   }
+  byId("levelInput").onchange = e => {
+    slot.level = Math.max(1, Math.min(levelCap(slot.insight), Math.trunc(Number(e.target.value)) || 1));
+    onMutate();
+  };
   for (const btn of els.focusedInspector.querySelectorAll("[data-ins]")) {
     btn.addEventListener("click", () => {
       slot.insight = Number(btn.dataset.ins);
+      slot.level = levelCap(slot.insight);
       onMutate();
     });
   }
@@ -693,6 +788,8 @@ function renderFocusedInspector() {
 
 function renderEnemyBench() {
   const enemies = getEffectiveEnemies();
+  const fixed = Boolean(stageFor(state.scenario));
+  els.enemyAffSegGroup.hidden = fixed;
   els.tabSquadBadge.textContent = `${state.squadSize} VS ${state.enemySlots.length}`;
   els.enemyBench.textContent = "";
 
@@ -713,9 +810,11 @@ function renderEnemyBench() {
       ${skillNames ? `<div style="font-size:10.5px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skillNames}</div>` : ""}
       <button class="btn active js-pick-enemy" type="button" style="height:26px;font-size:11.5px;">${getLang() === "zh" ? "更换怪物" : "Swap Monster"}</button>
     `;
+    card.querySelector(".js-pick-enemy").hidden = fixed;
     card.querySelector(".js-pick-enemy").addEventListener("click", () => openPicker("enemy", idx));
     const delBtn = card.querySelector(".js-del-enemy");
     if (delBtn) {
+      delBtn.hidden = fixed;
       delBtn.addEventListener("click", () => {
         state.enemySlots.splice(idx, 1);
         saveBattleConfig();
@@ -727,7 +826,7 @@ function renderEnemyBench() {
     els.enemyBench.appendChild(card);
   });
 
-  if (state.enemySlots.length < 4) {
+  if (!fixed && state.enemySlots.length < 4) {
     const addBtn = document.createElement("button");
     addBtn.type = "button";
     addBtn.className = "enemy-add-card";
@@ -803,7 +902,7 @@ function openPicker(kind, slotIdx) {
 
 function confirmCharSelection(charId) {
   const cid = charId || state.pickerPreviewCharId;
-  if (!cid || !state.charById.has(cid)) return;
+  if (!cid || !state.charById.has(cid) || (state.imported.size && !state.imported.has(cid))) return;
   state.activePresetId = null;
   const previous = state.slots.findIndex(slot=>slot.charId===cid);
   if (previous>=0) {
@@ -972,7 +1071,7 @@ function renderPickerGrid() {
       const isSlotCurrent = ch.id === currentSlotCharId;
       const isPicked = ch.id === state.pickerPreviewCharId;
       const maxIns = ch.stats?.insight ?? 3;
-      const lvNum = maxIns >= 3 ? 60 : maxIns === 2 ? 50 : 40;
+      const lvNum = state.imported.get(ch.id)?.level ?? levelCap(state.imported.get(ch.id)?.insight ?? maxIns);
       const insIcon = maxIns > 0 ? `<img class="r1999-card-ins" src="assets/fight/insight-${maxIns}.webp" alt="">` : "";
       const torsoBanner = isSlotCurrent
         ? `<div class="r1999-torso-ribbon is-current">${lang === "zh" ? "当前角色" : "Current"}</div>`
@@ -1094,6 +1193,8 @@ function renderPickerGrid() {
 
 function renderOptimizerLocks() {
   els.optLockStrip.textContent = "";
+  const active = new Set(state.slots.slice(0, state.squadSize).map(slot => slot.charId));
+  for (const id of state.lockedOptIds) if (!active.has(id)) state.lockedOptIds.delete(id);
   for (const slot of state.slots.slice(0, state.squadSize)) {
     const ch = state.charById.get(slot.charId);
     if (!ch) continue;
@@ -1112,10 +1213,11 @@ function renderOptimizerLocks() {
   }
 }
 
-async function runOptimizer() {
+async function runOptimizer(three = false) {
   if (state.isOptimizing) return;
+  const revision = state.revision;
   state.isOptimizing = true;
-  els.runOptBtn.disabled = true;
+  els.runOptBtn.disabled = byId("runThreeBtn").disabled = true;
   els.runOptBtn.textContent = t("simOptRunningBtn");
   els.optProgressTrack.classList.add("active");
   els.optProgressFill.style.width = "8%";
@@ -1124,11 +1226,13 @@ async function runOptimizer() {
   const resVal = portrayVal >= 5 ? 15 : 10;
 
   try {
-    const out = await optimizeBestSquadAsync({
-      allCharacters: state.characters,
+    const options = {
       allPsychubes: state.psychubes,
+      builds: new Map([...state.imported.keys()].map(id => [id, makeDefaultSlot(id)])),
       enemies: getEffectiveEnemies(),
-      lockedCharIds: [...state.lockedOptIds],
+      scenario: state.scenario,
+      policy: state.policy,
+      enemyAttacks: state.enemyAttacks,
       afflatusFilter: state.optAff,
       squadSize: state.squadSize,
       turns: state.turns,
@@ -1137,12 +1241,39 @@ async function runOptimizer() {
       requireSustain: els.optRequireSustain.checked,
       goal: state.optGoal,
       seed: state.seed,
-      onProgress: (p) => { els.optProgressFill.style.width = `${Math.round(p * 100)}%`; },
-    });
-    renderOptimizerResults(out.topSquads, portrayVal, resVal);
+    };
+    const teams = [];
+    const stages = three && stageFor(state.scenario)
+      ? stages42.filter(stage=>stage.mode==="flashback") : [];
+    const onlyI3 = state.imported.size && byId("optOnlyI3").checked;
+    let pool = onlyI3 ? state.characters.filter(ch => state.imported.get(ch.id).insight === 3) : state.characters;
+    if (onlyI3 && [...state.lockedOptIds].some(id => state.imported.get(id)?.insight !== 3)) {
+      els.optResults.textContent = local("锁定角色未记录洞悉 III，请调整锁定或筛选。","A locked character lacks a recorded Insight III. Adjust locks or filters.");
+      return;
+    }
+    const count = three ? 3 : 1;
+    for (let i = 0; i < count; i++) {
+      const stage = stages[i];
+      const encounter = stage && stage.id !== state.scenario.stage
+        ? {scenario: {...state.scenario, stage:stage.id}, enemies:stage.enemies.map(row => ({
+          ...state.enemyById.get(row.id), count:1, stats:row.stats,
+        }))} : {};
+      const out = await optimizeBestSquadAsync({...options,
+        ...encounter,
+        allCharacters: pool, lockedCharIds: i === 0 ? [...state.lockedOptIds] : [],
+        onProgress: p => { els.optProgressFill.style.width = `${Math.round((i+p)*100/count)}%`; },
+      });
+      if (revision !== state.revision) return;
+      if (!three) return renderOptimizerResults(out.topSquads, portrayVal, resVal);
+      const best = out.topSquads[0];
+      if (!best) break;
+      teams.push(best);
+      pool = pool.filter(c => !best.memberIds.includes(c.id));
+    }
+    renderOptimizerResults(teams.length === 3 ? teams : [], portrayVal, resVal, three);
   } finally {
     state.isOptimizing = false;
-    els.runOptBtn.disabled = false;
+    els.runOptBtn.disabled = byId("runThreeBtn").disabled = false;
     els.runOptBtn.textContent = t("simOptRunBtn");
     setTimeout(() => {
       els.optProgressTrack.classList.remove("active");
@@ -1151,22 +1282,28 @@ async function runOptimizer() {
   }
 }
 
-function renderOptimizerResults(topSquads, portrayVal, resVal) {
+function renderOptimizerResults(topSquads, portrayVal, resVal, three = false) {
   const lang = getLang();
   els.optResults.textContent = "";
   if (!topSquads.length) {
-    els.optResults.innerHTML = `<div style="color:var(--text-muted);font-size:12.5px;">No matching squads found.</div>`;
+    els.optResults.textContent = local("候选角色或续航位不足，请调整筛选、队伍人数或导入名单。", "Insufficient eligible characters or sustain units. Adjust filters, team size or roster.");
     return;
   }
 
   const applyOptSquad = (sq) => {
+    const stage = stageFor(sq.challenge);
+    if (three && stage && stage.id !== state.scenario.stage) {
+      selectEncounter(stage);
+      renderScenario();
+      renderEnemyBench();
+    }
     state.activePresetId = null;
     state.squadSize = sq.memberIds.length;
     state.focusedSlotIdx = 0;
     state.slots = sq.memberIds.map((cid, mi) =>
       makeDefaultSlot(cid, { psychubeId: sq.psychubeIds[mi], portray: portrayVal, resonance: resVal })
     );
-    while (state.slots.length < 4) state.slots.push(makeDefaultSlot(state.characters[0].id));
+    fillBench();
     saveBattleConfig();
     renderPresets();
     renderFormationBench();
@@ -1195,7 +1332,7 @@ function renderOptimizerResults(topSquads, portrayVal, resVal) {
     card.innerHTML = `
       <div class="opt-card-top">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="opt-rank-badge">#${idx + 1} BEST</span>
+          <span class="opt-rank-badge">${three && stageFor(sq.challenge) ? local(...stageFor(sq.challenge).name) : (three ? "TEAM " : "TOP ") + (idx + 1)}</span>
           ${tagsHtml}
         </div>
         <div style="display:flex;gap:6px;">
@@ -1208,7 +1345,9 @@ function renderOptimizerResults(topSquads, portrayVal, resVal) {
         <span>Mean <strong style="color:var(--accent);">${fmtCompact(sq.mean)}</strong></span>
         <span>DPT ${fmtCompact(sq.meanDpt)}</span>
         <span>P10–P90 ${fmtCompact(sq.p10)}–${fmtCompact(sq.p90)}</span>
-        <span>${lang === "zh" ? "斩杀" : "Clear"} ${(sq.clearRate * 100).toFixed(0)}%</span>
+        <span>${sq.challenge.mode === "bulletin" ? (sq.challenge.stage ? local("首领伤害 ","Boss damage ") : local("评分 ","Score ")) + fmtNum(sq.challenge.score)
+          : sq.challenge.mode === "flashback" ? sq.challenge.stars.toFixed(2) + " ★"
+          : local("斩杀 ","Clear ") + (sq.clearRate * 100).toFixed(0) + "%"}</span>
         <span>${lang === "zh" ? "存活" : "Survive"} ${(sq.survivalRate * 100).toFixed(0)}%</span>
       </div>
     `;
@@ -1228,8 +1367,22 @@ function renderOptimizerResults(topSquads, portrayVal, resVal) {
    Monte Carlo Runner & Charts
    ===================================================================== */
 
+function simulationConfig() {
+  return {
+    enemies: getEffectiveEnemies(),
+    turns: state.turns,
+    policy: state.policy,
+    scenario: state.scenario,
+    stopOnKill: state.stopOnKill,
+    enemyAttacks: state.enemyAttacks,
+  };
+}
+
 async function runSimulation() {
+  state.revision++;
+  if (state.activeTab === "training") runTraining();
   if (state.isRunning) return;
+  const revision = state.revision;
   state.isRunning = true;
   els.runSimBtn.disabled = true;
   els.runSimBtn.textContent = t("simRunningBtn");
@@ -1237,12 +1390,8 @@ async function runSimulation() {
   els.simProgressFill.style.width = "8%";
 
   const cfg = {
+    ...simulationConfig(),
     members: getActiveCombatants(),
-    enemies: getEffectiveEnemies(),
-    turns: Math.max(3, Math.min(30, Number(state.turns) || 12)),
-    policy: state.policy,
-    stopOnKill: state.stopOnKill,
-    enemyAttacks: state.enemyAttacks,
   };
 
   try {
@@ -1251,10 +1400,12 @@ async function runSimulation() {
       seed: state.seed,
       onProgress: (p) => { els.simProgressFill.style.width = `${Math.round(p * 100)}%`; },
     });
+    if (revision !== state.revision) return;
     state.lastResult = res;
     renderResults(res);
   } finally {
     state.isRunning = false;
+    if (revision !== state.revision && state.characters.length >= 3) return runSimulation();
     els.runSimBtn.disabled = false;
     els.runSimBtn.textContent = t("simRunBtn");
     setTimeout(() => {
@@ -1277,10 +1428,26 @@ function renderResults(res) {
   els.kpiMean.innerHTML = `${fmtCompact(res.mean)}${base ? formatDeltaHtml(res.mean, base.mean) : ""}`;
   els.kpiMeanSub.textContent = `P50: ${fmtCompact(res.median)} · N=${res.iterations}`;
   els.kpiDpt.innerHTML = `${fmtCompact(res.meanDpt)}${base ? formatDeltaHtml(res.meanDpt, base.meanDpt) : ""}`;
-  els.kpiDptSub.textContent = `σ: ±${fmtNum(res.std)}`;
+  els.kpiDptSub.textContent = `σ: ±${fmtNum(res.stdDev)}`;
   els.kpiRange.textContent = `${fmtCompact(res.p10)} – ${fmtCompact(res.p90)}`;
   els.kpiRangeSub.textContent = `CV: ${(res.cv * 100).toFixed(1)}% · Max ${fmtCompact(res.max)}`;
   els.kpiClear.textContent = `${(res.clearRate * 100).toFixed(1)}%`;
+  const c = res.challenge;
+  const raid = c.mode === "bulletin";
+  const collector = raid && c.stage;
+  const label = els.kpiClear.previousElementSibling;
+  label.textContent = collector ? local("首领均伤 / 存活率","Boss damage / Survival")
+    : raid ? local("平均评分 / 存活率", "Score / Survival") : t("simKpiClear");
+  if (raid) els.kpiClear.textContent = fmtNum(c.score);
+  byId("challengeResult").textContent = collector
+    ? local(`鉴藏者特版 · 首领均伤 ${fmtNum(c.bossDamage)} · 仅比较模拟伤害，未计游戏调查积分与阶段强化`,
+      `Collector’s Edition · Boss damage ${fmtNum(c.bossDamage)} · In-game points and phase upgrades excluded`)
+    : raid
+    ? local(`鬃毛邮报 · 首领均伤 ${fmtNum(c.bossDamage)} ＋ 隐匿奖励 ${fmtNum(c.bonus)} · 平均 ${c.witnesses.toFixed(2)} 个目击回合`,
+      `Mane’s Bulletin · Boss damage ${fmtNum(c.bossDamage)} + bonus ${fmtNum(c.bonus)} · ${c.witnesses.toFixed(2)} witness rounds on average`)
+    : c.mode === "flashback"
+      ? local(`焦点闪回 · 平均 ${c.stars.toFixed(2)} 星 · 满星率 ${(c.fullStars*100).toFixed(1)}% · 平均击破耐受 ${c.breaks.toFixed(2)} 次`,
+        `Focused Flashback · ${c.stars.toFixed(2)} stars · ${(c.fullStars*100).toFixed(1)}% full clears · ${c.breaks.toFixed(2)} breaks on average`) : "";
   els.kpiClearSub.textContent = `${t("simKpiSurvive")}: ${(res.survivalRate * 100).toFixed(0)}%${res.avgClearTurn ? ` · T${res.avgClearTurn.toFixed(1)}` : ""}`;
 
   drawHistogram(res);
@@ -1321,7 +1488,7 @@ function drawHistogram(res) {
     const b = bins[i];
     const bh = (b.count / maxC) * plotH;
     const x = pad.l + i * barW;
-    const mid = (b.x0 + b.x1) * 0.5;
+    const mid = (b.start + b.end) * 0.5;
     ctx.fillStyle = mid >= res.p10 && mid <= res.p90 ? "rgba(219, 180, 104, 0.72)" : "rgba(181, 152, 92, 0.28)";
     ctx.fillRect(x + 1, pad.t + plotH - bh, Math.max(2, barW - 2), bh);
   }
@@ -1456,7 +1623,249 @@ function bindSegmented(container, attr, onSelect) {
   }
 }
 
+function normalizeScenario(scenario) {
+  const rules = scenarioRules(scenario);
+  if (!rules.thresholds) return rules;
+  const {thresholds, ...settings} = rules;
+  return {...settings, star0: thresholds[0], star1: thresholds[1], star2: thresholds[2]};
+}
+
+function useStageTeam(stage) {
+  state.activePresetId = null;
+  state.slots = stage.team.map(id => makeDefaultSlot(id));
+  state.squadSize = 4;
+  state.focusedSlotIdx = 0;
+  state.lockedOptIds.clear();
+  renderPresets();
+  renderFormationBench();
+  renderFocusedInspector();
+  renderOptimizerLocks();
+  setActiveTab("squad");
+  saveBattleConfig();
+  runSimulation();
+}
+
+function renderStageSelector(host, stage) {
+  const {mode} = state.scenario;
+  const choices = stages42.filter(s => s.mode === mode);
+  const strip = document.createElement("div");
+  strip.className = "seg-group challenge-stages";
+  const label = document.createElement("strong");
+  label.textContent = mode === "bulletin" ? local("4.2 鉴藏者特版","4.2 Collector’s Edition") : "4.2";
+  strip.append(label);
+  for (const item of [...choices,null]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "seg-btn" + (item?.id === stage?.id ? " active" : "");
+    button.dataset.stageId = item?.id || "custom";
+    button.textContent = item ? local(...item.name) : mode === "bulletin" ? local("往期 · 隐匿度","Legacy") : local("自定义","Custom");
+    button.onclick = () => switchScenario(mode,item || null);
+    strip.append(button);
+  }
+  host.append(strip);
+  if (!stage) return;
+  const info = document.createElement("div");
+  info.className = "challenge-fields";
+  const names = stage.team.map(id=>charDisplayName(state.charById.get(id)));
+  const missing = stage.team.filter(id => state.imported.size && !state.imported.has(id));
+  const apply = document.createElement("button");
+  apply.type = "button";
+  apply.className = "btn";
+  apply.disabled = !!missing.length;
+  apply.textContent = missing.length ? local("缺少 ","Missing ") + missing.map(id=>charDisplayName(state.charById.get(id))).join(" · ")
+    : local("试用推荐队","Try squad");
+  apply.onclick = () => useStageTeam(stage);
+  info.append(local("薄弱点 ","Weakness ") + stage.weak.map(aff => t(AFF_LABEL_KEY[aff])).join(" / ") +
+    " · " + names.join(" → "),apply);
+  host.append(info, local(...stage.tip));
+  const warning = document.createElement("div");
+  warning.textContent = mode === "flashback"
+    ? local("全歼得 1 星，另按回合加 3 星。角色机制未完整模拟，试算星级不能预测实战。", "One star for clearing, up to three more for speed. Incomplete kits limit star predictions.")
+    : local("仅比较模拟首领伤害，未计调查积分与阶段变化。", "Compare boss damage only. Score and phase changes omitted.");
+  host.append(warning);
+}
+
+function renderScenario() {
+  const mode = state.scenario.mode;
+  const raid = mode === "bulletin";
+  const flash = mode === "flashback";
+  for (const btn of byId("scenarioModes").querySelectorAll("button")) {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  }
+  byId("runThreeBtn").hidden = !flash;
+  for (const btn of els.optGoalSeg.querySelectorAll("button")) {
+    btn.hidden = (btn.dataset.goal === "scenario" && mode === "standard") || (btn.dataset.goal === "clear" && raid);
+    btn.classList.toggle("active", btn.dataset.goal === state.optGoal);
+  }
+  const rules = byId("scenarioRules");
+  const expanded = rules.querySelector("details")?.open;
+  rules.replaceChildren();
+  if (!raid && !flash) return;
+  const stage = stageFor(state.scenario);
+  renderStageSelector(rules, stage);
+  const details = document.createElement("details");
+  details.open = expanded ?? false;
+  const summary = document.createElement("summary");
+  const {star0,star1,star2,concealment} = state.scenario;
+  summary.textContent = stage && raid
+    ? local(`首领伤害试算 · ${state.turns} 回合 · 模拟范围`,`Boss model · ${state.turns} turns · Assumptions`)
+    : raid
+    ? local(`邮报试算 · ${state.turns} 回合 · 隐匿度 ${concealment} · 调整规则`,
+      `Bulletin model · ${state.turns} turns · ${concealment} concealment · Edit rules`)
+    : local(`闪回试算 · ${star0}/${star1}/${star2} 回合 · 调整规则`,
+      `Flashback model · ${star0}/${star1}/${star2} turns · Edit rules`);
+  const note = document.createElement("span");
+  note.textContent = stage && raid
+    ? local("模拟初始模板、双弱点、对应灵感属性强化与再造减伤。时代含攻击扣血、治疗强化，神话含尘烟周期，生命含友方存活时每回合叠云翳与双仪式削层。回合数可调。暂未模拟全部被动、反击、召唤、观测点或累计调查强化。",
+      "Base profiles, dual weaknesses, stat boosts and Reconstruction are modeled, plus attack HP costs and healing, smoke cycles or cloud stacks. Some passives, counters, summons, observation and phase upgrades are omitted.")
+    : stage
+    ? local("按敌方初始模板和双弱点试算。前 4 回合减伤 30%，第 10、15 回合起增伤 15%、30%。I 模拟灵血交易，II 模拟微光同频，III 群攻减半。洞知点、部分专属被动与敌方治疗未模拟，击破次数和扣血比例为假设。分队按 I → III 依次选人，锁定仅用于 I。",
+      "Base enemies and weaknesses. Damage −30% on turns 1–4, +15% from turn 10 and +30% from 15. I uses Bloodtithe, II the Plant/Star buff and III halves mass damage. Insight points, some passives and enemy healing omitted. Break thresholds are estimates. Teams are assigned in order with locks on I.")
+    : raid
+    ? local("参考「蜕化的残响」。以木灵感木桩代替首领，分段续血。每回合攻击、克制、额外行动分别削减 2、3、3 点隐匿（每回合上限 5、2、6 次）。清空后追加首领停动的目击回合，奖励最多 4 次。常规回合首领增减伤各累加 5%。未模拟控制、杂兵机制及分段抗性。",
+      "Based on The Cocooned Lament. A Plant dummy refills HP. Hits, advantage and extra actions reduce concealment by 2/3/3 (5/2/6 triggers per turn). Each break adds a witness round without boss actions, with up to 4 bonuses. Normal rounds add 5% boss damage and reduction. Control, add mechanics and phase resistances omitted.")
+    : local("全歼得 1 星，再按回合目标加星。每个目标受到克制攻击后累计耐受损耗，击破按最大生命比例追加本源伤害。次数、比例和木桩面板为假设，可按关卡调整。分队按同一关卡依次选人，锁定仅用于第一队。",
+      "One star for clearing plus speed stars. Advantage hits break each target’s resistance for extra Genesis damage. Hit count, HP loss and dummy stats are adjustable assumptions. Three teams are chosen sequentially against the same setup. Locks apply to team one.");
+  const link = document.createElement("a");
+  link.href = stage ? (raid ? "https://www.sina.cn/news/detail/5372704351323922.html" : "https://www.taptap.cn/moment/880886211122562580")
+    : raid ? "https://news.17173.com/content/03192026/152800500.shtml" : "https://res1999.huijiwiki.com/wiki/焦点闪回-1";
+  link.textContent = local(" 规则参考 ↗", " Reference ↗");
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  const fields = document.createElement("div");
+  fields.className = "challenge-fields";
+  const field = (key, name, min, max) => {
+    const label = document.createElement("label");
+    label.textContent = name;
+    const input = document.createElement("input");
+    Object.assign(input, {type: "number", min, max, value: state.scenario[key], className:"sim-input", name:key});
+    input.onchange = () => {
+      state.scenario = normalizeScenario({...state.scenario, [key]: input.valueAsNumber});
+      renderScenario();
+      els.optResults.replaceChildren();
+      saveBattleConfig();
+      runSimulation();
+    };
+    label.append(input);
+    fields.append(label);
+  };
+  if (raid && !stage) {
+    field("concealment", local("初始隐匿度","Concealment"), 1, 999);
+    field("bonus", local("每次奖励","Break bonus"), 0, 5000000);
+  } else if (flash) {
+    for (let i=0; i<3; i++) field("star"+i, (4-i) + local(" 星回合","★ turns"), 1, 30);
+    field("breakHits", local("击破所需克制次数","Advantage hits"), 1, 100);
+    field("breakPercent", local("击破扣血 %","Break HP %"), 0, 100);
+  }
+  details.append(summary,note,link,fields);
+  rules.append(details);
+}
+
+function selectEncounter(stage) {
+  state.scenario = normalizeScenario({...state.scenario,mode:stage.mode,stage:stage.id});
+  state.enemySlots = stage.enemies.map(e=>e.id);
+  state.enemyOverrides = {...stage.enemies[0].stats, afflatus:"Neutral"};
+}
+
+function switchScenario(mode, selected) {
+  const {enemySlots, enemyOverrides, scenario, turns} = state;
+  state.encounters.set(scenario.mode, {enemySlots, enemyOverrides, scenario, turns});
+  state.scenario = normalizeScenario({mode});
+  state.optGoal = mode === "standard" ? "balanced" : "scenario";
+  const stage = selected === undefined ? stages42.find(s=>s.mode===mode) : selected;
+  if (selected === undefined && state.encounters.has(mode)) {
+    Object.assign(state, state.encounters.get(mode));
+  } else if (stage) {
+    selectEncounter(stage);
+    state.turns = mode === "bulletin" ? 15 : 20;
+  } else if (mode === "bulletin") {
+    state.enemySlots = ["enemy_dummy_raid"];
+    state.enemyOverrides = {hp: 100000, afflatus:"Plant", def:700, mdef:700, dmgRed:0};
+    state.turns = 15;
+  } else if (mode === "flashback") {
+    state.enemySlots = ["enemy_dummy_aoe","enemy_dummy_aoe","enemy_dummy_aoe"];
+    state.enemyOverrides = {afflatus:"Mineral"};
+    state.turns = 20;
+  } else {
+    state.enemySlots = ["enemy_dummy_single"];
+    state.enemyOverrides = {};
+    state.turns = 12;
+  }
+  els.turnsInput.value = state.turns;
+  els.optResults.replaceChildren();
+  if (state.baseline) els.pinBaselineBtn.click();
+  renderScenario();
+  renderEnemyBench();
+  renderFormationBench();
+  saveBattleConfig();
+  runSimulation();
+}
+
+let trainingRun = 0;
+async function runTraining() {
+  const host = byId("trainingResult");
+  const revision = state.revision;
+  const id = ++trainingRun;
+  const cancelled = () => id !== trainingRun || revision !== state.revision || state.activeTab !== "training";
+  host.textContent = local("正在比较升级前后…", "Comparing builds…");
+  const slots = state.slots.slice(0,state.squadSize).map(s => ({...s, level: s.level ?? levelCap(s.insight)}));
+  const result = await compareTraining({slots, characters:state.charById, psychubes:state.psychById,
+    config: simulationConfig(), seed:state.seed, cancelled});
+  if (!result || cancelled()) return;
+  const {base, rows} = result;
+  const raid = base.challenge.mode === "bulletin";
+  const flash = base.challenge.mode === "flashback";
+  const delta = (n,digits=0) => (n > 0 ? "+" : "") + n.toFixed(digits);
+  const note = document.createElement("p");
+  const lead = [...base.perMember].sort((a,b) => b.meanDmg - a.meanDmg)[0];
+  const hint = base.survivalRate < 0.8
+    ? local("优先检查续航和防御，倒下的队员会减少可用行动点。", "Check healing and defense first. Fallen allies reduce AP.")
+    : raid && base.challenge.stage ? local("优先对比首领伤害与续航。","Compare boss damage and sustain first.")
+    : raid ? local("优先比较能提高首领评分的方案，额外行动有助于削减隐匿度。", "Prioritize score. Extra actions help break concealment.")
+    : flash ? local("优先比较星级和通关回合，尝试克制主目标的角色。", "Compare stars and speed first. Try an advantage attacker.")
+    : local("优先比较通关率与通关速度。", "Compare clear rate and speed first.");
+  note.textContent = local(`基准均伤 ${fmtNum(base.mean)}，存活率 ${(base.survivalRate*100).toFixed(0)}%。${charDisplayName(lead)} 输出占比 ${(lead.share*100).toFixed(0)}%。`,
+    `Baseline damage ${fmtNum(base.mean)} · ${(base.survivalRate*100).toFixed(0)}% survival · ${charDisplayName(lead)} deals ${(lead.share*100).toFixed(0)}%. `) + hint;
+  host.replaceChildren(note);
+  if (!rows.length) host.append(local("可试算的项目均已满级。", "All modeled upgrades are at cap."));
+  for (const row of rows) {
+    const el = document.createElement("div");
+    el.className = "training-row";
+    const title = document.createElement("strong");
+    title.textContent = charDisplayName(base.perMember[row.index]) + " · " + row.label;
+    const change = document.createElement("span");
+    const stats = [local("伤害 ","Damage ") + delta(row.gain), local("存活 ","Survival ") + delta(row.survival*100) + local(" 个百分点"," pp")];
+    if (raid) stats.unshift((base.challenge.stage ? local("首领 ","Boss ") : local("评分 ","Score ")) + delta(row.score));
+    else {
+      stats.push(local("通关 ","Clear ") + delta(row.clear*100) + local(" 个百分点"," pp"));
+      if (row.faster) stats.push(local("通关回合 ","Turns ") + delta(-row.faster,2));
+      if (flash) stats.unshift(delta(row.stars,2) + " ★");
+    }
+    change.textContent = stats.join(" · ");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = local("试用", "Try");
+    button.onclick = () => {
+      if (cancelled()) return;
+      state.focusedSlotIdx = row.index;
+      Object.assign(state.slots[row.index], row.patch);
+      saveBattleConfig();
+      renderFormationBench();
+      renderFocusedInspector();
+      setActiveTab("squad");
+      runSimulation();
+    };
+    el.append(title, change, button);
+    host.append(el);
+  }
+}
+
 function bindEvents() {
+  bindSegmented(byId("scenarioModes"), "mode", mode => {
+    if (state.characters.length >= 3 && mode !== state.scenario.mode) switchScenario(mode);
+  });
+  byId("runTraining").onclick = runTraining;
   els.launchBattleBtn.addEventListener("click", () => launchDedicatedBattle("play"));
   els.launchReplayBtn.addEventListener("click", () => launchDedicatedBattle("replay"));
   els.replayFromLogBtn.addEventListener("click", () => launchDedicatedBattle("replay"));
@@ -1534,7 +1943,9 @@ function bindEvents() {
     runSimulation();
   });
   els.turnsInput.addEventListener("change", () => {
-    state.turns = Math.max(3, Math.min(30, Number(els.turnsInput.value) || 12));
+    state.turns = Math.trunc(Math.max(3, Math.min(30, Number(els.turnsInput.value) || 12)));
+    els.turnsInput.value = state.turns;
+    renderScenario();
     saveBattleConfig();
     runSimulation();
   });
@@ -1566,7 +1977,8 @@ function bindEvents() {
   bindSegmented(els.optGoalSeg, "goal", (val) => { state.optGoal = val; });
   bindSegmented(els.optAffSeg, "oaff", (val) => { state.optAff = val; });
   bindSegmented(els.optTierSeg, "tier", (val) => { state.optTier = Number(val) || 0; });
-  els.runOptBtn.addEventListener("click", runOptimizer);
+  els.runOptBtn.addEventListener("click", () => runOptimizer());
+  byId("runThreeBtn").addEventListener("click", () => runOptimizer(true));
 
   els.pickerCloseBtn.addEventListener("click", closePicker);
   els.pickerCancelBtn.addEventListener("click", closePicker);
@@ -1591,12 +2003,16 @@ async function boot() {
   audioHub.music("preparation");
   bindLangToggle(() => {
     applyStaticI18n();
+    renderScenario();
+    renderScope();
+    if (state.characters.length < 3) return;
     renderPresets();
     renderFormationBench();
     renderFocusedInspector();
     renderEnemyBench();
     renderOptimizerLocks();
     if (state.lastResult) renderResults(state.lastResult);
+    if (state.activeTab === "training") runTraining();
   });
 
   const [charsPayload, psychsPayload, enemiesPayload, presetsPayload] = await Promise.all([
@@ -1617,6 +2033,10 @@ async function boot() {
   bindEvents();
 
   if (tryLoadSavedConfig()) {
+    if (state.scenario.mode !== "standard") state.optGoal = "scenario";
+    for (const btn of els.policySegGroup.querySelectorAll("button")) {
+      btn.classList.toggle("active", btn.dataset.policy === state.policy);
+    }
     for (const btn of els.sceneSegGroup.querySelectorAll("[data-scene]")) {
       btn.classList.toggle("active", btn.dataset.scene === state.sceneKey);
     }
@@ -1633,6 +2053,9 @@ async function boot() {
   } else if (state.presets.length) {
     applyPreset(state.presets[0].id);
   }
+  renderScenario();
+  renderScope();
+  mountAccountRoster(byId("accountRoster"), {characters:state.characters, psychubes:state.psychubes, onChange:onRosterChange});
 }
 
 boot().catch((err) => {

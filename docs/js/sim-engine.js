@@ -1,4 +1,6 @@
 import { resonanceStats, boardFor } from "./resonance.js";
+import { Challenge } from "./challenge.js";
+import { stageEnemies, matchesWeakness, stageFor } from "./challenge-stages.js";
 // Reverse: 1999 Core Combat Engine, Interactive Card Battle Session, Monte Carlo Runner & Best-Squad Optimizer
 // Pure Vanilla ES Module — zero TypeScript, zero bundler.
 
@@ -24,7 +26,9 @@ export function mulberry32(seed) {
   };
 }
 
-export function getAfflatusRelation(attackerAff, defenderAff) {
+export function getAfflatusRelation(attackerAff, defenderAff, weaknesses) {
+  if (weaknesses?.length) return matchesWeakness(attackerAff,weaknesses)
+    ? { mult: 1.3, state:"strong" } : { mult:1, state:"neutral" };
   if (!attackerAff || !defenderAff || defenderAff === "Neutral") {
     return { mult: 1.0, state: "neutral" };
   }
@@ -80,10 +84,25 @@ function cloneSkill(sk) {
 /**
  * Build a combatant from the registry's stat checkpoints and parsed effects.
  */
+export const levelCap = insight => [30, 40, 50, 60][insight] ?? 60;
+
 export function buildMemberCombatant(slotCfg, charData, psychubeData) {
   const maxInsight = charData.stats?.insight ?? 3;
   const insight = Math.max(0, Math.min(maxInsight, slotCfg.insight ?? maxInsight));
-  const insCheckpoint = charData.insightStats?.[`i${insight}`] || charData.stats;
+  const cap = levelCap(insight);
+  const level = Math.max(1, Math.min(cap, Math.trunc(Number(slotCfg.level)) || cap));
+  const insCheckpoint = { ...(charData.insightStats?.[`i${insight}`] || charData.stats) };
+  // Only the four capped checkpoints are published. Estimate intermediate
+  // levels linearly. I0 Lv.1 is about 66% of Lv.30 in character_level.json.
+  if (level < cap) {
+    const prev = charData.insightStats?.[`i${insight - 1}`];
+    for (const attr of ["hp", "atk", "def", "mdef"]) {
+      const end = insCheckpoint[attr];
+      const start = prev?.[attr] ?? end * 0.66;
+      const fraction = insight ? level / cap : (level - 1) / (cap - 1);
+      insCheckpoint[attr] = Math.round(start + (end - start) * fraction);
+    }
+  }
 
   const resonance = boardFor(charData.id,slotCfg.resonance).level;
   const res = resonanceStats(charData.id,resonance,slotCfg.resTiles);
@@ -225,6 +244,7 @@ export function buildMemberCombatant(slotCfg, charData, psychubeData) {
     psychubeNameZh: psychubeData?.nameZh || "",
     psychubeNameEn: psychubeData?.nameEn || "",
     insight,
+    level,
     resonance,
     portray,
     euphoriaLevel: euphoriaLv,
@@ -364,7 +384,7 @@ export function computeSingleTargetDamage({
       aMods.incantMight +
       (isExtra ? actor.staticExtraDmg + (teamAura.extraDmg || 0) : 0);
 
-  const aff = getAfflatusRelation(actor.afflatus, enemy.afflatus);
+  const aff = getAfflatusRelation(actor.afflatus, enemy.afflatus, enemy.weaknesses);
 
   const enemyCritResist = Math.max(0, (enemy.stats.critDef || 0) + eMods.critResist + eMods.critDef);
   const rawCritRate =
@@ -575,9 +595,10 @@ export class InteractiveBattleSession {
     this.seed = seed;
     this._automatic = automated;
     this._turnResolved = true;
-    this.members = config.members;
-    this.enemies = normalizeEnemies(config);
-    this.maxTurns = Math.max(3, Math.min(30, Number(config.turns) || 12));
+    this.challenge = new Challenge(config.scenario);
+    this.members = this.challenge.prepareTeam(config.members);
+    this.enemies = stageEnemies(normalizeEnemies(config), this.challenge.stage);
+    this.maxTurns = Math.trunc(Math.max(3, Math.min(30, Number(config.turns) || 12)));
     this.policy = config.policy || "smart";
     // The fixed-length analysis window is only relevant to automated runs.
     this.stopOnKill = !automated || Boolean(config.stopOnKill);
@@ -715,6 +736,17 @@ export class InteractiveBattleSession {
     }
     this._turnResolved = false;
     this.turn += 1;
+    this.challenge.beginTurn();
+    if (this.challenge.bloodtithe) {
+      for (const ally of this.allyStates) ally.hp -= Math.floor(ally.hp * .1);
+    }
+    this.challenge.prepareBoss(this.enemyStates);
+    if (this.challenge.raid && !this.challenge.collector) {
+      this.enemyStates[0].buffs.push({
+        key: "raid_growth", nameZh: "再造", remaining: 1,
+        mods: { dmgRed: this.challenge.regularTurns * 0.05 },
+      });
+    }
     this.queue = [];
     this._history.length = 0;
     this.apMax = Math.min(4, Math.max(1, this.getLivingAllyCount() >= 4 ? 4 : Math.min(3, this.getLivingAllyCount())));
@@ -1047,15 +1079,21 @@ export class InteractiveBattleSession {
         actorBuffs: as.buffs,
         teamAura: this.teamAura,
         enemy: this.enemies[ti],
-        enemyBuffs: this.enemyStates[ti].buffs,
+        enemyBuffs: this.challenge.cloud
+          ? [...this.enemyStates[ti].buffs,{mods:{dmgRed:.1*this.challenge.cloud}}] : this.enemyStates[ti].buffs,
         rankInfo,
         isUlt,
         isExtra,
         rng: this.rng,
       });
       const target = this.enemyStates[ti];
-      const hpLoss = Math.min(target.hp, res.total);
-      target.hp -= hpLoss;
+      this.challenge.adjustHit(ti,actorIdx,as,res,isUlt,rankInfo.target);
+      if (this.challenge.hit(ti, target, res, isExtra)) {
+        this.maxTurns++;
+        this.turnDamage.push(0);
+        this.turnCumulative.push(0);
+      }
+      const hpLoss = this.challenge.damage(ti, target, res.total);
       if (record) {
         results.push({
           targetIdx: ti, damage: res.total, direct: res.direct, genesis: res.genesis,
@@ -1267,8 +1305,7 @@ export class InteractiveBattleSession {
         if (eb.mods?.burnStacks) tick += Math.round((eb.sourceAtk || 1100) * 0.18);
         if (tick <= 0) continue;
         const owner = eb.sourceIdx ?? 0;
-        const hpLoss = Math.min(es.hp, tick);
-        es.hp -= hpLoss;
+        const hpLoss = this.challenge.damage(ti, es, tick);
         this.totalDamage += tick;
         this.turnDamage[this.turn - 1] += tick;
         this.perMember[owner].totalDmg += tick;
@@ -1306,7 +1343,7 @@ export class InteractiveBattleSession {
     if (this.enemyAttacksEnabled && this.getLivingEnemyCount() > 0 && this.getLivingAllyCount() > 0) {
       for (let ei = 0; ei < this.enemyStates.length; ei++) {
         const es = this.enemyStates[ei];
-        if (es.hp <= 0 || !es.intent) continue;
+        if (es.hp <= 0 || !es.intent || (ei === 0 && this.challenge.witness)) continue;
         const livingAllies = [];
         for (let ai = 0; ai < this.nMembers; ai++) {
           if (this.allyStates[ai].hp > 0) livingAllies.push(ai);
@@ -1331,13 +1368,15 @@ export class InteractiveBattleSession {
         let totalDealt = 0;
         const results = record ? [] : null;
         for (const ai of targetAllies) {
-          const { total: dmg, isCrit, affState } = computeEnemyAttackOnAlly(
+          const { total, isCrit, affState } = computeEnemyAttackOnAlly(
             this.enemies[ei],
             eSkill,
             this.members[ai],
             this.allyStates[ai].buffs,
             this.rng
           );
+          const dmg = this.challenge.raid && !this.challenge.collector && ei === 0
+            ? Math.round(total * (1 + 0.05 * this.challenge.regularTurns)) : total;
           const as = this.allyStates[ai];
           const absorbed = Math.min(as.shield, dmg);
           const hpLoss = Math.min(as.hp, dmg - absorbed);
@@ -1400,6 +1439,7 @@ export class InteractiveBattleSession {
     const { cur, max } = this.getTotalEnemyHp();
     return {
       seed: this.seed,
+      challenge: this.challenge.summary(this.killTurn),
       totalDamage: this.totalDamage,
       meanDpt: this.totalDamage / this.maxTurns,
       cleared: cur <= 0,
@@ -1436,12 +1476,14 @@ export async function runMonteCarloAsync(config, options = {}) {
   const iterations = Math.max(10, Math.min(20000, Number(options.iterations) || 1000));
   const baseSeed = (Number(options.seed) >>> 0) || 1999;
   const onProgress = typeof options.onProgress === "function" ? options.onProgress : null;
-  const turns = Math.max(3, Math.min(30, Number(config.turns) || 12));
+  const turns = Math.trunc(Math.max(3, Math.min(30, Number(config.turns) || 12)));
   const nMembers = config.members.length;
 
   const totals = new Float64Array(iterations);
-  const turnSums = new Float64Array(turns);
-  const turnCumSums = new Float64Array(turns);
+  const turnSums = new Array(turns).fill(0);
+  const turnCumSums = new Array(turns).fill(0);
+  const challenge = {mode: new Challenge(config.scenario).rules.mode, score: 0, bossDamage: 0,
+    bonus: 0, witnesses: 0, breaks: 0, stars: 0, fullStars: 0};
   const memberAcc = config.members.map((m) => ({
     id: m.id,
     nameZh: m.nameZh,
@@ -1481,9 +1523,19 @@ export async function runMonteCarloAsync(config, options = {}) {
       killTurnSum += r.killTurn || turns;
     }
     if (r.survived) survivedCount += 1;
-    for (let t = 0; t < turns; t++) {
+    for (const key of ["score", "bossDamage", "bonus", "witnesses", "breaks", "stars"]) {
+      challenge[key] += r.challenge[key];
+    }
+    if (r.challenge.stars === 4) challenge.fullStars++;
+    for (let t = 0; t < r.turnDamage.length; t++) {
+      if (t === turnSums.length) {
+        turnSums.push(0);
+        turnCumSums.push(sum - dmg);
+      }
       turnSums[t] += r.turnDamage[t];
-      turnCumSums[t] += r.turnCumulative[t];
+    }
+    for (let t = 0; t < turnCumSums.length; t++) {
+      turnCumSums[t] += r.turnCumulative[t] ?? dmg;
     }
     for (let m = 0; m < nMembers; m++) {
       const src = r.perMember[m];
@@ -1508,6 +1560,8 @@ export async function runMonteCarloAsync(config, options = {}) {
   if (onProgress) onProgress(1);
 
   const mean = sum / iterations;
+  for (const key of Object.keys(challenge)) if (key !== "mode") challenge[key] /= iterations;
+  challenge.stage = stageFor(config.scenario)?.id;
   let sqDiffSum = 0;
   for (let i = 0; i < iterations; i++) {
     const d = totals[i] - mean;
@@ -1563,10 +1617,11 @@ export async function runMonteCarloAsync(config, options = {}) {
 
   return {
     iterations,
+    challenge,
     turns,
     baseSeed,
     mean,
-    meanDpt: mean / turns,
+    meanDpt: mean / (turns + challenge.witnesses),
     median,
     stdDev,
     cv: mean > 0 ? stdDev / mean : 0,
@@ -1595,6 +1650,9 @@ export async function runMonteCarloAsync(config, options = {}) {
 export async function optimizeBestSquadAsync({
   allCharacters,
   allPsychubes,
+  builds = new Map(),
+  scenario = null,
+  enemyAttacks = true,
   enemies,
   lockedCharIds = [],
   squadSize = 4,
@@ -1617,7 +1675,7 @@ export async function optimizeBestSquadAsync({
   };
 
   // Pre-build combatants for all eligible characters
-  const primaryEnemy = enemies[0];
+  const primaryEnemy = stageEnemies(enemies,stageFor(scenario))[0];
   const isMultiTarget = enemies.length >= 2;
   const lockedSet = new Set(lockedCharIds.filter(Boolean));
 
@@ -1626,15 +1684,16 @@ export async function optimizeBestSquadAsync({
     if (!lockedSet.has(ch.id) && afflatusFilter !== "all" && ch.afflatus !== afflatusFilter) {
       continue;
     }
-    const psy = pickPsych(ch);
+    const slot = builds.get(ch.id);
+    const psy = psychById.get(slot?.psychubeId) || pickPsych(ch);
     const comb = buildMemberCombatant(
-      { resonance, portray, psychubeAmp: 1, insight: ch.stats?.insight ?? 3 },
+      slot || { resonance, portray, psychubeAmp: 1, insight: ch.stats?.insight ?? 3 },
       ch,
       psy
     );
 
     // Fast individual screening score
-    const affMult = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus).mult;
+    const affMult = getAfflatusRelation(ch.afflatus, primaryEnemy.afflatus,primaryEnemy.weaknesses).mult;
     let skillEv = 0;
     for (const sk of [comb.skills.s1, comb.skills.s2, comb.skills.ult]) {
       if (!sk) continue;
@@ -1721,6 +1780,10 @@ export async function optimizeBestSquadAsync({
   }
 
   const objectiveOf = (mc) => {
+    if (goal === "scenario" && mc.challenge.mode === "bulletin") return mc.challenge.score;
+    if (goal === "scenario" && mc.challenge.mode === "flashback") {
+      return mc.challenge.stars * 1e7 + mc.clearRate * 1e6 + mc.mean / 100 - (mc.avgClearTurn || 31) * 1000;
+    }
     if (goal === "dps") return mc.mean;
     if (goal === "clear") return mc.clearRate * 1_000_000 + mc.mean * 0.5;
     // Balanced: reward both high mean damage AND team survival
@@ -1737,7 +1800,7 @@ export async function optimizeBestSquadAsync({
         enemies,
         turns,
         policy,
-        enemyAttacks: true,
+        enemyAttacks, scenario,
       },
       { iterations: 36, seed }
     );
@@ -1758,20 +1821,21 @@ export async function optimizeBestSquadAsync({
         enemies,
         turns,
         policy,
-        enemyAttacks: true,
+        enemyAttacks, scenario,
       },
       { iterations: 150, seed: seed + 500 }
     );
     const tags = [];
     if (squad.filter((s) => s.isFua).length >= 2) tags.push("追击协同");
     if (squad.some((s) => s.isSustain)) tags.push("含续航");
-    if (squad.some((s) => getAfflatusRelation(s.char.afflatus, primaryEnemy.afflatus).state === "strong")) {
+    if (squad.some((s) => getAfflatusRelation(s.char.afflatus, primaryEnemy.afflatus,primaryEnemy.weaknesses).state === "strong")) {
       tags.push("灵感克制");
     }
     if (isMultiTarget) tags.push("对群适配");
 
     ranked.push({
       memberIds: squad.map((s) => s.char.id),
+      challenge: mc.challenge,
       psychubeIds: squad.map((s) => s.psych?.id || null),
       members: squad.map((s) => ({
         id: s.char.id,

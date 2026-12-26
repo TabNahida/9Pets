@@ -64,6 +64,37 @@ html:lang(zh) .preparation [lang="en"], html:lang(en) .preparation [lang="zh"] {
 .preparation :is(.seg-btn,.portray-node,.skin-thumb-btn,.preset-btn):hover { background: #e1bd8026; color: #fff4dd; }
 .workspace-tabs { margin-top: 8px; }
 .workspace-tab-list { gap: 10px; }
+.preparation [hidden] { display: none !important; }
+.challenge-settings { margin-top: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.challenge-line, .challenge-fields, .training-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+}
+.challenge-line { justify-content: space-between; }
+.challenge-note, #scenarioRules, #rosterWarning, #trainingResult {
+  color: var(--text-muted); font-size: 13px; line-height: 1.7;
+}
+.challenge-note, #scenarioRules:not(:empty) { margin: 10px 0; }
+#scenarioRules a, #rosterWarning, .challenge-result, #trainingResult strong { color: var(--accent); }
+#scenarioRules summary { cursor: pointer; color: var(--accent); }
+#scenarioRules details[open] summary { margin-bottom: 6px; }
+#accountRoster { margin-block: 0; }
+.challenge-fields { margin-top: 8px; }
+.challenge-fields label { display: flex; align-items: center; gap: 6px; }
+.challenge-fields .sim-input, #levelInput { width: 84px; }
+.challenge-result:not(:empty) { margin-bottom: 14px; line-height: 1.75; }
+.training-row { border-top: 1px solid var(--border); padding: 10px 0; }
+.training-row strong { min-width: 155px; }
+.training-row .btn { margin-left: auto; }
+#scenarioModes, .seg-group.challenge-stages { flex-wrap: wrap; }
+.challenge-stages strong { padding: 4px 8px; color: var(--accent); }
+#scenarioRules summary { margin-top: 6px; }
+@media(max-width: 540px) {
+  .preparation .workspace-tab-list { flex-wrap: wrap; }
+  .preparation .ws-tab { min-width: 68px; font-size: 12px; }
+  .preparation .ws-tab-pill { font-size: 10px; }
+  #accountRoster { max-width: 100%; }
+  .training-row span { width: 100%; }
+}
 .ws-tab { height: 46px; font-size: 16px; padding-inline: 14px; }
 .ws-tab.active { background: none; border-color: transparent; }
 .ws-tab-pill { background: none; padding: 0; color: var(--text-dim); font-size: 11px; }
