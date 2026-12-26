@@ -1,5 +1,6 @@
 import {anchors} from "./native-effects.js";
 import {ramp,mix} from "./battle-direction.js";
+import {palmFrame} from "./cutin-rigs.js";
 // Timeline materials and animated rigs carry the action. Only compensate for
 // unsupported optical geometry and give non-animated status events a brief light.
 const TAU=Math.PI*2;
@@ -211,6 +212,40 @@ function formula(c,s) {
   c.restore();
 }
 
+// Two staggered rings of facets around a rotating crystal axis. Project
+// the faces independently so highlights follow the turn during the close-up.
+function dreamCrystal(c,x,y,r,t,alpha) {
+  const project=(x,y,z)=>{
+    const a=.36+.21*sin(2.76*t);
+    const depth=z*cos(a)-y*sin(a);
+    const scale=r/(1.12+depth*.21);
+    return [x*scale,(y*cos(a)+z*sin(a))*scale,depth];
+  };
+  const band=(i,k)=>{
+    const angle=(i+.5*k)*TAU/7+1.83*t;
+    return project(cos(angle),k?-.52:.47,sin(angle));
+  };
+  const top=project(0,-1.29,0),bottom=project(0,1.46,0);
+  const faces=[];
+  for (let i=0;i<7;i++) {
+    const a=band(i,0),b=band(i+1,0),d=band(i,1),e=band(i+1,1);
+    faces.push([bottom,a,b],[a,d,b],[d,b,e],[top,d,e]);
+  }
+  const depth=f=>f[0][2]+f[1][2]+f[2][2];
+  c.save();
+  c.translate(x,y);c.rotate(t*.78);
+  c.globalCompositeOperation="source-over";
+  for (const [a,b,d] of faces.sort((a,b)=>depth(b)-depth(a))) {
+    c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.closePath();
+    const shine=.5+.5*cos(2.7*(a[2]-b[2])+d[2]);
+    c.globalAlpha=alpha*(.56+.38*shine);
+    c.fillStyle="hsl("+(221+39*shine)+" 84% "+(46+41*shine)+"%)";
+    c.strokeStyle="#d8deff";c.lineWidth=r*.017;
+    c.fill();c.stroke();
+  }
+  c.restore();
+}
+
 // Shader-only strokes, written in projected coordinates. The stage and
 // duration are still controlled by the Timeline, including pause and seek.
 function optics(c,s) {
@@ -249,7 +284,125 @@ function optics(c,s) {
       ray(x,y,x+d*cos(a),y+d*sin(a),r*(.014+.007*(i%6)),color,power*(.33+.15*(i%5)));
     }
   };
-  if (id==="3094") {
+  if (id==="3120" && s.native.name==="ndk_312003_unique_1ex") {
+    // The shot after the movie faces upward from the group towards the
+    // descending gold disk. Its light pulses on the five authored beats.
+    const release=gate(3.17,3.69,3.94,4.12);
+    const palm=gate(2.5,2.75,3.95,4.17);
+    const [handX,handY,scale]=palmFrame(w,h);
+    if (palm) {
+      const x=handX+315*scale,y=handY-723*scale;
+      light(c,x,y,352*scale,158*scale,"#f43432",palm*.62);
+      for (let i=0;i<5;i++) {
+        const k=i*.94+t*4;
+        c.beginPath();
+        c.moveTo(0,y+scale*(198+113*sin(k)));
+        c.bezierCurveTo(x*.44,y+scale*123*cos(k),x*.64,y+scale*27*sin(k),x,y);
+        c.globalAlpha=palm*.35;c.lineWidth=scale*(i%3?9:31);
+        c.strokeStyle="#ff4432";c.stroke();
+      }
+      c.globalAlpha=1;
+    }
+    if (release) {
+      ray(handX+509*scale,handY-933*scale,tx,ty,scale*61,"#ff394b",release);
+      sparkBurst(tx,ty,release,size*.177,"#ffa354");
+    }
+    const disk=gate(13.45,13.78,15.26,15.94);
+    if (disk) {
+      const age=t-(s.native.hits?.findLast(v=>v<=t)??0);
+      const impact=Math.exp(-15*age);
+      const x=w*.5,y=h*.5-size*(.33-.135*ramp(13.64,14.97,t));
+      const r=size*(.076+.034*impact);
+      light(c,x,y,r*5,r*5,"#ffbe51",disk*(.78+.22*impact));
+      c.save();
+      c.translate(x,y);
+      c.rotate(t*.4);
+      for(let i=0;i<24;i++) {
+        const k=i%4;
+        c.rotate(TAU/24);
+        c.globalAlpha=disk*(.35+.44*impact);
+        c.strokeStyle=k ? "#ffe291":"#ffad4e";
+        c.lineWidth=size*(k?.0017:.004);
+        c.beginPath();c.ellipse(1.23*r,0,r*.98,r*.21,0,0,TAU);c.stroke();
+        ray(size*(k?.87:1.34),0,0,0,size*(k?.018:.082),k?"#ffbb59":"#fff9ad",
+          disk*(.13+.52*impact)*(k?.68:1));
+      }
+      c.restore();
+      for (const [u,v] of victims) ray(x,y,u,v,size*.093,"#ffbf73",disk*impact);
+      light(c,x,y,3*r,3*r,ivory,disk*(.6+.4*impact));
+      star(c,x,y,r*.81,r*.96,"#fff2cd");
+    }
+  } else if (id==="3161" && s.native.preview) {
+    const cast=s.ult ? gate(.77,2.08,9.67,10.81) : gate(.26,.84,s.hit,s.hit+.61);
+    const orbit=s.ult ? gate(6.24,7.76,9.12,10.1) : 0;
+    const shift=s.ult ? gate(2,2.6,3.86,4.66) : 0;
+    if (cast) {
+      const x=mix(cx,w*.5,Math.max(shift,orbit)), y=mix(cy,h*.5,Math.max(shift,orbit));
+      c.save();
+      c.translate(x,y);
+      const reach=size*(s.ult?.49:.27);
+      const spread=.56+.44*Math.cos(t*2.62);
+      for(let i=0;i<8;i++) {
+        const a=(i-4)*.053+.26*sin(t*2+i*.11);
+        c.globalAlpha=cast*(.18+.51*spread);
+        c.strokeStyle=i%3 ? "#8086fe":"#c0e3ff";
+        c.lineWidth=size*(i%4 ? .0013:.004);
+        c.beginPath();
+        c.ellipse(0,0,reach*(.62+.092*i),reach*(.064+.11*spread),a,
+          i+t*.97,i+t*.97+3.53);
+        c.stroke();
+      }
+      for(let i=0;i<47;i++) {
+        const p=(i*.618+t*.34)%1;
+        const a=i*2.4+t*.8;
+        const r=reach*(.22+p*1.2);
+        c.globalAlpha=cast*sin(p*Math.PI);
+        star(c,r*cos(a),r*sin(a),size*.004,size*(i%4?.012:.021),i%4?"#9ca6ff":ivory);
+      }
+      c.restore();
+      const crystal=Math.max(shift,orbit);
+      if (crystal) {
+        const r=size*(.033+.061*orbit);
+        light(c,x,y,r*4,r*4,"#646cff",crystal);
+        dreamCrystal(c,x,y,r,t,crystal);
+        for (let i=0;i<6;i++) {
+          const a=t*1.1+i*.17;
+          const y0=y+size*.25*sin(a);
+          const path=c.createLinearGradient(0,0,w,0);
+          path.addColorStop(0,"#4f61fb00");path.addColorStop(.5,i%3 ? "#b5afff":"#ffffff");
+          path.addColorStop(1,"#6f9aff00");
+          c.strokeStyle=path;
+          c.globalAlpha=crystal*.53;
+          c.lineWidth=size*(i%3?.0017:.0034);
+          c.beginPath();c.moveTo(0,y0);
+          c.bezierCurveTo(w*.27,y+size*.42*cos(a),w*.4,y-size*.33*cos(a),x,y);
+          c.bezierCurveTo(w*.66,y+size*.34*sin(a),w*.78,y-size*.45*cos(a),w,2*y-y0);
+          c.stroke();
+        }
+        c.globalAlpha=1;
+      }
+    }
+    const beam=gate(s.hit-(s.ult?1.59:.49),s.hit-.18,s.hit+.04,s.hit+.47);
+    if (beam) {
+      if (s.slot!=="s2") {
+        const x=s.ult ? w : cx, y=s.ult ? h*.25 : cy;
+        for(let i=-3;i<=3;i++)
+          ray(x,y+i*size*.061,tx,ty,size*(s.ult?.058:.021),"#7c82ff",beam*.84);
+      }
+      light(c,tx,ty,size*.53,size*.34,"#84adff",beam);
+    }
+    const burst=gate(s.hit-.24,s.hit,s.hit+.13,s.hit+.96);
+    if (burst) {
+      const r=size*(s.ult?.28:.163);
+      c.save();c.translate(tx,ty);c.rotate(-.236);
+      light(c,0,0,r*1.37,r*1.37,"#6763fb",burst);
+      c.globalAlpha=burst;
+      c.beginPath();c.ellipse(0,0,r*1.76,r*.47,0,0,TAU);
+      c.strokeStyle="#aeb3ff";c.lineWidth=.035*r;c.stroke();
+      star(c,0,0,r*1.53,r*.207,ivory);star(c,0,0,r*.16,r,ivory);
+      c.restore();
+    }
+  } else if (id==="3094") {
     const ride=gate(1.4,2.2,3.07,3.62);
     if (ride) {
       const rise=ramp(3.11,4.13,t);
@@ -449,7 +602,8 @@ export function drawSkillEffects(ctx,shot) {
     }
   }
   if (shot.native && !shot.reduced && shot.camera &&
-      (heroId==="3155" || heroId==="3146" && shot.slot==="s2" ||
+      (heroId==="3155" || heroId==="3161" || heroId==="3120" && shot.ult ||
+       heroId==="3146" && shot.slot==="s2" ||
        shot.ult && ["3144","3145","3149","3094"].includes(heroId))) {
     optics(ctx,shot);
   }

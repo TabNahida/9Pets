@@ -265,11 +265,12 @@ async function refreshVoices() {
     if (rev !== voice.revision) return;
     const count = bios[hero]?.lines.length || 0;
     const skillLink = document.getElementById("skillLink");
-    // Imported 4.2 skeletons have an animation viewer, but no combat timeline yet.
+    // 3161 has a dedicated preview for the imported 4.2 fight rigs.
     const fight = currentSkin().models?.chibiSpine?.variants?.find(v=>v.name==="fight");
-    skillLink.hidden = !fight || !!fight.resourceDir || !isCombatRole(hero);
+    skillLink.hidden = !fight || (!!fight.resourceDir && hero!=="3161") || !isCombatRole(hero);
     const skinId=fightSkin(currentSkin().skinId);
-    skillLink.textContent = skinId===String(currentSkin().skinId) ? localize("观看技能演出","Skill preview") : localize("观看初始衣着演出","Base outfit preview");
+    skillLink.textContent = hero==="3161" ? localize("观看技能动作预览","Skill motion preview")
+      : skinId===String(currentSkin().skinId) ? localize("观看技能演出","Skill preview") : localize("观看初始衣着演出","Base outfit preview");
     skillLink.href = "battle.html?mode=skills&hero="+hero+"&skin="+skinId;
     const birthdayLink = document.getElementById("birthdayLink");
     birthdayLink.hidden = !count;

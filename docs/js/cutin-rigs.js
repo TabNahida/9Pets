@@ -90,6 +90,12 @@ export function removeCutins(s) {
 // The authored scenes use different origins and scales. Put their secondary
 // camera in screen space, then invert the active battle camera for Pixi.
 // Timings in these four profiles are in the original, unscaled clip clock.
+export function palmFrame(w,h) {
+  const size=Math.min(h,w*.79);
+  const scale=Math.min(w*.000395,size*.00086);
+  return [w*.365-548*scale,h*.5+size*.04+986*scale,scale];
+}
+
 export function rigFrame(s,clip) {
   const {w,h,clock:t,camera:cam}=s;
   const size=Math.min(h,w*.79);
@@ -99,6 +105,12 @@ export function rigFrame(s,clip) {
   if (clip.key==="caster") return world;
   let px,py,scale;
   switch(s.heroId) {
+    case "3120": {
+      if (s.native.name!=="ndk_312003_unique_1ex") return world;
+      // The hand grows out of the bottom left of the vortex.
+      [px,py,scale]=palmFrame(w,h);
+      break;
+    }
     case "3094": {
       if (!s.ult || clip.name!=="unique_1") return world;
       // From the overhead jump through the street-level reverse angle.

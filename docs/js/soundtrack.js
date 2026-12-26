@@ -13,6 +13,7 @@ export function soundIndex(){
 }
 export const hasTrack=key=>!!library?.index[key];
 const warm=new Map(),pool=[];
+const warmedAt=new WeakMap();
 let primed=false;
 export function primeTracks(silent){
   if(primed)return;
@@ -49,7 +50,9 @@ export function prepare(key){
     warm.delete(k);
     recycle(el);
   }
-  warm.set(key,media(key));
+  const el=media(key);
+  warmedAt.set(el,performance.now());
+  warm.set(key,el);
 }
 export class SoundClip extends EventTarget{
   constructor(key,fallback,battle=false){
@@ -60,11 +63,15 @@ export class SoundClip extends EventTarget{
     this.fallback=fallback;
     // At 2× an entire spell can finish before a cold Release request resolves.
     // Battle cues have a short same-origin copy, already warmed by the queue.
-    this.startTimeout=battle?180:3300;
+    // A range request can already have stalled throughout the previous shot.
+    // Count that time toward the fallback deadline, not against the impact.
+    const pending=warm.get(key);
+    const waited=battle && pending?.readyState===0 ? performance.now()-warmedAt.get(pending) : 0;
+    this.startTimeout=battle?Math.max(0,180-waited):3300;
     this.hq=true;
     this.loop=false;
     this.ended=false;
-    this.el=warm.get(key)||media(key);
+    this.el=pending||media(key);
     warm.delete(key);
     this.el.ontimeupdate=()=>{this.check();this.ontimeupdate?.()};
     this.el.onended=()=>this.finish();

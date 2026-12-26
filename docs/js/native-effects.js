@@ -5,6 +5,8 @@ import { resUrl } from "./reslib.js";
 import { clamp, mix, ramp } from "./battle-direction.js";
 import { loadStageTables, primeSet, staging } from "./ritual-sets.js";
 import { prepareCutins, rigKey } from "./cutin-rigs.js";
+import { aislingPreview } from "./aisling-preview.js";
+import { followUpCue } from "./follow-up.js";
 
 // Some materials repeat a texture under a shader-supplied mask. Projecting
 // those directly as a quad produces bright square borders. Estimate the
@@ -151,6 +153,7 @@ async function prepareCuts(pack,hero,skinId) {
 
 export async function loadEffects(hero,skinId,reduced=false) {
   hero=effectActor(hero);
+  if (hero==="3161") return aislingPreview();
   if (!/^3\d{3}$/.test(hero)) return null;
   cueRequest ??= fetch(resUrl("video/cues.json"))
     .then(r=>r.ok?r.json():null).catch(()=>null);
@@ -164,9 +167,12 @@ export async function loadEffects(hero,skinId,reduced=false) {
 
 function timelineName(pack, event) {
   const skin = String(event.skinId || event.actorId+"01");
-  const original = (event.timeline || "").toLowerCase().replace(/\.playable$/,"");
+  // Replays saved before named follow-ups only contain "extra" and actorId.
+  const timeline = event.skillSlot==="extra"
+    ? followUpCue(event.actorId,event,event.skillNameZh).timeline : event.timeline;
+  const original = (timeline || "").toLowerCase().replace(/\.playable$/,"");
   const variant = original.replace(/_3\d{5}(?:\d\d)?_/,"_"+skin+"_");
-  const suffix = {s1:"skill1",s2:"skill2",ult:"unique",extra:String(event.actorId)==="3066"?"skill1_1":null}[event.skillSlot];
+  const suffix = {s1:"skill1",s2:"skill2",ult:"unique"}[event.skillSlot];
   const available = Object.keys(pack.timelines);
   return available.includes(variant) ? variant :
     available.includes(original) ? original : suffix && (
@@ -254,6 +260,17 @@ export function resolveTimeline(pack,event) {
     hits.length=0;
     for (const [at] of damage) hits.push(at-offset);
   }
+  // The charged outfit's loop is a separate, interactive CQ timeline.
+  // Fit one pass in the existing gap and keep the movie and damage clocks intact.
+  if (name==="ndk_312003_unique_1ex" && video) {
+    const palm=cutins.find(c=>c.name==="change");
+    if (palm) {
+      const start=palm.start+palm.dur;
+      const cast=pack.timelines.ndk_312003_cq_11?.[1]?.find(c=>c[0]===9)?.[3];
+      cutins.length=0;
+      cutins.push(palm,{...palm,name:cast || "idle1",start,dur:video.start-start});
+    }
+  }
   const ult = event.skillSlot==="ult";
   const impact = hits.at(-1) ?? length*(ult ? .76 : .58);
   const first = hits[0] ?? impact;
@@ -261,8 +278,21 @@ export function resolveTimeline(pack,event) {
   const launch = Math.min(flight?.start ?? first*(ult ? .69 : .56), first);
   const cue = {durationMs:length*1000,impactMs:impact*1000,launchMs:launch*1000,
     recoverMs:(impact+(length-impact)*.42)*1000,animation:animations[0]?.name};
+  const stage=staging(pack,name,offset,next,split);
+  if (name==="ndk_312002_unique_1ex") {
+    // The release reuses both crater plates. Hold their first appearance
+    // across the interactive pause instead of cutting to an idle caster.
+    for (const plate of stage.plates || []) {
+      const followUp=stage.plates.find(p=>p.path===plate.path && p.start>plate.end);
+      if (followUp && followUp.start-plate.end<1) {
+        plate.end=followUp.end;
+        followUp.end=followUp.start;
+      }
+    }
+    if (stage.plates) stage.plates=stage.plates.filter(p=>p.end>p.start);
+  }
   return {name,length,cue,pack,sounds,hits,layers,animations,cameras,video,damage,cutins,
-    ...staging(pack,name,offset,next,split)};
+    preview:!!pack.preview,...stage};
 }
 
 // Allocate whole damage points by rounding cumulative shares. The displayed
@@ -854,6 +884,34 @@ function prismPass(ctx,s,behind,time) {
         ctx.closePath();
         ctx.stroke();
       }
+      // Refracted halo and streaks are strongest on the last upward push
+      // (material run, 01:00–01:01), before the cut back to the formation.
+      const bloom=upper*ramp(8.22,9.41,time);
+      if (bloom) {
+        const radius=u*(.3+.31*tilt);
+        const rim=ctx.createRadialGradient(0,0,radius*.92,0,0,radius*1.09);
+        for (const [offset,color] of [[0,"#6747ff00"],[.29,"#437bfa"],[.42,"#4bffc5"],
+            [.57,"#fff6b6"],[.71,"#ff917e"],[1,"#ff916a00"]]) rim.addColorStop(offset,color);
+        ctx.globalAlpha=bloom*.72;
+        ctx.fillStyle=rim;
+        ctx.fillRect(-w,-h,2*w,2*h);
+        for (let i=0;i<32;i++) {
+          const a=i*2.4+.079*time;
+          const r=u*(.25+((i*.618+time*.44)%1)*.91);
+          const spread=u*(i%3?.025:.064);
+          const shaft=ctx.createLinearGradient(0,0,Math.cos(a)*r,Math.sin(a)*r);
+          shaft.addColorStop(0,"#ffdbac");
+          shaft.addColorStop(.18,i%2 ? "#cdeaff":"#ffe6bc");
+          shaft.addColorStop(1,"#c5d7ff00");
+          ctx.beginPath();
+          ctx.moveTo(0,0);
+          ctx.lineTo(r*Math.cos(a),r*Math.sin(a));
+          ctx.lineTo(r*Math.cos(a)+spread*Math.sin(a),r*Math.sin(a)-spread*Math.cos(a));
+          ctx.globalAlpha=bloom*(i%4?.27:.68);
+          ctx.fillStyle=shaft;
+          ctx.fill();
+        }
+      }
       ctx.restore();
       statusLight(ctx,x,apex,u*.57,u*.54,"248,168,147",upper*(.42+.31*tilt));
       statusLight(ctx,x,apex,u*.15,u*.18,"255,215,192",upper);
@@ -862,7 +920,7 @@ function prismPass(ctx,s,behind,time) {
     }
     // Two very short exposure transitions hide the skeleton swaps.
     const flash=.34*ramp(4.11,4.27,time)*(1-ramp(4.28,4.46,time))+
-      ramp(9.46,9.83,time)*(1-ramp(10.52,10.86,time));
+      ramp(9.54,9.93,time)*(1-ramp(10.24,10.78,time));
     ctx.globalAlpha=flash;
     ctx.fillStyle="#fffdfb";
     ctx.fillRect(0,0,w,h);

@@ -50,6 +50,10 @@ try {
     ["314401","s1","431440112","431440111"], ["314501","s2","431450122","431450121"],
     ["309401","ult","430940132","430940131"], ["303901","ult","1303929","4303931"],
     ["316301","ult","431360332","431360331"], ["307905","s2","430790523","43079052"],
+    ["306601","s1","4306611","4306611"], ["312003","ult","431200334","431200332"],
+    ["308801","s1","430880113","430880111"], ["312501","s2","431250122","431250121"],
+    ["312601","s1","431260113","431260111"], ["316101","s1","431610112","431610111"],
+    ["316102","s2","431610122","431610121"], ["316102","ult","431610132","431610131"],
   ]) {
     await page.goto(origin+"/battle.html?mode=skills&hero="+skin.slice(0,4)+"&skin="+skin);
     await page.waitForSelector(".reel-skills");
@@ -77,6 +81,17 @@ try {
     if(skin!=="316301")assert.ok(clip.startsWith("en/"),clip);
     assert.ok(t<3000,"The voice started too late at "+t);
     console.log("PASS",skin,slot,id,t+"ms",clip);
+    if (skin==="306601") {
+      assert.notEqual(clip,"en/hero3066_skill/659161544.ogg","Follow-up grunt used on a regular cast");
+    }
+    if (skin==="312003") {
+      await page.waitForFunction(()=>[...hub.effects].some(e=>String(e.eventId)==="431200333"&&
+        e.currentTime>0&&!e.paused),null,{timeout:8500});
+      const [voices,elapsed]=await page.evaluate(()=>[starts.length,performance.now()-at]);
+      assert.equal(voices,1,"A second voice interrupted the original cast");
+      assert.ok(elapsed>3500,"The release played during the prologue");
+      console.log("PASS  split ultimate release",Math.round(elapsed)+"ms");
+    }
     if (skin==="306605") {
       await page.evaluate(()=>{ starts.length=0; hub.setVoiceLanguage("ja"); });
       await page.click("#skillChinese");

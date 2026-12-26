@@ -3,7 +3,7 @@ import { languages, library, localText, readPack } from "./media-library.js";
 import { resUrl, openMediaPacks, hasLocalResource } from "./reslib.js";
 
 import {soundIndex,SoundClip,hasTrack,prepare,primeTracks} from "./soundtrack.js";
-import {sharedBattleVoice} from "./battle-audio.js";
+import {sharedBattleVoice,spellTakes} from "./battle-audio.js";
 
 const names = {
   zh: "其他 编队 进入战斗 一、二阶咒语 三阶咒语 至终的仪式 受击 战斗结算 退场 获得衣着 突破 召唤 特殊触碰 普通触碰 天气变化 主界面欢迎 主界面闲置 问候 技能 缩略图问候 特殊闲置一 特殊闲置二 限定入场 特殊互动 特殊回应 拖动回应 多段语音 第三技能牌".split(" "),
@@ -158,8 +158,11 @@ class AudioHub {
     return entries.map(v=>(Array.isArray(v) ? v : [v]).filter(path=>this.available(path))).filter(a=>a.length);
   }
   hasEvent(id, channel="voice", lang=this.lang) { return !!this.eventFiles(id,channel,lang).length; }
-  pickPath(options, id, event) {
+  pickPath(options, id, event, lang=this.lang) {
     if (!options?.length) return null;
+    if (event && String(id).startsWith("voice:")) {
+      options=spellTakes(options,event,this.roleLines,this.events,lang);
+    }
     let chosen = event && this.eventPaths.get(event);
     if (event && !chosen) this.eventPaths.set(event,chosen=new Map());
     if (chosen?.has(id) && options.includes(chosen.get(id))) return chosen.get(id);
@@ -239,15 +242,17 @@ class AudioHub {
       this.paused.clear();
     }
   }
+  loadRoleLines() {
+    return this.index ??= fetch(new URL("../registry/v1/media/voices.json",import.meta.url))
+      .then(r=>{ if(!r.ok) throw Error(r.status); return r.json(); })
+      .then(data=>this.roleLines=data.characters)
+      .catch(()=>{ this.index = null; return {}; });
+  }
   async list(heroId, skinId) {
     this.bonusIndex ??= fetch(resUrl("bonus/index.json"))
       .then(r=>r.ok?r.json():null).then(data=>data?.characters || {}).catch(()=>({}));
-    const [,,extra]=await Promise.all([this.ready,this.loadResAudio(),this.bonusIndex]);
-    this.index ??= fetch(new URL("../registry/v1/media/voices.json",import.meta.url))
-      .then(r=>{ if(!r.ok) throw Error(r.status); return r.json(); })
-      .then(data=>data.characters)
-      .catch(()=>{ this.index = null; return {}; });
-    const entries = (await this.index)[heroId] || [];
+    const [,,extra,roles]=await Promise.all([this.ready,this.loadResAudio(),this.bonusIndex,this.loadRoleLines()]);
+    const entries = roles[heroId] || [];
     const found = new Map();
     // 37's past portrait has a rig but shares the default interaction lines.
     const voiceSkin = Number(heroId)===3066 && Number(skinId)===30660001 ? 306601 : Number(skinId);
@@ -288,7 +293,7 @@ class AudioHub {
     const eventId = bonusStoryIds.get(audio) ?? audio;
     // Non-verbal story cues (e.g. animal calls) use the shared sound bank.
     const shared=!!script && this.sharedStorySound(eventId);
-    const path=this.pickPath(this.eventFiles(eventId,shared?"sfx":"voice",lang)[0],prefix,battleEvent);
+    const path=this.pickPath(this.eventFiles(eventId,shared?"sfx":"voice",lang)[0],prefix,battleEvent,lang);
     return path ? {audio, heroId, skinId, lang, shared, path, url:resUrl("audio/"+path),subtitle:""} : null;
   }
   getStory(entry) { return this.items.get("story:"+entry)?.lines || []; }

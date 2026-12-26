@@ -2,6 +2,7 @@
 import { InteractiveBattleSession } from "./sim-engine.js";
 import { getLang } from "./i18n.js";
 import { fightSkin } from "./combat-roster.js";
+import { previewRoster } from "./aisling-preview.js";
 import { resUrl, openMediaPacks } from "./reslib.js";
 const params = new URLSearchParams(globalThis.location?.search);
 const tr = (zh,en) => getLang()==="zh" ? zh : en;
@@ -37,12 +38,17 @@ export function skillEvents(config,seed){
 
 export function mountSkillMenu(state,{pause,resume,jump}){
   const member=state.members[0];
+  const roles=previewRoster(state.characters);
   const btn=document.createElement("button");
   btn.className="btn";
   btn.id="skillPicker";
   btn.textContent=tr("选角色","Cast");
   const bar=document.getElementById("replayControlsBar");
-  if(!state.stage?._effects?.[0]?.atlas){
+  if(state.stage?._effects?.[0]?.preview){
+    const note=document.createElement("small");
+    note.textContent=tr("动作预览 · 暂无原版过场","Motion preview · Cinematic unavailable");
+    bar.prepend(note);
+  } else if(!state.stage?._effects?.[0]?.atlas){
     const load=document.createElement("button");
     load.className="btn active";load.type="button";
     load.textContent=tr("无法载入 · 重试","Retry scene");
@@ -81,7 +87,7 @@ export function mountSkillMenu(state,{pause,resume,jump}){
   function render(){
     const q=query.value.toLowerCase().trim();
     list.replaceChildren();
-    for(const hero of state.characters){
+    for(const hero of roles){
       const skins=hero.skins.filter(s=>
         (!onlyVideo||videoSkins.has(s.skinId)) &&
         [hero.id,hero.nameZh,hero.nameEn,s.skinId,s.nameZh,s.nameEn].join(" ").toLowerCase().includes(q));
@@ -104,7 +110,7 @@ export function mountSkillMenu(state,{pause,resume,jump}){
         if(isSkillReel && member.skinId===skin.skinId) a.setAttribute("aria-current","true");
       }
     }
-    count.textContent=list.childElementCount+" / "+state.characters.length;
+    count.textContent=list.childElementCount+" / "+roles.length;
   }
   cuts.onclick=()=>{onlyVideo=!onlyVideo;cuts.setAttribute("aria-pressed",String(onlyVideo));render();};
   query.oninput=render;

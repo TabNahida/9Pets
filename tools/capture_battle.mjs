@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { combatRoster, fightSkin } from "../docs/js/combat-roster.js";
+import { previewRoster } from "../docs/js/aisling-preview.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const docs = path.join(root, "docs");
@@ -36,7 +37,7 @@ function selectReel() {
   if (!id && !skin && !cut) return null;
   const {characters} = JSON.parse(readFileSync(path.join(docs,"registry/v1/combat/characters.json"), "utf8"));
   const ownsSkin = ch => ch.skins.some(s => s.skinId === skin);
-  const hero = combatRoster(characters).find(ch => id ? ch.id === id : ownsSkin(ch));
+  const hero = previewRoster(combatRoster(characters)).find(ch => id ? ch.id === id : ownsSkin(ch));
   assert.ok(hero, "Unknown combat hero or skin: " + (id || skin));
   assert.ok(!skin || ownsSkin(hero), "Skin " + skin + " is unavailable for " + id);
   const skinId = skin || hero.skins[0].skinId;
@@ -128,7 +129,10 @@ try {
   assert.match(await page.textContent("#arenaStageStatus"), new RegExp(enemies+"/"+enemies+".*"+allies+"/"+allies));
   if (team.length) assert.deepEqual(await page.evaluate(() => window.reel.state.members.map(m=>m.skinId)),team);
   if (reel) {
-    assert.equal(await page.locator("[data-effect-actors]").getAttribute("data-effect-actors"), "1", "No local effect atlas");
+    if (reel.hero==="3161") {
+      const preview=await page.evaluate(()=>window.reel.state.stage._effects[0]?.preview);
+      assert.ok(preview,"Missing motion preview");
+    } else assert.equal(await page.locator("[data-effect-actors]").getAttribute("data-effect-actors"), "1", "No local effect atlas");
     const selected = await page.evaluate(() => {
       window.reel.resetDemoToStart();
       const {id,skinId} = window.reel.state.members[0];

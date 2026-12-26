@@ -129,8 +129,58 @@ function backplate(c,s,key,opacity) {
   c.restore();
 }
 
+// Before the winged outfit's filmed sequence, the hand reaches towards
+// the marked enemies. The original field uses a rotating distortion shader.
+function whirlpool(c,s) {
+  const {w,h,clock:t}=s;
+  const opacity=ramp(1.01,1.48,t)*(1-ramp(4.08,4.3,t));
+  if (!opacity) return;
+  c.save();
+  c.translate(w*.542,h*.5);
+  const unit=Math.min(w*.77,h);
+  c.globalAlpha=opacity;
+  c.fillStyle="#100c18";
+  c.fillRect(-w,-h,w*2,h*2);
+  c.globalCompositeOperation="lighter";
+  for (let i=0;i<28;i++) {
+    const age=(i*.618+2-t*.31)%1;
+    const r=age*unit*1.13;
+    const a=i*2.4+t*.87;
+    c.save();
+    c.rotate(a);
+    c.translate(r,0);
+    c.scale(unit*.22+r*.08,unit*.29+r*.54);
+    const g=c.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,i%5 ? "#918baf":"#fb3047");
+    g.addColorStop(1,"#160e1c00");
+    c.globalAlpha=opacity*(.072+.14*age);
+    c.fillStyle=g;
+    c.fillRect(-1,-1,2,2);
+    c.restore();
+  }
+  for (let i=0;i<48;i++) {
+    const a=i*2.39996+t*.68;
+    const k=(i*.618+2-t*.31)%1;
+    const radius=unit*(.09+k*.82);
+    c.beginPath();
+    c.arc(0,0,radius,a,a+.41+.35*Math.sin(i*2.77));
+    c.lineWidth=unit*(.002+.029*k);
+    c.strokeStyle=i%5 ? "#d8c7d8":"#f33034";
+    c.globalAlpha=opacity*Math.sin(k*Math.PI)*(i%5?.055:.244);
+    c.stroke();
+  }
+  c.restore();
+}
+
 export function drawRitualSet(c,s) {
   const {native,clock,intensity}=s;
+  if (!s.reduced && native?.name==="ndk_312003_unique_1ex") whirlpool(c,s);
+  if (!s.reduced && native?.preview && s.heroId==="3161" && s.ult) {
+    const veil=ramp(.51,2.18,clock)*(1-ramp(11.93,13.27,clock));
+    const g=c.createLinearGradient(0,0,0,s.h);
+    g.addColorStop(0,"#040619");g.addColorStop(.67,"#191a3b");g.addColorStop(1,"#060615");
+    c.save();c.fillStyle=g;c.globalAlpha=.95*veil;c.fillRect(0,0,s.w,s.h);c.restore();
+  }
   if (!native?.plates?.length || s.reduced) return;
   if (s.heroId==="3123" && native.name.endsWith("_unique_pre") && clock>3.9 && clock<6.12) {
     // Hide the battlefield across the splice, from the last rooftop frame

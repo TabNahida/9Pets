@@ -1,9 +1,10 @@
 import { combatRoster, distinctSlots } from "./combat-roster.js";
+import { previewRoster } from "./aisling-preview.js";
 import { skillIconUrl } from "./reslib.js";
 // Interactive battle and replay share a single presentation path.
 import { focusUltimate, isSkillReel, mountSkillMenu, practiceConfig, skillEvents } from "./skill-reel.js";
 import { audioHub } from "./audio-hub.js";
-import { battleCues } from "./battle-audio.js";
+import { battleCues, missingCastVoice } from "./battle-audio.js";
 import { resolveTimeline } from "./native-effects.js";
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
 import {
@@ -226,13 +227,19 @@ function voice(member, type, battleEvent, speed = 1) {
   if (member) audioHub.cue({ heroId: member.id, skinId: member.skinId, type, battleEvent, speed }).catch(() => {});
 }
 
-function warmBattle(ev) {
-  if (!ev || ev.side === "enemy" || ev.kind === "dot") return;
-  const scene = resolveTimeline(state.stage?._effects?.[ev.actorIdx], ev);
-  for (const {voice, effects} of battleCues(scene, ev, audioHub)) {
+const preloaded = new WeakMap();
+function warmCues(ev, cues) {
+  for (const {voice, effects} of cues) {
     if (voice) audioHub.warm(voice, "voice", ev);
     for (const id of effects) audioHub.warm(id, "sfx", ev);
   }
+}
+
+function warmBattle(ev) {
+  if (!ev || ev.side === "enemy" || ev.kind === "dot") return;
+  const scene = resolveTimeline(state.stage?._effects?.[ev.actorIdx], ev);
+  warmCues(ev,battleCues(scene, ev, audioHub));
+  preloaded.set(ev,audioHub.lang);
 }
 
 function clearPresentation() {
@@ -940,12 +947,24 @@ function playEvent(ev) {
   showEventCallout(ev);
   const speed=state.speed;
   const timing=state.stage.playAction(ev, state.speed, {
-    cues: native => battleCues(native, ev, audioHub),
+    cues: native => {
+      const cues=battleCues(native,ev,audioHub);
+      // A direct skill preview, jump or opening action has no previous cast
+      // to preload the later beats of a multi-part attack.
+      if (preloaded.get(ev)!==audioHub.lang) warmCues(ev,cues.filter(c=>c.time>=.2));
+      preloaded.delete(ev);
+      return cues;
+    },
     effect: id => audioHub.playEvent(id,{channel:"sfx",battleEvent:ev,speed}),
     voice: id => {
       if (ev.side === "enemy") return;
       if (id) return audioHub.playEvent(id,{battleEvent:ev,speed});
-      const type = ev.isExtra ? 18 : ev.skillSlot === "ult" ? 5 : ev.rank >= 3 ? 4 : 3;
+      // Many follow-ups only have a sound effect. A random type-18 fallback
+      // could be the same actor's unrelated ultimate or second incantation.
+      if (ev.isExtra || ev.skillSlot==="extra") return;
+      const cast = missingCastVoice(ev,audioHub);
+      if (cast) return audioHub.playEvent(cast,{battleEvent:ev,speed});
+      const type = ev.skillSlot === "ult" ? 5 : ev.rank >= 3 ? 4 : 3;
       voice(state.members[ev.actorIdx], type, ev, speed);
     },
     impact: () => {
@@ -965,7 +984,9 @@ function updateSkillLanguage() {
   const button=document.getElementById("skillChinese");
   if (!button) return;
   const shot=state.stage?._shot;
-  const voiced=lang=>battleCues(shot?.native,state.replayEvents[state.demoIdx],audioHub,lang).some(c=>c.voice);
+  const event=state.replayEvents[state.demoIdx];
+  const voiced=lang=>battleCues(shot?.native,event,audioHub,lang).some(c=>c.voice) ||
+    !!missingCastVoice(event,audioHub,lang);
   button.hidden=!(audioHub.lang!=="zh" && audioHub.settings.voice &&
     voiced("zh") && !voiced(audioHub.lang));
   button.textContent=getLang()==="zh"?"当前配音缺失 · 中文重播":"Voice unavailable · Replay in Chinese";
@@ -1385,9 +1406,11 @@ async function boot() {
     fetch("registry/v1/combat/enemies.json").then((r) => r.json()),
     fetch("registry/v1/combat/presets.json?v=formation42").then((r) => r.json()),
     audioHub.loadResAudio(),
+    audioHub.loadRoleLines(),
   ]);
 
   state.characters = combatRoster(charsPayload.characters || []);
+  if (isSkillReel) state.characters=previewRoster(state.characters);
   state.charById = new Map(state.characters.map((c) => [c.id, c]));
   state.psychubes = psychsPayload.psychubes || [];
   state.psychById = new Map(state.psychubes.map((p) => [p.id, p]));

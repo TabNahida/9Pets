@@ -176,6 +176,19 @@ export function blockActors(s,w,h) {
   const film=s.native && s.ult && !reduced;
   const authored=s.clock=s.native ? t/end*s.native.length : t;
   s.mask=s.native?.masks?.findLast(m=>authored>=m.start && authored<m.end);
+  if (film && s.native.name==="ndk_312003_unique_1ex" && s.native.video) {
+    const cut=s.native.video;
+    if ((authored>=1.367 && authored<cut.start+.14) ||
+        (authored>=cut.start+cut.duration-.16 && authored<15.95)) {
+      s.mask={allies:0,opponents:2};
+    }
+  }
+  if (film && s.native.name==="ndk_312002_unique_1ex" && authored>=3 && authored<4.334) {
+    s.mask={allies:0,opponents:2};
+  }
+  if (film && s.native.preview && s.heroId==="3161" && authored<10.22) {
+    s.mask={allies:2,opponents:0};
+  }
   // In a separately staged cut the absence of a new visibility key does not
   // release the previous hide. Return to the battlefield at the authored cut,
   // rather than showing the target dummies in the middle of a solo scene.
@@ -344,6 +357,41 @@ export function shotCamera(s) {
   const margin=w<640 ? .055 : targets.length>1 ? .065 : .12;
   const castX=w*(.5+bias*(native ? (solo ? .034 : .115) : margin));
   const aimX=w*(.5-bias*(s.support?-.055 : margin));
+  if (native && ult && s.native.name==="ndk_312002_unique_1ex" && s.native.video) {
+    if (s.clock>=3 && s.clock<s.native.video.start+.08) {
+      const z=Math.min(w*.37/span,Math.min(h,w*.74)*.28/Math.max(1,lowestY-tallestY));
+      return {zoom:z,x:(w*.5-center)*z,y:(h*.5-lowestY)*z+h*.15};
+    }
+    if (s.clock>=s.native.video.start+s.native.video.duration-.28) {
+      return {zoom:1,x:vibrate*Math.sin(t*71),y:vibrate*Math.cos(t*93)};
+    }
+  }
+  if (native && ult && s.native.preview && s.heroId==="3161") {
+    const k=s.clock, unit=Math.min(h,w*.77);
+    const close=ramp(3.79,4.65,k)*(1-ramp(7.08,8.16,k));
+    const aim=ramp(9.91,10.91,k);
+    const exit=ramp(12.69,13.81,k);
+    const z=mix(1,unit*(.266+1.03*close+.08*aim)/Math.max(1,source.height),intensity);
+    const cx=mix(source.x,center,aim),cy=mix(source.y,.5*(lowestY+tallestY),aim);
+    const dx=unit*(.129-.176*close-.131*aim);
+    const dy=unit*(.058+.288*close-.058*aim);
+    return {zoom:z,x:(dx-(cx-w*.5)*z)*(1-exit)*intensity,
+      y:(dy-(cy-h*.5)*z)*(1-exit)*intensity};
+  }
+  if (native && ult && s.native.name==="ndk_312003_unique_1ex" && s.native.video) {
+    const t=s.clock, cut=s.native.video;
+    const unit=Math.min(h,w*.78);
+    const enter=ramp(1.18,1.58,t);
+    const finish=ramp(cut.start+1,cut.start+cut.duration-.21,t);
+    const exit=ramp(15.54,16.44,t);
+    // Focus I, turn two. The enemies recede into the vortex, then stand
+    // together beneath the disk. Keep the two planes separate from the hand.
+    const fit=Math.min(w*.27/span,unit*(.173+.032*finish)/Math.max(1,lowestY-tallestY));
+    const z=mix(mix(1,1.29,intensity),fit,enter)*(1-exit)+exit;
+    return {zoom:z,
+      x:mix((w*.5-s.body.x)*intensity,(.042-.042*finish)*w-(center-w*.5)*z,enter)*(1-exit),
+      y:mix((h*.5-s.body.y)*intensity,unit*(.087+.255*finish)-(lowestY-h*.5)*z,enter)*(1-exit)};
+  }
   if (native && ult && s.heroId==="3094" && !s.native.video &&
       s.clock>=4.5 && s.clock<9.2 && s.rigs?.length) {
     // Reverse angle. Leave the lower left to the foreground actor, with

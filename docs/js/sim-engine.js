@@ -1,5 +1,6 @@
 import { resonanceStats, boardFor } from "./resonance.js";
 import { Challenge } from "./challenge.js";
+import { followUpCue } from "./follow-up.js";
 import { stageEnemies, matchesWeakness, stageFor } from "./challenge-stages.js";
 // Reverse: 1999 Core Combat Engine, Interactive Card Battle Session, Monte Carlo Runner & Best-Squad Optimizer
 // Pure Vanilla ES Module — zero TypeScript, zero bundler.
@@ -1132,9 +1133,7 @@ export class InteractiveBattleSession {
       this._recordEvent(turnEvents, "ally", actorIdx, {
         ...hits,
         skillSlot: "extra",
-        skillId: followUp.skillId ?? followUp.id ?? null,
-        timeline: followUp.timeline ?? "",
-        skillNameZh: labelZh,
+        ...followUpCue(actor.id, followUp, labelZh),
         skillTarget: followUp.target,
         skillIcon: actor.skills.s1?.icon || null,
         isExtra: true,

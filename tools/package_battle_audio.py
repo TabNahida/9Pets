@@ -20,12 +20,15 @@ EFFECTS = (
 )
 
 
-def package(library, dialogue, output):
+AISLING = (431610111, 431610121, 431610131)
+
+
+def package(library, dialogue, output, *, aisling=False):
     with ZipFile(dialogue) as archive:
         data = json.loads(archive.read("reslib/events.json"))
     hosted = set(data["hosted"])
     paths = set()
-    for event_id in EFFECTS:
+    for event_id in (AISLING if aisling else EFFECTS):
         group = data["events"][str(event_id)]["common"]
         paths.update(group if isinstance(group, list) else [group])
     files = sorted(paths - hosted)
@@ -54,5 +57,6 @@ if __name__ == "__main__":
     parser.add_argument("--library", type=Path, default=Path("dist/reslib"))
     parser.add_argument("--dialogue", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--aisling", action="store_true", help="Build the standalone 3161 supplement (02)")
     args = parser.parse_args()
-    print(json.dumps(package(args.library, args.dialogue, args.output), indent=2))
+    print(json.dumps(package(args.library, args.dialogue, args.output, aisling=args.aisling), indent=2))

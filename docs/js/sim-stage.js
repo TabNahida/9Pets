@@ -165,6 +165,10 @@ const BUNDLED_ENEMY_DIRS = new Set([
 function buildSpineCandidates(spineRef) {
   if (!spineRef) return [];
   const list = [];
+  if (spineRef.resourceDir && spineRef.skel && spineRef.atlas) {
+    const url=new URL(spineRef.resourceDir,window.location.href);
+    list.push({skelUrl:new URL(spineRef.skel,url).href,atlasUrl:new URL(spineRef.atlas,url).href});
+  }
   if (spineRef.dir && BUNDLED_ENEMY_DIRS.has(spineRef.dir) && spineRef.skel && spineRef.atlas) {
     const folder = spineRef.dir.split("/").pop();
     list.push({
@@ -1098,6 +1102,17 @@ export class BattleStage {
 
   _impact(event, targets, s) {
     this.sfx.play(!s.dot && (s.ult || event.isCrit) ? "crit" : "hit");
+    const labels=targets.filter(hit=>!hit.parts && !s.enemy)
+      .sort((a,b)=>a.unit.visualX-b.unit.visualX);
+    const width=this.app.screen.width;
+    const lane=Math.min(width/Math.max(1,labels.length),clamp(width*.173,102,264));
+    let previous=-Infinity;
+    for (const [i,target] of labels.entries()) {
+      const u=target.unit;
+      const x=this._project(u.visualX+(u.spine ? u.spine.x-u.baseX : 0),0).x;
+      target.labelX=clamp(x,Math.max(lane*.5,previous+lane),width-lane*(labels.length-i-.5));
+      previous=target.labelX;
+    }
     targets.forEach((target,i) => {
       const {result,unit,parts}=target;
       if(!s.dot) this._playOnce(unit,pickAnim(unit.anims || [], HIT_PATS),s.rate);
@@ -1119,6 +1134,7 @@ export class BattleStage {
         this._spawnFloatDom(x, y, {
           dmgTotal: result.damage, directDmg: result.direct, genesisDmg: result.genesis,
           isCrit: result.isCrit, affState: result.affState, dmgType: event.dmgType, kind: event.kind,
+          labelX:labels.length>1 ? target.labelX : null,lane,
         });
       }
     });
@@ -1251,11 +1267,15 @@ export class BattleStage {
     if (event.kind === "dot") cls.push("dot-tick");
     el.className = cls.join(" ");
     const pos = this._project(x, y);
-    el.style.left = clamp(pos.x,52,this.app.screen.width-52)+"px";
+    el.style.left = (event.labelX ?? clamp(pos.x,52,this.app.screen.width-52))+"px";
     el.style.top = clamp(pos.y,Math.min(142,this.app.screen.height*.3),this.app.screen.height*.66)+"px";
 
     const affTag = event.affState === "strong" ? " ▲" : event.affState === "weak" ? " ▼" : "";
     const mainVal = Math.round(event.dmgTotal).toLocaleString();
+    if (event.labelX!=null) {
+      const fit=event.lane/(.67*(mainVal.length+affTag.length)+.8);
+      el.style.fontSize=Math.min(fit,this.app.screen.width*(event.isCrit?.046:.0345)+3,65)+"px";
+    }
     let html = `${event.isCrit ? '<span class="crit-tag">CRIT</span>' : ""}<span>${mainVal}${affTag}</span>`;
     if (event.genesisDmg > 0 && event.directDmg > 0) {
       html += `<small><img src="assets/fight/icon-genesis.webp" alt="" width="12" height="12">含 ${Math.round(event.genesisDmg).toLocaleString()}</small>`;
