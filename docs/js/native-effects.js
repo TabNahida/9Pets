@@ -667,7 +667,7 @@ function prismPass(ctx,s,behind,time) {
   const x=w/2+(source.x-w/2)*z+camera.x;
   const y=h/2+(source.y-h/2)*z+camera.y;
   const u=Math.min(h,w*.78);
-  const rise=ramp(6.78,7.54,time);
+  const rise=s.prismLift;
   const tilt=ramp(7.48,9.38,time);
   const apex=h/2+u*(-.17+.076*tilt);
   const sky=s.native.pack.art?.get(skyKey);

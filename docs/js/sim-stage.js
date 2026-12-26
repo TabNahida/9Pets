@@ -821,6 +821,9 @@ export class BattleStage {
     const allyMaxH = h * (party ? .28 : .38);
     const gap = clamp(.14*h/w,.062,.097);
     const front = .5 + Math.min(.245*h/w,.127);
+    // Wide four-person formations use the same ground line against one
+    // or several enemies. Keep the extra separation on narrow screens.
+    const depth = nEnemies===1 ? 0 : 1-ramp(1.34,1.92,w/h);
     const allyCoords =
       preview ? [[.665,0]]
         : nAllies === 2 ? [[.65,-8],[.815,12]]
@@ -830,16 +833,11 @@ export class BattleStage {
             [0.74, -24],
             [0.86, 12],
           ]
-        : nEnemies === 1 ? [
-            [front, h*.012],
-            [front + gap, -h*.012],
-            [front + gap*2, h*.017],
-            [front + gap*3, -h*.008],
-          ] : [
-            [front, h*.083],
-            [front + gap, h*.043],
-            [front + gap*2, h*.095],
-            [front + gap*3, h*.041],
+        : [
+            [front, h*(.012+.071*depth)],
+            [front + gap, h*(-.012+.055*depth)],
+            [front + gap*2, h*(.017+.078*depth)],
+            [front + gap*3, h*(-.008+.049*depth)],
           ];
     this.allyUnits.forEach((u, i) => {
       const [xr, dy] = allyCoords[i] || [0.60 + i * 0.10, 0];

@@ -53,11 +53,21 @@ function checkGeometry(event,scene) {
     const s=createShot(event,caster,targets,{style:""},timing,1,false);
     s.native=scene;
     s.beats=scene.hits;
-    for (const t of new Set([.1,.3,.46,.56,.72,.86,.94,s.hit/s.end])) {
+    const samples = new Set([.1,.3,.46,.56,.72,.86,.94,s.hit/s.end]);
+    const prism = scene.name==="37_306605_unique" && !scene.video;
+    if (prism) for (const time of [.3,1,6.7,6.82,6.95]) samples.add(time/scene.length);
+    for (const t of samples) {
       s.t=t*s.end;
       blockActors(s,w,h);
       const camera=s.camera=shotCamera(s);
       const all=[camera.x,camera.y,camera.zoom,s.source.x,s.source.y];
+      if (prism) {
+        all.push(s.prismLift);
+        if ((s.clock<6.7 && s.prismLift!==0) || (s.clock>6.94 && s.prismLift!==1)) {
+          reelErrors.push([event.skinId,event.skillSlot,w,t,"prism cut outside its cue"]);
+          return;
+        }
+      }
       for (const layer of scene.layers) {
         const age=s.clock-layer.start;
         if(age>=0 && age<layer.dur) all.push(...anchors(layer,s,age,s.stageScale).flat());
