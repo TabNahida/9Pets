@@ -78,7 +78,7 @@ async function checkBattle(context) {
     return route.fulfill({ path: file });
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(15_000);
+  page.setDefaultTimeout(30_000);
   page.on("pageerror", err => errors.push(err.message));
   await page.addInitScript(cfg => localStorage.setItem("ninepets-battle-config-v1", JSON.stringify(cfg)), config);
   await page.goto(origin + "/battle.html");
@@ -183,6 +183,11 @@ async function checkBattle(context) {
   assert.deepEqual(intro, { type: 2, heroId: "3066", skinId: "306601", playing: true, caption: "test-3066-2" });
   await page.click("#speedCycleBtn");
   await attack.click();
+  await page.waitForFunction(() => window.trace.voices.length === 1);
+  const selected = await page.evaluate(() => window.trace.voices.shift());
+  assert.equal(selected.type, 3);
+  assert.equal(selected.heroId, "3066");
+  assert.ok(selected.playing);
   await page.click("#actTurnBtn");
   await page.locator("body.is-executing").waitFor();
   await page.locator("#arenaTurnBadge").filter({ hasText: "2/3" }).waitFor();

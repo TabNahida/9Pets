@@ -116,8 +116,10 @@ def timelines(heroes, *, cache=True):
                         else:
                             row.append(values[3])
                     clips.append(row)
-                    if tag == 10:
-                        sounds.add(params[0])
+                    if tag == 10 and params[0].strip().isdigit():
+                        # Some timeline IDs have trailing spaces. The web
+                        # resolver trims them, so export the same keys here.
+                        sounds.add(params[0].strip())
                 length = max(length, start + dur)
         if length:
             timelines[match[1]][name] = [round(length, 3), sorted(clips, key=lambda c:c[1])]

@@ -52,12 +52,15 @@ export function prepare(key){
   warm.set(key,media(key));
 }
 export class SoundClip extends EventTarget{
-  constructor(key,fallback){
+  constructor(key,fallback,battle=false){
     super();
     const [,ms,length]=library.index[key];
     this.offset=ms/1000;
     this.duration=length/1000;
     this.fallback=fallback;
+    // At 2× an entire spell can finish before a cold Release request resolves.
+    // Battle cues have a short same-origin copy, already warmed by the queue.
+    this.startTimeout=battle?180:3300;
     this.hq=true;
     this.loop=false;
     this.ended=false;
@@ -113,7 +116,7 @@ export class SoundClip extends EventTarget{
     try{
       const playback=el.play();
       if(this.started||!this.fallback)await playback;
-      else await Promise.race([playback,new Promise((_,fail)=>{timer=setTimeout(fail,3300)})]);
+      else await Promise.race([playback,new Promise((_,fail)=>{timer=setTimeout(fail,this.startTimeout)})]);
     }catch(err){
       if(this.stopped || !this.fallback || !this.hq)throw err;
       el.pause();

@@ -1,5 +1,6 @@
 import { actionTiming, createShot, shotTime, blockActors, shotCamera, bodyAnchor, clamp, ramp } from "./battle-direction.js";
 import { drawDepth, drawAtmosphere } from "./stage-light.js";
+import { mountCutins, syncCutins, removeCutins } from "./cutin-rigs.js";
 import { drawSkillEffects } from "./skill-effects.js";
 import { loadEffects, resolveTimeline, drawTimeline, damageParts, mountVideo, syncVideo } from "./native-effects.js";
 
@@ -823,7 +824,7 @@ export class BattleStage {
     const front = .5 + Math.min(.245*h/w,.127);
     // Wide four-person formations use the same ground line against one
     // or several enemies. Keep the extra separation on narrow screens.
-    const depth = nEnemies===1 ? 0 : 1-ramp(1.34,1.92,w/h);
+    const depth = nEnemies===1 ? 0 : nEnemies>=4 ? 1 : 1-ramp(1.34,1.92,w/h);
     const allyCoords =
       preview ? [[.665,0]]
         : nAllies === 2 ? [[.65,-8],[.815,12]]
@@ -992,7 +993,11 @@ export class BattleStage {
     const group = event.skillTarget === "self" ? [caster] : enemy ? this.enemyUnits : this.allyUnits;
     const affected = group.filter(u=>u && !u.dead);
     const opponents = enemy ? this.allyUnits : this.enemyUnits;
-    const targets = hits.length ? hits.map(h=>h.unit) : event.kind === "debuff"
+    // Conditional attacks can have a target but no simulated damage (e.g.
+    // the two branches of 3123's finisher). Still aim the camera and tracks
+    // at the marked opponent without manufacturing a damage event.
+    const aimed=event.kind==="debuff" || event.kind==="attack" && event.targetIdxs?.length;
+    const targets = hits.length ? hits.map(h=>h.unit) : aimed
       ? opponents.filter(u => !u.dead && event.targetIdxs?.includes(enemy ? u.memberIdx : u.idx))
       : affected;
     const s = this._shot = createShot(event,caster,targets,theme,timing,speed,this._reduced.matches);
@@ -1006,6 +1011,7 @@ export class BattleStage {
         for (const target of hits) target.parts=damageParts(native,target.result.damage);
       }
       mountVideo(this.fxLayer,s);
+      mountCutins(s,this.app.stage);
     }
     this.viewport.classList.add("in-shot");
     this.viewport.classList.toggle("in-ultimate",s.ult);
@@ -1033,15 +1039,19 @@ export class BattleStage {
         });
       }
       if (caster.spine) caster.spine.zIndex=2000;
-      if (native?.sounds.size) {
-        for (const [time,ids] of native.sounds) {
+      if (!enemy) {
+        const cues = hooks.cues?.(native) || [];
+        const firstVoice = cues.find(c=>c.voice);
+        // An effect-only prologue must not steal the later voice's slot.
+        // An imported voice offset moves dialogue but never the impact sounds.
+        for (const {time, effects, voice} of cues) {
           schedule(toMs(time),()=>{
-            for (const id of ids) hooks.effect?.(id);
-            if (override.voiceMs==null) hooks.voice?.([...ids]);
+            for (const id of effects) hooks.effect?.(id);
+            if (voice && override.voiceMs==null) hooks.voice?.(voice);
           });
         }
-        if (override.voiceMs!=null) schedule(timing.voiceMs,()=>hooks.voice?.([...native.sounds.values()].flatMap(ids=>[...ids])));
-      } else if (!enemy && hooks.voice) schedule(timing.voiceMs,hooks.voice);
+        if (!firstVoice || override.voiceMs!=null) schedule(timing.voiceMs,()=>hooks.voice?.(firstVoice?.voice));
+      }
       if (s.ult) {
         if (!native?.sounds.size) this.sfx.play("ult");
         this._styleTitle(s,event);
@@ -1137,6 +1147,7 @@ export class BattleStage {
     this._camZoom=cam.zoom;
     this._camX=cam.x;
     this._camY=cam.y;
+    syncCutins(s);
     syncVideo(s,this._pausedAt!=null);
     this.viewport.classList.toggle("movie-playing", Number(s.movie?.style.opacity) > .04);
     const stacks=s.stacks||[];
@@ -1201,6 +1212,7 @@ export class BattleStage {
     if(!s) return;
     if (!cancelled) this._advanceShot(s,s.end);
     syncVideo(s,true,true);
+    removeCutins(s);
     for (const {stack} of s.stacks || []) stack.remove();
     s.title?.remove();
     this._shot=null;

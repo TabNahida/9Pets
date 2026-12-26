@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { combatRoster } from "../docs/js/combat-roster.js";
 import {actionTiming, createShot, blockActors, shotCamera} from "../docs/js/battle-direction.js";
-import { effectActor, resolveTimeline, anchors, applyPlacement } from "../docs/js/native-effects.js";
+import { effectActor, resolveTimeline, anchors, applyPlacement, cutTimelines } from "../docs/js/native-effects.js";
 import { buildMemberCombatant } from "../docs/js/sim-engine.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -26,6 +26,12 @@ let reelCount = 0;
 const { events } = json(media, "events.json");
 const cues = json(media, "video/cues.json");
 const effects = new Set(readdirSync(fx).filter(f => /^\d+\.json$/.test(f)).map(f => f.slice(0, -5)));
+const cutins = new Set(present(media,"cutins/index.json") ? json(media,"cutins/index.json") : []);
+const cutinsBySkin=present(media,"cutins/skins.json") ? json(media,"cutins/skins.json") : {};
+const variants=new Set(Object.values(cutinsBySkin));
+for (const key of variants) cutins.add(key);
+const usedCutins=new Set(), missingCutins=new Set();
+const hasPose=scene=>scene.animations.length || scene.cutins.some(c=>cutins.has(c.key));
 const playable = new Set(characters.map(c => c.id));
 const packs = new Set(characters.map(c => effectActor(c.id)));
 const unresolved = new Set(), missing = new Set(), soundIds = new Set(), unmapped = new Set();
@@ -98,11 +104,15 @@ async function checkReel(ch, skin, pack) {
     reelErrors.push([ch.id, skin.skinId, "unexpected sequence", turns.map(e => e.skillSlot)]);
     return;
   }
+  const prepared=pack ? cutTimelines(pack,effectActor(ch.id),skin.skinId) : [];
   for (const event of turns) {
     const scene = resolveTimeline(pack, event);
     if (event.actorId !== ch.id || event.skinId !== skin.skinId || !scene?.sounds.size) {
       reelErrors.push([ch.id, skin.skinId, event.skillSlot, event.actorId, event.skinId]);
-    } else { checkGeometry(event,scene); reelCount++; }
+    } else {
+      if (!prepared.includes(scene.name)) reelErrors.push([ch.id,skin.skinId,"unprepared",scene.name]);
+      checkGeometry(event,scene); reelCount++;
+    }
   }
 }
 function verifySound(id) {
@@ -122,7 +132,13 @@ function tally(summary, scene) {
   summary.slots++;
   if (!scene) return;
   summary.timelines++;
-  if (scene.animations.length) summary.poses++;
+  for (const {key} of scene.cutins) {
+    if (key==="caster") continue;
+    if (!cutins.has(key)) {missingCutins.add(key); continue;}
+    for (const ext of [variants.has(key)?".skel.gz":".skel",".atlas",".webp"]) check("dist/reslib/cutins/"+key+ext);
+    usedCutins.add(key);
+  }
+  if (hasPose(scene)) summary.poses++;
   else noPose.add(scene.name);
   if (scene.layers.some(l => l.rows?.length)) summary.particles++;
   else noParticles.add(scene.name);
@@ -141,7 +157,7 @@ function tally(summary, scene) {
 }
 for (const ch of characters) {
   const id = effectActor(ch.id);
-  const pack = effects.has(id) ? { ...json(fx, id + ".json"), cues } : null;
+  const pack = effects.has(id) ? { ...json(fx, id + ".json"), cues, cutinsBySkin } : null;
   if (pack && runReels) {pack.tracks=tracks;applyPlacement(pack,placement[id]);}
   check("dist/reslib/effects/" + id + ".webp");
   if (!pack || !ch.skins.length || ch.skills.length !== 3) unresolved.add(ch.id);
@@ -157,7 +173,7 @@ for (const ch of characters) {
         side: "ally", actorId: ch.id, skinId: skin.skinId, skillSlot: skill.slot,
         kind: skill.kind, timeline: skill.timeline, targetIdxs: [0],
       });
-      if (!scene || (!scene.video && (!scene.animations.length || !scene.layers.some(l => l.rows?.length)))) {
+      if (!scene || (!scene.video && (!hasPose(scene) || !scene.layers.some(l => l.rows?.length)))) {
         unresolved.add(ch.id + "/" + skin.skinId + "/" + skill.slot);
       }
       if (i === 0) tally(base, scene);
@@ -180,6 +196,7 @@ console.log(JSON.stringify({
   unusedEffects: [...effects].filter(id => !packs.has(id)),
   defaultSkin: base, allSkins: all,
   distinctVideos: movies.size,
+  secondaryRigs:usedCutins.size, missingSecondaryRigs:[...missingCutins],
   unusedVideoCues: Object.entries(cues.videos).filter(([, [id]]) => !movies.has(id)).map(([name, [id]]) => [name, id]),
   ...(runReels ? {reelEvents: reelCount, projections, reelErrors: reelErrors.length, reelSample: reelErrors.slice(0, 5)} : {}),
   distinctSoundIds: soundIds.size,
@@ -189,5 +206,5 @@ console.log(JSON.stringify({
   unresolved: [...unresolved],
   missingFiles: missing.size, missingSample: [...missing].slice(0, 10),
 }, null, 2));
-if (unresolved.size || missing.size || unmapped.size || !base.slots || all.audio !== all.slots ||
+if (unresolved.size || missing.size || missingCutins.size || unmapped.size || !base.slots || all.audio !== all.slots ||
     (runReels && (reelErrors.length || reelCount !== all.slots))) process.exitCode = 1;

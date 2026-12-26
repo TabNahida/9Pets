@@ -4,6 +4,7 @@
 import { resUrl } from "./reslib.js";
 import { clamp, mix, ramp } from "./battle-direction.js";
 import { loadStageTables, primeSet, staging } from "./ritual-sets.js";
+import { prepareCutins, rigKey } from "./cutin-rigs.js";
 
 // Some materials repeat a texture under a shader-supplied mask. Projecting
 // those directly as a quad produces bright square borders. Estimate the
@@ -96,10 +97,25 @@ async function movieBlob(url,signal) {
   return response.blob();
 }
 
-async function prepareCuts(pack,hero,skinId) {
+// Several garments override a single attack but retain the original film
+// (e.g. 315502). X and Nautika use 30100131 and 312002 for their first film.
+export function cutTimelines(pack,hero,skinId) {
   const available=Object.keys(pack.timelines);
-  const skin=skinId && available.some(key=>key.includes("_"+skinId+"_")) ? skinId : hero+"01";
-  const selected=available.filter(key=>key.includes("_"+skin+"_"));
+  const outfit=skinId || hero+"01";
+  const selected=available.filter(key=>key.includes("_"+outfit+"_"));
+  const base=available.filter(key=>key.includes("_"+hero+"01_"));
+  for (const key of base) {
+    if (!selected.includes(key.replace("_"+hero+"01_","_"+outfit+"_"))) selected.push(key);
+  }
+  if (!selected.some(k=>k.includes("_unique"))) {
+    const fallback=available.find(k=>k.includes("_unique"))?.split("_unique")[0];
+    if (fallback) selected.push(...available.filter(k=>k.startsWith(fallback+"_unique")));
+  }
+  return selected;
+}
+
+async function prepareCuts(pack,hero,skinId) {
+  const selected=cutTimelines(pack,hero,skinId);
   if (pack.art) {
     for (const key of selected) primeSet(pack,key);
     if (selected.includes("37_306605_unique")) {
@@ -108,7 +124,8 @@ async function prepareCuts(pack,hero,skinId) {
       pack.art.set(skyKey,sky);
     }
   }
-  const jobs=[];
+  pack.cutinsReady=prepareCutins(pack,selected,skinId);
+  const jobs=[pack.cutinsReady];
   for (const [key,image] of pack.art || []) {
     jobs.push(image.decode().catch(()=>pack.art.delete(key)));
   }
@@ -161,12 +178,15 @@ function timelineName(pack, event) {
 // simultaneous voice/sound pairs before invoking any of the playback hooks.
 export function resolveTimeline(pack,event) {
   if (!pack || event.side==="enemy" || event.kind==="dot") return null;
-  const name = timelineName(pack,event);
+  let name = timelineName(pack,event);
   if (!name) return null;
+  if (/^aijiao_\d+_unique$/.test(name) && pack.timelines[name+"_pre"]) name+="_pre";
   let [duration,clips] = pack.timelines[name];
   // The simulator resolves charged ultimates in one event. Keep both the
   // channel and its release on that same clock (one damage callback).
   const next=/^(?:tsnn|alaifu)_\d+_unique$/.test(name) ? name+"_1" :
+    /^deleike_\d+_unique1$/.test(name) ? name.slice(0,-1)+"2" :
+    /^aijiao_\d+_unique_pre$/.test(name) ? name.slice(0,-4) :
     /^ndk_\d+_unique_1ex$/.test(name) ? name.slice(0,-3)+"2" : null;
   const split=duration,follow=next && pack.timelines[next];
   let movie=pack.cues?.videos?.[name];
@@ -183,7 +203,7 @@ export function resolveTimeline(pack,event) {
   const offset = Math.min(clips[0][1],movie?.[1]??Infinity,damage?.[0][0]??Infinity);
   const length = duration-offset;
   if (length < .3) return null;
-  const sounds = new Map(), hits = [], layers = [], animations = [], cameras=[];
+  const sounds = new Map(), hits = [], layers = [], animations = [], cameras=[], cutins=[];
   const video=movie && {key:movie[0],start:movie[1]-offset,duration:movie[2]};
   for (const [type,from,dur,key,a,b,c,d,e,bend,path] of clips) {
     const start = from-offset;
@@ -199,7 +219,16 @@ export function resolveTimeline(pack,event) {
       if (frames) cameras.push({start,dur,frames});
     } else if (type===9) {
       animations.push({start,name:key,dur});
+    } else if (type===11 && a && rigKey(key)) {
+      // These clips have a separate atlas and run in parallel. In particular
+      // their "idle" is frequently a full animated foreground or transition.
+      cutins.push({key:rigKey(key,event.skinId,pack.cutinsBySkin),path:key,skinId:event.skinId,
+        start,dur,name:a,origin:position(b)});
     } else if (type===11 && key.includes(event.actorId) && a) {
+      if (name==="37_306604_skill1" && a==="skill1_3") {
+        cutins.push({key:"caster",start,dur,name:a,origin:position(b)});
+        continue;
+      }
       // A secondary animated rig may continue the pose of the primary one.
       // For a single stage actor we seek it to the cut on the same clock.
       const previous = animations[animations.length-1];
@@ -217,6 +246,7 @@ export function resolveTimeline(pack,event) {
       } : null;
       const mount=type===8 && !a ? (b==="3" || b==="0" ? "mountroot" : b?.startsWith("mount") ? b : "mountbody") : a;
       layers.push({type,start,dur,key,mount,order,origin,flight,rows,
+        fieldCenter:type===7 && event.skillSlot!=="ult" ? bakedField(rows,origin[0]) : null,
         extent:(type===5 || type===7) ? overheadExtent(rows) : 0});
     }
   }
@@ -231,7 +261,7 @@ export function resolveTimeline(pack,event) {
   const launch = Math.min(flight?.start ?? first*(ult ? .69 : .56), first);
   const cue = {durationMs:length*1000,impactMs:impact*1000,launchMs:launch*1000,
     recoverMs:(impact+(length-impact)*.42)*1000,animation:animations[0]?.name};
-  return {name,length,cue,pack,sounds,hits,layers,animations,cameras,video,damage,
+  return {name,length,cue,pack,sounds,hits,layers,animations,cameras,video,damage,cutins,
     ...staging(pack,name,offset,next,split)};
 }
 
@@ -336,6 +366,16 @@ function overheadExtent(rows) {
   return center+Math.min(radius,5.5);
 }
 
+// Some group effects store the enemy formation offset twice, in the
+// Timeline AND inside their emitters. Test the median so an isolated spark
+// or one wide trail never moves the rest of the prefab.
+function bakedField(rows,x) {
+  if (x>-3.8 || rows.length<2) return null;
+  const xs=rows.map(row=>row[4]).sort((a,b)=>a-b);
+  const center=(xs[(xs.length-1)>>1]+xs[xs.length>>1])*.5;
+  return Math.abs(center-x)<1.45 ? center : null;
+}
+
 function mount(unit,point,name,root) {
   const sp=unit?.spine;
   const bone=name && sp?.skeleton?.findBone(name);
@@ -391,6 +431,24 @@ function flightLift(flight,t) {
 // These field clips use the centre of the affected formation as their local
 // origin. Their packed (0,0,1) alone would put both effects at mid-stage.
 function formationProjection(layer,s,scale) {
+  if (layer.fieldCenter!=null || layer.key.startsWith("v3a7_xran/xran_skill2_03") ||
+      layer.key==="v2a2_37_qysc/37_qysc_skill2_01") {
+    const group=s.targets.length ? s.targets : [s.source];
+    const xs=group.map(p=>p.x);
+    const left=Math.min(...xs),right=Math.max(...xs),x=(left+right)/2;
+    const y=group.reduce((v,p)=>v+p.feet,0)/group.length;
+    const height=Math.max(...group.map(p=>p.height));
+    if (layer.type===6) return {destination:[x,y]};
+    if (layer.fieldCenter!=null) {
+      const units=layer.key.startsWith("v2a2_37_qysc/") ?
+        Math.min(scale,height*.19,s.h*.058) : scale;
+      return {units,point:[x-layer.fieldCenter*units,y-layer.origin[1]*units]};
+    }
+    // The dome covers the actual team. Its stock 65-unit glare was taller
+    // than the entire stage in a one-member preview.
+    const units=Math.min(scale,Math.max(1.62*height,right-left+height)/12);
+    return {units,point:[x,y],dome:true};
+  }
   if ((layer.key===lucyFlash || (layer.key===lucyBolt && layer.flight)) && s.targets.length) {
     // The launch offsets are in the caster's local frame. Compress them
     // for a small rig or a narrow gap, including the trail and its muzzle.
@@ -508,7 +566,8 @@ function paintEmitter(ctx,s,row,origin,scale,time,edge,seed,limit,projection,hea
     const dw=width*fit,dh=stretched*fit;
     if (dw<.6 || dh<.6 || px+dw < -s.w || px-dw>s.w*2 || py+dh < -s.h || py-dh>s.h*2) continue;
     const power=opacity*edge*curve(alpha,t)*ramp(0,.07,t)*(1-ramp(.8,1,t))*(typeStrip ? Math.sqrt(count) : 1);
-    const exposure=clamp(.78/Math.sqrt(copies)*Math.min(1,scale*5.5/Math.max(dw,dh))*power);
+    const exposure=clamp(.78/Math.sqrt(copies)*Math.min(1,scale*5.5/Math.max(dw,dh))*power*
+      (projection?.dome ? .45 : 1));
     if (exposure<.009) continue;
     const frame=Math.floor(t*loops*cols*rows)%(cols*rows || 1);
     ctx.save();
@@ -716,6 +775,39 @@ function prismPass(ctx,s,behind,time) {
     }
     ctx.globalCompositeOperation="lighter";
     statusLight(ctx,x,y,u*1.05,u*.78,"110,78,203",tunnel*.64);
+    if (tunnel) {
+      const push=ramp(1.73,3.54,time);
+      ctx.save();
+      ctx.translate(x,y);
+      for (let n=0;n<21;n++) {
+        const depth=(n/21+time*.33)%1;
+        const radius=u*(.08+.043*push)/(1.023-depth);
+        const a=push*(time*.645+n*.18);
+        ctx.beginPath();
+        for (let j=0;j<3;j++) {
+          const turn=a+j*2*Math.PI/3;
+          ctx.lineTo(radius*Math.sin(turn),-radius*Math.cos(turn));
+        }
+        ctx.closePath();
+        ctx.globalAlpha=tunnel*push*(1-depth)*.2;
+        ctx.strokeStyle=n%3 ? "#c2b3ff":"#fff3bc";
+        ctx.lineWidth=n%4 ? u*.002:u*.012;
+        ctx.stroke();
+      }
+      for (let n=0;n<68;n++) {
+        const depth=(n*.618+time*.7)%1;
+        const r=u*(.06+.85*depth**2);
+        const a=n*2.4+time*.19;
+        ctx.beginPath();
+        ctx.moveTo(r*Math.cos(a),r*Math.sin(a));
+        ctx.lineTo(r*1.11*Math.cos(a),r*1.11*Math.sin(a));
+        ctx.lineWidth=.003*u;
+        ctx.strokeStyle=n%3 ? "#ffe898":"#82fbff";
+        ctx.globalAlpha=tunnel*push*Math.sin(depth*Math.PI)*.72;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     if (pool) {
       const water=y+source.height*z*.46;
       statusLight(ctx,x,water,u*.22,u*.053,"255,232,188",pool*.33);
@@ -769,7 +861,7 @@ function prismPass(ctx,s,behind,time) {
       statusLight(ctx,x,apex,u*.009,u*.38,"255,246,235",upper);
     }
     // Two very short exposure transitions hide the skeleton swaps.
-    const flash=ramp(3.98,4.21,time)*(1-ramp(4.22,4.52,time))+
+    const flash=.34*ramp(4.11,4.27,time)*(1-ramp(4.28,4.46,time))+
       ramp(9.46,9.83,time)*(1-ramp(10.52,10.86,time));
     ctx.globalAlpha=flash;
     ctx.fillStyle="#fffdfb";
@@ -792,7 +884,11 @@ export function drawTimeline(ctx,s,behind) {
   const sky=s.prism && prismPass(ctx,s,behind,time);
   const mark=s.native.name==="aergusi_309701_skill2" && s.kind==="debuff";
   if (mark || s.native.name==="nimengdishi_303901_skill2") drawStatus(ctx,s,behind,mark);
-  for (const layer of s.native.layers) {
+  // Reserve particles for later overlapping layers and each affected unit.
+  // An early full-screen glow must not starve the final hit or fourth ally.
+  const active=s.native.layers.filter(l=>l.start<=time && time<l.start+l.dur && l.rows.length);
+  let remaining=active.length;
+  for (const layer of active) {
     const age=time-layer.start;
     if (age<0 || age>=layer.dur || drawn>=budget) continue;
     let edge=1-ramp(layer.dur*.88,layer.dur,age);
@@ -840,9 +936,12 @@ export function drawTimeline(ctx,s,behind) {
     if (!behind && layer.key===lucyFlash) drawAperture(ctx,s,time,scale);
     if (!behind && projection?.spores) drawSpores(ctx,projection,age);
     const start=!behind && projection?.muzzle;
+    const layerEnd=budget-Math.min(budget*.55,(--remaining)*13);
+    let recipients=points.length;
     for (const point of points) {
+      const limit=drawn+Math.ceil((layerEnd-drawn)/recipients--);
       const heading=start ? traceBolt(ctx,start,point,units,age/layer.dur) : 0;
-      for (let i=0; i<layer.rows.length && drawn<budget; i++) {
+      for (let i=0; i<layer.rows.length && drawn<limit; i++) {
         const row=layer.rows[i];
         const back=layer.type===7 && layer.order<=0 ||
           layer.type!==6 && (row[6]>.5 || row[7]>9 || row[15]===2);
@@ -850,7 +949,7 @@ export function drawTimeline(ctx,s,behind) {
         const high=upper && row[5]>20;
         if (theorem && !high && (Math.abs(row[4]+6.16)>4.5 || row[5]>8)) continue;
         drawn+=paintEmitter(ctx,s,row,high?upperCenter:point,high?upperUnit:units,
-          age,high?edge*7:edge,s.seed+1709*i,budget-drawn,projection,heading);
+          age,high?edge*7:edge,s.seed+1709*i,limit-drawn,projection,heading);
       }
     }
   }

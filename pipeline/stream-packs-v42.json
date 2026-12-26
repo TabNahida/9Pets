@@ -34,6 +34,16 @@
     "entries": 462,
     "sha256": "55d0f38083e42b0b96950ad216ed28c92fd28b9f2ec77eca07cf6cb4b3de6724"
   },
+  "web-models-02.zip": {
+    "bytes": 18202877,
+    "entries": 217,
+    "sha256": "4a2fcaddbf5ef30e81ef19c442b7abc01c687f62d706a432b65a7b77aa4209fc"
+  },
+  "web-models-03.zip": {
+    "bytes": 3284466,
+    "entries": 52,
+    "sha256": "8069b080a0cbd293366b0b225b6207990b8e913154f83d99438d00070c2bbc7b"
+  },
   "web-movies-01.zip": {
     "bytes": 47686872,
     "entries": 9,
@@ -158,6 +168,11 @@
     "bytes": 14950065,
     "entries": 3721,
     "sha256": "d617e7b736945e35a11bbfde0d85ec000dadffbec506fd85d7bf24fa006f7e4a"
+  },
+  "web-voices-battle-01.zip": {
+    "bytes": 1558193,
+    "entries": 22,
+    "sha256": "ddf480290cfd56f6c17853573849d9ec5f9892f9808f10296a052264a29ebd77"
   },
   "web-wardrobe-03.zip": {
     "bytes": 8191059,

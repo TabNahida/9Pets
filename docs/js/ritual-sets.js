@@ -58,7 +58,12 @@ function backplate(c,s,key,opacity) {
   if (!image?.naturalWidth || opacity<=.004) return;
   const {w,h,rig,travel}=s;
   const [pan,tilt,dolly]=rig;
-  const zoom=1.13+clamp(dolly,-3,8)*.021;
+  const theatre=s.heroId==="3144" && !s.native.video;
+  const yard=s.heroId==="3145";
+  const dancers=s.heroId==="3149";
+  const focus=theatre ? ramp(2.42,3.4,s.clock)*(1-ramp(4.1,5.72,s.clock)) :
+    yard ? 1-ramp(1.3,3.72,s.clock) : 0;
+  const zoom=1.13+clamp(dolly,-3,8)*.021+.39*focus;
   // The original 16:9 setup contains more than a backdrop. Some cuts
   // frame a statue or another subject right at the edge. Limit overscan
   // on tall and ultrawide screens, as for the filmed cuts.
@@ -66,7 +71,7 @@ function backplate(c,s,key,opacity) {
     w*1.46/image.width,h*1.33/image.height);
   const wide=image.width*scale, high=image.height*scale;
   const mx=Math.max(0,(wide-w)*.5), my=Math.max(0,(high-h)*.5);
-  const dx=clamp(-pan*w*.016+(travel-.5)*w*.056,-mx,mx);
+  const dx=clamp(theatre ? w*(-.116+.082*focus) : -pan*w*.016+(travel-.5)*w*.056,-mx,mx);
   const dy=clamp(tilt*h*.024,-my,my);
   c.save();
   c.globalAlpha=clamp(opacity);
@@ -90,7 +95,21 @@ function backplate(c,s,key,opacity) {
     c.drawImage(image,-24,-24,w+48,h+48);
     c.restore();
   }
+  if (dancers) {
+    // The upward shot follows the dancers past the lit windows, without
+    // showing the floor below the camera in the second half.
+    const turn=ramp(3.14,6.6,s.clock);
+    c.translate(w*.5,h*.5);
+    c.rotate(-.07-.19*turn);
+    c.scale(1.43+.28*turn,1.43+.28*turn);
+    c.translate(-w*.5,-h*.5+high*(.1+.076*turn));
+  }
   c.drawImage(image,(w-wide)*.5+dx,(h-high)*.5+dy,wide,high);
+  if (yard || dancers) {
+    c.fillStyle=yard ? "#081d17" : "#060e1c";
+    c.globalAlpha*=yard ? .23 : .46;
+    c.fillRect(0,0,w,h);
+  }
   if (s.theorem && key==="v3a7_37/37_unique_01") {
     const reveal=ramp(3.85,4.65,s.clock)*(1-ramp(9.88,10.48,s.clock));
     const horizon=h/2+Math.min(h,w*.72)*(.12+.2*ramp(7.25,8.5,s.clock));
@@ -113,6 +132,18 @@ function backplate(c,s,key,opacity) {
 export function drawRitualSet(c,s) {
   const {native,clock,intensity}=s;
   if (!native?.plates?.length || s.reduced) return;
+  if (s.heroId==="3123" && native.name.endsWith("_unique_pre") && clock>3.9 && clock<6.12) {
+    // Hide the battlefield across the splice, from the last rooftop frame
+    // until the street set has completed its fade-in.
+    const fade=ramp(3.9,4.35,clock)*(1-ramp(5.82,6.12,clock));
+    c.save();
+    c.globalCompositeOperation="source-over";
+    c.fillStyle="#160f10";
+    c.globalAlpha=fade;
+    c.fillRect(0,0,s.w,s.h);
+    c.restore();
+    backplate(c,s,"s01_ajaadtl/ajaadtl_unique_13bg",fade*ramp(4.8,5.84,clock));
+  }
   for (const {start,end,path} of native.plates) {
     if (clock<start || clock>end) continue;
     const blend=Math.min(.22,(end-start)*.16);

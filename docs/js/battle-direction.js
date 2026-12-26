@@ -176,6 +176,24 @@ export function blockActors(s,w,h) {
   const film=s.native && s.ult && !reduced;
   const authored=s.clock=s.native ? t/end*s.native.length : t;
   s.mask=s.native?.masks?.findLast(m=>authored>=m.start && authored<m.end);
+  // In a separately staged cut the absence of a new visibility key does not
+  // release the previous hide. Return to the battlefield at the authored cut,
+  // rather than showing the target dummies in the middle of a solo scene.
+  if (film && !s.native.video) {
+    const solo=(allies=2)=>({allies,opponents:0});
+    if (s.heroId==="3123" && s.native.name.endsWith("_unique_pre") &&
+        authored>=.8 && authored<11.567 && s.rigs?.some(r=>r.key.endsWith("_z1"))) {
+      // The tower rig already carries the garment. Its performer hands
+      // off to the street-level replacement after the transition.
+      s.mask=authored<9.334 ? solo(0) : {allies:2,opponents:1};
+    } else if (s.heroId==="3149" && authored>=1.633 && authored<(s.native.hits?.[0]??9.5)-.167) {
+      s.mask=solo(0);
+    } else if (s.heroId==="3144" && authored>=1.8 && authored<(s.native.plates?.[0]?.end??0)) {
+      s.mask=solo();
+    } else if (s.heroId==="3145" && authored>=1.1 && authored<(s.native.hits?.[0]??11)-1.5) {
+      s.mask=solo(authored<6.8 ? 2:0);
+    }
+  }
   s.replacement=s.native?.animations?.findLast(a=>a.secondary &&
     authored>=a.start && authored<a.start+a.dur && from.anims?.includes(a.name));
   s.stageScale=Math.min(w/22,h/11.6);
@@ -326,6 +344,46 @@ export function shotCamera(s) {
   const margin=w<640 ? .055 : targets.length>1 ? .065 : .12;
   const castX=w*(.5+bias*(native ? (solo ? .034 : .115) : margin));
   const aimX=w*(.5-bias*(s.support?-.055 : margin));
+  if (native && ult && s.heroId==="3094" && !s.native.video &&
+      s.clock>=4.5 && s.clock<9.2 && s.rigs?.length) {
+    // Reverse angle. Leave the lower left to the foreground actor, with
+    // the opponents receding toward the vanishing point of the street.
+    const turn=ramp(5.32,6.68,s.clock);
+    const size=Math.min(h,w*.78);
+    const z=Math.min(w*.46/span,size*(.245-.09*turn)/Math.max(1,lowestY-tallestY));
+    return {
+      zoom:z,
+      x:w*(.139+.034*turn)-(center-w*.5)*z+vibrate*Math.sin(t*84),
+      y:size*(.117-.024*turn)-(lowestY-h*.5)*z+vibrate*Math.cos(t*77)
+    };
+  }
+  if (native && ult && s.heroId==="3149" && s.mask?.opponents===0 && s.replacement) {
+    const size=Math.min(h,w*.77);
+    const z=clamp(size*.27/source.height,.32,1.65);
+    return {zoom:z,x:-(s.body.x-w*.5)*z,y:-(s.body.y-h*.5)*z};
+  }
+  if (native && ult && !s.native.video && solo && s.intensity) {
+    // Measured against the curtain rise, the pullback over the courtyard
+    // and the dancers' mirrored leap. Frame the animated body rather than
+    // shifting the camera with the large props on the same skeleton.
+    const time=s.clock, unit=Math.min(h,w*.76);
+    const place=(px,py,height,amount=s.intensity)=>{
+      const zoom=mix(1,clamp(height*unit/source.height,.32,2.55),amount);
+      return {zoom,x:((px-.5)*w-(s.body.x-w*.5)*zoom)*amount,
+        y:((py-.5)*unit-(s.body.y-h*.5)*zoom)*amount};
+    };
+    if (s.heroId==="3144") {
+      const close=ramp(2.37,3.32,time)*(1-ramp(4.52,5.65,time));
+      const exit=ramp(7.16,8.24,time);
+      return place(.59+.118*close-.06*exit,.48,.225+.36*close+.045*exit);
+    }
+    if (s.heroId==="3145") {
+      const far=ramp(1.44,3.65,time);
+      const up=ramp(5.44,6.86,time);
+      return place(.501,.515+.11*far+.6*up,.39-.235*far+.03*up);
+    }
+    if (s.heroId==="3149" && time<=1.633) return place(.5,.49,.24);
+  }
   if (s.theorem) {
     if (s.prism) {
       // The dive is already in unique_1. Pull back before the actor enters

@@ -3,6 +3,7 @@ import { languages, library, localText, readPack } from "./media-library.js";
 import { resUrl, openMediaPacks, hasLocalResource } from "./reslib.js";
 
 import {soundIndex,SoundClip,hasTrack,prepare,primeTracks} from "./soundtrack.js";
+import {sharedBattleVoice} from "./battle-audio.js";
 
 const names = {
   zh: "其他 编队 进入战斗 一、二阶咒语 三阶咒语 至终的仪式 受击 战斗结算 退场 获得衣着 突破 召唤 特殊触碰 普通触碰 天气变化 主界面欢迎 主界面闲置 问候 技能 缩略图问候 特殊闲置一 特殊闲置二 限定入场 特殊互动 特殊回应 拖动回应 多段语音 第三技能牌".split(" "),
@@ -130,19 +131,28 @@ class AudioHub {
     return this.hosted && key && hasTrack(key) && (this.settings.hq || !this.hosted.has(key))
       && !hasLocalResource("audio/"+key);
   }
-  warm(id,channel="voice"){
-    for(const group of this.eventFiles(id,channel))if(this.high(group[0]))prepare(group[0]);
+  warm(id,channel="voice",battleEvent){
+    if (!(channel==="voice" ? this.settings.voice : channel==="sfx" ? this.settings.effects : this.settings.music)) return;
+    for(const [idx,group] of this.eventFiles(id,channel).entries()) {
+      const key=channel==="voice"?"voice:"+this.lang+":"+id+":" : channel+":"+id+":"+idx;
+      const path=battleEvent?this.pickPath(group,key,battleEvent):group[0];
+      if(this.high(path))prepare(path);
+      if(battleEvent && this.hosted?.has(path) && !hasLocalResource("audio/"+path)) {
+        // Warm the short same-origin fallback as well as the range request.
+        fetch(resUrl("audio/"+path), {cache:"force-cache"}).catch(()=>{});
+      }
+    }
   }
-  track(path) {
+  track(path, battleEvent) {
     const url=resUrl("audio/"+path);
-    return this.high(path)?new SoundClip(path,this.hosted.has(path)?url:null):new Audio(url);
+    return this.high(path)?new SoundClip(path,this.hosted.has(path)?url:null,!!battleEvent):new Audio(url);
   }
   eventFiles(id, channel="voice", voiceLang=this.lang) {
     const row = this.events[id];
     if (!row) return [];
     // Two character lines are instrumental flute recordings shared across languages.
     const flute = Number(id)===1308427 || Number(id)===1308428;
-    const lang = channel==="voice" ? (flute ? "common" : voiceLang) : row.common ? "common" :
+    const lang = channel==="voice" ? (flute || sharedBattleVoice(id) ? "common" : voiceLang) : row.common ? "common" :
       (channel==="sfx" && !String(id).startsWith("4") ? voiceLang : "common");
     const entries = [row[lang], ...row.layers?.[lang] || []];
     return entries.map(v=>(Array.isArray(v) ? v : [v]).filter(path=>this.available(path))).filter(a=>a.length);
@@ -158,7 +168,8 @@ class AudioHub {
     return path;
   }
   async playEvent(id, {channel="voice", onended, battleEvent, loop, speed=1, gain=1, fade=0}={}) {
-    if (channel==="voice") return this.cue({audio:id,inline:true,onended,battleEvent,speed});
+    if (channel==="voice") return this.cue({audio:id,inline:true,onended,battleEvent,speed,
+      heroId:battleEvent?.actorId,skinId:battleEvent?.skinId,type:battleEvent?18:undefined});
     const music = channel==="music";
     const version = music ? ++this.musicVersion : this.effectVersion;
     await this.loadResAudio();
@@ -168,7 +179,7 @@ class AudioHub {
     if (music) {this.bgm?.pause();this.bgm?.dispose?.()}
     const results=await Promise.all(groups.map(async (options,idx)=>{
       const path=this.pickPath(options,channel+":"+id+":"+idx,battleEvent);
-      const el = this.track(path);
+      const el = this.track(path, battleEvent);
       el.eventId=id;
       el.gain=fade?0:gain;
       el.playbackRate=speed;
@@ -296,7 +307,15 @@ class AudioHub {
       return false;
     }
     if (eventCue) {
-      const options = (await this.list(heroId,skinId)).filter(c => c.type===type && this.getClip({...request,audio:c.audio}));
+      const lines = await this.list(heroId,skinId);
+      const available = kind => lines.filter(c => c.type===kind && this.getClip({...request,audio:c.audio}));
+      let options = available(type);
+      // The supplied 4.2 role table has hit lines but no separate knockout
+      // category. Prefer a custom retreat clip, then use the final hit.
+      if (type===8 && request.battleEvent && !options.length) {
+        type=6;
+        options=available(type);
+      }
       const event = request.battleEvent;
       const previous = event && this.eventVoices.get(event);
       if (options.some(c => c.audio === previous)) {
@@ -311,7 +330,7 @@ class AudioHub {
     if (!clip || ticket!==this.version) return false;
     this.releaseVoice();
     const hq=this.high(clip.path)&&!clip.url.startsWith("blob:");
-    const element = hq ? new SoundClip(clip.path,clip.url) : (this.voiceElement ??= new Audio());
+    const element = hq ? new SoundClip(clip.path,clip.url,!!request.battleEvent) : (this.voiceElement ??= new Audio());
     if(!hq)element.src = clip.url;
     if (request.dialogue) clip.subtitle ||= request.dialogue;
     const active = {clip,element,heroId,skinId,type,audio,analyser:null,dialogue:!!request.dialogue};

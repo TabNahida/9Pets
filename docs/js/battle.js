@@ -3,6 +3,8 @@ import { skillIconUrl } from "./reslib.js";
 // Interactive battle and replay share a single presentation path.
 import { focusUltimate, isSkillReel, mountSkillMenu, practiceConfig, skillEvents } from "./skill-reel.js";
 import { audioHub } from "./audio-hub.js";
+import { battleCues } from "./battle-audio.js";
+import { resolveTimeline } from "./native-effects.js";
 import { applyStaticI18n, bindLangToggle, getLang, showToast, t } from "./i18n.js";
 import {
   buildMemberCombatant,
@@ -220,8 +222,17 @@ function renderTuning() {
   els.tuningRankUpBtn.disabled = locked || s.tuningEnergy < 50;
 }
 
-function voice(member, type, battleEvent) {
-  if (member) audioHub.cue({ heroId: member.id, skinId: member.skinId, type, battleEvent }).catch(() => {});
+function voice(member, type, battleEvent, speed = 1) {
+  if (member) audioHub.cue({ heroId: member.id, skinId: member.skinId, type, battleEvent, speed }).catch(() => {});
+}
+
+function warmBattle(ev) {
+  if (!ev || ev.side === "enemy" || ev.kind === "dot") return;
+  const scene = resolveTimeline(state.stage?._effects?.[ev.actorIdx], ev);
+  for (const {voice, effects} of battleCues(scene, ev, audioHub)) {
+    if (voice) audioHub.warm(voice, "voice", ev);
+    for (const id of effects) audioHub.warm(id, "sfx", ev);
+  }
 }
 
 function clearPresentation() {
@@ -662,6 +673,9 @@ function renderHandDock() {
         if (!s.queueCard(idx)) return;
         const merged = s.hand.length < beforeLen - 1;
         state.stage?.sfx.play(merged ? "merge" : "card");
+        // Selection and cast have separate voice banks. Moving a card and
+        // queuing a card automatically must not replay the selection line.
+        voice(m, card.isUlt ? 5 : card.rank >= 3 ? 4 : 3, card);
         syncStageFromInteractive();
         renderHandDock();
         maybeAutoExecuteOnFullAp();
@@ -721,7 +735,7 @@ async function executeInteractiveTurnAnimated() {
   if (turnEvents.length) state.turnOpening.set(turnEvents[0], opening);
   let shownEnemyBanner = false;
 
-  for (const ev of turnEvents) {
+  for (const [i, ev] of turnEvents.entries()) {
     if (ev.side === "enemy" && !shownEnemyBanner) {
       shownEnemyBanner = true;
       document.body.classList.add("is-enemy-phase");
@@ -731,6 +745,7 @@ async function executeInteractiveTurnAnimated() {
     }
     if (state.battleSession !== s) return;
     const timing = playEvent(ev);
+    warmBattle(turnEvents[i+1]);
     await waitSkippable(timing.totalMs);
     if (state.battleSession !== s) return;
     syncEvent(ev);
@@ -817,7 +832,8 @@ function useTuningRankUp() {
 
 function showResultOverlay(session) {
   audioHub.music("result");
-  voice(session.members.find((m, i) => session.allyStates[i].hp > 0) || session.members[0], 7);
+  // Role type 7 is specifically a victory line, including in score trials.
+  if (session.status === "victory") voice(session.members.find((m, i) => session.allyStates[i].hp > 0), 7);
   document.getElementById("resultReplayBtn").disabled = !session.allEvents.length;
   const lang = getLang();
   const isWin = session.status === "victory";
@@ -923,20 +939,14 @@ function syncEvent(ev) {
 function playEvent(ev) {
   showEventCallout(ev);
   const speed=state.speed;
-  let playedVoice=false;
   const timing=state.stage.playAction(ev, state.speed, {
+    cues: native => battleCues(native, ev, audioHub),
     effect: id => audioHub.playEvent(id,{channel:"sfx",battleEvent:ev,speed}),
-    voice: ids => {
+    voice: id => {
       if (ev.side === "enemy") return;
-      const matched = [ids].flat().find(id => audioHub.hasEvent(id));
-      if (matched) {
-        playedVoice=true;
-        return audioHub.playEvent(matched,{battleEvent:ev,speed});
-      }
-      if (playedVoice) return;
-      playedVoice=true;
+      if (id) return audioHub.playEvent(id,{battleEvent:ev,speed});
       const type = ev.isExtra ? 18 : ev.skillSlot === "ult" ? 5 : ev.rank >= 3 ? 4 : 3;
-      voice(state.members[ev.actorIdx], type, ev);
+      voice(state.members[ev.actorIdx], type, ev, speed);
     },
     impact: () => {
       syncEvent(ev);
@@ -944,7 +954,7 @@ function playEvent(ev) {
       // Only one voice per impact. A knockout takes precedence over a hit reaction.
       const fallen = ev.results.find(r => r.hpAfter === 0 && r.hpLoss > 0);
       const hit = fallen || ev.results.find(r => r.hpLoss > 0);
-      if (hit) voice(state.members[hit.targetIdx], fallen ? 8 : 6, ev);
+      if (hit) voice(state.members[hit.targetIdx], fallen ? 8 : 6, ev, speed);
     },
   });
   if (isSkillReel) updateSkillLanguage();
@@ -954,11 +964,10 @@ function playEvent(ev) {
 function updateSkillLanguage() {
   const button=document.getElementById("skillChinese");
   if (!button) return;
-  const sounds=state.stage?._shot?.native?.sounds;
-  const ids=sounds?[...sounds.values()].flatMap(group=>[...group]):[];
+  const shot=state.stage?._shot;
+  const voiced=lang=>battleCues(shot?.native,state.replayEvents[state.demoIdx],audioHub,lang).some(c=>c.voice);
   button.hidden=!(audioHub.lang!=="zh" && audioHub.settings.voice &&
-    ids.some(id=>audioHub.hasEvent(id,"voice","zh")) &&
-    !ids.some(id=>audioHub.hasEvent(id,"voice",audioHub.lang)));
+    voiced("zh") && !voiced(audioHub.lang));
   button.textContent=getLang()==="zh"?"当前配音缺失 · 中文重播":"Voice unavailable · Replay in Chinese";
 }
 
@@ -1148,6 +1157,7 @@ function advanceReplay() {
   const next = state.demoIdx + 1;
   if (next >= state.replayEvents.length) { stopDemoPlayback(); return; }
   const timing = presentReplayAtIndex(next);
+  warmBattle(state.replayEvents[next+1]);
   scheduleReplay(Math.max(480, timing.totalMs + 140));
 }
 
@@ -1431,6 +1441,11 @@ async function boot() {
   state.stage.setScene(state.sceneKey);
 
   const initialMode = isSkillReel || showcase || new URLSearchParams(window.location.search).get("mode") === "replay" ? "replay" : "play";
+  // Let entrance, card selection and reaction lines share the role index
+  // request while the models are loading, before the first pointer gesture.
+  if (initialMode==="play" && state.members[0] && audioHub.settings.voice) {
+    audioHub.list(state.members[0].id,state.members[0].skinId).catch(()=>{});
+  }
   await state.stage.loadScene(state.members, state.enemiesWave, { playBorn: false });
   bindEvents();
 
@@ -1467,8 +1482,7 @@ async function boot() {
       listen.id = "playWithSound";
       listen.textContent = getLang() === "zh" ? "从头有声播放" : "Replay with sound";
       els.replayControlsBar.prepend(listen);
-      listen.onclick = playReel;
-      document.addEventListener("click", () => listen.remove(), {once:true});
+      listen.onclick = () => { listen.remove(); playReel(); };
     }
     playReel();
   } else {
